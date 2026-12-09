@@ -30,6 +30,8 @@
 | `window.claude?.hot` | 아티팩트 핫리로드 snapshot/ready |
 
 공책 대전 구현: Canvas 2D, 공간 격자(Map, 셀 40), 0.25초마다 최근접 적 재탐색, 겹침 밀어내기, 투사체(band/glue/staple/tape, tape는 `u.st` 묶기), 형광펜 광선(`B.bm`), 배경 캔버스에 얼룩, Web Audio 합성음. 캔버스 아래 `#bCnt`에 편·종류별 병사 수.
+모드: `B.mode` 0=자유(종류마다 한 편, 색은 `KC`, 반창고는 중립 치료사), 1=팀 대전(캔버스 왼쪽 반=파랑, 오른쪽=빨강, `#bStart` 누르기 전엔 `step` 안 돌림). 편 판정은 `fac`/`foe`/`neut`, 색은 `colOf`.
+화면: `#bbox`가 `position:fixed` 전체 화면, 도구는 `.bhud`로 위에 띄움(왼쪽 위 제목, 오른쪽 위 버튼, 아래 가운데 `.bpal` 병사/지형 탭). 전투 화면일 때 `body.bfull`로 스크롤 막음.
 지형: `TR`(wall/milk/crumb/tack/erase), 격자 `T.g`(셀 `TC`=10px, 1벽 2우유 3가루 4압정), 별도 캔버스 `#btr`에 `T.dirty`일 때만 다시 그림. 벽은 막힘(비행 유닛·포탄은 통과, 고무줄·테이프는 막힘), 막히면 축 미끄러짐→`u.side` 방향 옆걸음. 그리기는 `brush(k,x,y)`가 유닛/지형 공통 처리.
 창이 가려지면 rAF가 멈춰 전투가 안 움직임: 테스트는 rAF를 가로채 수동으로 프레임을 돌리는 식으로.
 
