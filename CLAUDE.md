@@ -21,6 +21,7 @@
 | `shadeOf`, `gradeOf`, `smokeSVG` | 익힘 정도 d(0 날것, 1 딱 좋음, 1.4↑ 탐) → 색 / 면당 점수(최대 50) / 연기 |
 | `const BASE`, `const RECIPES` | 부엌 연금술: 기본 재료 8 + 레시피 27 |
 | `const ITEMS` | 도토리 공장 구매 항목 (sq/tree/belt/owl/rocket, 가격 ×1.15) |
+| `mult`, `goldGain` | 도토리 환생: 황금 도토리 `A.gold`(환생해도 유지), 획득 floor(√(이번 판 누적 `A.total`÷1000)), 1개당 생산·클릭 +10%. 시장 버튼 게이지는 CSS 변수 `--p` |
 | `const views` | 해시 라우팅 대상 화면 목록 |
 | `const UT`, `const TEAM` | 공책 대전 유닛 스탯(eraser/pencil/sling/glue/stapler)·팀(파랑/빨강 볼펜) |
 | `window.claude?.hot` | 아티팩트 핫리로드 snapshot/ready |

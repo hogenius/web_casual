@@ -69,7 +69,12 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--bl);outline-offset:
 .item b{font-family:Jua,sans-serif;font-weight:400;font-size:19px;display:block}
 .item small{color:var(--mute);font-size:13px}
 .item .cnt{font-family:Jua,sans-serif;font-size:24px}
-.item:disabled{opacity:.5;cursor:not-allowed}
+.item{background:linear-gradient(90deg,var(--gfill) var(--p,0%),var(--bg) var(--p,0%));--gfill:light-dark(#cdeed9,#1f4a32)}
+.item:disabled{opacity:.8;cursor:not-allowed}
+.item.can{background:var(--ye);color:#1b1a17;border-color:#1b1a17;box-shadow:3px 3px 0 #1b1a17}
+.item.can small{color:#4a463e}
+.gold{margin-top:14px;padding:10px 12px;border:2px solid #b8860b;border-radius:12px;background:light-dark(#fff6d6,#3a2f10);font-size:15px}
+.gold b{font-family:Jua,sans-serif;font-weight:400;font-size:19px;color:light-dark(#9a6b00,#ffd23f)}
 #floor{margin-top:16px;min-height:72px;display:flex;flex-wrap:wrap;gap:2px;align-content:flex-start}
 #floor svg{width:30px;height:30px}
 #news{min-height:1.6em;margin:12px 0 0;font-size:15px}
@@ -213,7 +218,8 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--bl);outline-offset:
 <div id="floor" aria-label="공장 현황"></div>
 </div>
 <div class="panel"><h3 style="font-size:24px;margin:0 0 12px">시장</h3><div class="shop" id="shop"></div>
-<div class="row" style="margin-top:14px"><button class="btn ghost" id="aReset">공장 철거</button><span id="aTotal" style="color:var(--mute);font-size:14px"></span></div></div>
+<div class="gold" id="aGold"></div>
+<div class="row" style="margin-top:10px"><button class="btn ghost" id="aReset">환생</button><span id="aTotal" style="color:var(--mute);font-size:14px"></span></div></div>
 </div>
 </div>
 </section>
@@ -376,16 +382,27 @@ function start(data){
   /* ---------- acorn ---------- */
   const A=S.acorn;A.own=A.own||{};
   const cost=it=>Math.ceil(it.base*1.15**(A.own[it.id]||0));
-  const rate=()=>ITEMS.reduce((s,it)=>s+(A.own[it.id]||0)*it.rate,0);
-  const clickPow=()=>1+Math.floor(rate()/20);
+  /* 환생: 황금 도토리 1개당 생산·클릭 +10% (영구). 획득량 = floor(√(이번 판 누적 ÷ 1000)) */
+  A.gold=A.gold||0;A.rebirths=A.rebirths||0;
+  const mult=()=>1+.1*A.gold;
+  const goldGain=()=>Math.floor(Math.sqrt(A.total/1000));
+  const baseRate=()=>ITEMS.reduce((s,it)=>s+(A.own[it.id]||0)*it.rate,0);
+  const rate=()=>baseRate()*mult();
+  const clickPow=()=>Math.round((1+Math.floor(baseRate()/20))*mult()*10)/10;
   $('#shop').innerHTML=ITEMS.map(it=>`<button class="item" id="buy-${it.id}"><svg aria-hidden="true"><use href="#${it.id==='sq'?'squirrel':it.id}"/></svg><span><b>${it.name}</b><small>${it.d} · 초당 +${it.rate}</small><br><small class="price"></small></span><span class="cnt">0</span></button>`).join('');
   for(const it of ITEMS)$('#buy-'+it.id).onclick=()=>{const c=cost(it);if(A.n<c)return;A.n-=c;A.own[it.id]=(A.own[it.id]||0)+1;drawFloor();paint();save();};
   const drawFloor=()=>{let h='';for(const it of ITEMS){const k=Math.min(A.own[it.id]||0,24);for(let i=0;i<k;i++)h+=`<svg aria-hidden="true"><use href="#${it.id==='sq'?'squirrel':it.id}"/></svg>`;}
     $('#floor').innerHTML=h||'<span style="color:var(--mute);font-size:14px">아직 공장이 텅 비어 있다.</span>';};
-  const paint=()=>{$('#aN').textContent=fmt(A.n)+'개';$('#aRate').textContent='초당 '+(Math.round(rate()*10)/10).toLocaleString('ko-KR')+' · 한 번에 '+clickPow();
-    for(const it of ITEMS){const b=$('#buy-'+it.id),c=cost(it);b.disabled=A.n<c;b.querySelector('.price').textContent='도토리 '+fmt(c)+'개';b.querySelector('.cnt').textContent=A.own[it.id]||0;}
-    let msg=NEWS[0][1];for(const [t,m] of NEWS)if(A.total>=t)msg=m;$('#news').textContent=msg;
-    $('#aTotal').textContent='누적 '+fmt(A.total)+'개';};
+  const paint=()=>{$('#aN').textContent=fmt(A.n)+'개';$('#aRate').textContent='초당 '+(Math.round(rate()*10)/10).toLocaleString('ko-KR')+' · 한 번에 '+clickPow().toLocaleString('ko-KR');
+    for(const it of ITEMS){const b=$('#buy-'+it.id),c=cost(it);b.disabled=A.n<c;b.classList.toggle('can',A.n>=c);
+      b.style.setProperty('--p',Math.min(100,A.n/c*100).toFixed(1)+'%');
+      b.querySelector('.price').textContent='도토리 '+fmt(c)+'개';b.querySelector('.cnt').textContent=A.own[it.id]||0;}
+    if(!rebornMsg){let msg=NEWS[0][1];for(const [t,m] of NEWS)if(A.total>=t)msg=m;$('#news').textContent=msg;}
+    $('#aTotal').textContent='이번 판 누적 '+fmt(A.total)+'개';
+    const gg=goldGain();
+    $('#aGold').innerHTML=`황금 도토리 <b>${A.gold}개</b> · 생산·클릭 <b>×${mult().toFixed(1)}</b>${A.rebirths?` · 환생 ${A.rebirths}번`:''}<br><span style="color:var(--mute);font-size:14px">${gg?`지금 환생하면 황금 도토리 +${gg}개`:'이번 판 누적 1,000개부터 환생할 수 있다'}</span>`;
+    const rb=$('#aReset');rb.disabled=!gg;if(!rb.dataset.c)rb.textContent=gg?`환생 (+${gg})`:'환생';};
+  let rebornMsg=0;
   $('#tap').addEventListener('click',e=>{const p=clickPow();A.n+=p;A.total+=p;paint();
     const r=$('#tap').getBoundingClientRect(),s=document.createElement('span');s.className='pop';s.textContent='+'+p;
     s.style.left=((e.clientX||r.left+r.width/2)-r.left-12)+'px';s.style.top=((e.clientY||r.top+r.height/2)-r.top-20)+'px';
@@ -393,8 +410,11 @@ function start(data){
   let lastA=performance.now(),saveT=0;
   setInterval(()=>{const now=performance.now(),dt=(now-lastA)/1000;lastA=now;const g=rate()*dt;A.n+=g;A.total+=g;
     if(!$('#v-acorn').hidden)paint();if((saveT+=dt)>3){saveT=0;save();}},100);
-  $('#aReset').onclick=function(){if(this.dataset.c){S.acorn=fresh().acorn;Object.assign(A,S.acorn);A.own={...S.acorn.own};S.acorn=A;delete this.dataset.c;this.textContent='공장 철거';drawFloor();paint();save();}
-    else{this.dataset.c=1;this.textContent='정말 철거?';setTimeout(()=>{delete this.dataset.c;this.textContent='공장 철거';},3000);}};
+  $('#aReset').onclick=function(){const gg=goldGain();if(!gg)return;
+    if(this.dataset.c){const f=fresh().acorn;A.n=f.n;A.total=f.total;A.own={...f.own};A.gold+=gg;A.rebirths++;delete this.dataset.c;
+      rebornMsg=1;$('#news').textContent=`공장을 허물고 다시 태어났다! 황금 도토리 +${gg}개. 이제 모든 게 ×${mult().toFixed(1)}.`;setTimeout(()=>{rebornMsg=0;},6000);
+      drawFloor();paint();save();}
+    else{this.dataset.c=1;this.textContent='정말 환생?';setTimeout(()=>{delete this.dataset.c;paint();},3000);}};
   drawFloor();paint();
 
   /* ---------- kitchen ---------- */
