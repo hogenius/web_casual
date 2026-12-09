@@ -235,7 +235,9 @@ body.bfull{overflow:hidden}
 #lRules li.new{animation:lnew 1.4s}
 @keyframes lnew{0%,40%{background:#ffd23f;color:#1b1a17}100%{background:transparent}}
 /* pizza */
-.pzBox{width:min(100%,520px);margin-inline:auto}
+.pzBox{width:min(100%,520px);margin-inline:auto;position:relative}
+.pzLive{position:absolute;top:12px;left:50%;transform:translateX(-50%);font-family:Jua,sans-serif;font-size:clamp(28px,6vw,42px);line-height:1.2;background:rgba(255,255,255,.9);color:#1b1a17;border:3px solid #1b1a17;border-radius:999px;padding:2px 18px;pointer-events:none;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pzLive[data-lv="2"]{color:#2f9e5b}.pzLive[data-lv="1"]{color:#e8590c}.pzLive[data-lv="0"]{color:#c92a2a}
 #pzCv{width:100%;aspect-ratio:1/1;display:block;border:3px solid #1b1a17;border-radius:18px;touch-action:none;cursor:crosshair;box-shadow:5px 5px 0 #1b1a17}
 #pzCust{font-size:64px;line-height:1.1;text-align:center;margin:8px 0}
 #pzSay{text-align:center;min-height:3em;word-break:keep-all}
@@ -538,7 +540,7 @@ body.bfull{overflow:hidden}
 <div class="top"><a class="back" href="#">← 놀이터</a><h2>완벽한 동그라미 피자</h2></div>
 <p class="lead">도마 위에 손가락(또는 마우스)으로 피자 도우를 한 바퀴 그리고 손을 떼자. 동그랄수록 손님이 좋아한다.</p>
 <div class="stage">
-<div class="pzBox"><canvas id="pzCv" aria-label="피자 도우를 그리는 도마"></canvas></div>
+<div class="pzBox"><canvas id="pzCv" aria-label="피자 도우를 그리는 도마"></canvas><span class="pzLive" id="pzLive" aria-hidden="true" hidden></span></div>
 <div class="panel">
 <div class="row" style="justify-content:space-between"><span>동그라미 점수</span><span class="big" id="pzScore" style="color:var(--or)">—</span></div>
 <div id="pzCust" aria-hidden="true">🧑‍🍳</div>
@@ -1443,11 +1445,21 @@ function start(data){
   new ResizeObserver(pzFit).observe(pz);
   const pzPos=e=>{const r=pz.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top];};
   pz.addEventListener('pointerdown',e=>{pz.setPointerCapture(e.pointerId);pzDrawing=true;pts=[pzPos(e)];pzBoard();
-    $('#pzScore').textContent='…';$('#pzCust').textContent='🧑‍🍳';$('#pzSay').textContent='빙 돌려서 시작한 곳으로 돌아오자.';});
+    $('#pzScore').textContent='…';$('#pzCust').textContent='🧑‍🍳';$('#pzSay').textContent='빙 돌려서 시작한 곳으로 돌아오자.';pzShow(100);});
   pz.addEventListener('pointermove',e=>{if(!pzDrawing)return;const p=pzPos(e),q=pts[pts.length-1];if(Math.hypot(p[0]-q[0],p[1]-q[1])<2)return;pts.push(p);
-    pc.strokeStyle='#c8893d';pc.lineWidth=Math.max(6,pzW*.02);pc.lineCap='round';pc.beginPath();pc.moveTo(q[0],q[1]);pc.lineTo(p[0],p[1]);pc.stroke();});
+    pc.strokeStyle='#c8893d';pc.lineWidth=Math.max(6,pzW*.02);pc.lineCap='round';pc.beginPath();pc.moveTo(q[0],q[1]);pc.lineTo(p[0],p[1]);pc.stroke();
+    const f=pzFitC();if(f){/* 그리는 중: 지금까지 그린 선이 원에 얼마나 붙어 있나. 너무 큰 원(거의 직선)은 깎는다 */
+      $('#pzScore').textContent=pzShow(Math.max(0,Math.min(100,100-f.sd*300-Math.max(0,f.R/pzW-.55)*200))).toFixed(0)+'%';}});
+  /* 원 맞추기(최소제곱, Kasa): 반 바퀴만 그려도 중심과 반지름을 찾는다 */
+  const pzFitC=()=>{const n=pts.length;if(n<5)return null;let sx=0,sy=0,sxx=0,syy=0,sxy=0,sz=0,sxz=0,syz=0;
+    for(const[x,y]of pts){const z=x*x+y*y;sx+=x;sy+=y;sxx+=x*x;syy+=y*y;sxy+=x*y;sz+=z;sxz+=x*z;syz+=y*z;}
+    const A=[[sxx,sxy,sx],[sxy,syy,sy],[sx,sy,n]],b=[-sxz,-syz,-sz],det=m=>m[0][0]*(m[1][1]*m[2][2]-m[1][2]*m[2][1])-m[0][1]*(m[1][0]*m[2][2]-m[1][2]*m[2][0])+m[0][2]*(m[1][0]*m[2][1]-m[1][1]*m[2][0]);
+    const D0=det(A);if(Math.abs(D0)<1e-9)return null;const col=i=>A.map((r,j)=>r.map((v,k)=>k===i?b[j]:v));
+    const D=det(col(0))/D0,E=det(col(1))/D0,F=det(col(2))/D0,cx=-D/2,cy=-E/2,R2=cx*cx+cy*cy-F;if(!(R2>0))return null;const R=Math.sqrt(R2);
+    const rs=pts.map(([x,y])=>Math.hypot(x-cx,y-cy));return {cx,cy,R,rs,sd:Math.sqrt(rs.reduce((a,r)=>a+(r-R)**2,0)/n)/R};};
+  const pzShow=v=>{const el=$('#pzLive');if(v==null){el.hidden=true;return v;}el.hidden=false;el.textContent=(v===100&&pts.length<5?'100':v>=99.95?'100':v.toFixed(pzDrawing?0:1))+'%';el.dataset.lv=v>=90?2:v>=65?1:0;return v;};
   const PZSAY=[[97,'👑','"이건 컴퍼스로 그린 거죠?"'],[90,'😍','"완벽에 가까운 동그라미!"'],[80,'😊','"동그랗고 맛있어 보여요!"'],[65,'🙂','"조금 찌그러졌지만 괜찮아요."'],[45,'😐','"이건… 감자 모양인데요?"'],[-1,'😭','"피자가 아니라 지도 같아요!"']];
-  const pzFail=msg=>{$('#pzScore').textContent='—';$('#pzCust').textContent='🤔';$('#pzSay').textContent=msg;sfx('bad');};
+  const pzFail=msg=>{pzShow(null);$('#pzScore').textContent='—';$('#pzCust').textContent='🤔';$('#pzSay').textContent=msg;sfx('bad');};
   const pzBake=(cx,cy,R)=>{const path=new Path2D();path.moveTo(pts[0][0],pts[0][1]);for(const[x,y]of pts)path.lineTo(x,y);path.closePath();
     const layer=(k,fill,alpha)=>{pc.save();pc.globalAlpha=alpha||1;pc.translate(cx,cy);pc.scale(k,k);pc.translate(-cx,-cy);pc.fillStyle=fill;pc.fill(path);pc.restore();};
     pzBoard();pc.lineJoin='round';pc.fillStyle='#f0c987';pc.fill(path);pc.strokeStyle='#c8893d';pc.lineWidth=Math.max(8,R*.13);pc.stroke(path);
@@ -1458,15 +1470,15 @@ function start(data){
     for(let i=0;i<60&&n<18;i++){const a=Math.random()*6.283,r=Math.sqrt(Math.random())*R*.8,x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r;if(!inside(x,y))continue;n++;
       pc.save();pc.translate(x,y);pc.rotate(a);pc.beginPath();pc.ellipse(0,0,R*.07,R*.035,0,0,6.283);pc.fillStyle='#2f9e5b';pc.fill();pc.restore();}};
   const pzJudge=()=>{if(pts.length<12)return pzFail('너무 짧다. 크게 한 바퀴 그려 보자.');
-    let cx=0,cy=0;for(const[x,y]of pts){cx+=x;cy+=y;}cx/=pts.length;cy/=pts.length;
-    const rs=pts.map(([x,y])=>Math.hypot(x-cx,y-cy)),R=rs.reduce((a,b)=>a+b)/rs.length;
+    const f=pzFitC();if(!f)return pzFail('너무 짧다. 크게 한 바퀴 그려 보자.');
+    const {cx,cy,rs}=f,R=rs.reduce((a,b)=>a+b)/rs.length;/* 중심은 원 맞추기, 반지름은 평균: 그리는 중 퍼센트와 같은 기준 */
     if(R<pzW*.12)return pzFail('피자가 너무 작다. 손님 배가 안 찬다.');
     let turn=0;for(let i=1;i<pts.length;i++){let a=Math.atan2(pts[i][1]-cy,pts[i][0]-cx)-Math.atan2(pts[i-1][1]-cy,pts[i-1][0]-cx);if(a>Math.PI)a-=2*Math.PI;if(a<-Math.PI)a+=2*Math.PI;turn+=a;}
     if(Math.abs(turn)<Math.PI*1.75)return pzFail('한 바퀴를 다 돌지 않았다. 끝까지 이어 그리자.');
     const sd=Math.sqrt(rs.reduce((a,r)=>a+(r-R)**2,0)/rs.length)/R,last=pts[pts.length-1];
     const gap=Math.hypot(pts[0][0]-last[0],pts[0][1]-last[1])/R;
     const sc=Math.max(0,Math.min(100,100-sd*300-Math.max(0,gap-.2)*30));
-    pzBake(cx,cy,R);
+    pzBake(cx,cy,R);pzShow(sc);
     const [,face,say]=PZSAY.find(([m])=>sc>=m);
     $('#pzScore').textContent=sc.toFixed(1)+'점';$('#pzCust').textContent=face;$('#pzSay').textContent='손님: '+say;
     if(!S.pizzaBest||sc>S.pizzaBest){S.pizzaBest=Math.round(sc*10)/10;save();}
