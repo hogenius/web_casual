@@ -503,10 +503,11 @@ body.bfull{overflow:hidden}
 <section id="v-lunch" hidden>
 <div class="band wrap">
 <div class="top"><a class="back" href="#">← 놀이터</a><h2>급식 규칙 지키기</h2></div>
-<p class="lead">음식을 눌러 식판에 담는다. 식판의 칸을 누르면 뺀다. 규칙을 모두 지키면 새 규칙이 하나씩 늘어난다. 열 가지를 한꺼번에 지킬 수 있을까?</p>
+<p class="lead">음식을 눌러 식판에 담는다. 식판의 칸을 누르면 뺀다. 규칙을 모두 지키면 새 규칙이 하나씩 늘어난다. 열 가지를 한꺼번에 지킬 수 있을까? 식단표는 열 가지라 날마다 규칙이 다르다.</p>
 <div class="stage">
 <div><div class="tray" id="lTray"></div><div class="lFoods" id="lFoods"></div></div>
 <div class="panel">
+<div class="row" style="justify-content:space-between;margin-bottom:8px"><span class="jua" id="lPat" style="font-size:20px"></span><button class="tm" id="lPatNext">다른 식단표</button></div>
 <div class="row" style="justify-content:space-between"><span>규칙</span><span class="jua" id="lLv" style="font-size:20px">1 / 10</span></div>
 <ul id="lRules"></ul>
 <p class="cmsg" id="lMsg">먼저 식판을 모두 채우자.</p>
@@ -1297,16 +1298,54 @@ function start(data){
     ['soup','미역국','초록',2],['soup','김치찌개','빨강',2],['soup','된장국','갈색',3],['soup','계란국','노랑',1,'egg'],
     ['side','배추김치','빨강',2,'kimchi'],['side','깍두기','빨강',1,'kimchi'],['side','시금치나물','초록',3],['side','브로콜리','초록',3],['side','콩나물무침','노랑',2],['side','불고기','갈색',2,'meat'],['side','돈가스','갈색',1,'meat'],['side','소시지볶음','빨강',1,'meat'],['side','계란말이','노랑',2,'egg'],['side','멸치볶음','갈색',3],['side','감자조림','노랑',1],
     ['des','우유','하양',2],['des','요구르트','하양',1],['des','사과','빨강',2],['des','귤','주황',2]].map(([cat,n,col,star,tag],id)=>({id,cat,n,col,star,tag}));
-  const LR=[['김치 반찬(배추김치나 깍두기)을 꼭 담는다.',t=>t.sides.some(f=>f.tag==='kimchi')],
-    ['초록색 반찬이 하나 이상 있어야 한다.',t=>t.sides.some(f=>f.col==='초록')],
-    ['고기 반찬은 딱 하나만.',t=>t.sides.filter(f=>f.tag==='meat').length===1],
-    ['같은 반찬을 두 번 담으면 안 된다.',t=>new Set(t.sides.map(f=>f.id)).size===t.sides.length],
-    ['밥과 국은 색깔이 달라야 한다.',t=>!!(t.rice&&t.soup)&&t.rice.col!==t.soup.col],
-    ['빨간 음식은 식판 전체에 2개까지만.',t=>t.all.filter(f=>f.col==='빨강').length<=2],
-    ['후식은 하얀색만 먹을 수 있다.',t=>!!t.des&&t.des.col==='하양'],
-    ['계란 음식이 식판에 딱 하나 있어야 한다.',t=>t.all.filter(f=>f.tag==='egg').length===1],
-    ['반찬 이름 글자 수를 모두 더하면 10 이상.',t=>t.sides.reduce((a,f)=>a+f.n.length,0)>=10],
-    ['영양 별(★)을 모두 더하면 딱 12개.',t=>t.all.reduce((a,f)=>a+f.star,0)===12]];
+  /*LUNCH-RULES*/
+  const cntF=(a,p)=>a.filter(p).length,colN=(t,c)=>cntF(t.all,f=>f.col===c);
+  const RL={
+    kimchi:['김치 반찬(배추김치나 깍두기)을 꼭 담는다.',t=>t.sides.some(f=>f.tag==='kimchi')],
+    noKimchi:['오늘은 김치 반찬을 담지 않는다.',t=>!t.sides.some(f=>f.tag==='kimchi')],
+    green:['초록색 반찬이 하나 이상 있어야 한다.',t=>t.sides.some(f=>f.col==='초록')],
+    green2:['초록색 음식이 식판 전체에 2개 이상.',t=>colN(t,'초록')>=2],
+    meat1:['고기 반찬은 딱 하나만.',t=>cntF(t.sides,f=>f.tag==='meat')===1],
+    noMeat:['채식의 날! 고기 반찬은 담지 않는다.',t=>!t.sides.some(f=>f.tag==='meat')],
+    nodup:['같은 반찬을 두 번 담으면 안 된다.',t=>new Set(t.sides.map(f=>f.id)).size===t.sides.length],
+    rsCol:['밥과 국은 색깔이 달라야 한다.',t=>!!(t.rice&&t.soup)&&t.rice.col!==t.soup.col],
+    red2:['빨간 음식은 식판 전체에 2개까지만.',t=>colN(t,'빨강')<=2],
+    red1:['빨간 음식이 하나 이상 있어야 한다.',t=>colN(t,'빨강')>=1],
+    desWhite:['후식은 하얀색만 먹을 수 있다.',t=>!!t.des&&t.des.col==='하양'],
+    desFruit:['후식은 과일(사과나 귤)로 먹는다.',t=>!!t.des&&(t.des.n==='사과'||t.des.n==='귤')],
+    egg1:['계란 음식이 식판에 딱 하나 있어야 한다.',t=>cntF(t.all,f=>f.tag==='egg')===1],
+    egg0:['계란 알레르기! 계란 음식은 담지 않는다.',t=>!t.all.some(f=>f.tag==='egg')],
+    len10:['반찬 이름 글자 수를 모두 더하면 10 이상.',t=>t.sides.reduce((a,f)=>a+f.n.length,0)>=10],
+    soupNotRed:['국은 빨간색이 아니어야 한다.',t=>!!t.soup&&t.soup.col!=='빨강'],
+    riceNotWhite:['흰쌀밥 말고 다른 밥을 먹는다.',t=>!!t.rice&&t.rice.n!=='흰쌀밥'],
+    curry:['카레의 날! 밥은 카레라이스.',t=>!!t.rice&&t.rice.n==='카레라이스'],
+    yellow2:['노란 음식을 2개 이상 담는다.',t=>colN(t,'노랑')>=2],
+    brown1:['갈색 음식은 식판 전체에 1개까지만.',t=>colN(t,'갈색')<=1],
+    white1:['하얀 음식은 식판 전체에 1개까지만.',t=>colN(t,'하양')<=1],
+    sideCol:['반찬 3개는 색깔이 모두 달라야 한다.',t=>new Set(t.sides.map(f=>f.col)).size===t.sides.length],
+    star3x2:['별 3개짜리 음식을 2개 이상 담는다.',t=>cntF(t.all,f=>f.star===3)>=2],
+    noStar1:['별 1개짜리 음식은 담지 않는다.',t=>t.all.every(f=>f.star>1)],
+    soup3:['국 이름은 세 글자여야 한다.',t=>!!t.soup&&t.soup.n.length===3],
+    rsLen:['밥 이름과 국 이름의 글자 수가 같아야 한다.',t=>!!(t.rice&&t.soup)&&t.rice.n.length===t.soup.n.length],
+    color3:['같은 색 음식이 3개 이상이면 안 된다.',t=>['빨강','초록','노랑','갈색','하양','주황'].every(c=>colN(t,c)<3)],
+    first:['반찬 이름의 첫 글자가 모두 달라야 한다.',t=>new Set(t.sides.map(f=>f.n[0])).size===t.sides.length],
+    short:['반찬 이름은 모두 네 글자 이하.',t=>t.sides.every(f=>f.n.length<=4)]};
+  for(let n=9;n<=16;n++)RL['s'+n]=[`영양 별(★)을 모두 더하면 딱 ${n}개.`,t=>t.all.reduce((a,f)=>a+f.star,0)===n];
+  const LP=[
+    ['기본 식단',['kimchi','green','meat1','nodup','rsCol','red2','desWhite','egg1','len10','s12']],
+    ['채식의 날',['noMeat','nodup','green2','desFruit','soupNotRed','yellow2','sideCol','star3x2','noStar1','s14']],
+    ['카레의 날',['curry','nodup','kimchi','soupNotRed','sideCol','white1','egg1','first','meat1','s12']],
+    ['계란 알레르기',['egg0','nodup','noKimchi','meat1','riceNotWhite','brown1','desFruit','soup3','color3','s11']],
+    ['튼튼 식단',['nodup','star3x2','noStar1','green','meat1','rsCol','desWhite','short','red2','s15']],
+    ['알록달록 식단',['sideCol','nodup','red1','yellow2','green','rsCol','color3','desFruit','first','s11']],
+    ['가벼운 식단',['nodup','white1','brown1','noMeat','egg1','soupNotRed','short','rsLen','kimchi','s10']],
+    ['김치 사랑',['kimchi','nodup','red1','meat1','riceNotWhite','soup3','desWhite','yellow2','len10','s13']],
+    ['글자 놀이',['nodup','rsLen','first','short','len10','soup3','meat1','green','desFruit','s12']],
+    ['영양사 시험',['nodup','noKimchi','egg1','sideCol','star3x2','rsCol','desWhite','red2','brown1','s13']]];
+  /*LUNCH-RULES-END*/
+  S.lunchBestP=S.lunchBestP||(S.lunchBest?{0:S.lunchBest}:{});
+  let LRp=S.lunchP|0;if(!LP[LRp])LRp=0;
+  let LR=LP[LRp][1].map(k=>RL[k]);
   const LCAT={rice:'밥',soup:'국',side:'반찬',des:'후식'};
   const L={rice:null,soup:null,sides:[null,null,null],des:null,lv:1,t0:0,t1:0,newRule:false};
   const lTray=()=>{const sides=L.sides.filter(Boolean),all=[L.rice,L.soup,...sides,L.des].filter(Boolean);return {rice:L.rice,soup:L.soup,des:L.des,sides,all};};
@@ -1336,10 +1375,14 @@ function start(data){
     if(k[0]==='s'&&k!=='soup')L.sides[+k[1]]=null;else L[k]=null;sfx('flip');lPaint();});
   $('#lNext').onclick=()=>{if(L.lv<LR.length){L.lv++;L.newRule=true;sfx('good');lPaint();$('#lMsg').textContent='새 규칙이 생겼다!';return;}
     L.t1=performance.now();lTime();const sec=Math.round((L.t1-L.t0)/1000);
-    if(!S.lunchBest||sec<S.lunchBest)S.lunchBest=sec;save();
-    $('#lMsg').textContent=`급식 완성! 열 가지 규칙을 ${sec}초 만에 지켰다. 영양사 선생님이 박수를 친다.`;$('#lNext').disabled=true;sfx('perfect');lBestShow();};
-  const lBestShow=()=>{$('#lBest').textContent=S.lunchBest?`· 최고 기록 ${S.lunchBest}초`:'';};
-  $('#lReset').onclick=()=>{Object.assign(L,{rice:null,soup:null,sides:[null,null,null],des:null,lv:1,t0:0,t1:0});lTime();lPaint();};
+    const bp=S.lunchBestP;if(bp[LRp]==null||sec<bp[LRp])bp[LRp]=sec;save();
+    $('#lMsg').textContent=`급식 완성! "${LP[LRp][0]}" 열 가지 규칙을 ${sec}초 만에 지켰다. 영양사 선생님이 박수를 친다.`;$('#lNext').disabled=true;sfx('perfect');lBestShow();};
+  const lBestShow=()=>{const b=S.lunchBestP[LRp],done=Object.keys(S.lunchBestP).length;
+    $('#lPat').textContent=`${LRp+1}번 식단표: ${LP[LRp][0]}`;
+    $('#lBest').textContent=(b!=null?`· 이 식단표 최고 기록 ${b}초`:'')+` · 완성한 식단표 ${done} / ${LP.length}`;};
+  const lRestart=()=>{Object.assign(L,{rice:null,soup:null,sides:[null,null,null],des:null,lv:1,t0:0,t1:0});lTime();lBestShow();lPaint();};
+  $('#lReset').onclick=lRestart;
+  $('#lPatNext').onclick=()=>{LRp=(LRp+1)%LP.length;S.lunchP=LRp;save();LR=LP[LRp][1].map(k=>RL[k]);lRestart();};
   lBestShow();lPaint();
 
   /* ---------- 완벽한 동그라미 피자 ---------- */

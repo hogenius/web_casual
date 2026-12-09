@@ -16,7 +16,7 @@
 |---|---|
 | `<svg>` 안 `<symbol id=…>` | 아이콘. `#logo` = 미끄럼틀+라면냄비 로고 |
 | `<section id="v-home">` 등 | 화면. `v-home`, `v-ramen`, `v-acorn`, `v-kitchen`, `v-battle`, `v-grill`, `v-bungeo`, `v-tako`, `v-money`, `v-rope`, `v-lunch`, `v-pizza`, `v-time`, `v-fart` |
-| `MI` / `RP` / `LF`·`LR` / `PZSAY` / `TL` / `FR` | 용돈 100억 품목(`S.money`) / 줄넘기 단계(m) / 급식 음식·규칙 10개(정답 예: 잡곡밥·계란국·깍두기·시금치나물·불고기·우유, `S.lunchBest`) / 피자 손님 반응(`S.pizzaBest`) / 연표 / 방구 13종(`S.fart`) |
+| `MI` / `RP` / `LF`·`LR` / `PZSAY` / `TL` / `FR` | 용돈 100억 품목(`S.money`) / 줄넘기 단계(m) / 급식 음식 `LF`, 규칙 모음 `RL`(키→[문구, 검사]), 식단표 10가지 `LP`(이름, 규칙 키 10개). 현재 식단표 `S.lunchP`, 식단표별 최고 기록 `S.lunchBestP`(옛 `S.lunchBest`는 1번으로 옮김). 식단표를 바꾸면 반드시 모든 조합을 돌려 답이 있는지 확인할 것(`/*LUNCH-RULES*/` 블록을 떼어 node로 전수 검사) / 피자 손님 반응(`S.pizzaBest`) / 연표 / 방구 13종(`S.fart`) |
 | `won(n)` | 돈·거리용 한글 숫자 `12억 3,456만 7,890`. 도토리용 `fmt`(1억4천7백만)와 별개 |
 | `ENTER[v]` | 화면에 들어올 때 실행 (피자 캔버스 크기, 연표 현재 위치) |
 | `cookGame(id,cfg)` | 요리 게임 3종 공통 엔진(타이머·점수·칸 렌더·최고 기록 `S.cook[id]`). cfg: n, secs, empty, tap, cook, draw, hint/takeOut, panel, ranks |
