@@ -272,12 +272,39 @@ body.bfull{overflow:hidden}
 .fDex div{border:2px solid var(--line);border-radius:12px;padding:8px 4px;text-align:center;font-size:13px;word-break:keep-all}
 .fDex div span{display:block;font-size:30px;line-height:1.2}
 .fDex div.no{opacity:.4}
+/* gugu (구구단 엘리베이터) */
+.ggDans{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;align-items:center}
+.ggDans button{min-height:40px;min-width:54px;border:2px solid var(--line);border-radius:999px;background:var(--bg);font-family:Jua,sans-serif;font-size:17px}
+.ggDans button[aria-pressed=true]{background:var(--ye);color:#1b1a17;border-color:#1b1a17}
+.ggShaft{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;min-height:440px;overflow:hidden;background:repeating-linear-gradient(180deg,transparent 0 96px,light-dark(#d8d2c4,#3a352b) 96px 100px) var(--panel)}
+.ggShaft.up{animation:ggup .22s linear infinite}.ggShaft.dn{animation:ggup .22s linear infinite reverse}
+@keyframes ggup{from{background-position:0 0}to{background-position:0 100px}}
+.ggFloor{font-family:Jua,sans-serif;font-size:24px;background:#1b1a17;color:#ff5a3c;padding:4px 18px;border-radius:10px;min-width:130px;text-align:center;border:3px solid #555}
+#ggFl{font-size:44px;font-variant-numeric:tabular-nums}
+.ggCar{position:relative;width:min(56vw,220px);aspect-ratio:3/4;border:4px solid #1b1a17;border-radius:12px;background:#ffe9a8;overflow:hidden;box-shadow:5px 5px 0 #1b1a17}
+.ggIn{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;font-size:clamp(70px,16vw,110px);line-height:1;padding-bottom:10px}
+.ggDoor{position:absolute;top:0;bottom:0;width:50%;background:linear-gradient(90deg,#c7ccd3,#eef0f3);border:2px solid #1b1a17;transition:transform .45s}
+.ggDoor.l{left:0}.ggDoor.r{right:0}
+.ggCar.open .ggDoor.l{transform:translateX(-100%)}.ggCar.open .ggDoor.r{transform:translateX(100%)}
+#ggSay{font-family:Jua,sans-serif;font-size:clamp(20px,3.4vw,26px);text-align:center;min-height:2.4em;margin:0;word-break:keep-all}
+.ggTime{height:12px;border:2px solid var(--line);border-radius:99px;overflow:hidden;margin:12px 0}
+.ggTime i{display:block;height:100%;width:100%;background:var(--gr)}
+.ggTime i.low{background:#e03131}
+.ggQ{font-family:Jua,sans-serif;font-size:clamp(40px,7vw,60px);text-align:center;margin:6px 0 12px;white-space:nowrap}
+.ggQ.shake{animation:ggshake .3s}
+@keyframes ggshake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.ggAns{display:inline-block;min-width:1.8em;border-bottom:4px solid var(--or);color:var(--or)}
+.ggPad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.ggPad button{min-height:56px;border:3px solid #1b1a17;border-radius:12px;background:#fff;color:#1b1a17;font-family:Jua,sans-serif;font-size:26px;box-shadow:2px 2px 0 #1b1a17;touch-action:manipulation}
+.ggPad button.ok{background:var(--gr);color:#fff}
+.ggPad button:active{transform:translate(2px,2px);box-shadow:none}
+.ggMiss{font-size:15px;color:var(--mute);margin:10px 0 0;word-break:keep-all}
 @media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.grid{gap:14px}.card{aspect-ratio:auto;height:clamp(128px,34vw,170px)}.card .cap{flex-basis:50%;padding-left:14px}.card h2{font-size:21px}.card p{font-size:13px;-webkit-line-clamp:2}}
 @media(max-width:720px){.stage{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.mix{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}.mix .op.eq{display:none}.mix .res{grid-column:1/-1}}
-@media(prefers-reduced-motion:reduce){.card,#tap svg,.tlEv,#fBtn{transition:none}.fPuff{display:none}#lRules li.new{animation:none}.pop{animation:none;display:none}.food.flip,.food.flipx,.take.ready,.hint.ready{animation:none}}
+@media(prefers-reduced-motion:reduce){.card,#tap svg,.tlEv,#fBtn{transition:none}.fPuff{display:none}.ggDoor{transition:none}.ggShaft.up,.ggShaft.dn,.ggQ.shake{animation:none}#lRules li.new{animation:none}.pop{animation:none;display:none}.food.flip,.food.flipx,.take.ready,.hint.ready{animation:none}}
 </style>
 </head>
 <body>
@@ -358,10 +385,14 @@ body.bfull{overflow:hidden}
 <span class="art" style="background:#c7f0a6"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="128" cy="112" r="58" fill="#ffd23f" stroke="#1b1a17" stroke-width="5"/><text x="128" y="132" font-size="56" text-anchor="middle">💨</text><g fill="#eefbe3" stroke="#1b1a17" stroke-width="4"><circle cx="236" cy="66" r="26"/><circle cx="262" cy="82" r="22"/><circle cx="214" cy="88" r="20"/><circle cx="268" cy="150" r="14"/><circle cx="286" cy="160" r="11"/></g><path d="M44 50 q10 -10 20 0 M40 170 q10 -10 20 0" stroke="#1b1a17" stroke-width="4" fill="none" stroke-linecap="round"/></svg></span>
 <span class="cap"><h2>방구 정거장</h2><p>누를 때마다 다른 방구! 숨은 방구 13가지를 모두 찾아보세요.</p></span>
 </a>
+<a class="card" href="#gugu">
+<span class="art" style="background:#9ad0ff"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="100" y="6" width="130" height="200" fill="#e6e9ee" stroke="#1b1a17" stroke-width="5"/><rect x="132" y="18" width="66" height="34" rx="6" fill="#1b1a17"/><text x="165" y="45" font-size="26" text-anchor="middle" fill="#ff5a3c" font-family="Jua,sans-serif">42</text><rect x="118" y="62" width="94" height="134" fill="#ffe9a8" stroke="#1b1a17" stroke-width="5"/><text x="165" y="176" font-size="62" text-anchor="middle">🐱</text><rect x="118" y="62" width="20" height="134" fill="#c7ccd3" stroke="#1b1a17" stroke-width="4"/><rect x="192" y="62" width="20" height="134" fill="#c7ccd3" stroke="#1b1a17" stroke-width="4"/><g fill="#ffd23f" stroke="#1b1a17" stroke-width="3"><circle cx="252" cy="104" r="12"/><circle cx="252" cy="140" r="12"/></g><path d="M246 108l6-8 6 8M246 136l6 8 6-8" stroke="#1b1a17" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 46h68a12 12 0 0 1 12 12v18a12 12 0 0 1-12 12h-40l-14 14v-14h-14a12 12 0 0 1-12-12v-18a12 12 0 0 1 12-12z" fill="#fff" stroke="#1b1a17" stroke-width="4"/><text x="54" y="76" font-size="24" text-anchor="middle" fill="#1b1a17" font-family="Jua,sans-serif">6×7</text></svg></span>
+<span class="cap"><h2>구구단 엘리베이터</h2><p>손님이 외친 구구단 층으로 쓩! 늦으면 손님이 계단으로 가 버려요.</p></span>
+</a>
 </div>
 </div>
 <footer class="foot">
-<p class="ftNew"><span class="ftBadge">새 소식</span> <span id="ftUpd">12월 9일 · 시간여행이 빅뱅부터 시작하고, 급식 식단표가 20가지로 늘었습니다</span></p>
+<p class="ftNew"><span class="ftBadge">새 소식</span> <span id="ftUpd">12월 10일 · 새 장난감 '구구단 엘리베이터'가 생겼습니다</span></p>
 <p>장난감 <b id="ftCnt"></b>개 · 로그인 없음 · 개인정보를 모으지 않습니다 · 방문 수만 쿠키 없이 익명으로 셉니다</p>
 <p>기록은 이 브라우저에만 저장됩니다 · <button class="ftClr" id="ftClr" type="button">기록 지우기</button></p>
 <p class="ftDad">솔이야 게임 재밌게 하렴 - 아빠가</p>
@@ -577,6 +608,30 @@ body.bfull{overflow:hidden}
 </div>
 </div>
 </section>
+
+<section id="v-gugu" hidden>
+<div class="band wrap">
+<div class="top"><a class="back" href="#">← 놀이터</a><h2>구구단 엘리베이터</h2></div>
+<p class="lead">손님이 "6×7층!" 하고 외치면 답을 누르고 확인을 눌러 그 층으로 데려다주세요. 늦거나 틀리면 하트가 하나 줄어요. 하트 3개가 다 없어지면 영업 끝!</p>
+<div class="ggDans" id="ggDans"><span style="color:var(--mute);font-size:15px">연습할 단</span></div>
+<div class="stage">
+<div class="panel ggShaft" id="ggShaft">
+<div class="ggFloor"><span id="ggFl">1</span>층</div>
+<div class="ggCar" id="ggCar"><div class="ggIn" id="ggIn" aria-hidden="true"></div><div class="ggDoor l"></div><div class="ggDoor r"></div></div>
+<p id="ggSay" aria-live="polite">시작을 누르면 첫 손님이 타요.</p>
+</div>
+<div class="panel">
+<div class="row" style="justify-content:space-between"><span id="ggLife" style="font-size:24px" aria-label="남은 하트">❤️❤️❤️</span><span class="jua" id="ggScore" style="font-size:22px">손님 0명</span></div>
+<div class="ggTime" aria-hidden="true"><i id="ggBar"></i></div>
+<div class="ggQ" id="ggQBox"><span id="ggQ">? × ?</span> = <span class="ggAns" id="ggAns">&nbsp;</span></div>
+<div class="ggPad" id="ggPad"></div>
+<button class="btn" id="ggStart" style="width:100%">시작!</button>
+<p id="ggBest" style="color:var(--mute);font-size:14px;text-align:center;margin:8px 0 0"></p>
+<p class="ggMiss" id="ggMiss"></p>
+</div>
+</div>
+</div>
+</section>
 </main>
 
 <script>
@@ -615,7 +670,7 @@ function start(data){
   window.claude?.hot?.snapshot?.(()=>S);
 
   /* routing */
-  const views=['ramen','acorn','kitchen','battle','grill','bungeo','tako','money','rope','lunch','pizza','time','fart'];
+  const views=['ramen','acorn','kitchen','battle','grill','bungeo','tako','money','rope','lunch','pizza','time','fart','gugu'];
   const ENTER={};/* 화면에 들어올 때 할 일 (아래 각 게임에서 등록) */
   $('#ftCnt').textContent=document.querySelectorAll('#v-home .card').length;
   let ftClrT=0;/* 두 번 눌러야 지운다: 첫 번째는 경고, 4초 안에 다시 누르면 삭제 */
@@ -1663,6 +1718,66 @@ function start(data){
   fBtn.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();fRelease();}});
   fBtn.addEventListener('contextmenu',e=>e.preventDefault());
   fPaint();
+
+  /* ===== 구구단 엘리베이터 =====
+     손님이 a×b층을 외치면 답을 입력. 맞히면 그 층으로 이동, 틀리거나 시간 초과면 하트 -1.
+     제한 시간은 손님이 늘수록 10초 → 4초까지 줄어든다. 틀린 문제는 S.gugu.miss에 쌓아 자주 틀린 문제로 보여 준다. */
+  S.gugu=S.gugu||{best:0,miss:{},dans:[2,3,4,5,6,7,8,9]};
+  const GGP=['🧑','👩','👦','👧','👴','👵','🧑‍🚒','👮','🧑‍🍳','🧑‍🚀','🐶','🐰','🐼','🦊','🐸','🐧'];
+  const GGASK=[q=>`${q}층 가 주세요!`,q=>`${q}층이요! 급해요!`,q=>`음… ${q}층이요.`,q=>`${q}층에 친구가 기다려요.`,q=>`${q}층! 엘리베이터 출발~`];
+  const GGTHX=['고마워요!','딱 맞았어요!','역시 엘리베이터 박사!','빠르다!','띵동~ 도착!','덕분에 안 늦었어요!'];
+  const gg={on:false,busy:false,a:0,b:0,inp:'',life:3,n:0,t0:0,lim:10000,fl:1,last:'',vip:false,tm:0};
+  const ggPick=a=>a[Math.floor(Math.random()*a.length)];
+  const ggPaint=()=>{$('#ggLife').textContent='❤️'.repeat(gg.life)+'🤍'.repeat(3-gg.life);$('#ggScore').textContent=`손님 ${gg.n}명`;
+    $('#ggAns').textContent=gg.inp||' ';$('#ggBest').textContent=S.gugu.best?`최고 기록 손님 ${S.gugu.best}명`:'';};
+  const ggDansPaint=()=>{$('#ggDans').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',S.gugu.dans.includes(+b.dataset.d)));};
+  for(let d=2;d<=9;d++){const b=document.createElement('button');b.type='button';b.dataset.d=d;b.textContent=d+'단';
+    b.onclick=()=>{if(gg.on)return;const i=S.gugu.dans.indexOf(d);if(i>=0){if(S.gugu.dans.length>1)S.gugu.dans.splice(i,1);}else S.gugu.dans.push(d);ggDansPaint();save();};
+    $('#ggDans').appendChild(b);}
+  for(const k of ['1','2','3','4','5','6','7','8','9','←','0','확인']){const b=document.createElement('button');b.type='button';b.textContent=k;
+    if(k==='확인')b.className='ok';if(k==='←')b.setAttribute('aria-label','지우기');b.onclick=()=>ggKey(k);$('#ggPad').appendChild(b);}
+  const ggSay=t=>{$('#ggSay').textContent=t;};
+  const ggMissPaint=()=>{const top=Object.entries(S.gugu.miss).sort((x,y)=>y[1]-x[1]).slice(0,5);
+    $('#ggMiss').textContent=top.length?'자주 틀린 문제: '+top.map(([k,c])=>{const [a,b]=k.split('x');return `${a}×${b}=${a*b} (${c}번)`;}).join(', '):'';};
+  const ggNext=()=>{if(!gg.on)return;let a,b,k;
+    do{a=ggPick(S.gugu.dans);b=2+Math.floor(Math.random()*8);k=a+'x'+b;}while(k===gg.last);
+    gg.a=a;gg.b=b;gg.last=k;gg.inp='';gg.busy=false;gg.vip=(gg.n+1)%10===0;
+    $('#ggIn').textContent=gg.vip?'🐱':ggPick(GGP);$('#ggCar').classList.add('open');
+    $('#ggQ').textContent=`${a} × ${b}`;ggSay(gg.vip?`👑 솔캣 VIP 손님! ${a}×${b}층으로 모셔 주세요.`:ggPick(GGASK)(`${a}×${b}`));
+    gg.lim=Math.max(4000,10000-gg.n*250);gg.t0=performance.now();ggPaint();};
+  const ggLoop=()=>{if(!gg.on)return;
+    if(location.hash!=='#gugu'){gg.on=false;$('#ggStart').disabled=false;$('#ggStart').textContent='시작!';return;}/* 다른 화면으로 나가면 영업 중단 */
+    if(!gg.busy){const left=1-(performance.now()-gg.t0)/gg.lim;const bar=$('#ggBar');bar.style.width=Math.max(0,left)*100+'%';bar.classList.toggle('low',left<.3);
+      if(left<=0)ggFail('late');}
+    requestAnimationFrame(ggLoop);};
+  const ggMiss=()=>{const k=gg.a+'x'+gg.b;S.gugu.miss[k]=(S.gugu.miss[k]||0)+1;};
+  const ggFail=why=>{gg.busy=true;gg.life--;ggMiss();sfx('bad');const c=gg.a*gg.b;
+    if(why==='late'){$('#ggCar').classList.remove('open');$('#ggIn').textContent='';ggSay(`😠 너무 늦어요! 계단으로 갈래요. (${gg.a}×${gg.b}=${c})`);}
+    else{const q=$('#ggQBox');q.classList.remove('shake');void q.offsetWidth;q.classList.add('shake');ggSay(`😵 ${gg.inp}층이 아니에요! ${gg.a}×${gg.b}=${c}이에요.`);}
+    ggPaint();save();clearTimeout(gg.tm);gg.tm=setTimeout(()=>{gg.life<=0?ggEnd():ggNext();},1800);};
+  const ggGo=()=>{gg.busy=true;const to=gg.a*gg.b,from=gg.fl;sfx('good');$('#ggCar').classList.remove('open');
+    const sh=$('#ggShaft');sh.classList.remove('up','dn');
+    gg.tm=setTimeout(()=>{if(to===from){ggArrive();return;}sh.classList.add(to>from?'up':'dn');
+      const steps=Math.abs(to-from),dt=Math.max(12,Math.min(80,900/steps));let i=0;
+      const iv=setInterval(()=>{i++;gg.fl=from+Math.sign(to-from)*i;$('#ggFl').textContent=gg.fl;if(i%4===1)sfx('flip');
+        if(i>=steps){clearInterval(iv);sh.classList.remove('up','dn');ggArrive();}},dt);},450);};
+  const ggArrive=()=>{gg.n+=gg.vip?3:1;$('#ggCar').classList.add('open');
+    ggSay(gg.vip?'🐱 냐옹! VIP 손님은 3명으로 쳐 줘요!':`${gg.fl}층 도착! ${ggPick(GGTHX)}`);if(gg.vip||gg.n%10===0)sfx('perfect');
+    ggPaint();gg.tm=setTimeout(()=>{$('#ggIn').textContent='';gg.tm=setTimeout(ggNext,350);},700);};
+  const ggEnd=()=>{gg.on=false;$('#ggCar').classList.remove('open');$('#ggIn').textContent='';$('#ggQ').textContent='? × ?';gg.inp='';
+    const best=gg.n>S.gugu.best;if(best)S.gugu.best=gg.n;save();
+    ggSay(`🛗 영업 끝! 손님 ${gg.n}명을 태웠어요.${best&&gg.n?' 새 최고 기록!':''}`);if(best&&gg.n)sfx('perfect');
+    $('#ggStart').disabled=false;$('#ggStart').textContent='다시 시작';ggPaint();ggMissPaint();};
+  const ggKey=k=>{if(!gg.on||gg.busy)return;
+    if(k==='←')gg.inp=gg.inp.slice(0,-1);
+    else if(k==='확인'){if(!gg.inp)return;+gg.inp===gg.a*gg.b?ggGo():ggFail('wrong');return;}
+    else if(gg.inp.length<2)gg.inp=(gg.inp+k).replace(/^0+(?=\d)/,'');
+    ggPaint();};
+  $('#ggStart').onclick=()=>{if(gg.on)return;clearTimeout(gg.tm);Object.assign(gg,{on:true,busy:false,life:3,n:0,last:''});
+    $('#ggStart').disabled=true;$('#ggStart').textContent='영업 중…';$('#ggMiss').textContent='';ggNext();requestAnimationFrame(ggLoop);};
+  document.addEventListener('keydown',e=>{if($('#v-gugu').hidden||!gg.on)return;
+    if(/^[0-9]$/.test(e.key))ggKey(e.key);else if(e.key==='Backspace')ggKey('←');else if(e.key==='Enter')ggKey('확인');else return;e.preventDefault();});
+  ggDansPaint();ggPaint();ggMissPaint();
 
   route();
 }
