@@ -15,7 +15,10 @@
 | 위치 | 내용 |
 |---|---|
 | `<svg>` 안 `<symbol id=…>` | 아이콘. `#logo` = 미끄럼틀+라면냄비 로고 |
-| `<section id="v-home">` 등 | 화면. `v-home`, `v-ramen`, `v-acorn`, `v-kitchen`, `v-battle` |
+| `<section id="v-home">` 등 | 화면. `v-home`, `v-ramen`, `v-acorn`, `v-kitchen`, `v-battle`, `v-grill`, `v-bungeo`, `v-tako` |
+| `cookGame(id,cfg)` | 요리 게임 3종 공통 엔진(타이머·점수·칸 렌더·최고 기록 `S.cook[id]`). cfg: n, secs, empty, tap, cook, draw, hint/takeOut, panel, ranks |
+| `MEAT` / `FISH`·`WHO` / `TAKO`·`drawBoat` | 고기 굽기 재료 / 붕어빵 색·손님 / 타코야끼 색·포장 배 |
+| `shadeOf`, `gradeOf`, `smokeSVG` | 익힘 정도 d(0 날것, 1 딱 좋음, 1.4↑ 탐) → 색 / 면당 점수(최대 50) / 연기 |
 | `const BASE`, `const RECIPES` | 부엌 연금술: 기본 재료 8 + 레시피 27 |
 | `const ITEMS` | 도토리 공장 구매 항목 (sq/tree/belt/owl/rocket, 가격 ×1.15) |
 | `const views` | 해시 라우팅 대상 화면 목록 |
@@ -70,5 +73,7 @@ cd "G:\내 드라이브\02_workspace\web_casual"; python -m http.server 8765
 
 ## 남은 아이디어
 - 공책 대전 밸런스: 예시 전투에서 파랑이 일방적으로 이김
+- 요리 게임 등급 점수 기준(ranks)은 감으로 정함, 실제 플레이로 조정 필요
+- 요리 게임에 효과음(지글지글) 없음
 - 선생님용 안내 섹션 / QR 코드
 - 도메인 구매 후 정적 호스팅 배포

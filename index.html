@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>생뚱놀이터</title>
-<meta name="claude:search" content="생뚱놀이터는 맥락 없이 재밌는 웹 장난감을 모아 둔 미니게임 포털이다. 라면 물을 눈금에 맞춰 붓는 타이밍 게임, 다람쥐를 고용해 도토리를 모으는 클리커, 재료 두 개를 섞어 한식 요리를 발견하는 조합 게임, 공책 위에 문구 병사를 그어 소환하면 자동으로 싸우는 전투 샌드박스가 있다. 컬러풀한 일러스트 카드 그리드에서 게임을 골라 바로 플레이한다.">
+<meta name="claude:search" content="생뚱놀이터는 맥락 없이 재밌는 웹 장난감을 모아 둔 미니게임 포털이다. 라면 물을 눈금에 맞춰 붓는 타이밍 게임, 다람쥐를 고용해 도토리를 모으는 클리커, 재료 두 개를 섞어 한식 요리를 발견하는 조합 게임, 공책 위에 문구 병사를 그어 소환하면 자동으로 싸우는 전투 샌드박스, 아래 면만 익는 고기를 때맞춰 뒤집는 고기 굽기, 손님 주문에 맞춰 팥·슈크림 붕어빵을 굽는 게임, 열두 구멍의 타코야끼를 굴려 토핑을 올려 포장하는 게임이 있다. 컬러풀한 일러스트 카드 그리드에서 게임을 골라 바로 플레이한다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
 <style>
@@ -99,6 +99,22 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--bl);outline-offset:
 #bT0[aria-pressed=true]{background:#2453d6;color:#fff;border-color:#1b1a17}
 #bT1[aria-pressed=true]{background:#e0332e;color:#fff;border-color:#1b1a17}
 #bInfo{color:var(--mute);font-size:15px;margin:4px 0 10px;min-height:1.5em}
+/* cooking (grill, bungeo, tako) */
+.board{display:grid;gap:10px;padding:16px;border:3px solid #1b1a17;border-radius:18px;align-content:center;min-height:340px}
+#grillB{grid-template-columns:repeat(3,minmax(0,1fr));background:repeating-linear-gradient(90deg,#2b2d31 0 26px,#4a4d55 26px 31px)}
+#bungeoB{grid-template-columns:repeat(3,minmax(0,1fr));background:#3b3f47}
+#takoB{grid-template-columns:repeat(4,minmax(0,1fr));background:#2f3237}
+.cs{position:relative;display:grid;gap:4px;justify-items:center}
+.food{width:100%;padding:0;border:0;background:transparent;border-radius:14px;touch-action:manipulation}
+.food svg{width:100%;height:auto;display:block}
+.take{min-height:36px;padding:0 14px;border:2px solid #1b1a17;border-radius:999px;background:var(--ye);color:#1b1a17;font-family:Jua,sans-serif;font-size:16px}
+.take:disabled{opacity:.3;cursor:default}
+.hint{font-family:Jua,sans-serif;font-size:15px;min-height:1.3em;color:#ffd23f}
+.cmsg{min-height:3em;margin:10px 0 12px}
+.order{border:2px dashed var(--line);border-radius:12px;padding:10px 12px;margin:0 0 10px;min-height:4.4em}
+#takoBoat{width:100%;max-width:320px;display:block;margin:4px 0}
+.tm[aria-pressed=true]{background:var(--ye);color:#1b1a17;border-color:#1b1a17}
+.tm:disabled{opacity:.4;cursor:not-allowed}
 @media(max-width:1100px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:720px){.stage{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}.mix{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}.mix .op.eq{display:none}.mix .res{grid-column:1/-1}}
@@ -138,6 +154,18 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--bl);outline-offset:
 <a class="card" href="#battle">
 <span class="art" style="background:#fdfcf6"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g stroke="#cfe0f6" stroke-width="2"><path d="M0 40h320M0 72h320M0 104h320M0 136h320M0 168h320"/></g><path d="M36 0v200" stroke="#f3a5a5" stroke-width="2"/><path d="M150 70 l12 22 -20 8 24 10 -16 18 26 -4 4 24 10 -22 20 16 -4 -26 24 -4 -22 -12 12 -22 -24 10 -6 -24 -8 24z" fill="#ffd23f" stroke="#1b1a17" stroke-width="3" stroke-linejoin="round"/><g id="cp"><rect x="-14" y="-5" width="22" height="10" fill="#ffcf3a" stroke="#1b1a17" stroke-width="2.5"/><path d="M8 -5 L18 0 L8 5z" fill="#f6d7a8" stroke="#1b1a17" stroke-width="2.5"/><path d="M14 -2 L18 0 L14 2z" fill="#2453d6"/><rect x="-19" y="-5" width="5" height="10" fill="#f7a6b8" stroke="#1b1a17" stroke-width="2.5"/></g><use href="#cp" x="70" y="62"/><use href="#cp" x="92" y="96"/><use href="#cp" x="64" y="128"/><use href="#cp" x="100" y="150"/><use href="#cp" x="120" y="74"/><g id="ce"><rect x="-13" y="-10" width="26" height="20" rx="4" fill="#fbe3e8" stroke="#1b1a17" stroke-width="2.5"/><rect x="-13" y="0" width="26" height="8" fill="#e0332e" stroke="#1b1a17" stroke-width="2.5"/><circle cx="-6" cy="-5" r="1.8" fill="#1b1a17"/><circle cx="-1" cy="-5" r="1.8" fill="#1b1a17"/></g><use href="#ce" x="236" y="70"/><use href="#ce" x="262" y="104"/><use href="#ce" x="230" y="136"/><use href="#ce" x="270" y="160"/><use href="#ce" x="284" y="70"/><path d="M200 150 q10 -12 18 0 q8 12 16 -2" fill="none" stroke="#e0332e" stroke-width="3" opacity=".5"/></svg></span>
 <span class="cap"><h2>공책 대전</h2><p>문구 병사를 공책 위에 그어서 소환하면 알아서 싸운다. 파랑 볼펜 대 빨강 볼펜.</p></span>
+</a>
+<a class="card" href="#grill">
+<span class="art" style="background:#3a3d44"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="280" cy="30" r="70" fill="#4a4e57"/><path d="M40 60v120M80 60v120M120 60v120M160 60v120M200 60v120M240 60v120M280 60v120" stroke="#6b707a" stroke-width="6"/><rect x="56" y="80" width="124" height="56" rx="10" fill="#d08a52" stroke="#1b1a17" stroke-width="5"/><rect x="60" y="95" width="116" height="7" fill="#f4d38e"/><rect x="60" y="115" width="116" height="6" fill="#f4d38e"/><path d="M210 96 Q250 80 262 112 Q266 138 240 140 L238 126 Q250 124 246 112 Q240 100 212 110Z M210 96 L196 86 L200 106 L212 110Z" fill="#ff8448" stroke="#1b1a17" stroke-width="4" stroke-linejoin="round"/><path d="M100 70 q-8 -16 4 -30 M136 66 q8 -18 -2 -34" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".6"/><path d="M50 200 q10 -26 20 -6 q6 -20 16 0 q8 -24 18 6z M190 200 q10 -26 20 -6 q6 -20 16 0 q8 -24 18 6z" fill="#ff7a1a"/></svg></span>
+<span class="cap"><h2>고기 굽기</h2><p>아래쪽만 익는다. 언제 뒤집을지가 전부. 연기가 나면 이미 늦었다.</p></span>
+</a>
+<a class="card" href="#bungeo">
+<span class="art" style="background:#ffd23f"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="50" cy="180" r="90" fill="#ffe17a"/><g transform="translate(40 34) scale(1.5)"><path d="M14 35 Q30 8 70 10 Q92 12 98 35 Q92 58 70 60 Q30 62 14 35Z M94 35 L116 14 Q108 35 116 56Z" fill="#e2a042" stroke="#1b1a17" stroke-width="3.4" stroke-linejoin="round"/><circle cx="32" cy="30" r="4" fill="#1b1a17"/><path d="M40 22 Q46 35 40 48 M52 18 Q58 35 52 52 M64 18 Q70 35 64 52 M76 20 Q82 35 76 50" stroke="#1b1a17" stroke-width="2.5" fill="none" opacity=".4"/></g><g transform="translate(150 104) scale(1.1)"><path d="M14 35 Q30 8 70 10 Q92 12 98 35 Q92 58 70 60 Q30 62 14 35Z M94 35 L116 14 Q108 35 116 56Z" fill="#d48a2e" stroke="#1b1a17" stroke-width="4" stroke-linejoin="round"/><circle cx="32" cy="30" r="4" fill="#1b1a17"/><path d="M40 22 Q46 35 40 48 M52 18 Q58 35 52 52 M64 18 Q70 35 64 52" stroke="#1b1a17" stroke-width="2.5" fill="none" opacity=".4"/></g><path d="M250 60 q-8 -14 2 -26 q8 -12 0 -24 M278 70 q-8 -14 2 -26" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".8"/></svg></span>
+<span class="cap"><h2>붕어빵 굽기</h2><p>반죽, 팥, 뒤집기, 꺼내기. 손님이 기다린다. 슈크림 시킨 손님에게 팥을 주면 곤란하다.</p></span>
+</a>
+<a class="card" href="#tako">
+<span class="art" style="background:#ff6b8b"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="270" cy="40" r="60" fill="#ff8fa7"/><path d="M30 100 H290 L262 172 H58Z" fill="#e9d3a5" stroke="#1b1a17" stroke-width="5" stroke-linejoin="round"/><g stroke="#1b1a17" stroke-width="4"><circle cx="82" cy="104" r="26" fill="#d98a3a"/><circle cx="134" cy="104" r="26" fill="#cf7f30"/><circle cx="186" cy="104" r="26" fill="#d98a3a"/><circle cx="238" cy="104" r="26" fill="#cf7f30"/></g><path d="M58 98 q13 -12 26 0 t26 0 t26 0 t26 0 t26 0 t26 0 t26 0" stroke="#5a2e14" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M62 108 l13 -9 l13 9 l13 -9 l13 9 l13 -9 l13 9 l13 -9 l13 9 l13 -9 l13 9 l13 -9 l13 9 l13 -9 l13 9" stroke="#fff" stroke-width="4" fill="none" stroke-linejoin="round"/><g fill="#3c8d2f"><circle cx="76" cy="90" r="3"/><circle cx="120" cy="94" r="3"/><circle cx="150" cy="88" r="3"/><circle cx="196" cy="92" r="3"/><circle cx="226" cy="88" r="3"/><circle cx="250" cy="96" r="3"/></g><path d="M268 40 L222 96" stroke="#e8c98a" stroke-width="6" stroke-linecap="round"/></svg></span>
+<span class="cap"><h2>타코야끼 굴리기</h2><p>열두 구멍을 동시에 돌본다. 굴리고, 또 굴리고, 소스 뿌려 포장.</p></span>
 </a>
 </div>
 </div>
@@ -201,6 +229,60 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--bl);outline-offset:
 <div class="row"><button class="tm" id="bT0" aria-pressed="true">파랑 볼펜 편</button><button class="tm" id="bT1" aria-pressed="false">빨강 볼펜 편</button><button class="btn ghost" id="bRun">일시정지</button><button class="btn ghost" id="bDemo">예시 전투</button><button class="btn ghost" id="bClr">공책 새로 펴기</button><button class="btn ghost" id="bSnd" aria-pressed="false">소리 꺼짐</button></div>
 </div>
 </section>
+
+<section id="v-grill" hidden>
+<div class="band wrap">
+<div class="top"><a class="back" href="#">← 놀이터</a><h2>고기 굽기</h2></div>
+<p class="lead">빈 자리를 누르면 재료가 올라가고, 재료를 누르면 뒤집힌다. 불에 닿은 아래쪽만 익는다. 재료 테두리 색이 아래쪽 면의 색이니, 노릇해지면 뒤집고 양쪽 다 노릇하면 접시로! 연기가 나면 타기 직전이다.</p>
+<div class="stage">
+<div class="board" id="grillB"></div>
+<div class="panel">
+<div class="row" style="justify-content:space-between"><span>남은 시간</span><span class="big" id="grillTime">60초</span></div>
+<div class="row" style="justify-content:space-between"><span>점수</span><span class="big" id="grillScore" style="color:var(--or)">0</span></div>
+<p class="cmsg" id="grillMsg">시작을 누르면 60초 동안 굽는다.</p>
+<p style="margin:0 0 12px">다음 재료: <b class="jua" id="grillNext" style="font-size:20px"></b></p>
+<div class="row"><button class="btn" id="grillGo">시작</button><span id="grillBest" style="color:var(--mute);font-size:14px"></span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="v-bungeo" hidden>
+<div class="band wrap">
+<div class="top"><a class="back" href="#">← 놀이터</a><h2>붕어빵 굽기</h2></div>
+<p class="lead">틀을 누를 때마다 반죽 붓기 → 속 넣기 → 뒤집기 → 꺼내기. 테두리가 노릇해지면 뒤집을 때다. 손님이 주문한 맛을 다 채우면 보너스!</p>
+<div class="stage">
+<div class="board" id="bungeoB"></div>
+<div class="panel">
+<div class="row" style="justify-content:space-between"><span>남은 시간</span><span class="big" id="bungeoTime">75초</span></div>
+<div class="row" style="justify-content:space-between"><span>점수</span><span class="big" id="bungeoScore" style="color:var(--or)">0</span></div>
+<p class="cmsg" id="bungeoMsg">시작을 누르면 손님이 온다.</p>
+<div class="order" id="bungeoOrder"></div>
+<div class="row" style="margin:0 0 12px"><span>넣을 속</span><button class="tm" id="bfRed" aria-pressed="true">팥</button><button class="tm" id="bfCream" aria-pressed="false">슈크림</button></div>
+<div class="row"><button class="btn" id="bungeoGo">시작</button><span id="bungeoBest" style="color:var(--mute);font-size:14px"></span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="v-tako" hidden>
+<div class="band wrap">
+<div class="top"><a class="back" href="#">← 놀이터</a><h2>타코야끼 굴리기</h2></div>
+<p class="lead">구멍을 누르면 반죽과 문어가 들어간다. 테두리가 노릇해지면 굴리고, 한 번 더 굴리고, 꺼낸다. 배에 6개가 모이면 토핑을 올려 포장하자.</p>
+<div class="stage">
+<div class="board" id="takoB"></div>
+<div class="panel">
+<div class="row" style="justify-content:space-between"><span>남은 시간</span><span class="big" id="takoTime">90초</span></div>
+<div class="row" style="justify-content:space-between"><span>점수</span><span class="big" id="takoScore" style="color:var(--or)">0</span></div>
+<p class="cmsg" id="takoMsg">시작을 누르면 철판이 달궈진다.</p>
+<div class="row" style="justify-content:space-between"><span>포장 배</span><span class="jua" id="takoCnt" style="font-size:20px">0 / 6</span></div>
+<svg id="takoBoat" viewBox="0 0 240 110" aria-label="타코야끼 포장 배"></svg>
+<div class="row" style="margin:6px 0 12px"><button class="tm" data-top="sauce" disabled>소스</button><button class="tm" data-top="mayo" disabled>마요네즈</button><button class="tm" data-top="bonito" disabled>가쓰오부시</button><button class="tm" data-top="nori" disabled>파래</button><button class="btn ghost" id="takoPack" disabled>포장하기</button></div>
+<div class="row"><button class="btn" id="takoGo">시작</button><span id="takoBest" style="color:var(--mute);font-size:14px"></span></div>
+</div>
+</div>
+</div>
+</section>
 </main>
 
 <script>
@@ -213,7 +295,7 @@ const BOOK=Object.fromEntries(RECIPES.map(([a,b,c])=>[KEY(a,b),c]));
 const TOTAL=BASE.length+RECIPES.length;
 const ITEMS=[{id:'sq',name:'다람쥐 일꾼',base:15,rate:.5,d:'볼주머니가 크다'},{id:'tree',name:'참나무',base:120,rate:4,d:'가만히 있어도 떨어진다'},{id:'belt',name:'컨베이어 벨트',base:900,rate:25,d:'다람쥐들이 무척 좋아한다'},{id:'owl',name:'부엉이 회계사',base:6000,rate:120,d:'밤새 장부를 맞춘다'},{id:'rocket',name:'도토리 로켓',base:50000,rate:800,d:'목적지는 달의 참나무 숲'}];
 const NEWS=[[0,'다람쥐 한 마리가 당신을 흥미롭게 쳐다본다.'],[50,'동네 다람쥐들 사이에 소문이 돌기 시작했다.'],[300,'공장 앞에 다람쥐 줄이 생겼다.'],[1500,'다람쥐들이 점심시간을 요구한다.'],[8000,'부엉이가 세금 신고서를 들고 왔다.'],[40000,'도토리 가격이 금값을 넘어섰다는 기사가 났다.'],[200000,'다람쥐 노조가 로켓 탑승권을 협상 중이다.'],[1000000,'달에서 첫 도토리가 발견되었다.']];
-const fresh=()=>({acorn:{n:40,total:60,own:{sq:2}},found:[...BASE,'끓는 물','반죽'],fresh:['끓는 물','반죽'],best:null});
+const fresh=()=>({acorn:{n:40,total:60,own:{sq:2}},found:[...BASE,'끓는 물','반죽'],fresh:['끓는 물','반죽'],best:null,cook:{}});
 const save=()=>{try{localStorage.setItem('ttanjit-lab',JSON.stringify(S))}catch(e){}};
 const fmt=n=>n>=1e6?(n/1e6).toFixed(2)+'백만':Math.floor(n).toLocaleString('ko-KR');
 let S;
@@ -224,7 +306,7 @@ function start(data){
   window.claude?.hot?.snapshot?.(()=>S);
 
   /* routing */
-  const views=['ramen','acorn','kitchen','battle'];
+  const views=['ramen','acorn','kitchen','battle','grill','bungeo','tako'];
   const route=()=>{const h=location.hash.slice(1);const v=views.includes(h)?h:'home';
     for(const id of ['home',...views])$('#v-'+id).hidden=id!==v;
     window.scrollTo(0,0);if(v==='ramen')drawPot();if(v==='battle')openBattle();};
@@ -456,6 +538,149 @@ function start(data){
     if(!$('#v-battle').hidden&&B.W){if(B.run){step(dt);fxStep(dt);}render(t);}
     requestAnimationFrame(loop);};
   requestAnimationFrame(loop);
+
+  /* ---------- cooking games (grill, bungeo, tako) ---------- */
+  S.cook=S.cook||{};
+  let cNow=0;
+  const hexRGB=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));
+  const shadeOf=(st,d)=>{d=Math.max(0,d);let i=1;while(i<st.length-1&&d>st[i][0])i++;
+    const [d0,c0]=st[i-1],[d1,c1]=st[i],t=Math.min(1,Math.max(0,(d-d0)/(d1-d0))),A=hexRGB(c0),Z=hexRGB(c1);
+    return `rgb(${A.map((v,j)=>Math.round(v+(Z[j]-v)*t)).join(',')})`;};
+  /* 익힘 정도 d: 0 날것, 1 딱 좋음, 1.4 넘으면 탐. 한 면 최대 50점 */
+  const gradeOf=d=>d<.55?0:d<.85?20:d<=1.15?50:d<=1.4?25:0;
+  const smokeSVG=(d,x,y)=>{const a=Math.min(.8,(d-1.15)*2.5);if(a<=0)return '';let h='';
+    for(let i=0;i<3;i++){const p=(cNow/900+i/3)%1;h+=`<circle cx="${(x+(i-1)*12+Math.sin(p*6+i)*4).toFixed(1)}" cy="${(y-p*30).toFixed(1)}" r="${(5+p*7).toFixed(1)}" fill="${d>1.4?'#3a3a3a':'#d8d8d8'}" opacity="${(a*(1-p)).toFixed(2)}"/>`;}
+    return h;};
+
+  const cookGame=(id,cfg)=>{
+    const G={on:false,left:cfg.secs,score:0,count:0,perfect:0,acc:0,slots:[]};
+    const el=s=>$('#'+id+s),board=el('B');
+    board.innerHTML=Array.from({length:cfg.n},(_,i)=>`<div class="cs"><button class="food" data-i="${i}" aria-label="${i+1}번 자리"></button>${cfg.takeOut?`<button class="take" data-t="${i}" disabled>접시로</button>`:'<span class="hint"></span>'}</div>`).join('');
+    const cells=[...board.children];
+    G.msg=t=>{el('Msg').textContent=t;};
+    G.serve=(i,pts,word,perfect)=>{G.score+=pts;G.count++;if(perfect)G.perfect++;G.msg(word);G.slots[i]=cfg.empty();
+      const s=document.createElement('span');s.className='pop';s.textContent='+'+pts;s.style.left='38%';s.style.top='20%';cells[i].appendChild(s);setTimeout(()=>s.remove(),800);};
+    const parts=cells.map(c=>[c.querySelector('.food'),c.querySelector('.take,.hint')]);
+    G.paint=()=>{parts.forEach(([f,x],i)=>{const s=G.slots[i];f.innerHTML=cfg.draw(s,G);
+        if(cfg.takeOut)x.disabled=!G.on||!cfg.canTake(s);else x.textContent=G.on?cfg.hint(s):'';});
+      el('Time').textContent=Math.ceil(G.left)+'초';el('Score').textContent=G.score.toLocaleString('ko-KR');cfg.panel?.(G);};
+    const showBest=()=>{const b=S.cook[id];el('Best').textContent=b!=null?'최고 '+b.toLocaleString('ko-KR')+'점':'';};
+    const reset=()=>{G.slots=Array.from({length:cfg.n},()=>cfg.empty());G.score=0;G.count=0;G.perfect=0;cfg.reset?.(G);};
+    board.addEventListener('click',e=>{const f=e.target.closest('[data-i]'),t=e.target.closest('[data-t]');if(!f&&!t)return;
+      if(!G.on){G.msg('먼저 시작 버튼을 눌러요!');return;}
+      if(f)cfg.tap(G,+f.dataset.i);else cfg.takeOut(G,+t.dataset.t);G.paint();});
+    el('Go').onclick=()=>{reset();G.on=true;G.left=cfg.secs;G.msg(cfg.hello);el('Go').disabled=true;G.paint();};
+    const end=()=>{G.on=false;G.left=0;const old=S.cook[id],rk=cfg.ranks.find(([v])=>G.score>=v)[1];
+      let m=`끝! ${G.score.toLocaleString('ko-KR')}점, ${G.count}개 중 완벽 ${G.perfect}개. 등급: ${rk}.`;
+      if(old==null||G.score>old){S.cook[id]=G.score;save();if(old!=null)m+=' 최고 기록!';}
+      el('Go').disabled=false;el('Go').textContent='다시 하기';G.paint();G.msg(m);showBest();};
+    G.tick=dt=>{if(!G.on)return;G.left-=dt;for(const s of G.slots)cfg.cook(s,dt);
+      if(G.left<=0)end();else if((G.acc+=dt)>=.1){G.acc=0;G.paint();}};
+    reset();G.paint();showBest();
+    return G;};
+
+  /* 고기 굽기: 아래 면(b)만 익고, 누르면 위아래(a,b)가 바뀐다 */
+  const MEAT={
+    pork:{name:'삼겹살',sec:6,c:[[0,'#f3a29b'],[1,'#d08a52'],[1.4,'#7a4520'],[1.8,'#2a1a12']],f:[[0,'#fbefe8'],[1,'#f4d38e'],[1.4,'#a8692c'],[1.8,'#2a1a12']]},
+    shrimp:{name:'새우',sec:3.5,c:[[0,'#b8c2c9'],[1,'#ff8448'],[1.4,'#a8401a'],[1.8,'#3a1a10']]},
+    mush:{name:'버섯',sec:3,c:[[0,'#efe6d6'],[1,'#d9a35a'],[1.4,'#8a5524'],[1.8,'#2a1a12']]}};
+  const MK=Object.keys(MEAT),pickMeat=()=>MK[Math.random()*MK.length|0];
+  const meatSVG=(k,top,bot)=>{const m=MEAT[k],ct=shadeOf(m.c,top),cb=shadeOf(m.c,bot);
+    const shp=(f,s,w)=>k==='pork'?`<rect x="12" y="16" width="76" height="38" rx="8" fill="${f}" stroke="${s}" stroke-width="${w}"/>`
+      :k==='shrimp'?`<path d="M28 22 Q66 6 80 34 Q84 58 58 60 L56 46 Q68 44 64 34 Q56 22 30 34Z M28 22 L12 12 L16 30 L30 34Z" fill="${f}" stroke="${s}" stroke-width="${w}" stroke-linejoin="round"/>`
+      :`<path d="M18 36 Q18 12 50 12 Q82 12 82 36Z M40 36 h20 v20 q0 6 -10 6 q-10 0 -10 -6Z" fill="${f}" stroke="${s}" stroke-width="${w}" stroke-linejoin="round"/>`;
+    let h=shp(cb,cb,10)+shp(ct,'#1b1a17',3);
+    if(k==='pork'){const cf=shadeOf(m.f,top);h+=`<rect x="14" y="26" width="72" height="5" fill="${cf}"/><rect x="14" y="40" width="72" height="4" fill="${cf}"/>`;}
+    if(k==='shrimp')h+='<path d="M44 18 Q48 30 46 40 M58 20 Q62 32 58 44 M70 28 Q72 38 68 48" stroke="#1b1a17" stroke-width="1.5" fill="none" opacity=".4"/>';
+    if(k==='mush')h+='<path d="M30 30 Q50 22 70 30" stroke="#1b1a17" stroke-width="1.5" fill="none" opacity=".35"/>';
+    return h;};
+  const grill=cookGame('grill',{n:6,secs:60,
+    empty:()=>({k:null,a:0,b:0}),
+    reset:G=>{G.next=pickMeat();},
+    hello:'빈 자리를 눌러 재료를 올려요.',
+    tap:(G,i)=>{const s=G.slots[i];if(!s.k){s.k=G.next;s.a=0;s.b=0;G.next=pickMeat();}else[s.a,s.b]=[s.b,s.a];},
+    canTake:s=>!!s.k,
+    takeOut:(G,i)=>{const s=G.slots[i];if(!s.k)return;const pts=gradeOf(s.a)+gradeOf(s.b);
+      const w=Math.max(s.a,s.b)>1.4?'앗, 탔다…':Math.min(s.a,s.b)<.55?'아직 덜 익었다!':pts===100?'완벽하게 구웠다!':'맛있게 구웠다.';
+      G.serve(i,pts,MEAT[s.k].name+': '+w,pts===100);},
+    cook:(s,dt)=>{if(s.k)s.b+=dt/MEAT[s.k].sec;},
+    draw:(s,G)=>`<svg viewBox="0 -16 100 86" aria-hidden="true">${s.k?meatSVG(s.k,s.a,s.b)+smokeSVG(s.b,50,20)
+      :`<rect x="12" y="16" width="76" height="38" rx="10" fill="none" stroke="#8a8f99" stroke-width="2.5" stroke-dasharray="6 5"/><text x="50" y="40" text-anchor="middle" font-family="Jua" font-size="12" fill="#e8e3d8">${G.on?'+ '+MEAT[G.next].name:''}</text>`}</svg>`,
+    panel:G=>{$('#grillNext').textContent=MEAT[G.next].name;},
+    ranks:[[2000,'고기 굽기 장인'],[1200,'캠핑장 에이스'],[500,'집게 견습생'],[-1,'불 조심 새싹']]});
+
+  /* 붕어빵: 반죽(아래 a 익음) → 속 → 뒤집기(b 익음) → 꺼내기 */
+  const FISH=[[0,'#f6e7b8'],[1,'#e2a042'],[1.4,'#8a4f1c'],[1.8,'#2a1a12']],FILLC={팥:'#6b2f2f',슈크림:'#ffe08a'};
+  const FISHP='M14 35 Q30 8 70 10 Q92 12 98 35 Q92 58 70 60 Q30 62 14 35Z M94 35 L116 14 Q108 35 116 56Z';
+  const WHO=['학원 가는 어린이','배고픈 고양이','퇴근한 아빠','산책 나온 할머니','줄넘기 선수','지구에 놀러 온 외계인','시험 끝난 형','눈사람'];
+  const newOrder=G=>{const n=1+(Math.random()*3|0),need={팥:0,슈크림:0};for(let i=0;i<n;i++)need[Math.random()<.5?'팥':'슈크림']++;
+    G.order={who:WHO[Math.random()*WHO.length|0],need};};
+  const bungeo=cookGame('bungeo',{n:6,secs:75,
+    empty:()=>({st:0,a:0,b:0,f:null}),
+    reset:G=>{newOrder(G);},
+    hello:'틀을 눌러 반죽을 부어요.',
+    tap:(G,i)=>{const s=G.slots[i];
+      if(s.st===0){s.st=1;s.a=0;s.b=0;}else if(s.st===1){s.st=2;s.f=G.fill;}else if(s.st===2){s.st=3;}
+      else{const burnt=s.a>1.4||s.b>1.4,pts=burnt?0:gradeOf(s.a)+gradeOf(s.b),n=G.order.need;let w;
+        if(burnt)w='탄 붕어빵은 손님이 안 받아요…';
+        else if(n[s.f]>0){n[s.f]--;w=`${s.f} 붕어빵 전달!`;
+          if(!n.팥&&!n.슈크림){G.score+=50;w+=` ${G.order.who} 만족! 보너스 +50`;newOrder(G);}}
+        else w=`이 손님은 ${s.f} 맛을 안 시켰어요.`;
+        if(!burnt&&Math.min(s.a,s.b)<.55)w+=' (덜 익었다)';
+        G.serve(i,pts,w,pts===100);}},
+    cook:(s,dt)=>{if(s.st===1||s.st===2)s.a+=dt/4;else if(s.st===3)s.b+=dt/4;},
+    hint:s=>['반죽 붓기','속 넣기','뒤집기','꺼내기'][s.st],
+    draw:s=>{const P=(f,st,w)=>`<path d="${FISHP}" fill="${f}" stroke="${st}" stroke-width="${w}" stroke-linejoin="round"/>`;let h;
+      if(s.st===0)h=P('#25272c','#5d626b',3);
+      else if(s.st<3){const cb=shadeOf(FISH,s.a);h=P(cb,cb,9)+P('#f6e7b8','#1b1a17',3)+'<circle cx="40" cy="30" r="3" fill="#fff" opacity=".7"/><circle cx="62" cy="42" r="2.5" fill="#fff" opacity=".7"/><circle cx="80" cy="28" r="2" fill="#fff" opacity=".7"/>';
+        if(s.st===2)h+=`<ellipse cx="58" cy="35" rx="20" ry="11" fill="${FILLC[s.f]}" stroke="#1b1a17" stroke-width="2"/>`;h+=smokeSVG(s.a,58,24);}
+      else{const cb=shadeOf(FISH,s.b);h=P(cb,cb,9)+P(shadeOf(FISH,s.a),'#1b1a17',3)+'<circle cx="32" cy="30" r="4" fill="#1b1a17"/><path d="M40 22 Q46 35 40 48 M52 18 Q58 35 52 52 M64 18 Q70 35 64 52 M76 20 Q82 35 76 50" stroke="#1b1a17" stroke-width="2" fill="none" opacity=".35"/><path d="M22 42 Q28 46 34 42" stroke="#1b1a17" stroke-width="2" fill="none"/>'+smokeSVG(s.b,58,24);}
+      return `<svg viewBox="0 -16 124 86" aria-hidden="true">${h}</svg>`;},
+    panel:G=>{const n=G.order.need;$('#bungeoOrder').innerHTML=`<b class="jua" style="font-size:20px">${G.order.who}</b><br>주문: ${['팥','슈크림'].filter(k=>n[k]).map(k=>`${k} ${n[k]}개`).join(' · ')}`;},
+    ranks:[[1800,'붕어빵 장인'],[1000,'포장마차 사장님'],[400,'겨울 알바생'],[-1,'반죽 새싹']]});
+  const setFill=f=>{bungeo.fill=f;$('#bfRed').setAttribute('aria-pressed',String(f==='팥'));$('#bfCream').setAttribute('aria-pressed',String(f==='슈크림'));};
+  $('#bfRed').onclick=()=>setFill('팥');$('#bfCream').onclick=()=>setFill('슈크림');setFill('팥');
+
+  /* 타코야끼: 반죽+문어(d0) → 굴리기(d1) → 한 번 더(d2) → 꺼내기, 배 6개 차면 토핑·포장 */
+  const TAKO=[[0,'#f3e3b0'],[1,'#d98a3a'],[1.4,'#7a3f16'],[1.8,'#24150e']];
+  const drawBoat=G=>{let h='<path d="M8 34 H232 L210 92 H30Z" fill="#e9d3a5" stroke="#1b1a17" stroke-width="3" stroke-linejoin="round"/>';
+    G.boat.forEach((c,i)=>{h+=`<circle cx="${44+i*30.4}" cy="52" r="15" fill="${c}" stroke="#1b1a17" stroke-width="2"/>`;});
+    if(G.tops.has('sauce'))h+='<path d="M30 50 q12 -10 24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0" stroke="#5a2e14" stroke-width="7" fill="none" stroke-linecap="round"/>';
+    if(G.tops.has('mayo'))h+='<path d="M30 56 l12 -8 l12 8 l12 -8 l12 8 l12 -8 l12 8 l12 -8 l12 8 l12 -8 l12 8 l12 -8 l12 8 l12 -8 l12 8" stroke="#fff" stroke-width="3" fill="none" stroke-linejoin="round"/>';
+    if(G.tops.has('bonito'))for(let i=0;i<14;i++){const x=32+(i*37)%170,y=38+(i*13)%22;h+=`<rect x="${x}" y="${y}" width="7" height="4" rx="1" fill="#e8a98a" transform="rotate(${(i*47)%90-45} ${x+3} ${y+2})"/>`;}
+    if(G.tops.has('nori'))for(let i=0;i<22;i++)h+=`<circle cx="${32+(i*29)%176}" cy="${40+(i*17)%26}" r="1.8" fill="#3c8d2f"/>`;
+    $('#takoBoat').innerHTML=h;$('#takoCnt').textContent=G.boat.length+' / 6';
+    for(const b of document.querySelectorAll('[data-top]'))b.disabled=!G.on||G.boat.length<6||G.tops.has(b.dataset.top);
+    $('#takoPack').disabled=!G.on||G.boat.length<6;};
+  const tako=cookGame('tako',{n:12,secs:90,
+    empty:()=>({st:0,d:[0,0,0]}),
+    reset:G=>{G.boat=[];G.tops=new Set();},
+    hello:'구멍을 눌러 반죽과 문어를 넣어요.',
+    tap:(G,i)=>{const s=G.slots[i];if(s.st<3){if(s.st===0)s.d=[0,0,0];s.st++;return;}
+      if(G.boat.length>=6){G.msg('배가 꽉 찼어요. 토핑 올리고 포장부터!');return;}
+      const pts=Math.round((gradeOf(s.d[0])+gradeOf(s.d[1])+gradeOf(s.d[2]))*2/3);
+      G.boat.push(shadeOf(TAKO,s.d[1]));
+      G.serve(i,pts,Math.max(...s.d)>1.4?'까맣게 탄 타코야끼…':Math.min(...s.d)<.55?'속이 아직 말랑말랑…':pts===100?'완벽한 동그라미!':'동글동글 잘 익었다.',pts===100);},
+    cook:(s,dt)=>{if(s.st>0)s.d[s.st-1]+=dt/3;},
+    hint:s=>['반죽+문어','굴리기','한 번 더','꺼내기'][s.st],
+    draw:s=>{let h='<circle cx="50" cy="50" r="42" fill="#1f2125" stroke="#5d626b" stroke-width="3"/>';
+      if(s.st>0){const cur=s.d[s.st-1];h+=`<circle cx="50" cy="50" r="38" fill="none" stroke="${shadeOf(TAKO,cur)}" stroke-width="5"/>`;
+        if(s.st===1)h+='<circle cx="50" cy="50" r="34" fill="#f3e3b0"/><rect x="42" y="44" width="16" height="12" rx="4" fill="#c4466e" stroke="#1b1a17" stroke-width="2"/><circle cx="36" cy="38" r="3" fill="#fff" opacity=".7"/><circle cx="64" cy="62" r="2.5" fill="#fff" opacity=".7"/>';
+        else if(s.st===2)h+=`<circle cx="50" cy="50" r="34" fill="#f3e3b0"/><path d="M50 16 A34 34 0 0 0 50 84 Z" fill="${shadeOf(TAKO,s.d[0])}" stroke="#1b1a17" stroke-width="2.5"/>`;
+        else h+=`<circle cx="50" cy="50" r="32" fill="${shadeOf(TAKO,s.d[1])}" stroke="#1b1a17" stroke-width="2.5"/><path d="M22 36 A32 32 0 0 1 64 20 Q44 30 22 36Z" fill="${shadeOf(TAKO,s.d[0])}"/><circle cx="40" cy="38" r="5" fill="#fff" opacity=".35"/>`;
+        h+=smokeSVG(cur,50,30);}
+      return `<svg viewBox="0 -10 100 110" aria-hidden="true">${h}</svg>`;},
+    panel:drawBoat,
+    ranks:[[3000,'타코야끼 장인'],[1800,'축제 포장마차'],[700,'꼬치 견습생'],[-1,'동그라미 새싹']]});
+  for(const b of document.querySelectorAll('[data-top]'))b.onclick=()=>{tako.tops.add(b.dataset.top);tako.paint();};
+  $('#takoPack').onclick=()=>{const bonus=20+tako.tops.size*10;tako.score+=bonus;tako.boat=[];tako.tops=new Set();tako.paint();tako.msg(`포장 완료! 보너스 +${bonus}`);};
+
+  const CG={grill,bungeo,tako};
+  let cl=0;
+  const cookLoop=t=>{const dt=Math.min(.05,(t-(cl||t))/1000);cl=t;cNow=t;
+    for(const k in CG)if(!$('#v-'+k).hidden)CG[k].tick(dt);
+    requestAnimationFrame(cookLoop);};
+  requestAnimationFrame(cookLoop);
 
   route();
 }
