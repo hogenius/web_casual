@@ -299,6 +299,20 @@ body.bfull{overflow:hidden}
 .ggPad button.ok{background:var(--gr);color:#fff}
 .ggPad button:active{transform:translate(2px,2px);box-shadow:none}
 .ggMiss{font-size:15px;color:var(--mute);margin:10px 0 0;word-break:keep-all}
+/* 모바일: 엘리베이터를 가로 한 줄로 줄여 문제·숫자 패드가 한 화면에 들어오게 */
+@media(max-width:720px){
+  .ggShaft{flex-direction:row;min-height:0;padding:10px 12px;gap:12px;background-size:100% 50px}
+  .ggFloor{flex:0 0 auto;font-size:15px;padding:4px 8px;min-width:0;border-width:2px}
+  #ggFl{font-size:28px}
+  .ggCar{flex:0 0 auto;width:80px;border-width:3px;box-shadow:3px 3px 0 #1b1a17}
+  .ggIn{font-size:52px;padding-bottom:4px}
+  #ggSay{flex:1;font-size:18px;text-align:left;min-height:0}
+  .ggTime{margin:8px 0}
+  .ggQ{font-size:40px;margin:2px 0 8px}
+  .ggPad{gap:6px;margin-bottom:8px}
+  .ggPad button{min-height:50px;font-size:24px}
+  #ggStart{min-height:44px}
+}
 @media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.grid{gap:14px}.card{aspect-ratio:auto;height:clamp(128px,34vw,170px)}.card .cap{flex-basis:50%;padding-left:14px}.card h2{font-size:21px}.card p{font-size:13px;-webkit-line-clamp:2}}
 @media(max-width:720px){.stage{grid-template-columns:minmax(0,1fr)}}
@@ -1774,7 +1788,8 @@ function start(data){
     else if(gg.inp.length<2)gg.inp=(gg.inp+k).replace(/^0+(?=\d)/,'');
     ggPaint();};
   $('#ggStart').onclick=()=>{if(gg.on)return;clearTimeout(gg.tm);Object.assign(gg,{on:true,busy:false,life:3,n:0,last:''});
-    $('#ggStart').disabled=true;$('#ggStart').textContent='영업 중…';$('#ggMiss').textContent='';ggNext();requestAnimationFrame(ggLoop);};
+    $('#ggStart').disabled=true;$('#ggStart').textContent='영업 중…';$('#ggMiss').textContent='';ggNext();requestAnimationFrame(ggLoop);
+    if(matchMedia('(max-width:720px)').matches)$('#ggPad').parentElement.scrollIntoView({block:'end'});/* 모바일: 엘리베이터~숫자 패드가 한 화면에 */};
   document.addEventListener('keydown',e=>{if($('#v-gugu').hidden||!gg.on)return;
     if(/^[0-9]$/.test(e.key))ggKey(e.key);else if(e.key==='Backspace')ggKey('←');else if(e.key==='Enter')ggKey('확인');else return;e.preventDefault();});
   ggDansPaint();ggPaint();ggMissPaint();
