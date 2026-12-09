@@ -47,7 +47,7 @@ cd "G:\내 드라이브\02_workspace\web_casual"; python -m http.server 8765
 
 ## GitHub (원본 저장소 + 공개 서비스)
 - 저장소: https://github.com/hogenius/web_casual (공개, 브랜치 `main`)
-- GitHub Pages: https://hogenius.github.io/web_casual/ (main 브랜치 루트, push하면 1~2분 뒤 반영)
+- GitHub Pages: https://solcat.my/ (도메인 가비아 구매, DNS는 가비아 DNS 관리에 A 4개 + www CNAME, 저장소 루트 `CNAME` 파일. 옛 주소 hogenius.github.io/web_casual/ 은 자동 이동. main 브랜치 루트, push하면 1~2분 뒤 반영)
 - 커밋 작성자: 저장소 로컬 설정 `hogenius` / `756226+hogenius@users.noreply.github.com` (개인 이메일 노출 방지)
 - 이 폴더는 프로젝트 규칙상 git 사용 OK (ds_trunk의 SVN 규칙과 무관).
 - 수정 후 올리기:

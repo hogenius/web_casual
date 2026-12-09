@@ -3,7 +3,7 @@
 맥락 없이 재밌는 웹 장난감. 직접 만든 웹 미니게임 포털.
 이름 변천: 딴짓 연구소 → 오분놀이터 → 생뚱놀이터
 
-- 공개 주소(GitHub Pages): https://hogenius.github.io/web_casual/
+- 공개 주소: https://solcat.my/ (GitHub Pages, 옛 주소 https://hogenius.github.io/web_casual/ 은 자동 이동)
 - 저장소: https://github.com/hogenius/web_casual
 - 배포(Claude 아티팩트): https://claude.ai/artifact/U1EMaFb7gYXjo4EL5cQo2B
 - 아티팩트 slug: `daaef955-03aa-4f02-b182-2fb4b2130c44`
