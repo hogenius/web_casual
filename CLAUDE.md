@@ -33,6 +33,20 @@ cd "G:\내 드라이브\02_workspace\web_casual"; python -m http.server 8765
 → http://127.0.0.1:8765/ (`python3` 아님, `python`).
 주의: 창이 가려진(비활성) 브라우저에서는 requestAnimationFrame이 멈춰 전투가 정지한 것처럼 보임. 버그 아님, 창을 앞으로.
 
+## GitHub (원본 저장소 + 공개 서비스)
+- 저장소: https://github.com/hogenius/web_casual (공개, 브랜치 `main`)
+- GitHub Pages: https://hogenius.github.io/web_casual/ (main 브랜치 루트, push하면 1~2분 뒤 반영)
+- 커밋 작성자: 저장소 로컬 설정 `hogenius` / `756226+hogenius@users.noreply.github.com` (개인 이메일 노출 방지)
+- 이 폴더는 프로젝트 규칙상 git 사용 OK (ds_trunk의 SVN 규칙과 무관).
+- 수정 후 올리기:
+  ```powershell
+  cd "G:\내 드라이브\02_workspace\web_casual"; git add -A; git commit -m "변경 내용"; git push
+  ```
+- 새 PC 준비: `winget install Git.Git GitHub.cli` → `gh auth login --web` → `gh auth setup-git`.
+  (터미널에서 `gh auth login` 실행 시 `Authenticate Git…? (Y/n)` 질문에서 Enter 필요)
+- `.git`도 Google Drive로 동기화됨 → **두 PC에서 동시에 수정 금지**. 작업 시작 전 `git status`/`git pull`로 확인.
+- 도메인 구매 후: 저장소 Settings → Pages → Custom domain 에 입력 + DNS 설정.
+
 ## 배포 (Claude 아티팩트)
 - slug: `daaef955-03aa-4f02-b182-2fb4b2130c44`
 - URL: https://claude.ai/artifact/U1EMaFb7gYXjo4EL5cQo2B (현재 본인만 열람, read=owner)
