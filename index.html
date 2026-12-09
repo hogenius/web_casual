@@ -61,6 +61,9 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--bl);outline-offset:
 #tap{width:min(100%,320px);margin-inline:auto;aspect-ratio:1/1;border:3px solid #1b1a17;border-radius:50%;background:radial-gradient(circle at 40% 35%,#c9f2d8,#2f9e5b 70%);display:grid;place-items:center;position:relative;box-shadow:5px 5px 0 #1b1a17;touch-action:manipulation}
 #tap svg{width:58%;height:58%;transition:transform .08s}
 #tap:active svg{transform:scale(.92)}
+#aPanel{position:relative;overflow:hidden}
+#aPanel>*:not(canvas){position:relative;z-index:1}
+#aRain{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 .pop{position:absolute;font-family:Jua,sans-serif;font-size:24px;color:#fff;pointer-events:none;animation:up .8s ease-out forwards;text-shadow:0 2px 0 #1b1a17}
 @keyframes up{to{transform:translateY(-70px);opacity:0}}
 .shop{display:grid;gap:8px}
@@ -216,7 +219,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--bl);outline-offset:
 <div class="top"><a class="back" href="#">← 놀이터</a><h2>도토리 공장</h2></div>
 <p class="lead">도토리를 눌러 줍고, 모은 도토리로 일꾼과 설비를 산다. 기록은 자동 저장된다.</p>
 <div class="stage">
-<div class="panel">
+<div class="panel" id="aPanel"><canvas id="aRain" aria-hidden="true"></canvas>
 <div class="row" style="justify-content:space-between;align-items:flex-end"><span class="big" id="aN">0</span><span id="aRate" style="color:var(--mute)">초당 0</span></div>
 <div id="aNfull" style="color:var(--mute);font-size:14px;min-height:1.5em;margin-top:2px"></div>
 <button id="tap" aria-label="도토리 줍기" style="margin-top:14px"><svg aria-hidden="true"><use href="#acorn"/></svg></button>
@@ -402,7 +405,7 @@ function start(data){
   const baseRate=()=>ITEMS.reduce((s,it)=>s+(A.own[it.id]||0)*it.rate,0);
   const rate=()=>baseRate()*mult();
   const clickPow=()=>Math.round((1+Math.floor(baseRate()/20))*mult()*10)/10;
-  $('#shop').innerHTML=ITEMS.map(it=>`<button class="item" id="buy-${it.id}"><svg aria-hidden="true"><use href="#${it.id==='sq'?'squirrel':it.id}"/></svg><span><b>${it.name}</b><small>${it.d} · 초당 +${fmt(it.rate)}</small><br><small class="price"></small></span><span class="cnt">0</span></button>`).join('');
+  $('#shop').innerHTML=ITEMS.map(it=>`<button class="item" id="buy-${it.id}"><svg aria-hidden="true"><use href="#${it.id==='sq'?'squirrel':it.id}"/></svg><span><b>${it.name}</b><small>${it.d} · 초당 +${fmtR(it.rate)}</small><br><small class="price"></small></span><span class="cnt">0</span></button>`).join('');
   for(const it of ITEMS)$('#buy-'+it.id).onclick=()=>{const c=cost(it);if(A.n<c)return;A.n-=c;A.own[it.id]=(A.own[it.id]||0)+1;drawFloor();paint();save();};
   const drawFloor=()=>{let h='';for(const it of ITEMS){const k=Math.min(A.own[it.id]||0,24);for(let i=0;i<k;i++)h+=`<svg aria-hidden="true"><use href="#${it.id==='sq'?'squirrel':it.id}"/></svg>`;}
     $('#floor').innerHTML=h||'<span style="color:var(--mute);font-size:14px">아직 공장이 텅 비어 있다.</span>';};
@@ -419,7 +422,33 @@ function start(data){
   $('#tap').addEventListener('click',e=>{const p=clickPow();A.n+=p;A.total+=p;paint();
     const r=$('#tap').getBoundingClientRect(),s=document.createElement('span');s.className='pop';s.textContent='+'+fmtR(p);
     s.style.left=((e.clientX||r.left+r.width/2)-r.left-12)+'px';s.style.top=((e.clientY||r.top+r.height/2)-r.top-20)+'px';
-    $('#tap').appendChild(s);setTimeout(()=>s.remove(),800);});
+    $('#tap').appendChild(s);setTimeout(()=>s.remove(),800);
+    rainBurst(e.clientX||r.left+r.width/2,e.clientY||r.top+r.height/2,p);});
+
+  /* 도토리 비: 패널 뒤 캔버스. 초당 떨어지는 수 = 생산량의 로그에 비례(최대 25), 동시에 최대 150개 */
+  const rainCv=$('#aRain'),rc=rainCv.getContext('2d'),rainP=$('#aPanel'),drops=[];
+  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const acornImg=new Image();
+  acornImg.src='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M24 46 Q50 102 76 46 Z" fill="#c9792e" stroke="#1b1a17" stroke-width="5"/><path d="M18 46 Q20 22 50 20 Q80 22 82 46 Z" fill="#7a4a22" stroke="#1b1a17" stroke-width="5"/><path d="M50 20 Q52 8 60 6" fill="none" stroke="#1b1a17" stroke-width="6" stroke-linecap="round"/></svg>');
+  let rW=0,rH=0,rAcc=0,rLast=0;
+  const rFit=()=>{const b=rainP.getBoundingClientRect(),d=window.devicePixelRatio||1;rW=b.width;rH=b.height;
+    rainCv.width=Math.round(rW*d);rainCv.height=Math.round(rH*d);rc.setTransform(d,0,0,d,0,0);};
+  new ResizeObserver(rFit).observe(rainP);
+  const drop=(x,y,vx,vy)=>{if(drops.length>=150)drops.shift();
+    drops.push({x,y,vx,vy,rot:Math.random()*6.3,vr:(Math.random()-.5)*6,s:14+Math.random()*10});};
+  function rainBurst(cx,cy,p){if(calm)return;const b=rainP.getBoundingClientRect(),n=Math.min(8,2+Math.floor(Math.log10(p+1)));
+    for(let i=0;i<n;i++)drop(cx-b.left,cy-b.top,(Math.random()-.5)*300,-250-Math.random()*200);}
+  const rainLoop=t=>{const dt=Math.min(.05,(t-(rLast||t))/1000);rLast=t;
+    if(!calm&&!$('#v-acorn').hidden&&rW){
+      const rt=rate();if(rt>0){const x=Math.log10(rt+1);rAcc+=dt*Math.min(25,1+1.5*x+.1*x*x);
+        while(rAcc>=1){rAcc--;drop(Math.random()*rW,-20,(Math.random()-.5)*30,40+Math.random()*80);}}
+      rc.clearRect(0,0,rW,rH);rc.globalAlpha=.75;
+      for(const a of drops){a.vy+=500*dt;a.x+=a.vx*dt;a.y+=a.vy*dt;a.rot+=a.vr*dt;
+        rc.save();rc.translate(a.x,a.y);rc.rotate(a.rot);rc.drawImage(acornImg,-a.s/2,-a.s/2,a.s,a.s);rc.restore();}
+      rc.globalAlpha=1;
+      for(let i=drops.length-1;i>=0;i--)if(drops[i].y>rH+30)drops.splice(i,1);}
+    requestAnimationFrame(rainLoop);};
+  requestAnimationFrame(rainLoop);
   let lastA=performance.now(),saveT=0;
   setInterval(()=>{const now=performance.now(),dt=(now-lastA)/1000;lastA=now;const g=rate()*dt;A.n+=g;A.total+=g;
     if(!$('#v-acorn').hidden)paint();if((saveT+=dt)>3){saveT=0;save();}},100);
