@@ -506,7 +506,7 @@ body.bfull{overflow:hidden}
 <section id="v-lunch" hidden>
 <div class="band wrap">
 <div class="top"><a class="back" href="#">← 놀이터</a><h2>급식 규칙 지키기</h2></div>
-<p class="lead">음식을 눌러 식판에 담는다. 식판의 칸을 누르면 뺀다. 규칙을 모두 지키면 새 규칙이 하나씩 늘어난다. 열 가지를 한꺼번에 지킬 수 있을까? 식단표는 열 가지라 날마다 규칙이 다르다.</p>
+<p class="lead">음식을 눌러 식판에 담는다. 식판의 칸을 누르면 뺀다. 규칙을 모두 지키면 새 규칙이 하나씩 늘어난다. 열 가지를 한꺼번에 지킬 수 있을까? 식단표는 스무 가지라 날마다 규칙이 다르다.</p>
 <div class="stage">
 <div><div class="tray" id="lTray"></div><div class="lFoods" id="lFoods"></div></div>
 <div class="panel">
@@ -1333,8 +1333,23 @@ function start(data){
     rsLen:['밥 이름과 국 이름의 글자 수가 같아야 한다.',t=>!!(t.rice&&t.soup)&&t.rice.n.length===t.soup.n.length],
     color3:['같은 색 음식이 3개 이상이면 안 된다.',t=>['빨강','초록','노랑','갈색','하양','주황'].every(c=>colN(t,c)<3)],
     first:['반찬 이름의 첫 글자가 모두 달라야 한다.',t=>new Set(t.sides.map(f=>f.n[0])).size===t.sides.length],
-    short:['반찬 이름은 모두 네 글자 이하.',t=>t.sides.every(f=>f.n.length<=4)]};
-  for(let n=9;n<=16;n++)RL['s'+n]=[`영양 별(★)을 모두 더하면 딱 ${n}개.`,t=>t.all.reduce((a,f)=>a+f.star,0)===n];
+    short:['반찬 이름은 모두 네 글자 이하.',t=>t.sides.every(f=>f.n.length<=4)],
+    noRed:['빨간 음식은 하나도 담지 않는다.',t=>colN(t,'빨강')===0],
+    noBrown:['갈색 음식은 하나도 담지 않는다.',t=>colN(t,'갈색')===0],
+    desMilk:['후식은 우유를 마신다.',t=>!!t.des&&t.des.n==='우유'],
+    orange:['주황색 음식을 꼭 담는다.',t=>colN(t,'주황')>=1],
+    meat2:['고기 반찬을 2개 이상 담는다.',t=>cntF(t.sides,f=>f.tag==='meat')>=2],
+    white2:['하얀 음식을 2개 이상 담는다.',t=>colN(t,'하양')>=2],
+    riceWhite:['밥은 흰쌀밥으로 한다.',t=>!!t.rice&&t.rice.n==='흰쌀밥'],
+    kimchi2:['김치 반찬을 2개 담는다.',t=>cntF(t.sides,f=>f.tag==='kimchi')===2],
+    long1:['이름이 다섯 글자인 반찬을 하나 이상 담는다.',t=>t.sides.some(f=>f.n.length>=5)],
+    rdCol:['밥과 후식은 색깔이 같아야 한다.',t=>!!(t.rice&&t.des)&&t.rice.col===t.des.col],
+    sideStar6:['반찬 3개의 별을 더하면 6개 이상.',t=>t.sides.reduce((a,f)=>a+f.star,0)>=6],
+    sideStar5:['반찬 3개의 별을 더하면 5개 이하.',t=>t.sides.reduce((a,f)=>a+f.star,0)<=5],
+    soupGreen:['국은 초록색이어야 한다.',t=>!!t.soup&&t.soup.col==='초록'],
+    noGreen:['초록색 반찬은 담지 않는다.',t=>!t.sides.some(f=>f.col==='초록')],
+    color4:['식판에 서로 다른 색이 4가지 이상.',t=>new Set(t.all.map(f=>f.col)).size>=4]};
+  for(let n=8;n<=17;n++)RL['s'+n]=[`영양 별(★)을 모두 더하면 딱 ${n}개.`,t=>t.all.reduce((a,f)=>a+f.star,0)===n];
   const LP=[
     ['기본 식단',['kimchi','green','meat1','nodup','rsCol','red2','desWhite','egg1','len10','s12']],
     ['채식의 날',['noMeat','nodup','green2','desFruit','soupNotRed','yellow2','sideCol','star3x2','noStar1','s14']],
@@ -1345,7 +1360,17 @@ function start(data){
     ['가벼운 식단',['nodup','white1','brown1','noMeat','egg1','soupNotRed','short','rsLen','kimchi','s10']],
     ['김치 사랑',['kimchi','nodup','red1','meat1','riceNotWhite','soup3','desWhite','yellow2','len10','s13']],
     ['글자 놀이',['nodup','rsLen','first','short','len10','soup3','meat1','green','desFruit','s12']],
-    ['영양사 시험',['nodup','noKimchi','egg1','sideCol','star3x2','rsCol','desWhite','red2','brown1','s13']]];
+    ['영양사 시험',['nodup','noKimchi','egg1','sideCol','star3x2','rsCol','desWhite','red2','brown1','s13']],
+    ['고기 파티',['meat2','nodup','green','riceWhite','soupNotRed','desFruit','red2','first','egg0','s12']],
+    ['매운 거 싫어',['noRed','nodup','noKimchi','yellow2','meat1','desMilk','sideCol','long1','rsCol','s11']],
+    ['귤 먹는 날',['orange','nodup','kimchi','noMeat','soupGreen','sideCol','color4','riceNotWhite','first','s13']],
+    ['하얀 식단',['white2','riceWhite','nodup','noBrown','egg1','kimchi','green','soupNotRed','short','s11']],
+    ['김치 두 개',['kimchi2','nodup','noMeat','rsCol','desWhite','egg0','red2','soup3','s10','riceNotWhite']],
+    ['가벼운 반찬',['sideStar5','nodup','meat1','yellow2','desFruit','rsLen','soupNotRed','noGreen','first','s9']],
+    ['힘센 반찬',['sideStar6','nodup','noStar1','sideCol','kimchi','desMilk','meat1','soup3','brown1','s13']],
+    ['밥과 후식 짝꿍',['rdCol','nodup','green','meat1','sideCol','soupNotRed','egg1','color3','long1','s12']],
+    ['갈색 금지',['noBrown','nodup','meat1','kimchi','green','desFruit','riceNotWhite','soupGreen','color4','s11']],
+    ['급식왕 결승',['color4','sideCol','first','meat1','egg1','rsCol','noKimchi','desFruit','short','s14']]];
   /*LUNCH-RULES-END*/
   S.lunchBestP=S.lunchBestP||(S.lunchBest?{0:S.lunchBest}:{});
   let LRp=S.lunchP|0;if(!LP[LRp])LRp=0;
