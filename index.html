@@ -1458,7 +1458,25 @@ function start(data){
     const D=det(col(0))/D0,E=det(col(1))/D0,F=det(col(2))/D0,cx=-D/2,cy=-E/2,R2=cx*cx+cy*cy-F;if(!(R2>0))return null;const R=Math.sqrt(R2);
     const rs=pts.map(([x,y])=>Math.hypot(x-cx,y-cy));return {cx,cy,R,rs,sd:Math.sqrt(rs.reduce((a,r)=>a+(r-R)**2,0)/n)/R};};
   const pzShow=v=>{const el=$('#pzLive');if(v==null){el.hidden=true;return v;}el.hidden=false;el.textContent=(v===100&&pts.length<5?'100':v>=99.95?'100':v.toFixed(pzDrawing?0:1))+'%';el.dataset.lv=v>=90?2:v>=65?1:0;return v;};
-  const PZSAY=[[97,'👑','"이건 컴퍼스로 그린 거죠?"'],[90,'😍','"완벽에 가까운 동그라미!"'],[80,'😊','"동그랗고 맛있어 보여요!"'],[65,'🙂','"조금 찌그러졌지만 괜찮아요."'],[45,'😐','"이건… 감자 모양인데요?"'],[-1,'😭','"피자가 아니라 지도 같아요!"']];
+  /* [최소 점수, 얼굴들, 손님 말들] — 점수 구간마다 무작위로 하나 */
+  const PZSAY=[
+    [99.5,['👑','🤩'],['"이건 컴퍼스로 그린 거죠? 솔직히 말해요."','"수학 선생님이 이 피자를 교과서에 싣고 싶대요!"','"동그라미 대회 금메달! 피자는 덤이에요."','"너무 동그래서 굴러갈 것 같아요. 꽉 잡아요!"']],
+    [97,['😍','🤩'],['"완벽에 가까운 동그라미!"','"자로 잰 것 같아요. 아니, 자로는 동그라미를 못 재는데?"','"이 피자, 액자에 걸어 두고 싶어요."','"달님이 질투하겠어요."']],
+    [93,['😍','😋'],['"와, 거의 보름달이에요!"','"이 정도면 피자 가게 사장님 해도 되겠어요."','"한 입 먹기 아까울 만큼 동그래요."','"친구들한테 자랑할 거예요. 사진 찍어도 돼요?"']],
+    [90,['😊','😋'],['"동그랗고 맛있어 보여요!"','"합격! 치즈 듬뿍 올려 주세요."','"살짝 아쉽지만 거의 완벽해요."','"우리 엄마 피자보다 동그래요. 엄마한테는 비밀!"']],
+    [85,['😊','🙂'],['"동그래요! 손이 아주 조금 떨렸나 봐요."','"맛있겠다~ 한 조각만 먼저 주세요."','"이 정도면 바퀴로 써도 잘 굴러가겠어요."','"동그라미 학교 우등생이네요."']],
+    [80,['🙂','😄'],['"꽤 동그래요. 배고프니까 통과!"','"모서리는 없는데 살짝 통통한 데가 있네요."','"피자는 맛이 중요하죠. 맛있어 보여요!"','"보름달 하루 전날 달 같아요."']],
+    [72,['🙂','🤔'],['"조금 찌그러졌지만 괜찮아요."','"달걀 프라이 같기도 하고… 피자 맞죠?"','"한쪽이 살짝 배가 나왔어요. 많이 먹었나 봐요."','"동그라미가 기지개를 켜다 멈춘 것 같아요."']],
+    [65,['😅','🤔'],['"음… 동그라미 사촌쯤 되는 모양이네요."','"계란 모양 피자! 새로운 메뉴인가요?"','"눈 감고 먹으면 동그래요."','"피자가 바람에 살짝 날렸나 봐요."']],
+    [55,['😐','😅'],['"이건… 감자 모양인데요?"','"고구마 피자를 시킨 건 아니었는데…"','"구름 모양이네요. 맛도 구름처럼 폭신할까요?"','"피자가 춤추다가 굳었어요!"']],
+    [45,['😐','😵'],['"강아지 발바닥 모양 같아요. 귀엽긴 해요."','"이건 피자가 아니라 주먹밥 아닌가요?"','"모양이 너무 자유로워요!"','"오늘 피자가 기분이 안 좋은가 봐요."']],
+    [30,['😵','😱'],['"이 모양… 어느 나라 지도예요?"','"외계인이 주문한 피자인가요?"','"동그라미가 도망가다가 넘어졌어요!"','"피자가 아니라 아메바 같아요!"']],
+    [-1,['😭','🙀'],['"피자가 아니라 지도 같아요!"','"선생님, 이거 낙서죠? 숙제 검사받는 거 아니죠?"','"우리 고양이가 그린 줄 알았어요!"','"괜찮아요… 배만 부르면 돼요… 흑흑."']]];
+  const pzPick=a=>a[Math.floor(Math.random()*a.length)];
+  const PZFAIL={
+    short:['너무 짧다. 크게 한 바퀴 그려 보자.','손님: "이건 피자가 아니라 점 하나인데요?"','손님: "꼬마 과자인가요? 크게 한 바퀴 부탁해요!"'],
+    small:['피자가 너무 작다. 손님 배가 안 찬다.','손님: "개미용 피자인가요? 저는 사람이에요!"','손님: "이걸로는 한 입도 안 돼요. 더 크게요!"'],
+    open:['한 바퀴를 다 돌지 않았다. 끝까지 이어 그리자.','손님: "피자가 반쪽이에요! 나머지는 누가 먹었어요?"','손님: "바나나 모양이네요. 끝까지 이어 주세요!"']};
   const pzFail=msg=>{pzShow(null);$('#pzScore').textContent='—';$('#pzCust').textContent='🤔';$('#pzSay').textContent=msg;sfx('bad');};
   const pzBake=(cx,cy,R)=>{const path=new Path2D();path.moveTo(pts[0][0],pts[0][1]);for(const[x,y]of pts)path.lineTo(x,y);path.closePath();
     const layer=(k,fill,alpha)=>{pc.save();pc.globalAlpha=alpha||1;pc.translate(cx,cy);pc.scale(k,k);pc.translate(-cx,-cy);pc.fillStyle=fill;pc.fill(path);pc.restore();};
@@ -1469,17 +1487,17 @@ function start(data){
       pc.beginPath();pc.arc(x,y,R*.1,0,6.283);pc.fillStyle='#b8322a';pc.fill();pc.lineWidth=2;pc.strokeStyle='#7a1f18';pc.stroke();}
     for(let i=0;i<60&&n<18;i++){const a=Math.random()*6.283,r=Math.sqrt(Math.random())*R*.8,x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r;if(!inside(x,y))continue;n++;
       pc.save();pc.translate(x,y);pc.rotate(a);pc.beginPath();pc.ellipse(0,0,R*.07,R*.035,0,0,6.283);pc.fillStyle='#2f9e5b';pc.fill();pc.restore();}};
-  const pzJudge=()=>{if(pts.length<12)return pzFail('너무 짧다. 크게 한 바퀴 그려 보자.');
-    const f=pzFitC();if(!f)return pzFail('너무 짧다. 크게 한 바퀴 그려 보자.');
+  const pzJudge=()=>{if(pts.length<12)return pzFail(pzPick(PZFAIL.short));
+    const f=pzFitC();if(!f)return pzFail(pzPick(PZFAIL.short));
     const {cx,cy,rs}=f,R=rs.reduce((a,b)=>a+b)/rs.length;/* 중심은 원 맞추기, 반지름은 평균: 그리는 중 퍼센트와 같은 기준 */
-    if(R<pzW*.12)return pzFail('피자가 너무 작다. 손님 배가 안 찬다.');
+    if(R<pzW*.12)return pzFail(pzPick(PZFAIL.small));
     let turn=0;for(let i=1;i<pts.length;i++){let a=Math.atan2(pts[i][1]-cy,pts[i][0]-cx)-Math.atan2(pts[i-1][1]-cy,pts[i-1][0]-cx);if(a>Math.PI)a-=2*Math.PI;if(a<-Math.PI)a+=2*Math.PI;turn+=a;}
-    if(Math.abs(turn)<Math.PI*1.75)return pzFail('한 바퀴를 다 돌지 않았다. 끝까지 이어 그리자.');
+    if(Math.abs(turn)<Math.PI*1.75)return pzFail(pzPick(PZFAIL.open));
     const sd=Math.sqrt(rs.reduce((a,r)=>a+(r-R)**2,0)/rs.length)/R,last=pts[pts.length-1];
     const gap=Math.hypot(pts[0][0]-last[0],pts[0][1]-last[1])/R;
     const sc=Math.max(0,Math.min(100,100-sd*300-Math.max(0,gap-.2)*30));
     pzBake(cx,cy,R);pzShow(sc);
-    const [,face,say]=PZSAY.find(([m])=>sc>=m);
+    const [,faces,says]=PZSAY.find(([m])=>sc>=m),face=pzPick(faces),say=pzPick(says);
     $('#pzScore').textContent=sc.toFixed(1)+'점';$('#pzCust').textContent=face;$('#pzSay').textContent='손님: '+say;
     if(!S.pizzaBest||sc>S.pizzaBest){S.pizzaBest=Math.round(sc*10)/10;save();}
     $('#pzBest').textContent=`최고 기록 ${S.pizzaBest.toFixed(1)}점`;sfx(sc>=90?'perfect':sc>=65?'good':'bad');};
