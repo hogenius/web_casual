@@ -320,6 +320,7 @@ const fmt=n=>{n=Math.floor(n);if(n<1e4)return n.toLocaleString('ko-KR');
   const p=10**(String(n).length-3);n=Math.floor(n/p)*p;
   const U=['','만','억','조','경'],grp=g=>g<100?String(g):(g>=1000?Math.floor(g/1000)+'천':'')+(Math.floor(g/100)%10?Math.floor(g/100)%10+'백':'')+(g%100&&g<1000?g%100:'');
   let s='';for(let i=U.length-1;i>=0;i--){const g=Math.floor(n/10**(4*i))%1e4;if(g)s+=grp(g)+U[i];}return s;};
+const fullNum=n=>n>=1e4?` (${Math.floor(n).toLocaleString('ko-KR')})`:'';
 const fmtR=n=>n<1e4?(Math.round(n*10)/10).toLocaleString('ko-KR'):fmt(n);
 let S;
 
@@ -403,9 +404,9 @@ function start(data){
   const paint=()=>{$('#aN').textContent=fmt(A.n)+'개';$('#aNfull').textContent=A.n>=1e4?Math.floor(A.n).toLocaleString('ko-KR')+'개':'';$('#aRate').textContent='초당 '+fmtR(rate())+' · 한 번에 '+fmtR(clickPow());
     for(const it of ITEMS){const b=$('#buy-'+it.id),c=cost(it);b.disabled=A.n<c;b.classList.toggle('can',A.n>=c);
       b.style.setProperty('--p',Math.min(100,A.n/c*100).toFixed(1)+'%');
-      b.querySelector('.price').textContent='도토리 '+fmt(c)+'개';b.querySelector('.cnt').textContent=A.own[it.id]||0;}
+      b.querySelector('.price').textContent='도토리 '+fmt(c)+'개'+fullNum(c);b.querySelector('.cnt').textContent=A.own[it.id]||0;}
     if(!rebornMsg){let msg=NEWS[0][1];for(const [t,m] of NEWS)if(A.total>=t)msg=m;$('#news').textContent=msg;}
-    $('#aTotal').textContent='이번 판 누적 '+fmt(A.total)+'개';
+    $('#aTotal').textContent='이번 판 누적 '+fmt(A.total)+'개'+fullNum(A.total);
     const ok=canReborn();
     $('#aGold').innerHTML=`환생 <b>${A.rebirths}번</b> · 생산·클릭 <b>×${mult()}</b><br><span style="color:var(--mute);font-size:14px">${ok?`지금 환생하면 ×${mult()+1}이 된다`:`이번 판 누적 ${fmt(needTotal())}개부터 환생할 수 있다 (지금 ${fmt(A.total)}개)`}</span>`;
     const rb=$('#aReset');rb.disabled=!ok;if(!rb.dataset.c)rb.textContent=ok?`환생 (×${mult()+1})`:'환생';};
