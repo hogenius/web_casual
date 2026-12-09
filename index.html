@@ -213,6 +213,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--bl);outline-offset:
 <div class="stage">
 <div class="panel">
 <div class="row" style="justify-content:space-between;align-items:flex-end"><span class="big" id="aN">0</span><span id="aRate" style="color:var(--mute)">초당 0</span></div>
+<div id="aNfull" style="color:var(--mute);font-size:14px;min-height:1.5em;margin-top:2px"></div>
 <button id="tap" aria-label="도토리 줍기" style="margin-top:14px"><svg aria-hidden="true"><use href="#acorn"/></svg></button>
 <p id="news">다람쥐 한 마리가 당신을 흥미롭게 쳐다본다.</p>
 <div id="floor" aria-label="공장 현황"></div>
@@ -399,7 +400,7 @@ function start(data){
   for(const it of ITEMS)$('#buy-'+it.id).onclick=()=>{const c=cost(it);if(A.n<c)return;A.n-=c;A.own[it.id]=(A.own[it.id]||0)+1;drawFloor();paint();save();};
   const drawFloor=()=>{let h='';for(const it of ITEMS){const k=Math.min(A.own[it.id]||0,24);for(let i=0;i<k;i++)h+=`<svg aria-hidden="true"><use href="#${it.id==='sq'?'squirrel':it.id}"/></svg>`;}
     $('#floor').innerHTML=h||'<span style="color:var(--mute);font-size:14px">아직 공장이 텅 비어 있다.</span>';};
-  const paint=()=>{$('#aN').textContent=fmt(A.n)+'개';$('#aRate').textContent='초당 '+fmtR(rate())+' · 한 번에 '+fmtR(clickPow());
+  const paint=()=>{$('#aN').textContent=fmt(A.n)+'개';$('#aNfull').textContent=A.n>=1e4?Math.floor(A.n).toLocaleString('ko-KR')+'개':'';$('#aRate').textContent='초당 '+fmtR(rate())+' · 한 번에 '+fmtR(clickPow());
     for(const it of ITEMS){const b=$('#buy-'+it.id),c=cost(it);b.disabled=A.n<c;b.classList.toggle('can',A.n>=c);
       b.style.setProperty('--p',Math.min(100,A.n/c*100).toFixed(1)+'%');
       b.querySelector('.price').textContent='도토리 '+fmt(c)+'개';b.querySelector('.cnt').textContent=A.own[it.id]||0;}
