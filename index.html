@@ -114,6 +114,9 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--bl);outline-offset:
 .gauge{width:100%;height:auto;display:block}
 .food.flip{animation:flip .34s ease-in-out}
 @keyframes flip{50%{transform:translateY(-16px) scaleY(.04)}}
+.food.flipx{animation:flipx .34s ease-in-out}
+@keyframes flipx{50%{transform:translateY(-16px) scaleX(.04)}}
+.hint.ready{color:#5cd68a;animation:ready .55s ease-in-out infinite alternate}
 .hint{font-family:Jua,sans-serif;font-size:15px;min-height:1.3em;color:#ffd23f}
 .cmsg{min-height:3em;margin:10px 0 12px}
 .order{border:2px dashed var(--line);border-radius:12px;padding:10px 12px;margin:0 0 10px;min-height:4.4em}
@@ -123,7 +126,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--bl);outline-offset:
 @media(max-width:1100px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:720px){.stage{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}.mix{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}.mix .op.eq{display:none}.mix .res{grid-column:1/-1}}
-@media(prefers-reduced-motion:reduce){.card,#tap svg{transition:none}.pop{animation:none;display:none}.food.flip,.take.ready{animation:none}}
+@media(prefers-reduced-motion:reduce){.card,#tap svg{transition:none}.pop{animation:none;display:none}.food.flip,.food.flipx,.take.ready,.hint.ready{animation:none}}
 </style>
 </head>
 <body>
@@ -258,7 +261,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--bl);outline-offset:
 <section id="v-bungeo" hidden>
 <div class="band wrap">
 <div class="top"><a class="back" href="#">← 놀이터</a><h2>붕어빵 굽기</h2></div>
-<p class="lead">틀을 누를 때마다 반죽 붓기 → 속 넣기 → 뒤집기 → 꺼내기. 테두리가 노릇해지면 뒤집을 때다. 손님이 주문한 맛을 다 채우면 보너스!</p>
+<p class="lead">틀을 누를 때마다 반죽 붓기 → 속 넣기 → 뒤집기 → 꺼내기. 틀 아래 막대가 앞면·뒷면이 익은 정도다. 막대가 <b>초록 칸</b>에 들어오고 안내 글자가 초록으로 반짝이면 뒤집거나 꺼낼 때. 손님이 주문한 맛을 다 채우면 보너스!</p>
 <div class="stage">
 <div class="board" id="bungeoB"></div>
 <div class="panel">
@@ -606,7 +609,8 @@ function start(data){
     const parts=cells.map(c=>[c.querySelector('.food'),c.querySelector('.take,.hint'),c.querySelector('.gauge')]);
     G.food=i=>parts[i][0];
     G.paint=()=>{parts.forEach(([f,x,gz],i)=>{const s=G.slots[i];f.innerHTML=cfg.draw(s,G);if(gz)gz.innerHTML=cfg.gauge(s,G);
-        if(cfg.takeOut){x.disabled=!G.on||!cfg.canTake(s);x.classList.toggle('ready',G.on&&!!cfg.ready?.(s));}else x.textContent=G.on?cfg.hint(s):'';});
+        if(cfg.takeOut)x.disabled=!G.on||!cfg.canTake(s);else x.textContent=G.on?cfg.hint(s):'';
+        x.classList.toggle('ready',G.on&&!!cfg.ready?.(s));});
       el('Time').textContent=Math.ceil(G.left)+'초';el('Score').textContent=G.score.toLocaleString('ko-KR');cfg.panel?.(G);};
     const showBest=()=>{const b=S.cook[id];el('Best').textContent=b!=null?'최고 '+b.toLocaleString('ko-KR')+'점':'';};
     const reset=()=>{G.slots=Array.from({length:cfg.n},()=>cfg.empty());G.score=0;G.count=0;G.perfect=0;cfg.reset?.(G);};
@@ -676,11 +680,12 @@ function start(data){
   const newOrder=G=>{const n=1+(Math.random()*3|0),need={팥:0,슈크림:0};for(let i=0;i<n;i++)need[Math.random()<.5?'팥':'슈크림']++;
     G.order={who:WHO[Math.random()*WHO.length|0],need};};
   const bungeo=cookGame('bungeo',{n:6,secs:75,
-    empty:()=>({st:0,a:0,b:0,f:null}),
+    empty:()=>({st:0,a:0,b:0,f:null,ft:-1e9}),
     reset:G=>{newOrder(G);},
     hello:'틀을 눌러 반죽을 부어요.',
     tap:(G,i)=>{const s=G.slots[i];
-      if(s.st===0){s.st=1;s.a=0;s.b=0;sfx('pour');}else if(s.st===1){s.st=2;s.f=G.fill;sfx('plop');}else if(s.st===2){s.st=3;sfx('flip');}
+      if(s.st===0){s.st=1;s.a=0;s.b=0;sfx('pour');}else if(s.st===1){s.st=2;s.f=G.fill;sfx('plop');}else if(s.st===2){s.st=3;s.ft=performance.now();sfx('flip');
+        const f=G.food(i);f.classList.remove('flipx');void f.offsetWidth;f.classList.add('flipx');setTimeout(G.paint,175);}
       else{const burnt=s.a>1.4||s.b>1.4,pts=burnt?0:gradeOf(s.a)+gradeOf(s.b),n=G.order.need;let w;
         if(burnt)w='탄 붕어빵은 손님이 안 받아요…';
         else if(n[s.f]>0){n[s.f]--;w=`${s.f} 붕어빵 전달!`;
@@ -691,11 +696,16 @@ function start(data){
     cook:(s,dt)=>{if(s.st===1||s.st===2)s.a+=dt/4;else if(s.st===3)s.b+=dt/4;},
     heat:s=>s.st===0?null:s.st===3?s.b:s.a,
     hint:s=>['반죽 붓기','속 넣기','뒤집기','꺼내기'][s.st],
+    /* 지금 눌러야 할 때: 아랫면이 초록 칸에 들어옴 */
+    ready:s=>{const d=s.st===3?s.b:s.a;return s.st>0&&d>=.85&&d<=1.4;},
+    gauge:s=>s.st?gaugeRow(1,'앞면',s.a,shadeOf(FISH,s.a))+gaugeRow(14,'뒷면',s.b,shadeOf(FISH,s.b)):'',
     draw:s=>{const P=(f,st,w)=>`<path d="${FISHP}" fill="${f}" stroke="${st}" stroke-width="${w}" stroke-linejoin="round"/>`;let h;
+      const mid=s.st===3&&performance.now()-s.ft<170;/* 애니 전반부는 뒤집기 전 모습 */
       if(s.st===0)h=P('#25272c','#5d626b',3);
-      else if(s.st<3){const cb=shadeOf(FISH,s.a);h=P(cb,cb,9)+P('#f6e7b8','#1b1a17',3)+'<circle cx="40" cy="30" r="3" fill="#fff" opacity=".7"/><circle cx="62" cy="42" r="2.5" fill="#fff" opacity=".7"/><circle cx="80" cy="28" r="2" fill="#fff" opacity=".7"/>';
-        if(s.st===2)h+=`<ellipse cx="58" cy="35" rx="20" ry="11" fill="${FILLC[s.f]}" stroke="#1b1a17" stroke-width="2"/>`;h+=smokeSVG(s.a,58,24);}
-      else{const cb=shadeOf(FISH,s.b);h=P(cb,cb,9)+P(shadeOf(FISH,s.a),'#1b1a17',3)+'<circle cx="32" cy="30" r="4" fill="#1b1a17"/><path d="M40 22 Q46 35 40 48 M52 18 Q58 35 52 52 M64 18 Q70 35 64 52 M76 20 Q82 35 76 50" stroke="#1b1a17" stroke-width="2" fill="none" opacity=".35"/><path d="M22 42 Q28 46 34 42" stroke="#1b1a17" stroke-width="2" fill="none"/>'+smokeSVG(s.b,58,24);}
+      else if(s.st<3||mid){const cb=shadeOf(FISH,s.a);h=P(cb,cb,9)+P('#f6e7b8','#1b1a17',3)+'<circle cx="40" cy="30" r="3" fill="#fff" opacity=".7"/><circle cx="62" cy="42" r="2.5" fill="#fff" opacity=".7"/><circle cx="80" cy="28" r="2" fill="#fff" opacity=".7"/>';
+        if(s.st===2||mid)h+=`<ellipse cx="58" cy="35" rx="20" ry="11" fill="${FILLC[s.f]}" stroke="#1b1a17" stroke-width="2"/>`;h+=smokeSVG(s.a,58,24);}
+      /* 뒤집은 뒤: 구운 앞면이 위로, 머리 방향이 좌우 반전 */
+      else{const cb=shadeOf(FISH,s.b);h='<g transform="translate(130 0) scale(-1 1)">'+P(cb,cb,9)+P(shadeOf(FISH,s.a),'#1b1a17',3)+'<circle cx="32" cy="30" r="4" fill="#1b1a17"/><path d="M40 22 Q46 35 40 48 M52 18 Q58 35 52 52 M64 18 Q70 35 64 52 M76 20 Q82 35 76 50" stroke="#1b1a17" stroke-width="2" fill="none" opacity=".35"/><path d="M22 42 Q28 46 34 42" stroke="#1b1a17" stroke-width="2" fill="none"/></g>'+smokeSVG(s.b,64,24);}
       return `<svg viewBox="0 -16 124 86" aria-hidden="true">${h}</svg>`;},
     panel:G=>{const n=G.order.need;$('#bungeoOrder').innerHTML=`<b class="jua" style="font-size:20px">${G.order.who}</b><br>주문: ${['팥','슈크림'].filter(k=>n[k]).map(k=>`${k} ${n[k]}개`).join(' · ')}`;},
     ranks:[[1800,'붕어빵 장인'],[1000,'포장마차 사장님'],[400,'겨울 알바생'],[-1,'반죽 새싹']]});
