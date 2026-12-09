@@ -1,7 +1,7 @@
-# 생뚱놀이터 (web_casual)
+# 솔캣 놀이터 (web_casual)
 
 맥락 없이 재밌는 웹 장난감. 직접 만든 웹 미니게임 포털.
-이름 변천: 딴짓 연구소 → 오분놀이터 → 생뚱놀이터
+이름 변천: 딴짓 연구소 → 오분놀이터 → 생뚱놀이터 → 솔캣 놀이터 (도메인 solcat.my에 맞춤)
 
 - 공개 주소: https://solcat.my/ (GitHub Pages, 옛 주소 https://hogenius.github.io/web_casual/ 은 자동 이동)
 - 저장소: https://github.com/hogenius/web_casual
@@ -39,13 +39,12 @@
 ## 수정 → 재배포
 
 1. `index.html` 수정
-2. Claude Code에게 "생뚱놀이터 재발행" 요청 (위 slug로 publish, 절차는 `CLAUDE.md`)
+2. Claude Code에게 "솔캣 놀이터 재발행" 요청 (위 slug로 publish, 절차는 `CLAUDE.md`)
 3. 로컬 확인: 이 폴더에서 `python -m http.server 8765` → http://127.0.0.1:8765/
 
-## 도메인 (미구매)
+## 도메인
 
-후보 stplay / stpg. `.com`은 둘 다 등록됨. 추천: **stplay.kr** (가비아 17,600원 첫해 / 24,200원 갱신).
-조사 상세는 `CLAUDE.md`의 "이름·도메인 결정 현황".
+**solcat.my** (가비아 구매, GitHub Pages 연결). 상세는 `CLAUDE.md`의 "이름·도메인 결정 현황".
 
 ## 아이디어 메모
 

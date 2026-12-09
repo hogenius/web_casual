@@ -1,4 +1,4 @@
-# CLAUDE.md — 생뚱놀이터 (web_casual)
+# CLAUDE.md — 솔캣 놀이터 (web_casual)
 
 이 폴더만 열고 바로 이어서 작업할 수 있게 정리한 문서. 회사 PC·집 PC 공용 (Google Drive `내 드라이브\02_workspace\web_casual`).
 사람용 요약은 `README.md`, 작업 규칙·맥락은 이 파일.
@@ -62,23 +62,16 @@ cd "G:\내 드라이브\02_workspace\web_casual"; python -m http.server 8765
 ## 배포 (Claude 아티팩트)
 - slug: `daaef955-03aa-4f02-b182-2fb4b2130c44`
 - URL: https://claude.ai/artifact/U1EMaFb7gYXjo4EL5cQo2B (현재 본인만 열람, read=owner)
-- 제목: 생뚱놀이터
+- 제목: 솔캣 놀이터 (로고는 "솔캣" + 미끄럼틀 아이콘 + "놀이터")
 - 절차:
   1. `get_artifact`로 현재 version 확인 → `base_version`
   2. G: 경로는 publish_files가 거부함 → **세션 scratchpad에 `index.html` 복사** 후 그 경로로 `publish_files` (`as: index.html`, slug, base_version)
   3. 작은 수정은 `edit_version`도 가능 (단, 그 경우 G: 원본에도 같은 수정 반영할 것 — 원본이 기준)
 
 ## 이름·도메인 결정 현황 (2026-12-09)
-- 이름 변천: 딴짓 연구소 → 오분놀이터 → **생뚱놀이터** (부제 "맥락 없이 재밌는 웹 장난감")
-- 영문 축약 후보: **stplay**(생뚱+play, 아이들이 아는 단어라 기억 쉬움) / stpg(생뚱 PlayGround, 짧지만 의미 안 보임). ttung·saengttung은 철자 어렵고 어감 문제로 제외.
-- 두 이름 모두 `.com` 이미 등록됨. stplay.fun·.app, stpg.app도 등록됨.
-- 가비아 가격 (VAT 포함, "첫해 / 정가"로 추정):
-  - stplay.kr / stpg.kr: 17,600 / 24,200원
-  - stplay.kids / stpg.kids: 9,900 / 55,000원
-  - stpg.net 27,500 · stpg.games 71,500 · stpg.fun 77,000 · stpg.한국 24,200
-- Porkbun (USD 첫해/갱신): .kids 5.66/19.05, .net 12.52, .games 8.24/30.38, .club 4.12/15.96, .fun 2.57/31.41(stpg)
-- 추천안: **stplay.kr** 메인(가비아) + 선택적으로 stplay.kids(Porkbun, 갱신 저렴)를 리다이렉트.
-- **아직 미구매.** 구매 후 할 일: 정적 호스팅 결정(GitHub Pages / Cloudflare Pages 등) → 도메인 연결.
+- 이름 변천: 딴짓 연구소 → 오분놀이터 → 생뚱놀이터 → **솔캣 놀이터** (2026-12-09, 도메인 solcat.my에 맞춤. 부제 "맥락 없이 재밌는 웹 장난감")
+- 도메인: **solcat.my** (2026-12-09 사용자가 가비아에서 구매, 만료 2027-12-09). GitHub Pages 연결 완료, Enforce HTTPS 켬.
+- DNS: 가비아 "DNS 관리" 툴(도메인 상세의 "DNS 호스트"는 글루 레코드용이라 아님)에 A @ 185.199.108~111.153 4개 + CNAME www → hogenius.github.io.
 
 ## 남은 아이디어
 - 공책 대전 밸런스: 예시 전투에서 파랑이 일방적으로 이김
