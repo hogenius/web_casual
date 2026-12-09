@@ -850,7 +850,26 @@ function start(data){
   const hurt=(o,n,a)=>{const was=o.hp>0;o.hp-=n;o.fl=.12;
     if(was&&o.hp<=0&&a&&B.st&&!B.st.end&&a.t!==o.t){a.kills=(a.kills||0)+1;if(!B.st.mvp||a.kills>B.st.mvp.kills)B.st.mvp={k:a.k,t:a.t,kills:a.kills};}};
 
-  const step=dt=>{const cell=40,cols=Math.ceil(B.W/cell)+2,grid=new Map();
+  /* path finding around walls: per side, a BFS distance map (terrain cells) from every enemy; units walk downhill when the straight line is blocked */
+  const FL={t:0,has:false,m:new Map()};
+  const buildFlow=()=>{FL.m.clear();FL.has=T.g.includes(1);if(!FL.has)return;
+    const N=T.c*T.r,C=T.c,q=new Int32Array(N),facs=new Set(),cellOf=v=>Math.min(C-1,Math.max(0,v.x/TC|0))+Math.min(T.r-1,Math.max(0,v.y/TC|0))*C;
+    for(const u of B.u)if(!UT[u.k].fly&&!UT[u.k].heal)facs.add(fac(u));
+    for(const f of facs){const D=new Int32Array(N).fill(-1);let h=0,tl=0;
+      for(const v of B.u){if(neut(v)||fac(v)===f)continue;const k=cellOf(v);if(D[k]<0&&T.g[k]!==1){D[k]=0;q[tl++]=k;}}
+      while(h<tl){const k=q[h++],i=k%C,nd=D[k]+1;
+        for(const nk of [i>0?k-1:-1,i<C-1?k+1:-1,k-C,k+C])if(nk>=0&&nk<N&&D[nk]<0&&T.g[nk]!==1){D[nk]=nd;q[tl++]=nk;}}
+      FL.m.set(f,D);}};
+  const flowDir=u=>{const D=FL.m.get(fac(u));if(!D)return null;const i=u.x/TC|0,j=u.y/TC|0,C=T.c;if(i<0||j<0||i>=C||j>=T.r)return null;
+    const k=i+j*C;let best=D[k]<0?1e9:D[k],bi=0,bj=0;
+    for(let dj=-1;dj<=1;dj++)for(let di=-1;di<=1;di++){if(!di&&!dj)continue;const ni=i+di,nj=j+dj;if(ni<0||nj<0||ni>=C||nj>=T.r)continue;
+      const nk=ni+nj*C;if(D[nk]<0)continue;if(di&&dj&&(T.g[ni+j*C]===1||T.g[i+nj*C]===1))continue;
+      const v=D[nk]+(di&&dj?.4:0);if(v<best){best=v;bi=di;bj=dj;}}
+    if(!bi&&!bj)return null;const tx=(i+bi+.5)*TC-u.x,ty=(j+bj+.5)*TC-u.y,l=Math.hypot(tx,ty)||1;return [tx/l,ty/l];};
+  const los=(a,b)=>{const dx=b.x-a.x,dy=b.y-a.y,n=Math.ceil(Math.hypot(dx,dy)/5);for(let i=1;i<n;i++)if(wallAt(a.x+dx*i/n,a.y+dy*i/n))return false;return true;};
+
+  const step=dt=>{if((FL.t-=dt)<=0){FL.t=.3;buildFlow();}
+    const cell=40,cols=Math.ceil(B.W/cell)+2,grid=new Map();
     for(const u of B.u){const key=(u.x/cell|0)+(u.y/cell|0)*cols;let a=grid.get(key);if(!a)grid.set(key,a=[]);a.push(u);}
     const near=(x,y,f)=>{const cx=x/cell|0,cy=y/cell|0;for(let j=cy-1;j<=cy+1;j++)for(let i=cx-1;i<=cx+1;i++){const a=grid.get(i+j*cols);if(a)for(const o of a)f(o);}};
     const d2o=(a,b)=>(a.x-b.x)**2+(a.y-b.y)**2;
@@ -865,13 +884,16 @@ function start(data){
       const o=u.tg;
       if(o){const dx=o.x-u.x,dy=o.y-u.y,d=Math.hypot(dx,dy)||1;u.ang=Math.atan2(dy,dx);
         const fix=!s.heal||o.hp<o.max,reach=fix?s.range+s.r+UT[o.k].r:55;
-        if(d>reach){const tt=s.fly?0:tAt(u.x,u.y);let sp=s.speed*(u.slow>0?.35:1)*(tt===2?.4:tt===3?1.5:1)*dt,mx=dx/d*sp,my=dy/d*sp;
-          if(tt===3){const w=(R2()-.5)*sp*2.4;mx-=dy/d*w;my+=dx/d*w;}
+        const clear=!FL.has||s.fly||s.heal||los(u,o),blk=!clear&&(!s.shot||s.shot==='band'||s.shot==='tape');
+        if(d>reach||blk){const tt=s.fly?0:tAt(u.x,u.y);let ux=dx/d,uy=dy/d;
+          if(!clear){const fd=flowDir(u);if(fd){ux=fd[0];uy=fd[1];u.ang=Math.atan2(uy,ux);}}
+          let sp=s.speed*(u.slow>0?.35:1)*(tt===2?.4:tt===3?1.5:1)*dt,mx=ux*sp,my=uy*sp;
+          if(tt===3){const w=(R2()-.5)*sp*2.4;mx-=uy*w;my+=ux*w;}
           u.mv=1;
           if(can(u.x+mx,u.y+my)){u.x+=mx;u.y+=my;}
           else if(Math.abs(mx)>sp*.3&&can(u.x+mx,u.y)){u.x+=mx;}
           else if(Math.abs(my)>sp*.3&&can(u.x,u.y+my)){u.y+=my;}
-          else{let px=-dy/d*sp*u.side,py=dx/d*sp*u.side;
+          else{let px=-uy*sp*u.side,py=ux*sp*u.side;
             if(!can(u.x+px,u.y+py)||u.x+px<8||u.x+px>B.W-8||u.y+py<8||u.y+py>B.H-8){u.side*=-1;px=-px;py=-py;}
             if(can(u.x+px,u.y+py)){u.x+=px;u.y+=py;}}}
         else if(u.cd<=0&&fix){u.cd=s.cd*(.85+R2()*.3);
