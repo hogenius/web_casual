@@ -1512,6 +1512,7 @@ function start(data){
     $('#lMiniTxt').textContent=L.t1?'🎉 급식 완성!':!L.t0?'▲ 위의 시작 버튼을 누르세요':okAll?'✔ 규칙을 다 지켰어요!':`규칙 ${okN} / ${L.lv+1}개 지킴`;
     if(L.t1)return;
     if(!L.t0){$('#lMsg').textContent='시작 버튼을 누르면 스톱워치가 돌아가요.';return;}
+    if(last&&okAll){lFinish();return;}/* 마지막 규칙까지 다 지킨 순간 자동으로 급식 완성 */
     $('#lMsg').textContent=okAll?(last?'모든 규칙을 지켰어요! 버튼을 눌러 완성하세요.':'규칙을 다 지켰어요. 다음 규칙을 받으세요.'):full?'✘ 표시된 규칙을 확인하세요.':'먼저 식판을 모두 채우세요.';};
   $('#lFoods').addEventListener('click',e=>{const b=e.target.closest('[data-food]');if(!b||L.t1)return;const f=LF[+b.dataset.food];
     if(!L.t0){$('#lMsg').textContent='먼저 시작 버튼을 누르세요.';sfx('bad');return;}
@@ -1520,10 +1521,11 @@ function start(data){
     sfx('place');lPaint();});
   $('#lTray').addEventListener('click',e=>{const b=e.target.closest('[data-slot]');if(!b||L.t1)return;const k=b.dataset.slot;
     if(k[0]==='s'&&k!=='soup')L.sides[+k[1]]=null;else L[k]=null;sfx('flip');lPaint();});
-  $('#lNext').onclick=()=>{if(L.lv<LR.length){L.lv++;L.newRule=true;sfx('good');lPaint();$('#lMsg').textContent='새 규칙이 생겼어요!';return;}
+  $('#lNext').onclick=()=>{if(L.lv<LR.length){L.lv++;L.newRule=true;sfx('good');lPaint();if(!L.t1)$('#lMsg').textContent='새 규칙이 생겼어요!';return;}lFinish();};
+  function lFinish(){if(L.t1)return;
     L.t1=performance.now();lTime();const sec=Math.round((L.t1-L.t0)/100)/10;$('#lReset').textContent='다시 시작';
     const bp=S.lunchBestP;if(bp[LRp]==null||sec<bp[LRp])bp[LRp]=sec;save();
-    $('#lMsg').textContent=`급식 완성! "${LP[LRp][0]}" 열 가지 규칙을 ${sec}초 만에 지켰어요. 영양사 선생님이 박수를 쳐요.`;$('#lNext').disabled=true;sfx('perfect');lBestShow();};
+    $('#lMsg').textContent=`급식 완성! "${LP[LRp][0]}" 열 가지 규칙을 ${sec}초 만에 지켰어요. 영양사 선생님이 박수를 쳐요.`;$('#lNext').disabled=true;$('#lMiniNext').disabled=true;$('#lMiniTxt').textContent='🎉 급식 완성!';sfx('perfect');lBestShow();}
   const lBestShow=()=>{const b=S.lunchBestP[LRp],done=Object.keys(S.lunchBestP).length;
     $('#lPat').textContent=`${LRp+1}번 식단표: ${LP[LRp][0]}`;
     $('#lBest').textContent=(b!=null?`이 식단표 최고 기록 ${b}초 · `:'')+`완성한 식단표 ${done} / ${LP.length}`;};
