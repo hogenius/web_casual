@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>생뚱놀이터</title>
-<meta name="claude:search" content="생뚱놀이터는 맥락 없이 재밌는 웹 장난감을 모아 둔 미니게임 포털이다. 라면 물을 눈금에 맞춰 붓는 타이밍 게임, 다람쥐를 고용해 도토리를 모으는 클리커, 재료 두 개를 섞어 한식 요리를 발견하는 조합 게임, 공책 위에 문구 병사를 그어 소환하면 자동으로 싸우는 전투 샌드박스, 아래 면만 익는 고기를 때맞춰 뒤집는 고기 굽기, 손님 주문에 맞춰 팥·슈크림 붕어빵을 굽는 게임, 열두 구멍의 타코야끼를 굴려 토핑을 올려 포장하는 게임이 있다. 컬러풀한 일러스트 카드 그리드에서 게임을 골라 바로 플레이한다.">
+<meta name="claude:search" content="생뚱놀이터는 맥락 없이 재밌는 웹 장난감을 모아 둔 미니게임 포털이다. 라면 물을 눈금에 맞춰 붓는 타이밍 게임, 다람쥐를 고용해 도토리를 모으는 클리커, 재료 두 개를 섞어 한식 요리를 발견하는 조합 게임, 공책 위에 문구 병사를 그어 소환하면 자동으로 싸우는 전투 샌드박스, 아래 면만 익는 고기를 때맞춰 뒤집는 고기 굽기, 손님 주문에 맞춰 팥·슈크림 붕어빵을 굽는 게임, 열두 구멍의 타코야끼를 굴려 토핑을 올려 포장하는 게임, 100억 원으로 물건을 사 보는 큰 숫자 체험, 줄넘기 줄을 개미 키부터 태양까지 늘려 보는 크기 비교, 늘어나는 규칙에 맞춰 급식 식판을 채우는 퍼즐, 손으로 그린 피자 도우가 얼마나 동그란지 재는 게임, 공룡부터 지금까지 한국사 연표를 옆으로 넘겨 보는 시간여행, 누를 때마다 다른 방구 소리가 나는 도감 수집 장난감이 있다. 컬러풀한 일러스트 카드 그리드에서 게임을 골라 바로 플레이한다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
 <style>
@@ -134,12 +134,93 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--bl);outline-offset:
 #takoBoat{width:100%;max-width:320px;display:block;margin:4px 0}
 .tm[aria-pressed=true]{background:var(--ye);color:#1b1a17;border-color:#1b1a17}
 .tm:disabled{opacity:.4;cursor:not-allowed}
+/* 공통: 화면 위에 붙는 상태 줄 (money, rope) */
+.stickyBar{position:sticky;top:0;z-index:5;background:var(--bg);border-block:2px solid var(--line);padding:10px max(5vw,16px)}
+.stickyBar .wrap{display:flex;align-items:baseline;gap:4px 14px;flex-wrap:wrap}
+.stickyBar .sub{color:var(--mute);font-size:14px}
+/* money */
+#mLeft{color:var(--gr)}
+.mProg{flex:1 1 100%;height:10px;border:2px solid var(--line);border-radius:99px;overflow:hidden;margin-top:4px}
+.mProg i{display:block;height:100%;width:0;background:var(--or);transition:width .2s}
+.mGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.mItem{border:3px solid #1b1a17;border-radius:14px;background:#fff;color:#1b1a17;padding:12px 10px;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;box-shadow:3px 3px 0 #1b1a17}
+.mItem.own{background:#fff8d6}
+.mItem .em{font-size:44px;line-height:1.15}
+.mItem b{font-family:Jua,sans-serif;font-weight:400;font-size:18px;word-break:keep-all;line-height:1.2}
+.mItem .pr{color:#1f7a45;font-size:15px}
+.mItem .ctl{display:grid;grid-template-columns:1fr 46px 1fr;gap:5px;width:100%;margin-top:8px}
+.mItem .ctl button{min-height:40px;padding:0;white-space:nowrap;border:2px solid #1b1a17;border-radius:10px;font-family:Jua,sans-serif;font-size:15px;color:#1b1a17}
+.mItem .sell{background:#f1ede4}.mItem .buy{background:var(--ye)}
+.mItem .ctl input{width:100%;text-align:center;border:2px solid #1b1a17;border-radius:10px;font:inherit;font-size:15px;background:#fff;color:#1b1a17;-moz-appearance:textfield}
+.mItem .ctl input::-webkit-inner-spin-button{-webkit-appearance:none}
+.mItem button:disabled{opacity:.35;cursor:not-allowed}
+#mList{list-style:none;padding:0;margin:8px 0;display:grid;gap:2px}
+#mList li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--mute);padding:4px 0}
+/* rope */
+#ropeList{position:relative}
+#ropeList::before{content:'';position:absolute;left:28px;top:0;bottom:0;width:8px;border-radius:4px;background:repeating-linear-gradient(#ff6b8b 0 18px,#ffd23f 18px 36px)}
+.rStage{min-height:72vh;display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center}
+.rKnot{width:26px;height:26px;margin-left:19px;border-radius:50%;background:var(--bg);border:4px solid var(--line);position:relative}
+.rBody{padding:24px 0}
+.rEm{display:block;line-height:1.1}
+.rBody h3{font-size:clamp(26px,4vw,36px);margin:10px 0 4px}
+.rBody p{margin:4px 0;max-width:40ch}
+.rCmp{color:var(--or);font-family:Jua,sans-serif;font-size:20px}
+.rEnd{text-align:center;padding:40px 16px 90px}
+/* lunch */
+.tray{background:#cfd6dd;border:3px solid #1b1a17;border-radius:24px;padding:12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;box-shadow:5px 5px 0 #1b1a17}
+.slot{min-height:80px;border-radius:14px;background:#e9eef2;border:2px solid #8a96a3;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6px;color:#1b1a17;font-family:Jua,sans-serif;font-size:17px;word-break:keep-all;line-height:1.2}
+.slot.low{min-height:112px}
+.slot .lab{font-family:"Gowun Dodum",sans-serif;font-size:13px;color:#5d6875}
+.slot.full{border-color:#1b1a17}
+.lFoods h4{margin:16px 0 6px;font-family:Jua,sans-serif;font-weight:400;font-size:18px}
+.lChips{display:flex;flex-wrap:wrap;gap:8px}
+.fchip{min-height:44px;border:2px solid #1b1a17;border-radius:999px;padding:4px 14px;font-family:Jua,sans-serif;font-size:16px;color:#1b1a17}
+.fchip small,.slot small{font-size:12px;letter-spacing:-.05em;color:#7a5b00}
+#lRules{list-style:none;padding:0;margin:8px 0 6px;display:grid;gap:4px}
+#lRules li{padding:4px 6px;border-radius:8px;display:flex;gap:6px}
+#lRules .mk{flex:0 0 1.3em;font-weight:700}
+#lRules li.ok .mk{color:var(--gr)}#lRules li.no .mk{color:#e0332e}
+#lRules li.new{animation:lnew 1.4s}
+@keyframes lnew{0%,40%{background:#ffd23f;color:#1b1a17}100%{background:transparent}}
+/* pizza */
+.pzBox{width:min(100%,520px);margin-inline:auto}
+#pzCv{width:100%;aspect-ratio:1/1;display:block;border:3px solid #1b1a17;border-radius:18px;touch-action:none;cursor:crosshair;box-shadow:5px 5px 0 #1b1a17}
+#pzCust{font-size:64px;line-height:1.1;text-align:center;margin:8px 0}
+#pzSay{text-align:center;min-height:3em;word-break:keep-all}
+/* time */
+.tlBar{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap}
+.tlBar .big{font-size:clamp(24px,5vw,44px);flex:1;min-width:0;white-space:normal;order:1}
+#tlPrev{order:0}#tlNext{order:2}#tlAgo{order:3;flex-basis:100%}
+#tlWrap{position:relative;overflow-x:auto;overscroll-behavior-x:contain;border:2px solid var(--line);border-radius:16px;background:var(--panel);margin-top:14px}
+#tlTrack{position:relative;display:flex;align-items:center;width:max-content;padding:44px calc(50% - 110px)}
+#tlTrack::before{content:'';position:absolute;left:0;right:0;top:50%;height:6px;margin-top:-3px;background:repeating-linear-gradient(90deg,var(--line) 0 24px,transparent 24px 34px)}
+.tlEv{flex:0 0 220px;position:relative;background:var(--bg);border:3px solid var(--line);border-radius:16px;padding:14px;text-align:center;transition:transform .2s,border-color .2s}
+.tlEv.on{transform:scale(1.06);border-color:var(--or)}
+.tlEm{font-size:54px;display:block;line-height:1.15}
+.tlY{display:inline-block;margin:6px 0 2px;padding:2px 10px;border-radius:99px;background:var(--ye);color:#1b1a17;font-family:Jua,sans-serif}
+.tlEv h3{margin:4px 0;font-size:22px;word-break:keep-all}
+.tlEv p{margin:0;font-size:14px;color:var(--mute);word-break:keep-all}
+.tlGap{flex:0 0 auto;position:relative;text-align:center}
+.tlGap span{display:inline-block;background:var(--panel);padding:0 8px;font-size:13px;color:var(--mute);transform:translateY(-24px);white-space:nowrap}
+/* fart */
+.fBox{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden;min-height:420px}
+#fBtn{width:min(64vw,240px);aspect-ratio:1/1;border-radius:50%;border:4px solid #1b1a17;background:radial-gradient(circle at 40% 35%,#fff3b0,#ffd23f 70%);box-shadow:6px 6px 0 #1b1a17;font-size:clamp(64px,16vw,96px);line-height:1;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:transform .08s,box-shadow .08s}
+#fBtn.on{transform:translate(3px,3px) scale(.95);box-shadow:2px 2px 0 #1b1a17}
+#fSay{font-family:Jua,sans-serif;font-size:clamp(20px,3.6vw,28px);margin:18px 0 4px;min-height:2.4em;word-break:keep-all}
+#fNew{color:var(--or);font-family:Jua,sans-serif;min-height:1.4em;margin:0}
+.fPuff{position:absolute;font-size:34px;pointer-events:none;animation:fpuff 1s ease-out forwards}
+@keyframes fpuff{from{opacity:.9;transform:translate(0,0) scale(.6)}to{opacity:0;transform:translate(var(--dx),-130px) scale(1.5)}}
+.fDex{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin:10px 0}
+.fDex div{border:2px solid var(--line);border-radius:12px;padding:8px 4px;text-align:center;font-size:13px;word-break:keep-all}
+.fDex div span{display:block;font-size:30px;line-height:1.2}
+.fDex div.no{opacity:.4}
 @media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.grid{gap:14px}.card{aspect-ratio:auto;height:clamp(128px,34vw,170px)}.card .cap{flex-basis:50%;padding-left:14px}.card h2{font-size:21px}.card p{font-size:13px;-webkit-line-clamp:2}}
 @media(max-width:720px){.stage{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.mix{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}.mix .op.eq{display:none}.mix .res{grid-column:1/-1}}
-@media(prefers-reduced-motion:reduce){.card,#tap svg{transition:none}.pop{animation:none;display:none}.food.flip,.food.flipx,.take.ready,.hint.ready{animation:none}}
+@media(prefers-reduced-motion:reduce){.card,#tap svg,.tlEv,#fBtn{transition:none}.fPuff{display:none}#lRules li.new{animation:none}.pop{animation:none;display:none}.food.flip,.food.flipx,.take.ready,.hint.ready{animation:none}}
 </style>
 </head>
 <body>
@@ -195,6 +276,30 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--bl);outline-offset:
 <a class="card" href="#tako">
 <span class="art" style="background:#ff6b8b"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="270" cy="40" r="60" fill="#ff8fa7"/><path d="M30 100 H290 L262 172 H58Z" fill="#e9d3a5" stroke="#1b1a17" stroke-width="5" stroke-linejoin="round"/><g stroke="#1b1a17" stroke-width="4"><circle cx="82" cy="104" r="26" fill="#d98a3a"/><circle cx="134" cy="104" r="26" fill="#cf7f30"/><circle cx="186" cy="104" r="26" fill="#d98a3a"/><circle cx="238" cy="104" r="26" fill="#cf7f30"/></g><path d="M58 98 q13 -12 26 0 t26 0 t26 0 t26 0 t26 0 t26 0 t26 0" stroke="#5a2e14" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M62 108 l13 -9 l13 9 l13 -9 l13 9 l13 -9 l13 9 l13 -9 l13 9 l13 -9 l13 9 l13 -9 l13 9 l13 -9 l13 9" stroke="#fff" stroke-width="4" fill="none" stroke-linejoin="round"/><g fill="#3c8d2f"><circle cx="76" cy="90" r="3"/><circle cx="120" cy="94" r="3"/><circle cx="150" cy="88" r="3"/><circle cx="196" cy="92" r="3"/><circle cx="226" cy="88" r="3"/><circle cx="250" cy="96" r="3"/></g><path d="M268 40 L222 96" stroke="#e8c98a" stroke-width="6" stroke-linecap="round"/></svg></span>
 <span class="cap"><h2>타코야끼 굴리기</h2><p>열두 구멍을 동시에 돌본다. 굴리고, 또 굴리고, 소스 뿌려 포장.</p></span>
+</a>
+<a class="card" href="#money">
+<span class="art" style="background:#ffd23f"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="270" cy="36" r="72" fill="#ffe17a"/><g stroke="#1b1a17" stroke-width="4" stroke-linejoin="round"><rect x="58" y="128" width="160" height="42" rx="6" fill="#6fbf83"/><rect x="72" y="100" width="160" height="42" rx="6" fill="#86d29a"/><rect x="50" y="72" width="160" height="42" rx="6" fill="#a2e3b2"/></g><circle cx="130" cy="93" r="13" fill="none" stroke="#1b1a17" stroke-width="3"/><path d="M66 82 v22 M194 82 v22" stroke="#1b1a17" stroke-width="3"/><g stroke="#1b1a17" stroke-width="4" fill="#ffb800"><ellipse cx="262" cy="166" rx="34" ry="12"/><ellipse cx="262" cy="152" rx="34" ry="12"/><ellipse cx="262" cy="138" rx="34" ry="12"/></g><path d="M250 132 h24" stroke="#1b1a17" stroke-width="3"/><path d="M40 40 l5 -12 5 12 12 5 -12 5 -5 12 -5 -12 -12 -5z" fill="#fff" stroke="#1b1a17" stroke-width="2.5"/></svg></span>
+<span class="cap"><h2>용돈 100억 쓰기</h2><p>어느 날 생긴 100억 원. 떡볶이부터 전용 비행기까지 다 써 보자.</p></span>
+</a>
+<a class="card" href="#rope">
+<span class="art" style="background:#9fd4ff"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="#fff"><circle cx="40" cy="30" r="3"/><circle cx="150" cy="22" r="2.5"/><circle cx="200" cy="60" r="2"/><circle cx="110" cy="56" r="2"/></g><circle cx="268" cy="46" r="28" fill="#fff6c8" stroke="#1b1a17" stroke-width="4"/><circle cx="260" cy="40" r="5" fill="#efe2a0"/><circle cx="276" cy="54" r="4" fill="#efe2a0"/><rect y="168" width="320" height="32" fill="#7cc46b"/><path d="M168 168 v-70 l12 -20 l12 20 v70z" fill="#e8e8e8" stroke="#1b1a17" stroke-width="4" stroke-linejoin="round"/><path d="M70 142 C 120 -30, 230 -20, 246 62" fill="none" stroke="#ff6b8b" stroke-width="7" stroke-linecap="round"/><circle cx="62" cy="122" r="14" fill="#ffd9b3" stroke="#1b1a17" stroke-width="4"/><path d="M62 136 v22 M62 144 l-12 8 M62 144 l10 -4 M62 158 l-10 12 M62 158 l10 12" stroke="#1b1a17" stroke-width="5" stroke-linecap="round"/></svg></span>
+<span class="cap"><h2>세상에서 제일 긴 줄넘기</h2><p>줄을 계속 늘리면 기린, 남산타워, 에베레스트를 지나 달까지.</p></span>
+</a>
+<a class="card" href="#lunch">
+<span class="art" style="background:#7fd3c4"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="40" y="34" width="240" height="144" rx="22" fill="#cfd6dd" stroke="#1b1a17" stroke-width="5"/><g stroke="#8a96a3" stroke-width="3"><rect x="56" y="48" width="64" height="46" rx="10" fill="#ff8a7a"/><rect x="128" y="48" width="64" height="46" rx="10" fill="#8fd18a"/><rect x="200" y="48" width="64" height="46" rx="10" fill="#d6a06a"/><rect x="56" y="104" width="100" height="58" rx="12" fill="#fff"/><rect x="164" y="104" width="100" height="58" rx="12" fill="#ffe27a"/></g><circle cx="282" cy="38" r="24" fill="#2f9e5b" stroke="#1b1a17" stroke-width="4"/><path d="M270 38 l8 9 l16 -18" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<span class="cap"><h2>급식 규칙 지키기</h2><p>식판을 채울수록 규칙이 늘어난다. 김치는 꼭, 고기는 딱 하나.</p></span>
+</a>
+<a class="card" href="#pizza">
+<span class="art" style="background:#ffb35c"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="160" cy="104" r="80" fill="none" stroke="#1b1a17" stroke-width="3" stroke-dasharray="8 8" opacity=".45"/><path d="M160 30 C 212 26, 240 62, 236 104 C 240 152, 204 182, 156 178 C 108 182, 82 148, 86 102 C 82 60, 114 34, 160 30Z" fill="#f0c987" stroke="#c8893d" stroke-width="10"/><path d="M160 46 C 202 44, 222 70, 222 104 C 222 140, 196 164, 158 164 C 118 166, 100 140, 100 104 C 100 70, 122 48, 160 46Z" fill="#d9412b"/><path d="M150 58 C 190 56, 210 78, 210 104 C 212 134, 190 152, 160 152 C 126 154, 112 132, 112 106 C 112 80, 128 60, 150 58Z" fill="#ffd95a" opacity=".9"/><g fill="#b8322a" stroke="#1b1a17" stroke-width="3"><circle cx="138" cy="84" r="11"/><circle cx="186" cy="90" r="11"/><circle cx="150" cy="132" r="11"/><circle cx="194" cy="132" r="10"/></g><path d="M174 112 q6 -8 12 0 q-6 8 -12 0z M126 110 q6 -8 12 0 q-6 8 -12 0z" fill="#2f9e5b"/></svg></span>
+<span class="cap"><h2>완벽한 동그라미 피자</h2><p>손가락으로 도우를 한 바퀴. 얼마나 동그란지 손님이 평가한다.</p></span>
+</a>
+<a class="card" href="#time">
+<span class="art" style="background:#8a5cf6"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="40" cy="30" r="60" fill="#9c78f8"/><path d="M0 128 H320" stroke="#fff" stroke-width="6" stroke-dasharray="22 10"/><g fill="#ffd23f" stroke="#1b1a17" stroke-width="3"><circle cx="64" cy="128" r="9"/><circle cx="168" cy="128" r="9"/><circle cx="264" cy="128" r="9"/></g><text x="64" y="104" font-size="50" text-anchor="middle">🦖</text><text x="168" y="104" font-size="44" text-anchor="middle">👑</text><text x="264" y="104" font-size="44" text-anchor="middle">🎒</text><path d="M110 166 h100 m-14 -10 l14 10 l-14 10" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<span class="cap"><h2>우리 반 시간여행</h2><p>공룡 시대에서 출발해 한글, 거북선을 지나 지금 교실까지.</p></span>
+</a>
+<a class="card" href="#fart">
+<span class="art" style="background:#c7f0a6"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="128" cy="112" r="58" fill="#ffd23f" stroke="#1b1a17" stroke-width="5"/><text x="128" y="132" font-size="56" text-anchor="middle">💨</text><g fill="#eefbe3" stroke="#1b1a17" stroke-width="4"><circle cx="236" cy="66" r="26"/><circle cx="262" cy="82" r="22"/><circle cx="214" cy="88" r="20"/><circle cx="268" cy="150" r="14"/><circle cx="286" cy="160" r="11"/></g><path d="M44 50 q10 -10 20 0 M40 170 q10 -10 20 0" stroke="#1b1a17" stroke-width="4" fill="none" stroke-linecap="round"/></svg></span>
+<span class="cap"><h2>방구 정거장</h2><p>누를 때마다 다른 방구. 숨은 방구 13가지를 모두 찾아라.</p></span>
 </a>
 </div>
 </div>
@@ -314,6 +419,91 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--bl);outline-offset:
 </div>
 </div>
 </section>
+
+<section id="v-money" hidden>
+<div class="band wrap" style="padding-bottom:18px">
+<div class="top"><a class="back" href="#">← 놀이터</a><h2>용돈 100억 쓰기</h2></div>
+<p class="lead" style="margin-bottom:0">어느 날 용돈으로 100억 원을 받았다. 사고 싶은 걸 마음껏 사 보자. 다 쓰려면 생각보다 오래 걸린다. 가격은 대략이다.</p>
+</div>
+<div class="stickyBar"><div class="wrap"><span class="big" id="mLeft">100억원</span><span class="sub" id="mLeftFull"></span><div class="mProg" aria-hidden="true"><i id="mProg"></i></div></div></div>
+<div class="band wrap" style="padding-top:18px">
+<div class="mGrid" id="mGrid"></div>
+<div class="panel" style="margin-top:22px">
+<h3 style="margin:0;font-size:24px">영수증</h3>
+<ul id="mList"></ul>
+<div class="row" style="justify-content:space-between;font-family:Jua,sans-serif;font-size:20px"><span>합계</span><span id="mSum">0원</span></div>
+<p class="cmsg" id="mMsg"></p>
+<div class="row"><button class="btn ghost" id="mReset">전부 환불</button><button class="tm" data-snd aria-pressed="true">소리 켜짐</button></div>
+</div>
+</div>
+</section>
+
+<section id="v-rope" hidden>
+<div class="band wrap" style="padding-bottom:18px">
+<div class="top"><a class="back" href="#">← 놀이터</a><h2>세상에서 제일 긴 줄넘기</h2></div>
+<p class="lead" style="margin-bottom:0">줄넘기 줄을 계속 늘리면 어디까지 닿을까? 아래로 내려가면서 줄을 늘려 보자.</p>
+</div>
+<div class="stickyBar"><div class="wrap"><span>줄 길이</span><span class="big" id="ropeLen">3mm</span><span class="sub" id="ropeStep"></span></div></div>
+<div class="wrap" style="padding:0 max(5vw,16px)"><div id="ropeList"></div>
+<div class="rEnd"><p class="big" style="white-space:normal">끝! 이 줄로 줄넘기를 하려면… 다음 생에.</p><button class="btn" id="ropeTop" style="margin-top:14px">맨 위로</button></div></div>
+</section>
+
+<section id="v-lunch" hidden>
+<div class="band wrap">
+<div class="top"><a class="back" href="#">← 놀이터</a><h2>급식 규칙 지키기</h2></div>
+<p class="lead">음식을 눌러 식판에 담는다. 식판의 칸을 누르면 뺀다. 규칙을 모두 지키면 새 규칙이 하나씩 늘어난다. 열 가지를 한꺼번에 지킬 수 있을까?</p>
+<div class="stage">
+<div><div class="tray" id="lTray"></div><div class="lFoods" id="lFoods"></div></div>
+<div class="panel">
+<div class="row" style="justify-content:space-between"><span>규칙</span><span class="jua" id="lLv" style="font-size:20px">1 / 10</span></div>
+<ul id="lRules"></ul>
+<p class="cmsg" id="lMsg">먼저 식판을 모두 채우자.</p>
+<div class="row"><button class="btn" id="lNext" disabled>다음 규칙</button><button class="btn ghost" id="lReset">처음부터</button></div>
+<p style="color:var(--mute);font-size:14px;margin:10px 0 0"><span id="lTime">0초</span> <span id="lBest"></span></p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="v-pizza" hidden>
+<div class="band wrap">
+<div class="top"><a class="back" href="#">← 놀이터</a><h2>완벽한 동그라미 피자</h2></div>
+<p class="lead">도마 위에 손가락(또는 마우스)으로 피자 도우를 한 바퀴 그리고 손을 떼자. 동그랄수록 손님이 좋아한다.</p>
+<div class="stage">
+<div class="pzBox"><canvas id="pzCv" aria-label="피자 도우를 그리는 도마"></canvas></div>
+<div class="panel">
+<div class="row" style="justify-content:space-between"><span>동그라미 점수</span><span class="big" id="pzScore" style="color:var(--or)">—</span></div>
+<div id="pzCust" aria-hidden="true">🧑‍🍳</div>
+<p id="pzSay">손님이 기다린다. 크게 한 바퀴!</p>
+<p id="pzBest" style="color:var(--mute);font-size:14px;text-align:center;margin:0"></p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="v-time" hidden>
+<div class="band wrap">
+<div class="top"><a class="back" href="#">← 놀이터</a><h2>우리 반 시간여행</h2></div>
+<p class="lead">공룡 시대부터 지금 교실까지, 옆으로 밀면서 가 보자. 사건 사이의 줄이 길수록 오래 걸린 시간이다.</p>
+<div class="tlBar"><button class="btn ghost" id="tlPrev" aria-label="이전 사건">◀</button><span class="big" id="tlNow">약 6,600만 년 전</span><span id="tlAgo" style="color:var(--mute)"></span><button class="btn ghost" id="tlNext" aria-label="다음 사건" style="margin-left:auto">▶</button></div>
+<div id="tlWrap" tabindex="0" aria-label="역사 연표, 옆으로 스크롤"><div id="tlTrack"></div></div>
+</div>
+</section>
+
+<section id="v-fart" hidden>
+<div class="band wrap">
+<div class="top"><a class="back" href="#">← 놀이터</a><h2>방구 정거장</h2></div>
+<p class="lead">버튼을 누를 때마다 다른 방구가 나온다. 꾹 오래 누르거나 빠르게 연타하면 숨은 방구도 있다. 소리를 켜고 해 보자.</p>
+<div class="stage">
+<div class="panel fBox" id="fBox"><button id="fBtn" aria-label="방구 버튼">💨</button><p id="fSay">눌러 보자.</p><p id="fNew"></p><p id="fCnt" style="color:var(--mute);margin:4px 0 0">방구 0번</p></div>
+<div class="panel">
+<div class="row" style="justify-content:space-between"><h3 style="margin:0;font-size:24px">방구 도감</h3><span class="jua" id="fFound" style="font-size:20px">0 / 13</span></div>
+<div class="fDex" id="fDex"></div>
+<div class="row"><button class="tm" data-snd aria-pressed="true">소리 켜짐</button></div>
+</div>
+</div>
+</div>
+</section>
 </main>
 
 <script>
@@ -343,10 +533,14 @@ function start(data){
   window.claude?.hot?.snapshot?.(()=>S);
 
   /* routing */
-  const views=['ramen','acorn','kitchen','battle','grill','bungeo','tako'];
+  const views=['ramen','acorn','kitchen','battle','grill','bungeo','tako','money','rope','lunch','pizza','time','fart'];
+  const ENTER={};/* 화면에 들어올 때 할 일 (아래 각 게임에서 등록) */
   const route=()=>{const h=location.hash.slice(1);const v=views.includes(h)?h:'home';
     for(const id of ['home',...views])$('#v-'+id).hidden=id!==v;
-    window.scrollTo(0,0);if(v==='ramen')drawPot();if(v==='battle')openBattle();};
+    window.scrollTo(0,0);if(v==='ramen')drawPot();if(v==='battle')openBattle();ENTER[v]?.();};
+  /* 돈·거리용 한글 숫자: 1234567890 → 12억 3,456만 7,890 */
+  const won=n=>{n=Math.floor(n);if(!n)return '0';const U=['','만','억','조'],s=[];
+    for(let i=3;i>=0;i--){const g=Math.floor(n/10**(4*i))%1e4;if(g)s.push(g.toLocaleString('ko-KR')+U[i]);}return s.join(' ');};
   window.addEventListener('hashchange',route);
 
   /* ---------- ramen ---------- */
@@ -821,6 +1015,202 @@ function start(data){
     sizzleSet(heat,dt);
     requestAnimationFrame(cookLoop);};
   requestAnimationFrame(cookLoop);
+
+  /* ---------- 용돈 100억 쓰기 ---------- */
+  const MI=[['tteok','🍢','떡볶이 1인분',4500],['icecream','🍦','아이스크림',1500],['ramyun','🍜','컵라면',1300],['chicken','🍗','치킨 한 마리',22000],['comic','📚','만화책 한 권',6000],['ball','⚽','축구공',35000],['shoes','👟','운동화',89000],['park','🎢','놀이공원 자유이용권',62000],['bike','🚲','자전거',300000],['console','🎮','게임기',400000],['laptop','💻','노트북',1500000],['jeju','✈️','제주도 가족여행',3000000],['piano','🎹','피아노',5000000],['car','🚗','작은 자동차',15000000],['classtteok','🥘','우리 반 1년 치 떡볶이',49275000],['camper','🚐','캠핑카',90000000],['gold','🪙','금덩어리 1kg',180000000],['bus','🚌','버스 한 대',250000000],['store','🏪','편의점 차리기',300000000],['carousel','🎠','회전목마',500000000],['space','🚀','우주여행 티켓',600000000],['apt','🏢','아파트 한 채',1000000000],['yacht','🛥️','요트',2000000000],['jet','🛩️','작은 전용 비행기',5000000000]].map(([id,e,n,p])=>({id,e,n,p}));
+  const MALL=1e10;S.money=S.money||{};
+  const mSpent=()=>MI.reduce((a,it)=>a+(S.money[it.id]||0)*it.p,0);
+  const mOf=el=>MI.find(x=>x.id===el.closest('.mItem').dataset.id);
+  $('#mGrid').innerHTML=MI.map(it=>`<div class="mItem" data-id="${it.id}"><span class="em" aria-hidden="true">${it.e}</span><b>${it.n}</b><span class="pr">${won(it.p)}원</span><div class="ctl"><button class="sell">팔기</button><input type="number" min="0" inputmode="numeric" aria-label="${it.n} 개수"><button class="buy">사기</button></div></div>`).join('');
+  const mPaint=()=>{const spent=mSpent(),left=MALL-spent;
+    $('#mLeft').textContent=won(left)+'원';
+    $('#mLeftFull').textContent=left.toLocaleString('ko-KR')+'원 남음';
+    $('#mProg').style.width=(spent/MALL*100)+'%';
+    for(const el of $('#mGrid').children){const it=mOf(el),c=S.money[it.id]||0,inp=el.querySelector('input');
+      if(document.activeElement!==inp)inp.value=c;
+      el.querySelector('.sell').disabled=!c;el.querySelector('.buy').disabled=it.p>left;el.classList.toggle('own',c>0);}
+    const got=MI.filter(it=>S.money[it.id]);
+    $('#mList').innerHTML=got.length?got.map(it=>`<li><span>${it.e} ${it.n} × ${S.money[it.id].toLocaleString('ko-KR')}</span><span>${won(it.p*S.money[it.id])}원</span></li>`).join(''):'<li><span>아직 아무것도 안 샀다.</span></li>';
+    $('#mSum').textContent=won(spent)+'원';
+    $('#mMsg').textContent=left<1300?'100억을 다 썼다! 이제 다음 용돈을 기다릴 시간.':spent>=MALL/2?'벌써 절반 넘게 썼다. 그래도 아직 많이 남았다.':spent?'':'무엇부터 살까?';
+    save();};
+  $('#mGrid').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const it=mOf(b),c=S.money[it.id]||0;
+    if(b.classList.contains('buy')&&it.p<=MALL-mSpent()){S.money[it.id]=c+1;sfx('pop');}
+    else if(b.classList.contains('sell')&&c)S.money[it.id]=c-1;
+    mPaint();});
+  $('#mGrid').addEventListener('change',e=>{const inp=e.target;if(inp.tagName!=='INPUT')return;const it=mOf(inp),c=S.money[it.id]||0;
+    const max=c+Math.floor((MALL-mSpent())/it.p);S.money[it.id]=Math.max(0,Math.min(max,Math.floor(+inp.value)||0));mPaint();});
+  $('#mReset').onclick=()=>{S.money={};mPaint();};
+  mPaint();
+
+  /* ---------- 세상에서 제일 긴 줄넘기 ---------- */
+  const RP=[[.003,'🐜','개미 키만큼','개미 한 마리 키. 줄넘기는커녕 발가락에 걸린다.'],[.03,'📎','클립 길이만큼','아직 손가락 하나도 못 넘는다.'],[.18,'✏️','새 연필만큼','필통에 쏙 들어가는 줄넘기.'],[.46,'🐈','고양이 몸길이만큼','고양이는 줄넘기에 관심이 없다.'],[1.3,'🧒','초등학생 키만큼','이제 반으로 접으면 혼자 넘을 수 있을지도.'],[5.5,'🦒','기린 키만큼','두 명이 돌리면 긴 줄넘기를 할 수 있다.'],[11,'🚌','시내버스 길이만큼','버스 한 대를 통째로 넘는 줄.'],[16,'🏫','4층 학교 건물 높이만큼','옥상에서 늘어뜨리면 운동장에 닿는다.'],[237,'🗼','남산서울타워 높이만큼','탑 꼭대기에서 늘어뜨리면 바람에 엄청 흔들린다.'],[555,'🏙️','롯데월드타워 높이만큼','우리나라에서 제일 높은 건물이다.'],[1947,'⛰️','한라산 높이만큼','우리나라에서 제일 높은 산. 줄을 들고 올라가면 하루가 걸린다.'],[8849,'🏔️','에베레스트산 높이만큼','세계에서 제일 높은 산이다.'],[11000,'✈️','비행기가 나는 높이만큼','창밖 구름보다 훨씬 위까지 닿는다.'],[325000,'🚄','서울에서 부산까지만큼','곧게 쭉 이으면 이 정도. KTX로 2시간 반쯤 걸린다.'],[400000,'🛰️','우주정거장 높이만큼','우주 비행사가 줄 끝을 잡아 줄지도.'],[40075000,'🌏','지구 한 바퀴만큼','지구 허리를 한 바퀴 감는 줄.'],[384400000,'🌕','달까지만큼','빛도 1초 넘게 걸리는 거리.'],[149600000000,'☀️','태양까지만큼','빛으로도 8분 넘게 걸린다.']];
+  const lenTxt=m=>m<.01?Math.round(m*1000)+'mm':m<1?Math.round(m*100)+'cm':m<10000?(Math.round(m*10)/10).toLocaleString('ko-KR')+'m':(m/1000<1e8?Math.round(m/1000).toLocaleString('ko-KR'):won(m/1000))+'km';
+  const ratioTxt=r=>r<10?r.toFixed(1):Math.round(r).toLocaleString('ko-KR');
+  $('#ropeList').innerHTML=RP.map(([m,e,t,d],i)=>`<div class="rStage" data-i="${i}"><span class="rKnot" aria-hidden="true"></span><div class="rBody"><span class="rEm" style="font-size:${Math.min(150,56+i*6)}px" aria-hidden="true">${e}</span><h3>${t}</h3><p class="big">${lenTxt(m)}</p>${i?`<p class="rCmp">앞보다 약 ${ratioTxt(m/RP[i-1][0])}배 길다</p>`:''}<p>${d}</p></div></div>`).join('');
+  const ropeShow=i=>{$('#ropeLen').textContent=lenTxt(RP[i][0]);$('#ropeStep').textContent=`${RP[i][2]} · ${i+1} / ${RP.length}`;};
+  const rIO=new IntersectionObserver(es=>{for(const en of es)if(en.isIntersecting)ropeShow(+en.target.dataset.i);},{rootMargin:'-45% 0px -45% 0px'});
+  for(const el of $('#ropeList').children)rIO.observe(el);
+  ropeShow(0);
+  $('#ropeTop').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+
+  /* ---------- 급식 규칙 지키기 ---------- */
+  const LC={빨강:'#ff8a7a',초록:'#8fd18a',노랑:'#ffe27a',갈색:'#d6a06a',하양:'#ffffff',주황:'#ffb35c'};
+  const LF=[['rice','흰쌀밥','하양',1],['rice','잡곡밥','갈색',3],['rice','카레라이스','노랑',2],
+    ['soup','미역국','초록',2],['soup','김치찌개','빨강',2],['soup','된장국','갈색',3],['soup','계란국','노랑',1,'egg'],
+    ['side','배추김치','빨강',2,'kimchi'],['side','깍두기','빨강',1,'kimchi'],['side','시금치나물','초록',3],['side','브로콜리','초록',3],['side','콩나물무침','노랑',2],['side','불고기','갈색',2,'meat'],['side','돈가스','갈색',1,'meat'],['side','소시지볶음','빨강',1,'meat'],['side','계란말이','노랑',2,'egg'],['side','멸치볶음','갈색',3],['side','감자조림','노랑',1],
+    ['des','우유','하양',2],['des','요구르트','하양',1],['des','사과','빨강',2],['des','귤','주황',2]].map(([cat,n,col,star,tag],id)=>({id,cat,n,col,star,tag}));
+  const LR=[['김치 반찬(배추김치나 깍두기)을 꼭 담는다.',t=>t.sides.some(f=>f.tag==='kimchi')],
+    ['초록색 반찬이 하나 이상 있어야 한다.',t=>t.sides.some(f=>f.col==='초록')],
+    ['고기 반찬은 딱 하나만.',t=>t.sides.filter(f=>f.tag==='meat').length===1],
+    ['같은 반찬을 두 번 담으면 안 된다.',t=>new Set(t.sides.map(f=>f.id)).size===t.sides.length],
+    ['밥과 국은 색깔이 달라야 한다.',t=>!!(t.rice&&t.soup)&&t.rice.col!==t.soup.col],
+    ['빨간 음식은 식판 전체에 2개까지만.',t=>t.all.filter(f=>f.col==='빨강').length<=2],
+    ['후식은 하얀색만 먹을 수 있다.',t=>!!t.des&&t.des.col==='하양'],
+    ['계란 음식이 식판에 딱 하나 있어야 한다.',t=>t.all.filter(f=>f.tag==='egg').length===1],
+    ['반찬 이름 글자 수를 모두 더하면 10 이상.',t=>t.sides.reduce((a,f)=>a+f.n.length,0)>=10],
+    ['영양 별(★)을 모두 더하면 딱 12개.',t=>t.all.reduce((a,f)=>a+f.star,0)===12]];
+  const LCAT={rice:'밥',soup:'국',side:'반찬',des:'후식'};
+  const L={rice:null,soup:null,sides:[null,null,null],des:null,lv:1,t0:0,t1:0,newRule:false};
+  const lTray=()=>{const sides=L.sides.filter(Boolean),all=[L.rice,L.soup,...sides,L.des].filter(Boolean);return {rice:L.rice,soup:L.soup,des:L.des,sides,all};};
+  const lFull=()=>L.rice&&L.soup&&L.des&&L.sides.every(Boolean);
+  const stars=n=>'★'.repeat(n);
+  const slotHTML=(f,key,lab,cls)=>`<button class="slot ${cls}${f?' full':''}" data-slot="${key}" style="${f?'background:'+LC[f.col]:''}" aria-label="${lab} 칸${f?': '+f.n+', 눌러서 빼기':', 비어 있음'}">${f?`${f.n}<small>${stars(f.star)}</small>`:`<span class="lab">${lab}</span>`}</button>`;
+  $('#lFoods').innerHTML=['rice','soup','side','des'].map(c=>`<h4>${LCAT[c]}</h4><div class="lChips">${LF.filter(f=>f.cat===c).map(f=>`<button class="fchip" data-food="${f.id}" style="background:${LC[f.col]}">${f.n}<small>${stars(f.star)}</small></button>`).join('')}</div>`).join('');
+  const lTime=()=>{const s=L.t0?((L.t1||performance.now())-L.t0)/1000:0;$('#lTime').textContent=Math.floor(s)+'초';};
+  setInterval(()=>{if(!$('#v-lunch').hidden&&L.t0&&!L.t1)lTime();},250);
+  const lPaint=()=>{
+    $('#lTray').innerHTML=L.sides.map((f,i)=>slotHTML(f,'s'+i,'반찬','')).join('')+slotHTML(L.rice,'rice','밥','low')+slotHTML(L.soup,'soup','국','low')+slotHTML(L.des,'des','후식','low');
+    const t=lTray(),full=lFull();let okAll=full;
+    $('#lRules').innerHTML=`<li class="${full?'ok':'no'}"><span class="mk">${full?'✔':'✘'}</span><span>식판의 모든 칸을 채운다.</span></li>`+LR.slice(0,L.lv).map(([txt,ck],i)=>{const ok=ck(t);if(!ok)okAll=false;
+      return `<li class="${ok?'ok':'no'}${L.newRule&&i===L.lv-1?' new':''}"><span class="mk">${ok?'✔':'✘'}</span><span>${txt}</span></li>`;}).join('');
+    L.newRule=false;
+    $('#lLv').textContent=`${L.lv} / ${LR.length}`;
+    const last=L.lv===LR.length;
+    $('#lNext').disabled=!okAll||!!L.t1;$('#lNext').textContent=last?'급식 완성!':'다음 규칙';
+    if(L.t1)return;
+    $('#lMsg').textContent=okAll?(last?'모든 규칙을 지켰다! 버튼을 눌러 완성하자.':'규칙을 다 지켰다. 다음 규칙을 받자.'):full?'✘ 표시된 규칙을 확인하자.':'먼저 식판을 모두 채우자.';};
+  $('#lFoods').addEventListener('click',e=>{const b=e.target.closest('[data-food]');if(!b||L.t1)return;const f=LF[+b.dataset.food];
+    if(!L.t0)L.t0=performance.now();
+    if(f.cat==='side'){const i=L.sides.indexOf(null);if(i<0){$('#lMsg').textContent='반찬 칸이 꽉 찼다. 식판의 반찬을 눌러 빼자.';sfx('bad');return;}L.sides[i]=f;}
+    else L[f.cat]=f;
+    sfx('place');lPaint();});
+  $('#lTray').addEventListener('click',e=>{const b=e.target.closest('[data-slot]');if(!b||L.t1)return;const k=b.dataset.slot;
+    if(k[0]==='s'&&k!=='soup')L.sides[+k[1]]=null;else L[k]=null;sfx('flip');lPaint();});
+  $('#lNext').onclick=()=>{if(L.lv<LR.length){L.lv++;L.newRule=true;sfx('good');lPaint();$('#lMsg').textContent='새 규칙이 생겼다!';return;}
+    L.t1=performance.now();lTime();const sec=Math.round((L.t1-L.t0)/1000);
+    if(!S.lunchBest||sec<S.lunchBest)S.lunchBest=sec;save();
+    $('#lMsg').textContent=`급식 완성! 열 가지 규칙을 ${sec}초 만에 지켰다. 영양사 선생님이 박수를 친다.`;$('#lNext').disabled=true;sfx('perfect');lBestShow();};
+  const lBestShow=()=>{$('#lBest').textContent=S.lunchBest?`· 최고 기록 ${S.lunchBest}초`:'';};
+  $('#lReset').onclick=()=>{Object.assign(L,{rice:null,soup:null,sides:[null,null,null],des:null,lv:1,t0:0,t1:0});lTime();lPaint();};
+  lBestShow();lPaint();
+
+  /* ---------- 완벽한 동그라미 피자 ---------- */
+  const pz=$('#pzCv'),pc=pz.getContext('2d');let pzW=0,pts=[],pzDrawing=false;
+  const pzBoard=()=>{pc.clearRect(0,0,pzW,pzW);pc.fillStyle='#e9c48f';pc.fillRect(0,0,pzW,pzW);
+    pc.strokeStyle='rgba(140,90,40,.22)';pc.lineWidth=2;for(let y=14;y<pzW;y+=26){pc.beginPath();pc.moveTo(0,y);pc.bezierCurveTo(pzW*.3,y+6,pzW*.6,y-6,pzW,y+3);pc.stroke();}};
+  const pzFit=()=>{const r=pz.getBoundingClientRect(),d=window.devicePixelRatio||1;if(!r.width||r.width===pzW)return;pzW=r.width;
+    pz.width=Math.round(pzW*d);pz.height=Math.round(pzW*d);pc.setTransform(d,0,0,d,0,0);pzBoard();};
+  new ResizeObserver(pzFit).observe(pz);
+  const pzPos=e=>{const r=pz.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top];};
+  pz.addEventListener('pointerdown',e=>{pz.setPointerCapture(e.pointerId);pzDrawing=true;pts=[pzPos(e)];pzBoard();
+    $('#pzScore').textContent='…';$('#pzCust').textContent='🧑‍🍳';$('#pzSay').textContent='빙 돌려서 시작한 곳으로 돌아오자.';});
+  pz.addEventListener('pointermove',e=>{if(!pzDrawing)return;const p=pzPos(e),q=pts[pts.length-1];if(Math.hypot(p[0]-q[0],p[1]-q[1])<2)return;pts.push(p);
+    pc.strokeStyle='#c8893d';pc.lineWidth=Math.max(6,pzW*.02);pc.lineCap='round';pc.beginPath();pc.moveTo(q[0],q[1]);pc.lineTo(p[0],p[1]);pc.stroke();});
+  const PZSAY=[[97,'👑','"이건 컴퍼스로 그린 거죠?"'],[90,'😍','"완벽에 가까운 동그라미!"'],[80,'😊','"동그랗고 맛있어 보여요!"'],[65,'🙂','"조금 찌그러졌지만 괜찮아요."'],[45,'😐','"이건… 감자 모양인데요?"'],[-1,'😭','"피자가 아니라 지도 같아요!"']];
+  const pzFail=msg=>{$('#pzScore').textContent='—';$('#pzCust').textContent='🤔';$('#pzSay').textContent=msg;sfx('bad');};
+  const pzBake=(cx,cy,R)=>{const path=new Path2D();path.moveTo(pts[0][0],pts[0][1]);for(const[x,y]of pts)path.lineTo(x,y);path.closePath();
+    const layer=(k,fill,alpha)=>{pc.save();pc.globalAlpha=alpha||1;pc.translate(cx,cy);pc.scale(k,k);pc.translate(-cx,-cy);pc.fillStyle=fill;pc.fill(path);pc.restore();};
+    pzBoard();pc.lineJoin='round';pc.fillStyle='#f0c987';pc.fill(path);pc.strokeStyle='#c8893d';pc.lineWidth=Math.max(8,R*.13);pc.stroke(path);
+    layer(.86,'#d9412b');layer(.8,'#ffd95a',.85);
+    const d=window.devicePixelRatio||1,inside=(x,y)=>pc.isPointInPath(path,(cx+(x-cx)/.78)*d,(cy+(y-cy)/.78)*d);
+    let n=0;for(let i=0;i<80&&n<11;i++){const a=Math.random()*6.283,r=Math.sqrt(Math.random())*R*.8,x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r;if(!inside(x,y))continue;n++;
+      pc.beginPath();pc.arc(x,y,R*.1,0,6.283);pc.fillStyle='#b8322a';pc.fill();pc.lineWidth=2;pc.strokeStyle='#7a1f18';pc.stroke();}
+    for(let i=0;i<60&&n<18;i++){const a=Math.random()*6.283,r=Math.sqrt(Math.random())*R*.8,x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r;if(!inside(x,y))continue;n++;
+      pc.save();pc.translate(x,y);pc.rotate(a);pc.beginPath();pc.ellipse(0,0,R*.07,R*.035,0,0,6.283);pc.fillStyle='#2f9e5b';pc.fill();pc.restore();}};
+  const pzJudge=()=>{if(pts.length<12)return pzFail('너무 짧다. 크게 한 바퀴 그려 보자.');
+    let cx=0,cy=0;for(const[x,y]of pts){cx+=x;cy+=y;}cx/=pts.length;cy/=pts.length;
+    const rs=pts.map(([x,y])=>Math.hypot(x-cx,y-cy)),R=rs.reduce((a,b)=>a+b)/rs.length;
+    if(R<pzW*.12)return pzFail('피자가 너무 작다. 손님 배가 안 찬다.');
+    let turn=0;for(let i=1;i<pts.length;i++){let a=Math.atan2(pts[i][1]-cy,pts[i][0]-cx)-Math.atan2(pts[i-1][1]-cy,pts[i-1][0]-cx);if(a>Math.PI)a-=2*Math.PI;if(a<-Math.PI)a+=2*Math.PI;turn+=a;}
+    if(Math.abs(turn)<Math.PI*1.75)return pzFail('한 바퀴를 다 돌지 않았다. 끝까지 이어 그리자.');
+    const sd=Math.sqrt(rs.reduce((a,r)=>a+(r-R)**2,0)/rs.length)/R,last=pts[pts.length-1];
+    const gap=Math.hypot(pts[0][0]-last[0],pts[0][1]-last[1])/R;
+    const sc=Math.max(0,Math.min(100,100-sd*300-Math.max(0,gap-.2)*30));
+    pzBake(cx,cy,R);
+    const [,face,say]=PZSAY.find(([m])=>sc>=m);
+    $('#pzScore').textContent=sc.toFixed(1)+'점';$('#pzCust').textContent=face;$('#pzSay').textContent='손님: '+say;
+    if(!S.pizzaBest||sc>S.pizzaBest){S.pizzaBest=Math.round(sc*10)/10;save();}
+    $('#pzBest').textContent=`최고 기록 ${S.pizzaBest.toFixed(1)}점`;sfx(sc>=90?'perfect':sc>=65?'good':'bad');};
+  const pzEnd=()=>{if(!pzDrawing)return;pzDrawing=false;pzJudge();};
+  pz.addEventListener('pointerup',pzEnd);pz.addEventListener('pointercancel',pzEnd);
+  if(S.pizzaBest)$('#pzBest').textContent=`최고 기록 ${S.pizzaBest.toFixed(1)}점`;
+  ENTER.pizza=pzFit;
+
+  /* ---------- 우리 반 시간여행 ---------- */
+  const NOW=new Date().getFullYear();
+  const TL=[[-66000000,'🦖','약 6,600만 년 전','공룡이 사라지다','커다란 운석이 떨어진 뒤 공룡 시대가 끝났다.'],[-300000,'🧍','약 30만 년 전','우리 같은 사람이 나타나다','아프리카에서 지금 사람과 같은 종인 호모 사피엔스가 나타났다.'],[-8000,'🏺','약 1만 년 전','빗살무늬 토기','신석기 사람들이 강가에 마을을 이루고 빗살무늬 토기를 만들었다.'],[-2333,'⛰️','기원전 2333년','고조선','삼국유사에는 단군왕검이 이때 고조선을 세웠다고 적혀 있다.'],[-57,'👑','기원전 57년','신라가 세워지다','박혁거세가 신라를 세웠다고 전해진다. 곧 고구려, 백제와 함께 삼국 시대가 열린다.'],[751,'🗿','751년','석굴암을 짓기 시작','신라 사람들이 화강암을 다듬어 석굴암을 만들기 시작했다.'],[918,'🏯','918년','고려가 세워지다','왕건이 고려를 세웠다. 영어 이름 Korea가 고려에서 나왔다고 한다.'],[1251,'📜','1251년','팔만대장경 완성','나무판 8만 장이 넘는 대장경을 오랜 시간에 걸쳐 완성했다.'],[1392,'🏛️','1392년','조선이 세워지다','이성계가 조선을 세웠다.'],[1441,'🌧️','1441년','측우기','비가 얼마나 왔는지 재는 측우기를 만들었다.'],[1443,'🔤','1443년','한글을 만들다','세종대왕이 훈민정음을 만들었다. 1446년에 온 백성에게 알렸다.'],[1592,'🐢','1592년','임진왜란과 거북선','이순신 장군이 거북선과 함께 바다를 지켰다.'],[1945,'🎉','1945년','광복','8월 15일, 빼앗겼던 나라를 되찾았다.'],[1988,'🏅','1988년','서울 올림픽','서울에서 여름 올림픽이 열렸다.'],[2002,'⚽','2002년','월드컵 4강','한국과 일본이 함께 연 월드컵에서 4강에 올랐다.'],[NOW,'🎒',NOW+'년','지금 우리 교실','여기가 바로 지금! 오늘 일도 언젠가 역사가 된다.']];
+  const yDiff=(a,b)=>b-a-(a<0&&b>0?1:0);/* 0년이 없으니 기원전→기원후는 1년 뺀다 */
+  $('#tlTrack').innerHTML=TL.map(([y,e,lab,t,d],i)=>(i?`<div class="tlGap" style="width:${Math.round(60+105*Math.log10(yDiff(TL[i-1][0],y)+1))}px"><span>${won(yDiff(TL[i-1][0],y))}년</span></div>`:'')+`<article class="tlEv"><span class="tlEm" aria-hidden="true">${e}</span><span class="tlY">${lab}</span><h3>${t}</h3><p>${d}</p></article>`).join('');
+  const tlW=$('#tlWrap'),tlEvs=[...tlW.querySelectorAll('.tlEv')];
+  const tlCur=()=>{const mid=tlW.getBoundingClientRect().left+tlW.clientWidth/2;let best=0,bd=1e9;
+    tlEvs.forEach((el,i)=>{const r=el.getBoundingClientRect(),d=Math.abs(r.left+r.width/2-mid);if(d<bd){bd=d;best=i;}});return best;};
+  const tlPaint=()=>{const i=tlCur(),y=TL[i][0];$('#tlNow').textContent=TL[i][2];
+    $('#tlAgo').textContent=y===NOW?'바로 지금':y<-5000?'':`지금으로부터 ${yDiff(y,NOW).toLocaleString('ko-KR')}년 전`;
+    tlEvs.forEach((el,j)=>el.classList.toggle('on',j===i));$('#tlPrev').disabled=i===0;$('#tlNext').disabled=i===TL.length-1;};
+  let tlT=0,tlTs=0;/* 부드럽게 이동하는 중에 또 누르면 목표 기준으로 한 칸 더 */
+  const tlGo=dir=>{const now=performance.now(),base=now-tlTs<800?tlT:tlCur();tlT=Math.max(0,Math.min(TL.length-1,base+dir));tlTs=now;const el=tlEvs[tlT];tlW.scrollTo({left:el.offsetLeft+el.offsetWidth/2-tlW.clientWidth/2,behavior:'smooth'});};
+  tlW.addEventListener('scroll',tlPaint,{passive:true});
+  tlW.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)<=Math.abs(e.deltaX))return;const max=tlW.scrollWidth-tlW.clientWidth;
+    if((e.deltaY<0&&tlW.scrollLeft<=0)||(e.deltaY>0&&tlW.scrollLeft>=max-1))return;tlW.scrollLeft+=e.deltaY;e.preventDefault();},{passive:false});
+  $('#tlPrev').onclick=()=>tlGo(-1);$('#tlNext').onclick=()=>tlGo(1);
+  ENTER.time=tlPaint;
+
+  /* ---------- 방구 정거장 ---------- */
+  const FR=[['puu','💨','뿡','뿡! 아주 기본에 충실한 방구.',30,{f0:120,f1:80,dur:.35,wob:24}],
+    ['ppong','🎈','뽀옹','뽀옹~ 풍선 바람 빠지는 소리.',20,{f0:150,f1:240,dur:.3,wob:18}],
+    ['bbung','🥁','북 방구','부웅! 바닥이 살짝 울렸다.',15,{f0:70,f1:55,dur:.5,wob:14,lp:450,vol:.5}],
+    ['squeak','🐭','쥐 방구','삐익~ 쥐가 깜짝 놀라 도망갔다.',10,{f0:700,f1:950,dur:.25,wob:30,type:'square',lp:3000,vol:.1}],
+    ['silent','🤫','소리 없는 방구','소리가 없다… 그래서 더 무섭다.',8,{f0:90,f1:80,dur:.6,wob:10,lp:200,vol:.05}],
+    ['tuba','🎺','나팔 방구','뿌우우~ 행진곡이 시작될 것 같다.',6,{f0:98,f1:98,dur:.9,wob:6,lp:1200,vol:.3}],
+    ['duck','🦆','오리 방구','꽥! 지나가던 오리가 대답했다.',5,{f0:520,f1:380,dur:.25,wob:8,type:'square',lp:2200,vol:.12}],
+    ['flower','🌸','꽃향기 방구','이상하다. 꽃향기가 난다.',3,{f0:330,f1:520,dur:.5,wob:5,type:'triangle',lp:4000,vol:.25}],
+    ['rocket','🚀','로켓 방구','방구 힘으로 3cm 떠올랐다!',2,{f0:70,f1:320,dur:.8,wob:40,vol:.35}],
+    ['gold','🏆','황금 방구','반짝반짝 황금 방구! 전설로 남는다.',1,{f0:110,f1:60,dur:1.1,wob:20}],
+    ['long','🌬️','길고 긴 방구','꾹 누르고 있었더니… 아직도 나온다.',0],
+    ['storm','🌪️','방구 폭풍','빠르게 연타했더니 방구 폭풍이 불었다!',0],
+    ['hundred','🎉','100번째 방구','방구 100번 달성! 기념 방구.',0]].map(([id,e,n,t,w,p])=>({id,e,n,t,w,p}));
+  S.fart=S.fart||{n:0,found:[]};
+  const fVoice=p=>{const ac=cAudio();if(!ac)return ()=>{};const t=ac.currentTime;
+    const o=ac.createOscillator(),lfo=ac.createOscillator(),lg=ac.createGain(),f=ac.createBiquadFilter(),g=ac.createGain();
+    o.type=p.type||'sawtooth';o.frequency.setValueAtTime(p.f0,t);o.frequency.linearRampToValueAtTime(p.f1,t+p.dur);
+    lfo.frequency.value=p.wob;lg.gain.value=p.f0*.3;lfo.connect(lg);lg.connect(o.frequency);
+    f.type='lowpass';f.frequency.value=p.lp||700;f.Q.value=4;
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(p.vol||.3,t+.02);
+    o.connect(f);f.connect(g);g.connect(ac.destination);o.start(t);lfo.start(t);
+    let done=false;const stop=()=>{if(done)return;done=true;const end=Math.max(ac.currentTime,t+p.dur);g.gain.setTargetAtTime(0,end,.05);o.stop(end+.4);lfo.stop(end+.4);};
+    setTimeout(stop,3000);return stop;};
+  const fPaint=()=>{$('#fCnt').textContent=`방구 ${S.fart.n.toLocaleString('ko-KR')}번`;$('#fFound').textContent=`${S.fart.found.length} / ${FR.length}`;
+    $('#fDex').innerHTML=FR.map(r=>S.fart.found.includes(r.id)?`<div><span aria-hidden="true">${r.e}</span>${r.n}</div>`:'<div class="no"><span aria-hidden="true">❓</span>???</div>').join('');};
+  const fPuff=()=>{const b=$('#fBox'),s=document.createElement('span');s.className='fPuff';s.textContent='💨';s.setAttribute('aria-hidden','true');
+    s.style.left=(35+Math.random()*30)+'%';s.style.top='45%';s.style.setProperty('--dx',(Math.random()*120-60)+'px');b.appendChild(s);setTimeout(()=>s.remove(),1000);};
+  let fDown=0,fStop=null,fPick=null;const fTaps=[];
+  const fRand=()=>{const pool=FR.filter(r=>r.w);let x=Math.random()*pool.reduce((a,r)=>a+r.w,0);for(const r of pool){x-=r.w;if(x<0)return r;}return pool[0];};
+  const fPress=()=>{if(fDown)return;fDown=performance.now();fPick=fRand();fStop=fVoice(fPick.p);$('#fBtn').classList.add('on');fPuff();};
+  const fRelease=()=>{if(!fDown)return;const now=performance.now(),held=now-fDown;fDown=0;fStop&&fStop();$('#fBtn').classList.remove('on');
+    S.fart.n++;fTaps.push(now);while(fTaps.length&&now-fTaps[0]>2000)fTaps.shift();
+    let r=fPick;const by=id=>FR.find(x=>x.id===id);
+    if(S.fart.n%100===0)r=by('hundred');else if(held>=1200)r=by('long');else if(fTaps.length>=6){r=by('storm');fTaps.length=0;for(let i=0;i<5;i++)setTimeout(fPuff,i*90);}
+    const isNew=!S.fart.found.includes(r.id);if(isNew)S.fart.found.push(r.id);
+    if(r.id==='gold'||r.id==='hundred')sfx('perfect');else if(isNew)setTimeout(()=>sfx('bonus'),250);
+    $('#fSay').textContent=r.e+' '+r.t;$('#fNew').textContent=isNew?`새 방구 발견! (${S.fart.found.length} / ${FR.length})`:'';fPaint();save();};
+  const fBtn=$('#fBtn');
+  fBtn.addEventListener('pointerdown',e=>{e.preventDefault();fPress();});
+  for(const k of ['pointerup','pointerleave','pointercancel'])fBtn.addEventListener(k,fRelease);
+  fBtn.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();fPress();}});
+  fBtn.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();fRelease();}});
+  fBtn.addEventListener('contextmenu',e=>e.preventDefault());
+  fPaint();
 
   route();
 }
