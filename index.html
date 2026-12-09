@@ -109,6 +109,11 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--bl);outline-offset:
 .food svg{width:100%;height:auto;display:block;pointer-events:none}
 .take{min-height:36px;padding:0 14px;border:2px solid #1b1a17;border-radius:999px;background:var(--ye);color:#1b1a17;font-family:Jua,sans-serif;font-size:16px}
 .take:disabled{opacity:.3;cursor:default}
+.take.ready{animation:ready .55s ease-in-out infinite alternate}
+@keyframes ready{to{transform:scale(1.12);box-shadow:0 0 0 4px rgba(255,210,63,.45)}}
+.gauge{width:100%;height:auto;display:block}
+.food.flip{animation:flip .34s ease-in-out}
+@keyframes flip{50%{transform:translateY(-16px) scaleY(.04)}}
 .hint{font-family:Jua,sans-serif;font-size:15px;min-height:1.3em;color:#ffd23f}
 .cmsg{min-height:3em;margin:10px 0 12px}
 .order{border:2px dashed var(--line);border-radius:12px;padding:10px 12px;margin:0 0 10px;min-height:4.4em}
@@ -118,7 +123,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--bl);outline-offset:
 @media(max-width:1100px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:720px){.stage{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}.mix{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}.mix .op.eq{display:none}.mix .res{grid-column:1/-1}}
-@media(prefers-reduced-motion:reduce){.card,#tap svg{transition:none}.pop{animation:none;display:none}}
+@media(prefers-reduced-motion:reduce){.card,#tap svg{transition:none}.pop{animation:none;display:none}.food.flip,.take.ready{animation:none}}
 </style>
 </head>
 <body>
@@ -131,6 +136,9 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--bl);outline-offset:
 <symbol id="belt" viewBox="0 0 100 100"><rect x="8" y="50" width="84" height="22" rx="11" fill="#9aa3b5" stroke="#1b1a17" stroke-width="4"/><circle cx="22" cy="61" r="6" fill="#1b1a17"/><circle cx="50" cy="61" r="6" fill="#1b1a17"/><circle cx="78" cy="61" r="6" fill="#1b1a17"/><use href="#acorn" x="18" y="16" width="30" height="34"/><use href="#acorn" x="52" y="16" width="30" height="34"/></symbol>
 <symbol id="owl" viewBox="0 0 100 100"><ellipse cx="50" cy="58" rx="30" ry="34" fill="#8a6a4a" stroke="#1b1a17" stroke-width="4"/><circle cx="38" cy="46" r="11" fill="#fff" stroke="#1b1a17" stroke-width="3"/><circle cx="62" cy="46" r="11" fill="#fff" stroke="#1b1a17" stroke-width="3"/><circle cx="38" cy="46" r="4"/><circle cx="62" cy="46" r="4"/><path d="M27 46h22M51 46h22" stroke="#1b1a17" stroke-width="2"/><path d="M46 58l4 7 4-7z" fill="#ffb02e" stroke="#1b1a17" stroke-width="2"/><path d="M24 28l8 10M76 28l-8 10" stroke="#1b1a17" stroke-width="4"/></symbol>
 <symbol id="rocket" viewBox="0 0 100 100"><path d="M50 8 Q72 30 66 72 H34 Q28 30 50 8Z" fill="#e8e3d8" stroke="#1b1a17" stroke-width="4"/><circle cx="50" cy="40" r="9" fill="#3f7cf2" stroke="#1b1a17" stroke-width="3"/><path d="M34 60 L20 80 L36 74Z M66 60 L80 80 L64 74Z" fill="#ff6b8b" stroke="#1b1a17" stroke-width="3"/><path d="M40 74 Q50 98 60 74Z" fill="#ffd23f" stroke="#1b1a17" stroke-width="3"/></symbol>
+<clipPath id="clip-pork"><rect x="12" y="16" width="76" height="38" rx="8"/></clipPath>
+<clipPath id="clip-shrimp"><path d="M28 22 Q66 6 80 34 Q84 58 58 60 L56 46 Q68 44 64 34 Q56 22 30 34Z M28 22 L12 12 L16 30 L30 34Z"/></clipPath>
+<clipPath id="clip-mush"><path d="M18 36 Q18 12 50 12 Q82 12 82 36Z M40 36 h20 v20 q0 6 -10 6 q-10 0 -10 -6Z"/></clipPath>
 </defs>
 </svg>
 
@@ -233,7 +241,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--bl);outline-offset:
 <section id="v-grill" hidden>
 <div class="band wrap">
 <div class="top"><a class="back" href="#">← 놀이터</a><h2>고기 굽기</h2></div>
-<p class="lead">빈 자리를 누르면 재료가 올라가고, 재료를 누르면 뒤집힌다. 불에 닿은 아래쪽만 익는다. 재료 테두리 색이 아래쪽 면의 색이니, 노릇해지면 뒤집고 양쪽 다 노릇하면 접시로! 연기가 나면 타기 직전이다.</p>
+<p class="lead">빈 자리를 누르면 재료가 올라가고, 재료를 누르면 뒤집힌다. 불에 닿은 아래쪽만 익는다. 재료 아래 막대가 윗면·아랫면이 익은 정도다. 아랫면 막대가 <b>초록 칸</b>에 들어오면 뒤집고, 두 막대가 다 초록 칸이면 반짝이는 "접시로"! 빨갛게 넘치면 탄 것이다.</p>
 <div class="stage">
 <div class="board" id="grillB"></div>
 <div class="panel">
@@ -590,14 +598,15 @@ function start(data){
   const cookGame=(id,cfg)=>{
     const G={on:false,left:cfg.secs,score:0,count:0,perfect:0,acc:0,slots:[]};
     const el=s=>$('#'+id+s),board=el('B');
-    board.innerHTML=Array.from({length:cfg.n},(_,i)=>`<div class="cs"><button class="food" data-i="${i}" aria-label="${i+1}번 자리"></button>${cfg.takeOut?`<button class="take" data-t="${i}" disabled>접시로</button>`:'<span class="hint"></span>'}</div>`).join('');
+    board.innerHTML=Array.from({length:cfg.n},(_,i)=>`<div class="cs"><button class="food" data-i="${i}" aria-label="${i+1}번 자리"></button>${cfg.gauge?'<svg class="gauge" viewBox="0 0 100 25" aria-hidden="true"></svg>':''}${cfg.takeOut?`<button class="take" data-t="${i}" disabled>접시로</button>`:'<span class="hint"></span>'}</div>`).join('');
     const cells=[...board.children];
     G.msg=t=>{el('Msg').textContent=t;};
     G.serve=(i,pts,word,perfect)=>{G.score+=pts;G.count++;if(perfect)G.perfect++;G.msg(word);G.slots[i]=cfg.empty();sfx(perfect?'perfect':pts>=50?'good':'bad');
       const s=document.createElement('span');s.className='pop';s.textContent='+'+pts;s.style.left='38%';s.style.top='20%';cells[i].appendChild(s);setTimeout(()=>s.remove(),800);};
-    const parts=cells.map(c=>[c.querySelector('.food'),c.querySelector('.take,.hint')]);
-    G.paint=()=>{parts.forEach(([f,x],i)=>{const s=G.slots[i];f.innerHTML=cfg.draw(s,G);
-        if(cfg.takeOut)x.disabled=!G.on||!cfg.canTake(s);else x.textContent=G.on?cfg.hint(s):'';});
+    const parts=cells.map(c=>[c.querySelector('.food'),c.querySelector('.take,.hint'),c.querySelector('.gauge')]);
+    G.food=i=>parts[i][0];
+    G.paint=()=>{parts.forEach(([f,x,gz],i)=>{const s=G.slots[i];f.innerHTML=cfg.draw(s,G);if(gz)gz.innerHTML=cfg.gauge(s,G);
+        if(cfg.takeOut){x.disabled=!G.on||!cfg.canTake(s);x.classList.toggle('ready',G.on&&!!cfg.ready?.(s));}else x.textContent=G.on?cfg.hint(s):'';});
       el('Time').textContent=Math.ceil(G.left)+'초';el('Score').textContent=G.score.toLocaleString('ko-KR');cfg.panel?.(G);};
     const showBest=()=>{const b=S.cook[id];el('Best').textContent=b!=null?'최고 '+b.toLocaleString('ko-KR')+'점':'';};
     const reset=()=>{G.slots=Array.from({length:cfg.n},()=>cfg.empty());G.score=0;G.count=0;G.perfect=0;cfg.reset?.(G);};
@@ -620,28 +629,43 @@ function start(data){
     shrimp:{name:'새우',sec:3.5,c:[[0,'#b8c2c9'],[1,'#ff8448'],[1.4,'#a8401a'],[1.8,'#3a1a10']]},
     mush:{name:'버섯',sec:3,c:[[0,'#efe6d6'],[1,'#d9a35a'],[1.4,'#8a5524'],[1.8,'#2a1a12']]}};
   const MK=Object.keys(MEAT),pickMeat=()=>MK[Math.random()*MK.length|0];
-  const meatSVG=(k,top,bot)=>{const m=MEAT[k],ct=shadeOf(m.c,top),cb=shadeOf(m.c,bot);
+  /* side: 뒤집을 때마다 0/1. 1이면 그림을 위아래로 반전(뒤집힌 면) */
+  const meatSVG=(k,top,bot,side)=>{const m=MEAT[k],ct=shadeOf(m.c,top),cb=shadeOf(m.c,bot);
     const shp=(f,s,w)=>k==='pork'?`<rect x="12" y="16" width="76" height="38" rx="8" fill="${f}" stroke="${s}" stroke-width="${w}"/>`
       :k==='shrimp'?`<path d="M28 22 Q66 6 80 34 Q84 58 58 60 L56 46 Q68 44 64 34 Q56 22 30 34Z M28 22 L12 12 L16 30 L30 34Z" fill="${f}" stroke="${s}" stroke-width="${w}" stroke-linejoin="round"/>`
       :`<path d="M18 36 Q18 12 50 12 Q82 12 82 36Z M40 36 h20 v20 q0 6 -10 6 q-10 0 -10 -6Z" fill="${f}" stroke="${s}" stroke-width="${w}" stroke-linejoin="round"/>`;
     let h=shp(cb,cb,10)+shp(ct,'#1b1a17',3);
-    if(k==='pork'){const cf=shadeOf(m.f,top);h+=`<rect x="14" y="26" width="72" height="5" fill="${cf}"/><rect x="14" y="40" width="72" height="4" fill="${cf}"/>`;}
+    if(k==='pork'){const cf=shadeOf(m.f,top);h+=`<rect x="14" y="19" width="72" height="8" fill="${cf}"/><rect x="14" y="39" width="72" height="3" fill="${cf}"/>`;}
     if(k==='shrimp')h+='<path d="M44 18 Q48 30 46 40 M58 20 Q62 32 58 44 M70 28 Q72 38 68 48" stroke="#1b1a17" stroke-width="1.5" fill="none" opacity=".4"/>';
     if(k==='mush')h+='<path d="M30 30 Q50 22 70 30" stroke="#1b1a17" stroke-width="1.5" fill="none" opacity=".35"/>';
-    return h;};
+    /* 석쇠 자국: 윗면이 익을수록 진해짐 */
+    const mk=Math.min(1,Math.max(0,(top-.3)/.7))*.6;
+    if(mk>0)h+=`<g clip-path="url(#clip-${k})" opacity="${mk.toFixed(2)}"><path d="M4 62 L34 4 M22 62 L52 4 M40 62 L70 4 M58 62 L88 4 M76 62 L106 4" stroke="#3a1d0c" stroke-width="4"/></g>`;
+    return `<g${side?' transform="translate(0 70) scale(1 -1)"':''}>${h}</g>`;};
+  /* 익힘 막대: 초록 칸(0.85~1.15)이 딱 좋음 */
+  const gaugeRow=(y,label,d,col)=>{const W=74,x0=24,max=1.6,w=W*Math.min(d,max)/max;
+    return `<text x="0" y="${y+7}" font-family="Jua" font-size="8" fill="#e8e3d8">${label}</text><rect x="${x0}" y="${y}" width="${W}" height="8" rx="2" fill="#15161a" stroke="#8a8f99" stroke-width="1"/>`
+      +`<rect x="${x0}" y="${y}" width="${w.toFixed(1)}" height="8" rx="2" fill="${d>1.4?'#e0332e':col}"/>`
+      +`<rect x="${x0+W*.85/max}" y="${y-1.5}" width="${W*.3/max}" height="11" rx="2" fill="none" stroke="#5cd68a" stroke-width="2"/>`;};
   const grill=cookGame('grill',{n:6,secs:60,
-    empty:()=>({k:null,a:0,b:0}),
+    empty:()=>({k:null,a:0,b:0,side:0,ft:-1e9}),
     reset:G=>{G.next=pickMeat();},
     hello:'빈 자리를 눌러 재료를 올려요.',
-    tap:(G,i)=>{const s=G.slots[i];if(!s.k){s.k=G.next;s.a=0;s.b=0;G.next=pickMeat();sfx('place');}else{[s.a,s.b]=[s.b,s.a];sfx('flip');}},
+    tap:(G,i)=>{const s=G.slots[i];if(!s.k){s.k=G.next;s.a=0;s.b=0;s.side=0;G.next=pickMeat();sfx('place');return;}
+      /* 데이터는 바로 뒤집고, 그림은 애니메이션 중간(납작해진 순간)에 바뀜 */
+      [s.a,s.b]=[s.b,s.a];s.side^=1;s.ft=performance.now();sfx('flip');
+      const f=G.food(i);f.classList.remove('flip');void f.offsetWidth;f.classList.add('flip');setTimeout(G.paint,175);},
     heat:s=>s.k?s.b:null,
     canTake:s=>!!s.k,
+    ready:s=>s.k&&s.a>=.85&&s.b>=.85&&Math.max(s.a,s.b)<=1.4,
+    gauge:s=>s.k?gaugeRow(1,'윗면',s.a,shadeOf(MEAT[s.k].c,s.a))+gaugeRow(14,'아랫면',s.b,shadeOf(MEAT[s.k].c,s.b)):'',
     takeOut:(G,i)=>{const s=G.slots[i];if(!s.k)return;const pts=gradeOf(s.a)+gradeOf(s.b);
       const w=Math.max(s.a,s.b)>1.4?'앗, 탔다…':Math.min(s.a,s.b)<.55?'아직 덜 익었다!':pts===100?'완벽하게 구웠다!':'맛있게 구웠다.';
       G.serve(i,pts,MEAT[s.k].name+': '+w,pts===100);},
     cook:(s,dt)=>{if(s.k)s.b+=dt/MEAT[s.k].sec;},
-    draw:(s,G)=>`<svg viewBox="0 -16 100 86" aria-hidden="true">${s.k?meatSVG(s.k,s.a,s.b)+smokeSVG(s.b,50,20)
-      :`<rect x="12" y="16" width="76" height="38" rx="10" fill="none" stroke="#8a8f99" stroke-width="2.5" stroke-dasharray="6 5"/><text x="50" y="40" text-anchor="middle" font-family="Jua" font-size="12" fill="#e8e3d8">${G.on?'+ '+MEAT[G.next].name:''}</text>`}</svg>`,
+    draw:(s,G)=>{const mid=performance.now()-s.ft<170;/* 애니 전반부는 뒤집기 전 모습 */
+      return `<svg viewBox="0 -16 100 86" aria-hidden="true">${s.k?(mid?meatSVG(s.k,s.b,s.a,s.side^1):meatSVG(s.k,s.a,s.b,s.side))+smokeSVG(s.b,50,20)
+      :`<rect x="12" y="16" width="76" height="38" rx="10" fill="none" stroke="#8a8f99" stroke-width="2.5" stroke-dasharray="6 5"/><text x="50" y="40" text-anchor="middle" font-family="Jua" font-size="12" fill="#e8e3d8">${G.on?'+ '+MEAT[G.next].name:''}</text>`}</svg>`;},
     panel:G=>{$('#grillNext').textContent=MEAT[G.next].name;},
     ranks:[[2000,'고기 굽기 장인'],[1200,'캠핑장 에이스'],[500,'집게 견습생'],[-1,'불 조심 새싹']]});
 
