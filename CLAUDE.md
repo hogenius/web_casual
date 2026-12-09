@@ -63,6 +63,7 @@ cd "G:\내 드라이브\02_workspace\web_casual"; python -m http.server 8765
 - slug: `daaef955-03aa-4f02-b182-2fb4b2130c44`
 - URL: https://claude.ai/artifact/U1EMaFb7gYXjo4EL5cQo2B (현재 본인만 열람, read=owner)
 - 말투: 화면에 보이는 설명·안내·게임 메시지는 모두 존댓말 해요체("~해요", "~하세요"). 푸터만 합니다체. 손님·캐릭터 대사도 존댓말. 연표 제목("~가 세워지다")은 제목형 유지
+- 방문 통계: GoatCounter(쿠키 없음) https://hogenius.goatcounter.com — 첫 `<script>`의 `gcCount(v)`가 route()마다 `/#게임` 경로로 1회 집계, solcat.my 호스트에서만 동작
 - 제목: 솔캣 놀이터 (로고는 "솔캣" + 미끄럼틀 아이콘 + "놀이터")
 - 푸터(`<footer class="foot">`, id는 `ft*` 접두사 — 방구 정거장이 `fCnt`·`fNew` 사용 중): 새 소식 `#ftUpd`(게임 추가·큰 업데이트 때 날짜와 문구를 손으로 갱신), 장난감 수 `#ftCnt`(홈 카드 수 자동), 기록 지우기 `#ftClr`(두 번 눌러야 삭제, localStorage 키 제거 후 새로고침)
 - 절차:

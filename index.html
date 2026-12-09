@@ -361,7 +361,7 @@ body.bfull{overflow:hidden}
 </div>
 <footer class="foot">
 <p class="ftNew"><span class="ftBadge">새 소식</span> <span id="ftUpd">12월 9일 · 시간여행이 빅뱅부터 시작하고, 급식 식단표가 20가지로 늘었습니다</span></p>
-<p>장난감 <b id="ftCnt"></b>개 · 로그인 없음 · 개인정보를 모으지 않습니다</p>
+<p>장난감 <b id="ftCnt"></b>개 · 로그인 없음 · 개인정보를 모으지 않습니다 · 방문 수만 쿠키 없이 익명으로 셉니다</p>
 <p>기록은 이 브라우저에만 저장됩니다 · <button class="ftClr" id="ftClr" type="button">기록 지우기</button></p>
 <p class="ftDad">솔이야 게임 재밌게 하렴 - 아빠가</p>
 <p>© 2026 솔캣 놀이터 · solcat.my</p>
@@ -578,6 +578,15 @@ body.bfull{overflow:hidden}
 </main>
 
 <script>
+/* 방문 수 집계 (GoatCounter, 쿠키 없음). solcat.my에서만 센다. 화면(게임)이 바뀔 때마다 /#게임이름 으로 1회 */
+window.goatcounter={no_onload:true};
+function gcCount(v){if(location.hostname!=='solcat.my')return;const p=v==='home'?'/':'/#'+v;
+  if(window.goatcounter.count)window.goatcounter.count({path:p});else window.__gcPending=p;}
+if(location.hostname==='solcat.my'){const s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';
+  s.dataset.goatcounter='https://hogenius.goatcounter.com/count';
+  s.onload=()=>{if(window.__gcPending)window.goatcounter.count({path:window.__gcPending});};document.head.appendChild(s);}
+</script>
+<script>
 {
 const $=s=>document.querySelector(s);
 const BASE=['물','불','쌀','밀가루','계란','배추','고춧가루','소금'];
@@ -615,7 +624,7 @@ function start(data){
   const route=()=>{const h=location.hash.slice(1);const v=views.includes(h)?h:'home';
     for(const id of ['home',...views])$('#v-'+id).hidden=id!==v;
     document.body.classList.toggle('bfull',v==='battle');
-    window.scrollTo(0,0);if(v==='ramen')drawPot();if(v==='battle')openBattle();ENTER[v]?.();};
+    window.scrollTo(0,0);if(v==='ramen')drawPot();if(v==='battle')openBattle();ENTER[v]?.();gcCount(v);};
   /* 돈·거리용 한글 숫자: 1234567890 → 12억 3,456만 7,890 */
   const won=n=>{n=Math.floor(n);if(!n)return '0';const U=['','만','억','조'],s=[];
     for(let i=3;i>=0;i--){const g=Math.floor(n/10**(4*i))%1e4;if(g)s.push(g.toLocaleString('ko-KR')+U[i]);}return s.join(' ');};
