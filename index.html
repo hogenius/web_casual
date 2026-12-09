@@ -29,14 +29,17 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--bl);outline-offset:
 .logo h1{font-size:clamp(40px,7vw,64px);margin:0;display:flex;align-items:center;gap:.15em}
 .logo h1 svg{width:.9em;height:.9em}
 .logo p{margin:0;color:var(--mute)}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:clamp(24px,4vw,44px)}
-.card{display:block;text-decoration:none;color:#1b1a17;border:3px solid #1b1a17;border-radius:18px;overflow:hidden;background:#fff;box-shadow:5px 5px 0 #1b1a17;transition:transform .15s,box-shadow .15s}
-.card:hover{transform:translate(-2px,-3px);box-shadow:7px 8px 0 #1b1a17}
-.card .art{aspect-ratio:16/10;display:block}
+/* 홈 카드: neal.fun처럼 넓은 직사각형(약 2.6:1). 왼쪽 제목, 오른쪽 그림. PC 3열 → 태블릿 2열 → 모바일 1열 */
+#v-home .band{max-width:1440px;padding-inline:max(3vw,16px)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:clamp(24px,4vw,44px)}
+.card{display:flex;aspect-ratio:2.6/1;text-decoration:none;color:#1b1a17;border:3px solid #1b1a17;border-radius:16px;overflow:hidden;background:#fff;box-shadow:4px 4px 0 #1b1a17;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translate(-2px,-3px);box-shadow:6px 7px 0 #1b1a17}
+.card:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #1b1a17}
+.card .cap{order:1;flex:0 0 44%;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:10px 6px 10px 18px;min-width:0}
+.card .art{order:2;flex:1;display:block;border-left:3px solid #1b1a17;min-width:0}
 .card .art svg{width:100%;height:100%;display:block}
-.card .cap{display:block;padding:14px 18px 18px;border-top:3px solid #1b1a17}
-.card h2{font-size:28px;margin:0 0 4px}
-.card p{margin:0;font-size:15px;color:#4a463e}
+.card h2{font-size:clamp(20px,2vw,26px);margin:0;word-break:keep-all}
+.card p{margin:0;font-size:13.5px;line-height:1.4;color:#4a463e;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
 .foot{text-align:center;color:var(--mute);font-size:14px;padding-bottom:40px}
 .top{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .back{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:2px solid var(--line);border-radius:999px;text-decoration:none;color:var(--ink);font-size:15px}
@@ -131,9 +134,11 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--bl);outline-offset:
 #takoBoat{width:100%;max-width:320px;display:block;margin:4px 0}
 .tm[aria-pressed=true]{background:var(--ye);color:#1b1a17;border-color:#1b1a17}
 .tm:disabled{opacity:.4;cursor:not-allowed}
-@media(max-width:1100px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.grid{gap:14px}.card{aspect-ratio:auto;height:clamp(128px,34vw,170px)}.card .cap{flex-basis:50%;padding-left:14px}.card h2{font-size:21px}.card p{font-size:13px;-webkit-line-clamp:2}}
 @media(max-width:720px){.stage{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}.mix{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}.mix .op.eq{display:none}.mix .res{grid-column:1/-1}}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.mix{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}.mix .op.eq{display:none}.mix .res{grid-column:1/-1}}
 @media(prefers-reduced-motion:reduce){.card,#tap svg{transition:none}.pop{animation:none;display:none}.food.flip,.food.flipx,.take.ready,.hint.ready{animation:none}}
 </style>
 </head>
