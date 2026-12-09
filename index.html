@@ -320,10 +320,10 @@ const ITEMS=[{id:'sq',name:'다람쥐 일꾼',base:15,rate:.5,d:'볼주머니가
 const NEWS=[[0,'다람쥐 한 마리가 당신을 흥미롭게 쳐다본다.'],[50,'동네 다람쥐들 사이에 소문이 돌기 시작했다.'],[300,'공장 앞에 다람쥐 줄이 생겼다.'],[1500,'다람쥐들이 점심시간을 요구한다.'],[8000,'부엉이가 세금 신고서를 들고 왔다.'],[40000,'도토리 가격이 금값을 넘어섰다는 기사가 났다.'],[200000,'다람쥐 노조가 로켓 탑승권을 협상 중이다.'],[1000000,'달에서 첫 도토리가 발견되었다.'],[5000000,'달 농장에서 첫 수확 소식이 왔다. 토끼가 부러워한다.'],[50000000,'타임머신이 어제의 도토리를 싣고 돌아왔다.'],[500000000,'은하 다람쥐 함대가 출항했다. 목적지는 모든 별.'],[5000000000,'블랙홀이 도토리를 꺼억 하고 뱉었다.'],[50000000000,'다른 우주의 내가 손을 흔든다. 거기도 도토리가 많다.']];
 const fresh=()=>({acorn:{n:40,total:60,own:{sq:2}},found:[...BASE,'끓는 물','반죽'],fresh:['끓는 물','반죽'],best:null,cook:{}});
 const save=()=>{try{localStorage.setItem('ttanjit-lab',JSON.stringify(S))}catch(e){}};
-/* 한글 숫자: 1만 이상은 만·억·조·경 + 천·백·십, 앞 3자리만 (147,000,000 → 1억4천7백만). 1만 미만은 1,234 */
+/* 한글 숫자: 1만 이상은 만·억·조·경 + 천·백·십, 앞 4자리만 (27,863,083 → 2천7백8십6만). 1만 미만은 1,234 */
 const fmt=n=>{n=Math.floor(n);if(n<1e4)return n.toLocaleString('ko-KR');
-  const p=10**(String(n).length-3);n=Math.floor(n/p)*p;
-  const U=['','만','억','조','경'],grp=g=>g<100?String(g):(g>=1000?Math.floor(g/1000)+'천':'')+(Math.floor(g/100)%10?Math.floor(g/100)%10+'백':'')+(g%100&&g<1000?g%100:'');
+  const p=10**(String(n).length-4);n=Math.floor(n/p)*p;
+  const U=['','만','억','조','경'],grp=g=>g<100?String(g):[[1000,'천'],[100,'백'],[10,'십']].map(([v,t])=>{const d=Math.floor(g/v)%10;return d?d+t:'';}).join('')+(g%10||'');
   let s='';for(let i=U.length-1;i>=0;i--){const g=Math.floor(n/10**(4*i))%1e4;if(g)s+=grp(g)+U[i];}return s;};
 const fullNum=n=>n>=1e4?` (${Math.floor(n).toLocaleString('ko-KR')})`:'';
 const fmtR=n=>n<1e4?(Math.round(n*10)/10).toLocaleString('ko-KR'):fmt(n);
