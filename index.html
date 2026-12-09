@@ -314,7 +314,12 @@ const ITEMS=[{id:'sq',name:'다람쥐 일꾼',base:15,rate:.5,d:'볼주머니가
 const NEWS=[[0,'다람쥐 한 마리가 당신을 흥미롭게 쳐다본다.'],[50,'동네 다람쥐들 사이에 소문이 돌기 시작했다.'],[300,'공장 앞에 다람쥐 줄이 생겼다.'],[1500,'다람쥐들이 점심시간을 요구한다.'],[8000,'부엉이가 세금 신고서를 들고 왔다.'],[40000,'도토리 가격이 금값을 넘어섰다는 기사가 났다.'],[200000,'다람쥐 노조가 로켓 탑승권을 협상 중이다.'],[1000000,'달에서 첫 도토리가 발견되었다.']];
 const fresh=()=>({acorn:{n:40,total:60,own:{sq:2}},found:[...BASE,'끓는 물','반죽'],fresh:['끓는 물','반죽'],best:null,cook:{}});
 const save=()=>{try{localStorage.setItem('ttanjit-lab',JSON.stringify(S))}catch(e){}};
-const fmt=n=>n>=1e6?(n/1e6).toFixed(2)+'백만':Math.floor(n).toLocaleString('ko-KR');
+/* 한글 숫자: 1만 이상은 만·억·조·경 + 천·백·십, 앞 3자리만 (147,000,000 → 1억4천7백만). 1만 미만은 1,234 */
+const fmt=n=>{n=Math.floor(n);if(n<1e4)return n.toLocaleString('ko-KR');
+  const p=10**(String(n).length-3);n=Math.floor(n/p)*p;
+  const U=['','만','억','조','경'],grp=g=>g<100?String(g):(g>=1000?Math.floor(g/1000)+'천':'')+(Math.floor(g/100)%10?Math.floor(g/100)%10+'백':'')+(g%100&&g<1000?g%100:'');
+  let s='';for(let i=U.length-1;i>=0;i--){const g=Math.floor(n/10**(4*i))%1e4;if(g)s+=grp(g)+U[i];}return s;};
+const fmtR=n=>n<1e4?(Math.round(n*10)/10).toLocaleString('ko-KR'):fmt(n);
 let S;
 
 function start(data){
@@ -394,7 +399,7 @@ function start(data){
   for(const it of ITEMS)$('#buy-'+it.id).onclick=()=>{const c=cost(it);if(A.n<c)return;A.n-=c;A.own[it.id]=(A.own[it.id]||0)+1;drawFloor();paint();save();};
   const drawFloor=()=>{let h='';for(const it of ITEMS){const k=Math.min(A.own[it.id]||0,24);for(let i=0;i<k;i++)h+=`<svg aria-hidden="true"><use href="#${it.id==='sq'?'squirrel':it.id}"/></svg>`;}
     $('#floor').innerHTML=h||'<span style="color:var(--mute);font-size:14px">아직 공장이 텅 비어 있다.</span>';};
-  const paint=()=>{$('#aN').textContent=fmt(A.n)+'개';$('#aRate').textContent='초당 '+(Math.round(rate()*10)/10).toLocaleString('ko-KR')+' · 한 번에 '+clickPow().toLocaleString('ko-KR');
+  const paint=()=>{$('#aN').textContent=fmt(A.n)+'개';$('#aRate').textContent='초당 '+fmtR(rate())+' · 한 번에 '+fmtR(clickPow());
     for(const it of ITEMS){const b=$('#buy-'+it.id),c=cost(it);b.disabled=A.n<c;b.classList.toggle('can',A.n>=c);
       b.style.setProperty('--p',Math.min(100,A.n/c*100).toFixed(1)+'%');
       b.querySelector('.price').textContent='도토리 '+fmt(c)+'개';b.querySelector('.cnt').textContent=A.own[it.id]||0;}
@@ -405,7 +410,7 @@ function start(data){
     const rb=$('#aReset');rb.disabled=!ok;if(!rb.dataset.c)rb.textContent=ok?`환생 (×${mult()+1})`:'환생';};
   let rebornMsg=0;
   $('#tap').addEventListener('click',e=>{const p=clickPow();A.n+=p;A.total+=p;paint();
-    const r=$('#tap').getBoundingClientRect(),s=document.createElement('span');s.className='pop';s.textContent='+'+p;
+    const r=$('#tap').getBoundingClientRect(),s=document.createElement('span');s.className='pop';s.textContent='+'+fmtR(p);
     s.style.left=((e.clientX||r.left+r.width/2)-r.left-12)+'px';s.style.top=((e.clientY||r.top+r.height/2)-r.top-20)+'px';
     $('#tap').appendChild(s);setTimeout(()=>s.remove(),800);});
   let lastA=performance.now(),saveT=0;
@@ -632,15 +637,15 @@ function start(data){
     G.paint=()=>{parts.forEach(([f,x,gz],i)=>{const s=G.slots[i];f.innerHTML=cfg.draw(s,G);if(gz)gz.innerHTML=cfg.gauge(s,G);
         if(cfg.takeOut)x.disabled=!G.on||!cfg.canTake(s);else x.textContent=G.on?cfg.hint(s):'';
         x.classList.toggle('ready',G.on&&!!cfg.ready?.(s));});
-      el('Time').textContent=Math.ceil(G.left)+'초';el('Score').textContent=G.score.toLocaleString('ko-KR');cfg.panel?.(G);};
-    const showBest=()=>{const b=S.cook[id];el('Best').textContent=b!=null?'최고 '+b.toLocaleString('ko-KR')+'점':'';};
+      el('Time').textContent=Math.ceil(G.left)+'초';el('Score').textContent=fmt(G.score);cfg.panel?.(G);};
+    const showBest=()=>{const b=S.cook[id];el('Best').textContent=b!=null?'최고 '+fmt(b)+'점':'';};
     const reset=()=>{G.slots=Array.from({length:cfg.n},()=>cfg.empty());G.score=0;G.count=0;G.perfect=0;cfg.reset?.(G);};
     board.addEventListener('click',e=>{const f=e.target.closest('[data-i]'),t=e.target.closest('[data-t]');if(!f&&!t)return;
       if(!G.on){G.msg('먼저 시작 버튼을 눌러요!');return;}
       if(f)cfg.tap(G,+f.dataset.i);else cfg.takeOut(G,+t.dataset.t);G.paint();});
     el('Go').onclick=()=>{reset();G.on=true;G.left=cfg.secs;G.msg(cfg.hello);el('Go').disabled=true;G.paint();sfx('start');};
     const end=()=>{G.on=false;G.left=0;const old=S.cook[id],rk=cfg.ranks.find(([v])=>G.score>=v)[1];
-      let m=`끝! ${G.score.toLocaleString('ko-KR')}점, ${G.count}개 중 완벽 ${G.perfect}개. 등급: ${rk}.`;
+      let m=`끝! ${fmt(G.score)}점, ${G.count}개 중 완벽 ${G.perfect}개. 등급: ${rk}.`;
       if(old==null||G.score>old){S.cook[id]=G.score;save();if(old!=null)m+=' 최고 기록!';}
       el('Go').disabled=false;el('Go').textContent='다시 하기';G.paint();G.msg(m);showBest();sfx('end');};
     G.tick=dt=>{if(!G.on)return 0;G.left-=dt;let heat=0;for(const s of G.slots){cfg.cook(s,dt);const d=cfg.heat(s);if(d!=null)heat+=d>1.15?2:1;}
