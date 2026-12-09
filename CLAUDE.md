@@ -26,10 +26,11 @@
 | `const ITEMS` | 도토리 공장 구매 항목 10종 (sq/tree/belt/owl/rocket/moonfarm/timem/fleet/bhole/multi, 가격 ×1.12). id = 아이콘 `<symbol id>` (sq만 squirrel). `NEWS`는 누적 단계별 소식 |
 | `mult`, `needTotal` | 도토리 환생: `A.rebirths`(유지) 1번마다 생산·클릭 +100%(배율 1+횟수). 환생 조건 이번 판 누적 `A.total` ≥ 3,000×(횟수+1). 시장 버튼 게이지는 CSS 변수 `--p`. 초등학생 대상이라 밸런스는 후하게 |
 | `const views` | 해시 라우팅 대상 화면 목록 |
-| `const UT`, `const TEAM` | 공책 대전 유닛 스탯(eraser/pencil/sling/glue/stapler)·팀(파랑/빨강 볼펜) |
+| `const UT`, `const TEAM` | 공책 대전 유닛 15종 스탯·팀(파랑/빨강 볼펜). 특수 필드: `kb`(밀치기), `aoe`(둘레 공격), `kami`(자폭 반경), `heal`(치료량, 아군 대상), `split`(죽으면 갈라질 유닛), `fly`(겹침 무시), `hide`(팔레트에 안 보임: clipS), `shot`(band/glue/staple/tape/beam) |
 | `window.claude?.hot` | 아티팩트 핫리로드 snapshot/ready |
 
-공책 대전 구현: Canvas 2D, 공간 격자(Map, 셀 40), 0.25초마다 최근접 적 재탐색, 겹침 밀어내기, 투사체(band/glue/staple), 배경 캔버스에 얼룩, Web Audio 합성음.
+공책 대전 구현: Canvas 2D, 공간 격자(Map, 셀 40), 0.25초마다 최근접 적 재탐색, 겹침 밀어내기, 투사체(band/glue/staple/tape, tape는 `u.st` 묶기), 형광펜 광선(`B.bm`), 배경 캔버스에 얼룩, Web Audio 합성음. 캔버스 아래 `#bCnt`에 편·종류별 병사 수.
+창이 가려지면 rAF가 멈춰 전투가 안 움직임: 테스트는 rAF를 가로채 수동으로 프레임을 돌리는 식으로.
 
 새 게임 추가: 홈 카드 + `<section id="v-이름">` + `views` 배열 등록 + 해시 `#이름`. neal.fun 등 남의 게임을 그대로 베끼지 않는다(재미 요소만 참고, 내용·이름·그림은 새로).
 
