@@ -357,7 +357,7 @@ body.bfull{overflow:hidden}
 </div>
 </div>
 <footer class="foot">
-<p class="ftNew"><span class="ftBadge">새 소식</span> <span id="ftUpd">12월 9일 · 시간여행이 빅뱅부터 시작하고, 급식 식단표가 20가지로 늘었다</span></p>
+<p class="ftNew"><span class="ftBadge">새 소식</span> <span id="ftUpd">12월 9일 · 시간여행이 빅뱅부터 시작하고, 급식 식단표가 20가지로 늘었습니다</span></p>
 <p>장난감 <b id="ftCnt"></b>개 · 로그인 없음 · 개인정보를 모으지 않습니다</p>
 <p>기록은 이 브라우저에만 저장됩니다 ·<button class="ftClr" id="ftClr" type="button">기록 지우기</button></p>
 <p>© 2026 솔캣 놀이터 · solcat.my</p>
@@ -605,7 +605,7 @@ function start(data){
   $('#ftCnt').textContent=document.querySelectorAll('#v-home .card').length;
   let ftClrT=0;/* 두 번 눌러야 지운다: 첫 번째는 경고, 4초 안에 다시 누르면 삭제 */
   $('#ftClr').onclick=e=>{const b=e.currentTarget;
-    if(!b.classList.contains('warn')){b.classList.add('warn');b.textContent='정말 지울까? 도토리와 최고 기록이 모두 사라진다. 한 번 더 누르면 지운다';
+    if(!b.classList.contains('warn')){b.classList.add('warn');b.textContent='정말 지울까요? 도토리와 최고 기록이 모두 사라집니다. 한 번 더 누르면 지워집니다';
       clearTimeout(ftClrT);ftClrT=setTimeout(()=>{b.classList.remove('warn');b.textContent='기록 지우기';},4000);return;}
     try{localStorage.removeItem('ttanjit-lab')}catch(err){}S=fresh();location.reload();};
   const route=()=>{const h=location.hash.slice(1);const v=views.includes(h)?h:'home';
