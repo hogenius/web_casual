@@ -1,0 +1,60 @@
+# CLAUDE.md — 생뚱놀이터 (web_casual)
+
+이 폴더만 열고 바로 이어서 작업할 수 있게 정리한 문서. 회사 PC·집 PC 공용 (Google Drive `내 드라이브\02_workspace\web_casual`).
+사람용 요약은 `README.md`, 작업 규칙·맥락은 이 파일.
+
+## 규칙
+- 응답은 한글.
+- 대상: **초등학생**. 쉬운 말, 폭력·광고·개인정보 수집 없음 (만 14세 미만 개인정보 규정 고려).
+- neal.fun 스타일 참고 사이트지만 **그대로 베끼기 금지**. 장르·메커닉만 빌리고 이름·그림·레벨은 직접 창작.
+- 단일 파일 유지: `index.html` 하나 (HTML+CSS+JS). 외부 의존성은 Google Fonts(Jua 제목, Gowun Dodum 본문)만.
+- `localStorage` 키 `ttanjit-lab` 바꾸지 말 것 (기존 기록 호환).
+- 결제(도메인 구매 등)는 사용자가 직접. Claude는 결제 정보 입력 안 함.
+
+## 코드 지도 (`index.html`)
+| 위치 | 내용 |
+|---|---|
+| `<svg>` 안 `<symbol id=…>` | 아이콘. `#logo` = 미끄럼틀+라면냄비 로고 |
+| `<section id="v-home">` 등 | 화면. `v-home`, `v-ramen`, `v-acorn`, `v-kitchen`, `v-battle` |
+| `const BASE`, `const RECIPES` | 부엌 연금술: 기본 재료 8 + 레시피 27 |
+| `const ITEMS` | 도토리 공장 구매 항목 (sq/tree/belt/owl/rocket, 가격 ×1.15) |
+| `const views` | 해시 라우팅 대상 화면 목록 |
+| `const UT`, `const TEAM` | 공책 대전 유닛 스탯(eraser/pencil/sling/glue/stapler)·팀(파랑/빨강 볼펜) |
+| `window.claude?.hot` | 아티팩트 핫리로드 snapshot/ready |
+
+공책 대전 구현: Canvas 2D, 공간 격자(Map, 셀 40), 0.25초마다 최근접 적 재탐색, 겹침 밀어내기, 투사체(band/glue/staple), 배경 캔버스에 얼룩, Web Audio 합성음.
+
+새 게임 추가: 홈 카드 + `<section id="v-이름">` + `views` 배열 등록 + 해시 `#이름`.
+
+## 로컬 테스트
+```powershell
+cd "G:\내 드라이브\02_workspace\web_casual"; python -m http.server 8765
+```
+→ http://127.0.0.1:8765/ (`python3` 아님, `python`).
+주의: 창이 가려진(비활성) 브라우저에서는 requestAnimationFrame이 멈춰 전투가 정지한 것처럼 보임. 버그 아님, 창을 앞으로.
+
+## 배포 (Claude 아티팩트)
+- slug: `daaef955-03aa-4f02-b182-2fb4b2130c44`
+- URL: https://claude.ai/artifact/U1EMaFb7gYXjo4EL5cQo2B (현재 본인만 열람, read=owner)
+- 제목: 생뚱놀이터
+- 절차:
+  1. `get_artifact`로 현재 version 확인 → `base_version`
+  2. G: 경로는 publish_files가 거부함 → **세션 scratchpad에 `index.html` 복사** 후 그 경로로 `publish_files` (`as: index.html`, slug, base_version)
+  3. 작은 수정은 `edit_version`도 가능 (단, 그 경우 G: 원본에도 같은 수정 반영할 것 — 원본이 기준)
+
+## 이름·도메인 결정 현황 (2026-12-09)
+- 이름 변천: 딴짓 연구소 → 오분놀이터 → **생뚱놀이터** (부제 "맥락 없이 재밌는 웹 장난감")
+- 영문 축약 후보: **stplay**(생뚱+play, 아이들이 아는 단어라 기억 쉬움) / stpg(생뚱 PlayGround, 짧지만 의미 안 보임). ttung·saengttung은 철자 어렵고 어감 문제로 제외.
+- 두 이름 모두 `.com` 이미 등록됨. stplay.fun·.app, stpg.app도 등록됨.
+- 가비아 가격 (VAT 포함, "첫해 / 정가"로 추정):
+  - stplay.kr / stpg.kr: 17,600 / 24,200원
+  - stplay.kids / stpg.kids: 9,900 / 55,000원
+  - stpg.net 27,500 · stpg.games 71,500 · stpg.fun 77,000 · stpg.한국 24,200
+- Porkbun (USD 첫해/갱신): .kids 5.66/19.05, .net 12.52, .games 8.24/30.38, .club 4.12/15.96, .fun 2.57/31.41(stpg)
+- 추천안: **stplay.kr** 메인(가비아) + 선택적으로 stplay.kids(Porkbun, 갱신 저렴)를 리다이렉트.
+- **아직 미구매.** 구매 후 할 일: 정적 호스팅 결정(GitHub Pages / Cloudflare Pages 등) → 도메인 연결.
+
+## 남은 아이디어
+- 공책 대전 밸런스: 예시 전투에서 파랑이 일방적으로 이김
+- 선생님용 안내 섹션 / QR 코드
+- 도메인 구매 후 정적 호스팅 배포
