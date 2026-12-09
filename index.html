@@ -235,6 +235,20 @@ body.bfull{overflow:hidden}
 #lRules li.ok .mk{color:var(--gr)}#lRules li.no .mk{color:#e0332e}
 #lRules li.new{animation:lnew 1.4s}
 @keyframes lnew{0%,40%{background:#ffd23f;color:#1b1a17}100%{background:transparent}}
+.lMini{display:none}
+/* 모바일: 규칙 패널을 위로, 식판은 화면 위에 붙여(sticky) 음식을 고르는 동안 계속 보이게, 칸·버튼은 작게 */
+@media(max-width:720px){
+  #v-lunch .stage>.panel{order:-1}
+  .lStick{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;border-bottom:2px solid var(--line)}
+  .tray{padding:8px;gap:6px;border-radius:18px;box-shadow:3px 3px 0 #1b1a17}
+  .slot{min-height:46px;font-size:15px;padding:3px}.slot.low{min-height:54px}.slot .lab{font-size:12px}
+  .lMini{display:flex;align-items:center;gap:8px;margin-top:8px}
+  #lMiniTxt{flex:1;font-family:Jua,sans-serif;font-size:16px;word-break:keep-all;cursor:pointer;text-decoration:underline dotted}
+  #lMiniNext{min-height:40px;font-size:17px;padding:0 14px}
+  .lFoods h4{margin:10px 0 4px;font-size:16px}
+  .lChips{gap:6px}
+  .fchip{min-height:40px;padding:2px 11px;font-size:15px}
+}
 /* pizza */
 .pzBox{width:min(100%,520px);margin-inline:auto;position:relative}
 .pzLive{position:absolute;top:12px;left:50%;transform:translateX(-50%);font-family:Jua,sans-serif;font-size:clamp(28px,6vw,42px);line-height:1.2;background:rgba(255,255,255,.9);color:#1b1a17;border:3px solid #1b1a17;border-radius:999px;padding:2px 18px;pointer-events:none;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -569,7 +583,7 @@ body.bfull{overflow:hidden}
 <div class="top"><a class="back" href="#">← 놀이터</a><h2>급식 규칙 지키기</h2></div>
 <p class="lead">음식을 눌러 식판에 담아요. 식판의 칸을 누르면 빠져요. 규칙을 모두 지키면 새 규칙이 하나씩 늘어나요. 열 가지를 한꺼번에 지킬 수 있을까요? 식단표는 스무 가지라 날마다 규칙이 달라요.</p>
 <div class="stage">
-<div><div class="tray" id="lTray"></div><div class="lFoods" id="lFoods"></div></div>
+<div><div class="lStick"><div class="tray" id="lTray"></div><div class="lMini"><span id="lMiniTxt"></span><button class="btn" id="lMiniNext" disabled>다음 규칙</button></div></div><div class="lFoods" id="lFoods"></div></div>
 <div class="panel">
 <div class="row" style="justify-content:space-between;margin-bottom:8px"><span class="jua" id="lPat" style="font-size:20px"></span><button class="tm" id="lPatNext">다른 식단표</button></div>
 <div class="row" style="justify-content:space-between"><button class="btn" id="lNext" disabled>다음 규칙</button><span>규칙 <span class="jua" id="lLv" style="font-size:20px">1 / 10</span></span></div>
@@ -1486,13 +1500,16 @@ function start(data){
   setInterval(()=>{if(!$('#v-lunch').hidden&&L.t0&&!L.t1)lTime();},100);
   const lPaint=()=>{
     $('#lTray').innerHTML=L.sides.map((f,i)=>slotHTML(f,'s'+i,'반찬','')).join('')+slotHTML(L.rice,'rice','밥','low')+slotHTML(L.soup,'soup','국','low')+slotHTML(L.des,'des','후식','low');
-    const t=lTray(),full=lFull();let okAll=full;
-    $('#lRules').innerHTML=`<li class="${full?'ok':'no'}"><span class="mk">${full?'✔':'✘'}</span><span>식판의 모든 칸을 채워요.</span></li>`+LR.slice(0,L.lv).map(([txt,ck],i)=>{const ok=ck(t);if(!ok)okAll=false;
+    const t=lTray(),full=lFull();let okAll=full,okN=full?1:0;
+    $('#lRules').innerHTML=`<li class="${full?'ok':'no'}"><span class="mk">${full?'✔':'✘'}</span><span>식판의 모든 칸을 채워요.</span></li>`+LR.slice(0,L.lv).map(([txt,ck],i)=>{const ok=ck(t);if(!ok)okAll=false;else okN++;
       return `<li class="${ok?'ok':'no'}${L.newRule&&i===L.lv-1?' new':''}"><span class="mk">${ok?'✔':'✘'}</span><span>${txt}</span></li>`;}).join('');
     L.newRule=false;
     $('#lLv').textContent=`${L.lv} / ${LR.length}`;
     const last=L.lv===LR.length;
     $('#lNext').disabled=!okAll||!!L.t1;$('#lNext').textContent=last?'급식 완성!':'다음 규칙';
+    /* 모바일 식판 아래 요약 줄 (위 패널과 같은 버튼 상태) */
+    $('#lMiniNext').disabled=$('#lNext').disabled;$('#lMiniNext').textContent=$('#lNext').textContent;
+    $('#lMiniTxt').textContent=L.t1?'🎉 급식 완성!':!L.t0?'▲ 위의 시작 버튼을 누르세요':okAll?'✔ 규칙을 다 지켰어요!':`규칙 ${okN} / ${L.lv+1}개 지킴`;
     if(L.t1)return;
     if(!L.t0){$('#lMsg').textContent='시작 버튼을 누르면 스톱워치가 돌아가요.';return;}
     $('#lMsg').textContent=okAll?(last?'모든 규칙을 지켰어요! 버튼을 눌러 완성하세요.':'규칙을 다 지켰어요. 다음 규칙을 받으세요.'):full?'✘ 표시된 규칙을 확인하세요.':'먼저 식판을 모두 채우세요.';};
@@ -1513,6 +1530,8 @@ function start(data){
   const lRestart=go=>{Object.assign(L,{rice:null,soup:null,sides:[null,null,null],des:null,lv:1,t0:go?performance.now():0,t1:0});
     $('#lReset').textContent=go?'다시 시작':'시작';lTime();lBestShow();lPaint();if(go)sfx('good');};
   $('#lReset').onclick=()=>lRestart(true);
+  $('#lMiniNext').onclick=()=>$('#lNext').click();
+  $('#lMiniTxt').onclick=()=>$('#lRules').scrollIntoView({block:'center'});/* 요약 줄을 누르면 규칙 목록으로 */
   $('#lPatNext').onclick=()=>{LRp=(LRp+1)%LP.length;S.lunchP=LRp;save();LR=LP[LRp][1].map(k=>RL[k]);lRestart(false);};
   lBestShow();lPaint();
 
