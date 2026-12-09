@@ -382,10 +382,11 @@ function start(data){
   /* ---------- acorn ---------- */
   const A=S.acorn;A.own=A.own||{};
   const cost=it=>Math.ceil(it.base*1.15**(A.own[it.id]||0));
-  /* 환생: 황금 도토리 1개당 생산·클릭 +10% (영구). 획득량 = floor(√(이번 판 누적 ÷ 1000)) */
-  A.gold=A.gold||0;A.rebirths=A.rebirths||0;
-  const mult=()=>1+.1*A.gold;
-  const goldGain=()=>Math.floor(Math.sqrt(A.total/1000));
+  /* 환생: 1번마다 생산·클릭 +100% (×2, ×3, ×4…). 필요 누적 = 10,000 × (환생 횟수+1) */
+  A.rebirths=A.rebirths||0;delete A.gold;
+  const mult=()=>1+A.rebirths;
+  const needTotal=()=>10000*(A.rebirths+1);
+  const canReborn=()=>A.total>=needTotal();
   const baseRate=()=>ITEMS.reduce((s,it)=>s+(A.own[it.id]||0)*it.rate,0);
   const rate=()=>baseRate()*mult();
   const clickPow=()=>Math.round((1+Math.floor(baseRate()/20))*mult()*10)/10;
@@ -399,9 +400,9 @@ function start(data){
       b.querySelector('.price').textContent='도토리 '+fmt(c)+'개';b.querySelector('.cnt').textContent=A.own[it.id]||0;}
     if(!rebornMsg){let msg=NEWS[0][1];for(const [t,m] of NEWS)if(A.total>=t)msg=m;$('#news').textContent=msg;}
     $('#aTotal').textContent='이번 판 누적 '+fmt(A.total)+'개';
-    const gg=goldGain();
-    $('#aGold').innerHTML=`황금 도토리 <b>${A.gold}개</b> · 생산·클릭 <b>×${mult().toFixed(1)}</b>${A.rebirths?` · 환생 ${A.rebirths}번`:''}<br><span style="color:var(--mute);font-size:14px">${gg?`지금 환생하면 황금 도토리 +${gg}개`:'이번 판 누적 1,000개부터 환생할 수 있다'}</span>`;
-    const rb=$('#aReset');rb.disabled=!gg;if(!rb.dataset.c)rb.textContent=gg?`환생 (+${gg})`:'환생';};
+    const ok=canReborn();
+    $('#aGold').innerHTML=`환생 <b>${A.rebirths}번</b> · 생산·클릭 <b>×${mult()}</b><br><span style="color:var(--mute);font-size:14px">${ok?`지금 환생하면 ×${mult()+1}이 된다`:`이번 판 누적 ${fmt(needTotal())}개부터 환생할 수 있다 (지금 ${fmt(A.total)}개)`}</span>`;
+    const rb=$('#aReset');rb.disabled=!ok;if(!rb.dataset.c)rb.textContent=ok?`환생 (×${mult()+1})`:'환생';};
   let rebornMsg=0;
   $('#tap').addEventListener('click',e=>{const p=clickPow();A.n+=p;A.total+=p;paint();
     const r=$('#tap').getBoundingClientRect(),s=document.createElement('span');s.className='pop';s.textContent='+'+p;
@@ -410,9 +411,9 @@ function start(data){
   let lastA=performance.now(),saveT=0;
   setInterval(()=>{const now=performance.now(),dt=(now-lastA)/1000;lastA=now;const g=rate()*dt;A.n+=g;A.total+=g;
     if(!$('#v-acorn').hidden)paint();if((saveT+=dt)>3){saveT=0;save();}},100);
-  $('#aReset').onclick=function(){const gg=goldGain();if(!gg)return;
-    if(this.dataset.c){const f=fresh().acorn;A.n=f.n;A.total=f.total;A.own={...f.own};A.gold+=gg;A.rebirths++;delete this.dataset.c;
-      rebornMsg=1;$('#news').textContent=`공장을 허물고 다시 태어났다! 황금 도토리 +${gg}개. 이제 모든 게 ×${mult().toFixed(1)}.`;setTimeout(()=>{rebornMsg=0;},6000);
+  $('#aReset').onclick=function(){if(!canReborn())return;
+    if(this.dataset.c){const f=fresh().acorn;A.n=f.n;A.total=f.total;A.own={...f.own};A.rebirths++;delete this.dataset.c;
+      rebornMsg=1;$('#news').textContent=`공장을 허물고 다시 태어났다! 이제 모든 게 ×${mult()}.`;setTimeout(()=>{rebornMsg=0;},6000);
       drawFloor();paint();save();}
     else{this.dataset.c=1;this.textContent='정말 환생?';setTimeout(()=>{delete this.dataset.c;paint();},3000);}};
   drawFloor();paint();
