@@ -63,6 +63,7 @@ cd "G:\내 드라이브\02_workspace\web_casual"; python -m http.server 8765
 - slug: `daaef955-03aa-4f02-b182-2fb4b2130c44`
 - URL: https://claude.ai/artifact/U1EMaFb7gYXjo4EL5cQo2B (현재 본인만 열람, read=owner)
 - 제목: 솔캣 놀이터 (로고는 "솔캣" + 미끄럼틀 아이콘 + "놀이터")
+- 푸터(`<footer class="foot">`, id는 `ft*` 접두사 — 방구 정거장이 `fCnt`·`fNew` 사용 중): 새 소식 `#ftUpd`(게임 추가·큰 업데이트 때 날짜와 문구를 손으로 갱신), 장난감 수 `#ftCnt`(홈 카드 수 자동), 기록 지우기 `#ftClr`(두 번 눌러야 삭제, localStorage 키 제거 후 새로고침)
 - 절차:
   1. `get_artifact`로 현재 version 확인 → `base_version`
   2. G: 경로는 publish_files가 거부함 → **세션 scratchpad에 `index.html` 복사** 후 그 경로로 `publish_files` (`as: index.html`, slug, base_version)
