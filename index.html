@@ -370,7 +370,7 @@ body.bfull{overflow:hidden}
 .chStat{display:flex;justify-content:space-between;align-items:center;font-family:Jua,sans-serif;font-size:22px}
 .chStat .big{font-size:40px;color:var(--or)}
 .chHearts{font-size:26px;letter-spacing:2px}
-@media(max-width:720px){.chStat .big{font-size:32px}#v-chop .stage>.panel{order:-1;padding:12px 14px}#v-chop .cmsg{min-height:1.5em;margin:6px 0}}
+@media(max-width:720px){.chStat .big{font-size:32px}#chCv{aspect-ratio:3/4}#v-chop .stage{gap:12px}#v-chop .stage>.panel{padding:12px 14px}#v-chop .lead{margin-bottom:10px}#v-chop .cmsg{min-height:1.5em;margin:6px 0}}
 /* 모바일: 엘리베이터를 가로 한 줄로 줄여 문제·숫자 패드가 한 화면에 들어오게 */
 @media(max-width:720px){
   .ggShaft{flex-direction:row;min-height:0;padding:10px 12px;gap:12px;background-size:100% 50px}
@@ -782,7 +782,7 @@ body.bfull{overflow:hidden}
 <section id="v-chop" hidden>
 <div class="band wrap">
 <div class="top"><a class="back" href="#" data-en="← Playground">← 놀이터</a><h2 data-en="Solcat Chop Chop">솔캣 채소 썰기</h2></div>
-<p class="lead" data-en="Solcat tosses veggies and fruit out of the pot. Swipe with your finger (or mouse) to slice them! Slice several in one swipe for a combo bonus, and the golden sweet potato is worth big points. If something falls without being sliced, or you slice the ⚽ soccer ball, you lose a heart. Three hearts and the kitchen closes!">솔캣이 냄비에서 채소와 과일을 던져 올려요. 손가락(또는 마우스)으로 쓱 그어서 썰어요! 한 번에 여러 개를 썰면 콤보 보너스, 황금 고구마는 큰 점수예요. 썰지 못하고 떨어뜨리거나 ⚽ 축구공을 자르면 하트가 하나 줄어요. 하트 3개가 다 없어지면 끝!</p>
+<p class="lead" data-en="Swipe to slice! Dropping food or slicing the ⚽ ball costs a heart.">쓱 그어서 썰어요! 떨어뜨리거나 ⚽ 축구공을 자르면 하트 -1.</p>
 <div class="stage">
 <div class="chBox"><canvas id="chCv"></canvas></div>
 <div class="panel">
@@ -2382,10 +2382,10 @@ function start(data){
   const CHK=[{e:'🥕',ko:'당근',en:'Carrot',c:'#ff8a1f',r:48},{e:'🥒',ko:'오이',en:'Cucumber',c:'#7cc35a',r:48},{e:'🧅',ko:'양파',en:'Onion',c:'#f3e3c0',r:46},
     {e:'🍎',ko:'사과',en:'Apple',c:'#ff5a5a',r:46},{e:'🍉',ko:'수박',en:'Watermelon',c:'#ff4d6d',r:56},{e:'🍍',ko:'파인애플',en:'Pineapple',c:'#ffd23f',r:52}];
   const CHG={e:'🍠',ko:'황금 고구마',en:'Golden sweet potato',c:'#ffd23f',r:48,gold:true},CHB={e:'⚽',ko:'축구공',en:'Soccer ball',r:44,ball:true};
-  const chCv=$('#chCv'),chX=chCv.getContext('2d'),CW=800,CH=600;
+  const chCv=$('#chCv'),chX=chCv.getContext('2d'),CW=800;let CH=600;
   const ch={on:false,over:false,score:0,hearts:3,t:0,next:0,obj:[],bits:[],drops:[],trail:[],pops:[],swipe:0,down:false,last:null,cnt:{},flash:0};
   const chFit=()=>{const r=chCv.getBoundingClientRect();if(!r.width)return;const d=Math.min(2,window.devicePixelRatio||1);
-    chCv.width=Math.round(r.width*d);chCv.height=Math.round(r.width*.75*d);chX.setTransform(chCv.width/CW,0,0,chCv.height/CH,0,0);};
+    CH=Math.round(CW*r.height/r.width);chCv.width=Math.round(r.width*d);chCv.height=Math.round(r.height*d);chX.setTransform(chCv.width/CW,0,0,chCv.height/CH,0,0);};
   window.addEventListener('resize',chFit);
   const chPaint=()=>{$('#chScore').textContent=ch.score.toLocaleString(LT('ko-KR','en-US'));
     $('#chHearts').textContent='❤️'.repeat(Math.max(0,ch.hearts))+'🤍'.repeat(3-Math.max(0,ch.hearts));
@@ -2403,7 +2403,7 @@ function start(data){
   const chToss=()=>{const lv=Math.min(1,ch.t/90),n=1+Math.floor(Math.random()*(1+lv*3.2));
     for(let k=0;k<n;k++){const rnd=Math.random();
       const kind=rnd<.07+lv*.08?CHB:rnd<.12+lv*.08?CHG:CHK[Math.floor(Math.random()*CHK.length)];
-      const x=260+Math.random()*280,tx=120+Math.random()*560,vy=-(720+Math.random()*180),flight=-2*vy/900;
+      const x=260+Math.random()*280,tx=120+Math.random()*560,vy=-(720+Math.random()*180)*Math.sqrt(CH/600),flight=-2*vy/900;
       ch.obj.push({k:kind,x,y:CH+40,vx:(tx-x)/flight,vy,rot:Math.random()*6,vr:(Math.random()-.5)*5,born:ch.t+k*.18});}
     ch.next=ch.t+Math.max(.7,1.7-lv*1.0)+Math.random()*.5;};
   const chLose=why=>{ch.hearts--;ch.flash=.35;sfx('bad');chPaint();
@@ -2433,7 +2433,7 @@ function start(data){
   for(const k of ['pointerup','pointercancel','lostpointercapture'])chCv.addEventListener(k,()=>{if(!ch.down)return;ch.down=false;chSwipeEnd();});
   const chDraw=()=>{const x=chX;x.clearRect(0,0,CW,CH);
     x.fillStyle='#fff6e0';x.fillRect(0,0,CW,CH);x.strokeStyle='rgba(201,123,60,.18)';x.lineWidth=2;
-    for(let i=1;i<8;i++){x.beginPath();x.moveTo(0,i*80);x.lineTo(CW,i*80);x.stroke();}
+    for(let i=1;i*80<CH;i++){x.beginPath();x.moveTo(0,i*80);x.lineTo(CW,i*80);x.stroke();}
     /* 냄비와 솔캣 */
     x.fillStyle='#c7ccd3';x.strokeStyle='#1b1a17';x.lineWidth=5;x.beginPath();x.moveTo(300,CH-60);x.lineTo(500,CH-60);x.lineTo(480,CH+10);x.lineTo(320,CH+10);x.closePath();x.fill();x.stroke();
     x.font='56px serif';x.textAlign='center';x.textBaseline='middle';x.fillText('🐱',560,CH-58);
