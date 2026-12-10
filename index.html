@@ -33,7 +33,20 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--bl);outline-offset:
 #v-home .band{max-width:1440px;padding-inline:max(3vw,16px);position:relative}
 .langBtn{position:absolute;top:clamp(12px,2vw,24px);right:max(3vw,16px);min-height:40px;padding:0 16px;border:3px solid #1b1a17;border-radius:999px;background:#fff;color:#1b1a17;font-family:Jua,sans-serif;font-size:17px;box-shadow:3px 3px 0 #1b1a17;cursor:pointer}
 .langBtn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #1b1a17}
-@media(max-width:760px){.langBtn{position:static;display:block;margin:-8px 0 6px auto;min-height:34px;padding:0 12px;font-size:15px}}
+.hbar{position:fixed;top:0;left:0;right:0;z-index:50;background:var(--bg);border-bottom:2px solid var(--line);transform:translateY(-110%);transition:transform .22s ease;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.hbar.on{transform:none}
+.hbarIn{position:relative;display:flex;align-items:center;justify-content:center;min-height:54px;padding:6px max(5vw,16px)}
+.hlogo{display:flex;align-items:center;gap:.15em;font-family:Jua,sans-serif;font-size:26px;color:var(--ink);text-decoration:none}
+.hlogo svg{width:.9em;height:.9em}
+.hbar .langBtn{position:absolute;top:50%;right:max(5vw,16px);transform:translateY(-50%);margin:0;display:inline-block;min-height:34px;padding:0 12px;font-size:15px}
+.hbar .langBtn:active{transform:translate(2px,calc(-50% + 2px))}
+.fbar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--bg);border-top:2px solid var(--line);text-align:center;color:var(--mute);font-size:13px;line-height:1.5;padding:8px 12px calc(6px + env(safe-area-inset-bottom));transform:translateY(110%);transition:transform .22s ease;box-shadow:0 -2px 10px rgba(0,0,0,.12)}
+.fbar.on{transform:none}
+.fbar p{margin:2px 0}
+.fbar .ftCoffee{padding:5px 14px;font-size:14px}
+@media(prefers-reduced-motion:reduce){.hbar,.fbar{transition:none}}
+
+@media(max-width:760px){#langBtn{position:static;display:block;margin:-8px 0 6px auto;min-height:34px;padding:0 12px;font-size:15px}}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:clamp(24px,4vw,44px)}
 .card{position:relative;display:flex;aspect-ratio:2.6/1;text-decoration:none;color:#1b1a17;border:3px solid #1b1a17;border-radius:16px;overflow:hidden;background:#fff;box-shadow:4px 4px 0 #1b1a17;transition:transform .15s,box-shadow .15s}
 .card:hover{transform:translate(-2px,-3px);box-shadow:6px 7px 0 #1b1a17}
@@ -418,6 +431,7 @@ body.bfull{overflow:hidden}
 <main>
 <section id="v-home">
 <div class="band wrap">
+<div class="hbar" id="hbar" inert><div class="hbarIn"><a class="hlogo" href="#" data-en="Solcat&lt;svg aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#logo&quot;/&gt;&lt;/svg&gt;Playground">솔캣<svg aria-hidden="true"><use href="#logo"/></svg>놀이터</a><button class="langBtn" type="button" aria-label="Change language / 언어 바꾸기">EN</button></div></div>
 <button class="langBtn" id="langBtn" type="button" aria-label="Change language / 언어 바꾸기">EN</button>
 <div class="logo"><h1 data-en="Solcat&lt;svg aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#logo&quot;/&gt;&lt;/svg&gt;Playground">솔캣<svg aria-hidden="true"><use href="#logo"/></svg>놀이터</h1><p data-en="Silly little web toys, no context needed">맥락 없이 재밌는 웹 장난감</p></div>
 <div class="grid">
@@ -491,6 +505,8 @@ body.bfull{overflow:hidden}
 </a>
 </div>
 </div>
+<div class="fbar" id="fbar" inert><p><a class="ftCoffee" href="https://buymeacoffee.com/hogenius" target="_blank" rel="noopener" data-en="☕ Enjoyed it? Buy us a coffee (for grown-ups)">☕ 재미있게 쓰셨다면 커피 한 잔 후원해 주세요 (어른용)</a></p>
+<p data-en="© 2026 Solcat Playground · solcat.my">© 2026 솔캣 놀이터 · solcat.my</p></div>
 <footer class="foot">
 <p class="ftNew"><span class="ftBadge" data-en="News">새 소식</span> <span id="ftUpd" data-en="Dec 10 · New toys: Solcat Chop Chop, Korean Spelling Puzzle, Clock Reading and Times Table Elevator. Spend 10 Billion Won now has 67 things to buy. Every game can now be played in English!">12월 10일 · 새 장난감 '솔캣 채소 썰기', '받아쓰기 낱말 퍼즐', '시계 맞히기', '구구단 엘리베이터'가 생기고, 용돈 100억 쓰기 살 거리가 67가지로 늘었습니다</span></p>
 <p><span data-en="Toys:">장난감</span> <b id="ftCnt"></b><span data-en="">개</span><span data-en=" · No login · No personal data collected · Visits are counted anonymously without cookies"> · 로그인 없음 · 개인정보를 모으지 않습니다 · 방문 수만 쿠키 없이 익명으로 셉니다</span></p>
@@ -854,9 +870,14 @@ function start(data){
   const LANGCB=[];/* 언어가 바뀔 때 다시 그릴 함수들 (각 게임에서 LANGCB.push) */
   const langApply=()=>{document.documentElement.lang=LANG;document.title=LT('솔캣 놀이터','Solcat Playground');
     document.querySelectorAll('[data-en]').forEach(el=>{if(el.dataset.ko==null)el.dataset.ko=el.innerHTML;el.innerHTML=LANG==='en'?el.dataset.en:el.dataset.ko;});
-    $('#langBtn').textContent=LT('EN','한국어');const n=$('#ftCnt');if(n)n.textContent=document.querySelectorAll('#v-home .card').length;
+    document.querySelectorAll('.langBtn').forEach(b=>b.textContent=LT('EN','한국어'));const n=$('#ftCnt');if(n)n.textContent=document.querySelectorAll('#v-home .card').length;
     LANGCB.forEach(f=>{try{f();}catch(e){console.error(e);}});};
-  $('#langBtn').onclick=()=>{LANG=LANG==='en'?'ko':'en';try{localStorage.setItem('solcat-lang',LANG);}catch(e){}langApply();};
+  document.querySelectorAll('.langBtn').forEach(b=>b.onclick=()=>{LANG=LANG==='en'?'ko':'en';try{localStorage.setItem('solcat-lang',LANG);}catch(e){}langApply();});
+  /* 홈 고정 바: 큰 로고가 화면 위로 사라지면 작은 로고+언어 버튼 바가 내려오고,
+     맨 아래 푸터가 보이기 전까지는 후원 버튼과 저작권 두 줄이 아래에 붙어 있다 */
+  {const hb=$('#hbar'),fb=$('#fbar'),bar=(el,on)=>{el.classList.toggle('on',on);el.inert=!on;};
+   new IntersectionObserver(([e])=>bar(hb,!e.isIntersecting&&e.boundingClientRect.top<0)).observe($('#v-home .logo'));
+   new IntersectionObserver(([e])=>bar(fb,!e.isIntersecting&&e.boundingClientRect.top>0)).observe($('#v-home .foot'));}
   langApply();
   $('#ftCnt').textContent=document.querySelectorAll('#v-home .card').length;
   /* 카드 정렬과 표시
