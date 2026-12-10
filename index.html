@@ -2401,14 +2401,14 @@ function start(data){
   LANGCB.push(()=>{chPaint();if(ch.over)chEndSay();else chIntro();});
   const chSlice=()=>{if(!cAudio())return;const t0=cAC.currentTime;burst(t0,.07,4200,.16);tone(1400,t0,.05,'sine',.05,700);};
   /* 난이도: 10초마다 1단계씩 올라 12단계(2분)에서 멈춘다. f=0→1
-     한 번에 던지는 수 1개→최대 5개, 간격 1.8~2.2초→0.7~1.1초, 축구공 6%→20%, 날아가는 속도 1배→1.3배(높이는 같음) */
+     한 번에 던지는 수 1~2개→최대 8개, 간격 1.8~2.2초→0.6~1.0초, 축구공 6%→25%, 날아가는 속도 1배→1.6배(높이는 같음) */
   const CHMAX=12,chLv=()=>Math.min(CHMAX,Math.floor(ch.t/10));
-  const chToss=()=>{const L=chLv(),lv=L/CHMAX,n=1+Math.floor(Math.random()*(1+L/3));
+  const chToss=()=>{const L=chLv(),lv=L/CHMAX,n=1+Math.floor(Math.random()*(2+Math.floor(L/2)));
     for(let k=0;k<n;k++){const rnd=Math.random();
-      const kind=rnd<.06+lv*.14?CHB:rnd<.11+lv*.14?CHG:CHK[Math.floor(Math.random()*CHK.length)];
+      const kind=rnd<.06+lv*.19?CHB:rnd<.11+lv*.19?CHG:CHK[Math.floor(Math.random()*CHK.length)];
       const x=260+Math.random()*280,tx=120+Math.random()*560,vy=-(720+Math.random()*180)*Math.sqrt(CH/600),flight=-2*vy/900;
       ch.obj.push({k:kind,x,y:CH+40,vx:(tx-x)/flight,vy,rot:Math.random()*6,vr:(Math.random()-.5)*5,born:ch.t+k*.18});}
-    ch.next=ch.t+1.8-lv*1.1+Math.random()*.4;};
+    ch.next=ch.t+1.8-lv*1.2+Math.random()*.4;};
   const chLose=why=>{ch.hearts--;ch.flash=.35;sfx('bad');chPaint();
     if(why)$('#chMsg').textContent=why;
     if(ch.hearts<=0)chEnd();};
@@ -2460,7 +2460,7 @@ function start(data){
     if(!chCv.width||Math.abs(chCv.getBoundingClientRect().width*Math.min(2,window.devicePixelRatio||1)-chCv.width)>2)chFit();
     const dt=chPrev?Math.min(.05,(ts-chPrev)/1000):0;chPrev=ts;
     if(ch.on){ch.t+=dt;const L=chLv();
-      if(L>ch.lv){ch.lv=L;ch.sp=1+L/CHMAX*.3;sfx('pop');
+      if(L>ch.lv){ch.lv=L;ch.sp=1+L/CHMAX*.6;sfx('pop');
         ch.pops.push({x:CW/2,y:CH*.3,txt:L>=CHMAX?LT('최고 단계!','Max level!'):LT(`${L+1}단계! 더 빨라져요`,`Level ${L+1}! Faster!`),l:1.4,combo:true});}
       if(ch.t>=ch.next)chToss();const ds=dt*ch.sp;
       for(const o of ch.obj){if(o.born>ch.t)continue;o.vy+=900*ds;o.x+=o.vx*ds;o.y+=o.vy*ds;o.rot+=o.vr*ds;
