@@ -39,6 +39,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--bl);outline-offset:
 .card .art{order:2;flex:1;display:block;border-left:3px solid #1b1a17;min-width:0}
 .card .art svg{width:100%;height:100%;display:block}
 .card h2{font-size:clamp(20px,2vw,26px);margin:0;word-break:keep-all}
+.card h2 .hot{font-size:.8em;margin-right:4px}
 .card p{margin:0;font-size:13.5px;line-height:1.4;color:#4a463e;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
 .foot{text-align:center;color:var(--mute);font-size:14px;padding-bottom:40px;line-height:1.7}
 .foot p{margin:2px 0;word-break:keep-all}
@@ -806,6 +807,22 @@ function start(data){
   const views=['ramen','acorn','kitchen','battle','grill','bungeo','tako','money','rope','lunch','pizza','time','fart','gugu','clock','word'];
   const ENTER={};/* 화면에 들어올 때 할 일 (아래 각 게임에서 등록) */
   $('#ftCnt').textContent=document.querySelectorAll('#v-home .card').length;
+  /* 인기순 정렬: GoatCounter 공개 카운터(게임별 /#게임 조회 수)로 많이 한 게임을 앞에 둔다.
+     받은 숫자는 6시간 동안 저장해 두고, 새로 받은 순서는 다음 방문부터 적용(보는 중에 카드가 움직이지 않게).
+     처음 받을 때만 바로 적용. 합계가 30 미만이면 아직 자료가 적어 원래 순서 유지. 인기 상위 3개에 🔥 표시 */
+  {const RK='solcat-rank',grid=$('#v-home .grid'),cards=[...grid.querySelectorAll('.card')],
+     key=a=>a.getAttribute('href').slice(1),orig=new Map(cards.map((a,i)=>[key(a),i]));
+   const apply=c=>{if(!c)return;const sum=Object.values(c).reduce((a,b)=>a+b,0);if(sum<30)return;
+     const sorted=[...cards].sort((a,b)=>(c[key(b)]||0)-(c[key(a)]||0)||orig.get(key(a))-orig.get(key(b)));
+     sorted.forEach((a,i)=>{grid.appendChild(a);a.querySelector('.hot')?.remove();
+       if(i<3&&c[key(a)])a.querySelector('.cap h2').insertAdjacentHTML('afterbegin','<span class="hot" title="인기 게임">🔥</span>');});};
+   let saved=null;try{saved=JSON.parse(localStorage.getItem(RK));}catch(e){}
+   if(saved?.c)apply(saved.c);
+   if(!saved||Date.now()-saved.t>6*36e5){
+     Promise.all(cards.map(a=>fetch('https://hogenius.goatcounter.com/counter/'+encodeURIComponent('/#'+key(a))+'.json')
+       .then(r=>r.ok?r.json():{count:'0'}).then(j=>[key(a),+String(j.count).replace(/\D/g,'')||0]).catch(()=>null)))
+     .then(list=>{if(list.some(x=>!x))return;const c=Object.fromEntries(list);
+       try{localStorage.setItem(RK,JSON.stringify({t:Date.now(),c}));}catch(e){}if(!saved?.c)apply(c);});}}
   let ftClrT=0;/* 두 번 눌러야 지운다: 첫 번째는 경고, 4초 안에 다시 누르면 삭제 */
   $('#ftClr').onclick=e=>{const b=e.currentTarget;
     if(!b.classList.contains('warn')){b.classList.add('warn');b.textContent='정말 지울까요? 도토리와 최고 기록이 모두 사라집니다. 한 번 더 누르면 지워집니다';
