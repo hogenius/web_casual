@@ -716,7 +716,7 @@ body.bfull{overflow:hidden}
 <section id="v-clock" hidden>
 <div class="band wrap">
 <div class="top"><a class="back" href="#">← 놀이터</a><h2>시계 맞히기</h2></div>
-<p class="lead">문제는 10개예요. 시계를 보고 몇 시인지 고르거나, 말한 시각이 되도록 긴바늘을 손가락으로 돌려요. 짧은바늘을 잡고 돌려도 돼요. 두 바늘은 진짜 시계처럼 같이 움직여요.</p>
+<p class="lead">문제는 10개예요. 시계를 보고 몇 시인지 고르거나, 말한 시각이 되도록 긴바늘을 손가락으로 돌려요. 짧은바늘을 잡고 돌려도 돼요. 두 바늘은 진짜 시계처럼 같이 움직여요. 모르겠으면 🏳️ 포기를 눌러 정답을 보고 넘어가요.</p>
 <div class="ckLv" id="ckLv"><span style="color:var(--mute);font-size:15px">난이도</span></div>
 <div class="stage">
 <div class="panel ckBox">
@@ -728,6 +728,7 @@ body.bfull{overflow:hidden}
 <p class="ckQ" id="ckQ">시작을 누르세요</p>
 <div class="ckCh" id="ckCh"></div>
 <button class="btn" id="ckOk" type="button" style="width:100%" hidden>이 시각이에요!</button>
+<button class="btn ghost" id="ckGive" type="button" style="display:block;margin:8px auto 0" hidden>🏳️ 포기</button>
 <p class="cmsg" id="ckMsg" aria-live="polite"></p>
 <div class="row"><button class="btn" id="ckGo" type="button">시작</button><span class="jua" id="ckTime" style="font-size:24px;margin-left:auto;font-variant-numeric:tabular-nums">0.0초</span></div>
 <p id="ckBest" style="color:var(--mute);font-size:14px;margin:10px 0 0"></p>
@@ -1974,6 +1975,10 @@ function start(data){
   $('#ckCh').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b||!ck.on||ck.busy)return;const c=+b.dataset.t,good=c===ck.q.T;
     b.classList.add(good?'ok':'bad');if(!good)$('#ckCh').querySelector(`[data-t="${ck.q.T}"]`)?.classList.add('ok');ckJudge(good,ckTxt(c));});
   $('#ckOk').onclick=()=>{if(!ck.on||ck.busy||ck.q.type!=='set')return;ckJudge(ck.T===ck.q.T,ckTxt(ck.T));};
+  /* 포기: 틀린 것으로 치고 시계를 정답으로 돌려 보여 준 뒤 다음 문제로 */
+  $('#ckGive').onclick=()=>{if(!ck.on||ck.busy)return;ck.busy=true;sfx('pop');const T=ck.q.T;ckDraw(T);
+    $('#ckCh').querySelector(`[data-t="${T}"]`)?.classList.add('ok');
+    $('#ckMsg').textContent=`정답은 ${ckJ(ckTxt(T),'이에요','예요')}. 다음 문제로 가요.`;ckPaint();setTimeout(ckNext,2200);};
   const ckHour=d=>{if(!ck.on||ck.busy||ck.q.type!=='set')return;ck.T=(ck.T+d+720)%720;ckDraw(ck.T);sfx('flip');};
   $('#ckHm').onclick=()=>ckHour(-60);$('#ckHp').onclick=()=>ckHour(60);
   /* 바늘 끌기: 손가락이 닿은 곳에서 가까운 바늘(긴바늘/짧은바늘)을 잡는다.
@@ -2000,8 +2005,8 @@ function start(data){
     $('#ckQ').textContent=ck.ok===10?'🎉 10문제 다 맞혔어요!':`⭐ ${ck.ok}개 맞혔어요`;$('#ckCh').innerHTML='';$('#ckHr').hidden=true;$('#ckOk').hidden=true;ckSvg.classList.remove('drag');
     $('#ckMsg').textContent=(ck.ok>=9?'시계 박사예요! ':ck.ok>=6?'잘했어요! ':'조금만 더 연습해요. ')+`${t}초 걸렸어요.`+(nb?' 새 최고 기록!':'');
     if(nb||ck.ok===10)sfx('perfect');if(ck.ok===10)toast('🎉 시계 박사! 10문제 다 맞혔어요');
-    $('#ckGo').textContent='다시 시작';$('#ckGo').disabled=false;ck.n=10;ckPaint();};
-  $('#ckGo').onclick=()=>{Object.assign(ck,{on:true,n:0,ok:0,t0:performance.now(),t1:0});$('#ckGo').disabled=true;$('#ckGo').textContent='푸는 중…';ckNext();};
+    $('#ckGo').textContent='다시 시작';$('#ckGo').disabled=false;$('#ckGive').hidden=true;ck.n=10;ckPaint();};
+  $('#ckGo').onclick=()=>{Object.assign(ck,{on:true,n:0,ok:0,t0:performance.now(),t1:0});$('#ckGo').disabled=true;$('#ckGo').textContent='푸는 중…';$('#ckGive').hidden=false;ckNext();};
   ckDraw(10*60+10,true);ckLvPaint();ckPaint();
 
   /* ===== 받아쓰기 낱말 퍼즐 =====
