@@ -487,17 +487,17 @@ body.bfull{overflow:hidden}
 
 <section id="v-ramen" hidden>
 <div class="band wrap">
-<div class="top"><a class="back" href="#">← 놀이터</a><h2>라면 물 맞추기</h2></div>
-<p class="lead">버튼(또는 스페이스바)을 누르고 있는 동안 물이 나와요. 노란 눈금에 맞춰 떼 보세요. 냄비마다 수도꼭지 세기가 다르고, 뗀 뒤에도 물이 조금 더 흘러요. 5판 합계로 등급을 매겨요.</p>
+<div class="top"><a class="back" href="#" data-en="← Playground">← 놀이터</a><h2 data-en="Ramen Water Challenge">라면 물 맞추기</h2></div>
+<p class="lead" data-en="Water pours while you hold the button (or the Space bar). Let go right at the yellow line! Every pot has a different faucet power, and a little more water drips after you let go. Your 5-round total gets a rank.">버튼(또는 스페이스바)을 누르고 있는 동안 물이 나와요. 노란 눈금에 맞춰 떼 보세요. 냄비마다 수도꼭지 세기가 다르고, 뗀 뒤에도 물이 조금 더 흘러요. 5판 합계로 등급을 매겨요.</p>
 <div class="stage">
 <div id="potbox"><svg id="pot" aria-label="냄비"></svg></div>
 <div class="panel">
-<div class="row" style="justify-content:space-between"><span>목표</span><span class="big" id="rTarget">550ml</span></div>
-<div class="row" style="justify-content:space-between"><span>지금</span><span class="big" id="rNow" style="color:var(--or)">0ml</span></div>
+<div class="row" style="justify-content:space-between"><span data-en="Target">목표</span><span class="big" id="rTarget">550ml</span></div>
+<div class="row" style="justify-content:space-between"><span data-en="Now">지금</span><span class="big" id="rNow" style="color:var(--or)">0ml</span></div>
 <div class="rounds" id="rRounds"></div>
 <p id="rMsg" style="min-height:3em;margin:0 0 12px">수도꼭지 세기: 보통이에요</p>
-<button class="btn" id="pour">꾹 눌러 물 붓기</button>
-<div class="row" style="margin-top:10px"><button class="btn ghost" id="rNext" disabled>다음 냄비</button><button class="btn ghost" id="rReset">처음부터</button><span id="rBest" style="color:var(--mute);font-size:14px"></span></div>
+<button class="btn" id="pour" data-en="Hold to pour water">꾹 눌러 물 붓기</button>
+<div class="row" style="margin-top:10px"><button class="btn ghost" id="rNext" disabled data-en="Next pot">다음 냄비</button><button class="btn ghost" id="rReset" data-en="Start over">처음부터</button><span id="rBest" style="color:var(--mute);font-size:14px"></span></div>
 </div>
 </div>
 </div>
@@ -505,8 +505,8 @@ body.bfull{overflow:hidden}
 
 <section id="v-acorn" hidden>
 <div class="band wrap">
-<div class="top"><a class="back" href="#">← 놀이터</a><h2>도토리 공장</h2></div>
-<p class="lead">도토리를 눌러 줍고, 모은 도토리로 일꾼과 설비를 사요. 기록은 자동으로 저장돼요.</p>
+<div class="top"><a class="back" href="#" data-en="← Playground">← 놀이터</a><h2 data-en="Acorn Factory">도토리 공장</h2></div>
+<p class="lead" data-en="Tap the acorn to pick it up, then spend your acorns on workers and machines. Your progress saves automatically.">도토리를 눌러 줍고, 모은 도토리로 일꾼과 설비를 사요. 기록은 자동으로 저장돼요.</p>
 <div class="stage">
 <div class="panel" id="aPanel"><canvas id="aRain" aria-hidden="true"></canvas>
 <div class="row" style="justify-content:space-between;align-items:flex-end"><span class="big" id="aN">0</span><span id="aRate" style="color:var(--mute)">초당 0</span></div>
@@ -515,7 +515,7 @@ body.bfull{overflow:hidden}
 <p id="news">다람쥐 한 마리가 흥미롭게 쳐다봐요.</p>
 <div id="floor" aria-label="공장 현황"></div>
 </div>
-<div class="panel"><h3 style="font-size:24px;margin:0 0 12px">시장</h3><div class="shop" id="shop"></div>
+<div class="panel"><h3 style="font-size:24px;margin:0 0 12px" data-en="Market">시장</h3><div class="shop" id="shop"></div>
 <div class="gold" id="aGold"></div>
 <div class="row" style="margin-top:10px"><button class="btn ghost" id="aReset">환생</button><span id="aTotal" style="color:var(--mute);font-size:14px"></span></div></div>
 </div>
@@ -536,15 +536,15 @@ body.bfull{overflow:hidden}
 <section id="v-battle" hidden>
 <div id="bbox">
 <canvas id="bbg" aria-hidden="true"></canvas><canvas id="btr" aria-hidden="true"></canvas><canvas id="bcv" aria-label="전장. 병사를 고르고 드래그해서 배치. 종류가 다른 병사끼리 싸워요. 팀 대전을 켜면 왼쪽은 파랑, 오른쪽은 빨강 편이에요"></canvas>
-<div class="bhud btl"><a class="bb" href="#">← 놀이터</a><h2>공책 대전</h2></div>
-<div class="bhud btr"><button class="bb" id="bMode" aria-pressed="false">팀 대전: 꺼짐</button><button class="bb" id="bDemo">예시 전투</button><button class="bb" id="bClr">새 공책</button><button class="bb" id="bRun">일시정지</button><button class="bb" id="bSnd" aria-pressed="false">소리 꺼짐</button></div>
-<div class="bhud score" id="bScore" hidden><span style="color:#2453d6">파랑 <b id="bs0">0</b></span><div class="sbar"><i id="bb0" style="background:#2453d6;width:50%"></i><i id="bb1" style="background:#e0332e;width:50%"></i></div><span style="color:#e0332e"><b id="bs1">0</b> 빨강</span></div>
+<div class="bhud btl"><a class="bb" href="#" data-en="← Playground">← 놀이터</a><h2 data-en="Notebook Wars">공책 대전</h2></div>
+<div class="bhud btr"><button class="bb" id="bMode" aria-pressed="false">팀 대전: 꺼짐</button><button class="bb" id="bDemo" data-en="Demo Battle">예시 전투</button><button class="bb" id="bClr" data-en="New Page">새 공책</button><button class="bb" id="bRun">일시정지</button><button class="bb" id="bSnd" aria-pressed="false">소리 꺼짐</button></div>
+<div class="bhud score" id="bScore" hidden><span style="color:#2453d6"><span data-en="Blue">파랑</span> <b id="bs0">0</b></span><div class="sbar"><i id="bb0" style="background:#2453d6;width:50%"></i><i id="bb1" style="background:#e0332e;width:50%"></i></div><span style="color:#e0332e"><b id="bs1">0</b> <span data-en="Red">빨강</span></span></div>
 <div class="bhud" id="bCnt"></div>
-<button class="bhud btn" id="bStart" hidden>시작!</button>
-<div class="bhud" id="bEnd" hidden><h3 id="bEndT"></h3><div class="row"><button class="btn" id="bNew">새 전투</button><button class="btn ghost" id="bStat">결과 보기</button></div></div>
+<button class="bhud btn" id="bStart" hidden data-en="Start!">시작!</button>
+<div class="bhud" id="bEnd" hidden><h3 id="bEndT"></h3><div class="row"><button class="btn" id="bNew" data-en="New Battle">새 전투</button><button class="btn ghost" id="bStat" data-en="See Results">결과 보기</button></div></div>
 <div class="bhud" id="bStats" role="dialog" aria-modal="true" aria-labelledby="bStT" hidden><div class="bmbox"><button class="bmx" id="bStX" aria-label="닫기">✕</button><div id="bStBody"></div></div></div>
 <div class="bhud bpal">
-<div class="btabs"><button class="btab" id="bTabU" aria-pressed="true">병사</button><button class="btab" id="bTabT" aria-pressed="false">지형</button></div>
+<div class="btabs"><button class="btab" id="bTabU" aria-pressed="true" data-en="Soldiers">병사</button><button class="btab" id="bTabT" aria-pressed="false" data-en="Terrain">지형</button></div>
 <div class="units" id="bUnits"></div>
 <div class="units" id="bTerr" hidden></div>
 <p id="bInfo"></p>
@@ -627,12 +627,12 @@ body.bfull{overflow:hidden}
 
 <section id="v-rope" hidden>
 <div class="band wrap" style="padding-bottom:18px">
-<div class="top"><a class="back" href="#">← 놀이터</a><h2>세상에서 제일 긴 줄넘기</h2></div>
-<p class="lead" style="margin-bottom:0">줄넘기 줄을 계속 늘리면 어디까지 닿을까요? 아래로 내려가면서 줄을 늘려 보세요.</p>
+<div class="top"><a class="back" href="#" data-en="← Playground">← 놀이터</a><h2 data-en="World’s Longest Jump Rope">세상에서 제일 긴 줄넘기</h2></div>
+<p class="lead" style="margin-bottom:0" data-en="If you keep stretching a jump rope, how far will it reach? Scroll down to make it longer.">줄넘기 줄을 계속 늘리면 어디까지 닿을까요? 아래로 내려가면서 줄을 늘려 보세요.</p>
 </div>
-<div class="stickyBar"><div class="wrap"><span>줄 길이</span><span class="big" id="ropeLen">3mm</span><span class="sub" id="ropeStep"></span></div></div>
+<div class="stickyBar"><div class="wrap"><span data-en="Rope length">줄 길이</span><span class="big" id="ropeLen">3mm</span><span class="sub" id="ropeStep"></span></div></div>
 <div class="wrap" style="padding:0 max(5vw,16px)"><div id="ropeList"></div>
-<div class="rEnd"><p class="big" style="white-space:normal">끝! 이 줄로 줄넘기를 하려면… 다음 생에.</p><button class="btn" id="ropeTop" style="margin-top:14px">맨 위로</button></div></div>
+<div class="rEnd"><p class="big" style="white-space:normal" data-en="The end! Jumping with this rope… maybe in your next life.">끝! 이 줄로 줄넘기를 하려면… 다음 생에.</p><button class="btn" id="ropeTop" style="margin-top:14px" data-en="Back to top">맨 위로</button></div></div>
 </section>
 
 <section id="v-lunch" hidden>
@@ -655,12 +655,12 @@ body.bfull{overflow:hidden}
 
 <section id="v-pizza" hidden>
 <div class="band wrap">
-<div class="top"><a class="back" href="#">← 놀이터</a><h2>완벽한 동그라미 피자</h2></div>
-<p class="lead">도마 위에 손가락(또는 마우스)으로 피자 도우를 한 바퀴 그리고 손을 떼세요. 동그랄수록 손님이 좋아해요.</p>
+<div class="top"><a class="back" href="#" data-en="← Playground">← 놀이터</a><h2 data-en="Perfect Circle Pizza">완벽한 동그라미 피자</h2></div>
+<p class="lead" data-en="Draw one loop of pizza dough on the board with your finger (or mouse), then let go. The rounder it is, the happier the customer!">도마 위에 손가락(또는 마우스)으로 피자 도우를 한 바퀴 그리고 손을 떼세요. 동그랄수록 손님이 좋아해요.</p>
 <div class="stage">
 <div class="pzBox"><canvas id="pzCv" aria-label="피자 도우를 그리는 도마"></canvas><span class="pzLive" id="pzLive" aria-hidden="true" hidden></span></div>
 <div class="panel">
-<div class="row" style="justify-content:space-between"><span>동그라미 점수</span><span class="big" id="pzScore" style="color:var(--or)">—</span></div>
+<div class="row" style="justify-content:space-between"><span data-en="Roundness score">동그라미 점수</span><span class="big" id="pzScore" style="color:var(--or)">—</span></div>
 <div id="pzCust" aria-hidden="true">🧑‍🍳</div>
 <p id="pzSay">손님이 기다려요. 크게 한 바퀴!</p>
 <p id="pzBest" style="color:var(--mute);font-size:14px;text-align:center;margin:0"></p>
@@ -681,12 +681,12 @@ body.bfull{overflow:hidden}
 
 <section id="v-fart" hidden>
 <div class="band wrap">
-<div class="top"><a class="back" href="#">← 놀이터</a><h2>방구 정거장</h2></div>
-<p class="lead">버튼을 누를 때마다 다른 방구가 나와요. 꾹 오래 누르거나 빠르게 연타하면 숨은 방구도 있어요. 소리를 켜고 해 보세요.</p>
+<div class="top"><a class="back" href="#" data-en="← Playground">← 놀이터</a><h2 data-en="Fart Station">방구 정거장</h2></div>
+<p class="lead" data-en="Every press makes a different fart. Hold it down long or tap really fast to find hidden farts. Turn your sound on!">버튼을 누를 때마다 다른 방구가 나와요. 꾹 오래 누르거나 빠르게 연타하면 숨은 방구도 있어요. 소리를 켜고 해 보세요.</p>
 <div class="stage">
 <div class="panel fBox" id="fBox"><button id="fBtn" aria-label="방구 버튼">💨</button><p id="fSay">눌러 보세요.</p><p id="fNew"></p><p id="fCnt" style="color:var(--mute);margin:4px 0 0">방구 0번</p></div>
 <div class="panel">
-<div class="row" style="justify-content:space-between"><h3 style="margin:0;font-size:24px">방구 도감</h3><span class="jua" id="fFound" style="font-size:20px">0 / 13</span></div>
+<div class="row" style="justify-content:space-between"><h3 style="margin:0;font-size:24px" data-en="Fart Collection">방구 도감</h3><span class="jua" id="fFound" style="font-size:20px">0 / 13</span></div>
 <div class="fDex" id="fDex"></div>
 <div class="row"><button class="tm" data-snd aria-pressed="true">소리 켜짐</button></div>
 </div>
@@ -696,12 +696,12 @@ body.bfull{overflow:hidden}
 
 <section id="v-gugu" hidden>
 <div class="band wrap">
-<div class="top"><a class="back" href="#">← 놀이터</a><h2>구구단 엘리베이터</h2></div>
-<p class="lead">손님이 "6×7층!" 하고 외치면 답을 누르고 확인을 눌러 그 층으로 데려다주세요. 늦거나 틀리면 하트가 하나 줄어요. 하트 3개가 다 없어지면 영업 끝!</p>
-<div class="ggDans" id="ggDans"><span style="color:var(--mute);font-size:15px">연습할 단</span></div>
+<div class="top"><a class="back" href="#" data-en="← Playground">← 놀이터</a><h2 data-en="Times Table Elevator">구구단 엘리베이터</h2></div>
+<p class="lead" data-en="When a rider shouts &quot;Floor 6×7!&quot;, type the answer and press OK to take them to that floor. Too slow or wrong? You lose a heart. Lose all 3 hearts and the elevator closes!">손님이 "6×7층!" 하고 외치면 답을 누르고 확인을 눌러 그 층으로 데려다주세요. 늦거나 틀리면 하트가 하나 줄어요. 하트 3개가 다 없어지면 영업 끝!</p>
+<div class="ggDans" id="ggDans"><span style="color:var(--mute);font-size:15px" data-en="Tables to practice">연습할 단</span></div>
 <div class="stage">
 <div class="panel ggShaft" id="ggShaft">
-<div class="ggFloor"><span id="ggFl">1</span>층</div>
+<div class="ggFloor"><span data-en="Floor&nbsp;"></span><span id="ggFl">1</span><span data-en="">층</span></div>
 <div class="ggCar" id="ggCar"><div class="ggIn" id="ggIn" aria-hidden="true"></div><div class="ggDoor l"></div><div class="ggDoor r"></div></div>
 <p id="ggSay" aria-live="polite">시작을 누르면 첫 손님이 타요.</p>
 </div>
@@ -720,20 +720,20 @@ body.bfull{overflow:hidden}
 
 <section id="v-clock" hidden>
 <div class="band wrap">
-<div class="top"><a class="back" href="#">← 놀이터</a><h2>시계 맞히기</h2></div>
-<p class="lead">문제는 10개예요. 시계를 보고 몇 시인지 고르거나, 말한 시각이 되도록 긴바늘을 손가락으로 돌려요. 짧은바늘을 잡고 돌려도 돼요. 두 바늘은 진짜 시계처럼 같이 움직여요. 모르겠으면 🏳️ 포기를 눌러 정답을 보고 넘어가요.</p>
-<div class="ckLv" id="ckLv"><span style="color:var(--mute);font-size:15px">난이도</span></div>
+<div class="top"><a class="back" href="#" data-en="← Playground">← 놀이터</a><h2 data-en="What Time Is It?">시계 맞히기</h2></div>
+<p class="lead" data-en="There are 10 questions. Look at the clock and pick the right time, or drag the long hand with your finger to show the time asked. You can drag the short hand too. Both hands move together, just like a real clock. Stuck? Press 🏳️ Give up to see the answer and move on.">문제는 10개예요. 시계를 보고 몇 시인지 고르거나, 말한 시각이 되도록 긴바늘을 손가락으로 돌려요. 짧은바늘을 잡고 돌려도 돼요. 두 바늘은 진짜 시계처럼 같이 움직여요. 모르겠으면 🏳️ 포기를 눌러 정답을 보고 넘어가요.</p>
+<div class="ckLv" id="ckLv"><span style="color:var(--mute);font-size:15px" data-en="Level">난이도</span></div>
 <div class="stage">
 <div class="panel ckBox">
 <svg id="ckSvg" viewBox="0 0 200 200" role="img" aria-label="바늘 시계"></svg>
-<div class="ckHr" id="ckHr" hidden><button class="btn ghost" id="ckHm" type="button">◀ 1시간</button><button class="btn ghost" id="ckHp" type="button">1시간 ▶</button></div>
+<div class="ckHr" id="ckHr" hidden><button class="btn ghost" id="ckHm" type="button" data-en="◀ 1 hour">◀ 1시간</button><button class="btn ghost" id="ckHp" type="button" data-en="1 hour ▶">1시간 ▶</button></div>
 </div>
 <div class="panel">
 <div class="ckStat"><span id="ckNo">문제 0 / 10</span><span id="ckScore">⭐ 0</span></div>
 <p class="ckQ" id="ckQ">시작을 누르세요</p>
 <div class="ckCh" id="ckCh"></div>
-<button class="btn" id="ckOk" type="button" style="width:100%" hidden>이 시각이에요!</button>
-<button class="btn ghost" id="ckGive" type="button" style="display:block;margin:8px auto 0" hidden>🏳️ 포기</button>
+<button class="btn" id="ckOk" type="button" style="width:100%" hidden data-en="This is the time!">이 시각이에요!</button>
+<button class="btn ghost" id="ckGive" type="button" style="display:block;margin:8px auto 0" hidden data-en="🏳️ Give up">🏳️ 포기</button>
 <p class="cmsg" id="ckMsg" aria-live="polite"></p>
 <div class="row"><button class="btn" id="ckGo" type="button">시작</button><span class="jua" id="ckTime" style="font-size:24px;margin-left:auto;font-variant-numeric:tabular-nums">0.0초</span></div>
 <p id="ckBest" style="color:var(--mute);font-size:14px;margin:10px 0 0"></p>
@@ -820,9 +820,11 @@ function start(data){
      아직 영어가 없는 게임 화면은 한국어 그대로 */
   let LANG='ko';try{LANG=localStorage.getItem('solcat-lang')||((navigator.language||'ko').toLowerCase().startsWith('ko')?'ko':'en');}catch(e){}
   const LT=(ko,en)=>LANG==='en'?en:ko;
+  const LANGCB=[];/* 언어가 바뀔 때 다시 그릴 함수들 (각 게임에서 LANGCB.push) */
   const langApply=()=>{document.documentElement.lang=LANG;document.title=LT('솔캣 놀이터','Solcat Playground');
     document.querySelectorAll('[data-en]').forEach(el=>{if(el.dataset.ko==null)el.dataset.ko=el.innerHTML;el.innerHTML=LANG==='en'?el.dataset.en:el.dataset.ko;});
-    $('#langBtn').textContent=LT('EN','한국어');const n=$('#ftCnt');if(n)n.textContent=document.querySelectorAll('#v-home .card').length;};
+    $('#langBtn').textContent=LT('EN','한국어');const n=$('#ftCnt');if(n)n.textContent=document.querySelectorAll('#v-home .card').length;
+    LANGCB.forEach(f=>{try{f();}catch(e){console.error(e);}});};
   $('#langBtn').onclick=()=>{LANG=LANG==='en'?'ko':'en';try{localStorage.setItem('solcat-lang',LANG);}catch(e){}langApply();};
   langApply();
   $('#ftCnt').textContent=document.querySelectorAll('#v-home .card').length;
@@ -852,20 +854,31 @@ function start(data){
     document.body.classList.toggle('bfull',v==='battle');
     window.scrollTo(0,0);if(v==='ramen')drawPot();if(v==='battle')openBattle();ENTER[v]?.();gcCount(v);};
   /* 돈·거리용 한글 숫자: 1234567890 → 12억 3,456만 7,890 */
-  const won=n=>{n=Math.floor(n);if(!n)return '0';const U=['','만','억','조'],s=[];
+  const won=n=>{n=Math.floor(n);if(!n)return '0';if(LANG==='en')return n.toLocaleString('en-US');const U=['','만','억','조'],s=[];
     for(let i=3;i>=0;i--){const g=Math.floor(n/10**(4*i))%1e4;if(g)s.push(g.toLocaleString('ko-KR')+U[i]);}return s.join(' ');};
   window.addEventListener('hashchange',route);
 
   /* ---------- ramen ---------- */
   const R={round:0,scores:[],target:550,ml:0,rate:180,lag:.35,pouring:false,stopAt:0,done:false,last:0};
   const RATES=[[110,'약해요'],[180,'보통이에요'],[260,'강해요'],[340,'콸콸!'],[150,'변덕스러워요']];
+  const RATES_EN=['weak','normal','strong','gushing!','moody'];
   const pot=$('#pot');
+  /* 안내 문구: 상태(R)로 다시 만든다 (언어 전환 시에도 호출) */
+  const rPaint=()=>{const i=R.round%5;
+    if(!R.done){$('#rMsg').textContent=LT('수도꼭지 세기: '+RATES[i][1],'Faucet power: '+RATES_EN[i]);return;}
+    const ml=Math.round(R.ml),diff=Math.abs(ml-R.target),pts=R.scores[R.round];
+    const say=diff<=5?LT('장인의 손목!','Master chef wrist!'):diff<=20?LT('꽤 괜찮은 라면이 되겠어요.','That will be pretty good ramen.'):R.ml>R.target?LT('한강 라면이 됐어요.','Too much water. Ramen soup lake!'):LT('짜요. 아주 짜요.','Salty. Super salty.');
+    let m=LT(`${ml}ml, ${diff}ml 차이로 ${pts}점. ${say}`,`${ml}ml, off by ${diff}ml: ${pts} pts. ${say}`);
+    if(R.round>=4){const sum=R.scores.reduce((a,b)=>a+b,0);
+      const g=sum>=470?LT('라면 명인','Ramen Master'):sum>=420?LT('분식집 사장님','Snack Shop Boss'):sum>=330?LT('자취 3년 차','Home Cook, Year 3'):LT('물 조절 수습생','Water Trainee');
+      m+=LT(` 합계 ${sum}점, 등급: ${g}.`,` Total ${sum} pts. Rank: ${g}.`);}
+    $('#rMsg').textContent=m;};
   const newRound=()=>{R.target=Math.round((420+Math.random()*260)/10)*10;R.ml=0;R.done=false;R.pouring=false;R.stopAt=0;
     const [r,t]=RATES[R.round%5];R.rate=r;R.lag=.25+Math.random()*.25;R.wobble=t==='변덕스러워요';
-    $('#rTarget').textContent=R.target+'ml';$('#rNow').textContent='0ml';$('#rMsg').textContent='수도꼭지 세기: '+t;
+    $('#rTarget').textContent=R.target+'ml';$('#rNow').textContent='0ml';rPaint();
     $('#rNext').disabled=true;$('#pour').disabled=false;drawRounds();drawPot();};
-  const drawRounds=()=>{$('#rRounds').innerHTML=[0,1,2,3,4].map(i=>`<div>${i+1}판<b>${R.scores[i]??(i===R.round?'…':'-')}</b></div>`).join('');
-    $('#rBest').textContent=S.best!=null?'최고 '+S.best+'점':'';};
+  const drawRounds=()=>{$('#rRounds').innerHTML=[0,1,2,3,4].map(i=>`<div>${LT(`${i+1}판`,`Pot ${i+1}`)}<b>${R.scores[i]??(i===R.round?'…':'-')}</b></div>`).join('');
+    $('#rBest').textContent=S.best!=null?LT('최고 '+S.best+'점','Best: '+S.best+' pts'):'';};
   const drawPot=()=>{const W=pot.clientWidth,H=pot.clientHeight;if(!W)return;
     const pw=Math.min(W*.7,360),px=(W-pw)/2,top=H*.32,bot=H-28,ph=bot-top,max=800;
     const y=v=>bot-ph*v/max;const flow=R.pouring||performance.now()<R.stopAt;
@@ -881,13 +894,10 @@ function start(data){
     <path d="M${px-4} ${top}h${pw+8}" stroke="#1b1a17" stroke-width="9" stroke-linecap="round"/>`;};
   const roPot=new ResizeObserver(drawPot);roPot.observe(pot);
   const finish=()=>{R.done=true;const diff=Math.abs(Math.round(R.ml)-R.target),pts=Math.max(0,100-diff);R.scores[R.round]=pts;
-    const say=diff<=5?'장인의 손목!':diff<=20?'꽤 괜찮은 라면이 되겠어요.':R.ml>R.target?'한강 라면이 됐어요.':'짜요. 아주 짜요.';
-    $('#rMsg').textContent=`${Math.round(R.ml)}ml, ${diff}ml 차이로 ${pts}점. ${say}`;
     $('#pour').disabled=true;
     if(R.round<4){$('#rNext').disabled=false;}else{const sum=R.scores.reduce((a,b)=>a+b,0);
-      const g=sum>=470?'라면 명인':sum>=420?'분식집 사장님':sum>=330?'자취 3년 차':'물 조절 수습생';
-      $('#rMsg').textContent+=` 합계 ${sum}점, 등급: ${g}.`;if(S.best==null||sum>S.best){S.best=sum;save();}}
-    drawRounds();};
+      if(S.best==null||sum>S.best){S.best=sum;save();}}
+    rPaint();drawRounds();};
   const tick=t=>{const dt=Math.min(.05,(t-(R.last||t))/1000);R.last=t;
     if(!R.done&&(R.pouring||t<R.stopAt)){let r=R.rate;if(R.wobble)r*=1+.6*Math.sin(t/180);R.ml+=r*dt;
       $('#rNow').textContent=Math.round(R.ml)+'ml';drawPot();
@@ -905,9 +915,26 @@ function start(data){
   $('#rNext').onclick=()=>{R.round++;newRound();};
   $('#rReset').onclick=()=>{R.round=0;R.scores=[];newRound();};
   newRound();
+  const rAria=()=>pot.setAttribute('aria-label',LT('냄비','Pot'));rAria();
+  LANGCB.push(()=>{rAria();rPaint();drawRounds();});
 
   /* ---------- acorn ---------- */
   const A=S.acorn;A.own=A.own||{};
+  /* 영어 문구: 이름/설명 (ITEMS 순서와 무관하게 id 로 찾음), 소식 (NEWS 와 같은 순서) */
+  const AEN={sq:['Squirrel Worker','Big cheek pouches'],tree:['Oak Tree','Acorns fall all by themselves'],belt:['Conveyor Belt','The squirrels love it'],
+    owl:['Owl Accountant','Balances the books all night'],rocket:['Acorn Rocket','Off to the oak forest on the Moon'],moonfarm:['Moon Oak Farm','Low gravity, so acorns float down'],
+    timem:['Acorn Time Machine',"Brings yesterday's acorns back today"],fleet:['Galactic Squirrel Fleet','Space-suit squirrels visit every star'],
+    bhole:['Acorn Black Hole','Sucks in everything, spits out only acorns'],multi:['Parallel Universe Factory','Another you sends acorns from another universe']};
+  const NEWS_EN=['A squirrel is watching with interest.','Rumors are spreading among the neighborhood squirrels.','A line of squirrels formed outside the factory.',
+    'The squirrels want a lunch break.','The owl showed up with a tax form.','News flash: acorns now cost more than gold!',
+    'The squirrel union is bargaining for rocket tickets.','The first acorn was found on the Moon!','First harvest from the Moon farm! The rabbit is jealous.',
+    "The time machine came back loaded with yesterday's acorns.",'The Galactic Squirrel Fleet set sail. Destination: every star!',
+    'The black hole went BURP and spat out acorns.','Another you from another universe is waving. They have lots of acorns too!'];
+  /* 숫자 표기: 한국어는 fmt/fmtR/fullNum 그대로, 영어는 100만 미만 12,345 / 이상 1.23M·B·T·Qa (저장값은 그대로) */
+  const aF=n=>{if(LANG!=='en')return fmt(n);n=Math.floor(n);if(n<1e6)return n.toLocaleString('en-US');
+    for(const [v,u] of [[1e15,'Qa'],[1e12,'T'],[1e9,'B'],[1e6,'M']])if(n>=v)return (Math.floor(n/v*100)/100).toLocaleString('en-US',{maximumFractionDigits:2})+u;};
+  const aFR=n=>LANG!=='en'?fmtR(n):n<1e4?(Math.round(n*10)/10).toLocaleString('en-US'):aF(n);
+  const aFull=n=>LANG!=='en'?fullNum(n):n>=1e6?` (${Math.floor(n).toLocaleString('en-US')})`:'';
   const cost=it=>Math.ceil(it.base*1.12**(A.own[it.id]||0));
   /* 환생: 1번마다 생산·클릭 +100% (×2, ×3, ×4…). 필요 누적 = 3,000 × (환생 횟수+1) */
   A.rebirths=A.rebirths||0;delete A.gold;
@@ -917,22 +944,28 @@ function start(data){
   const baseRate=()=>ITEMS.reduce((s,it)=>s+(A.own[it.id]||0)*it.rate,0);
   const rate=()=>baseRate()*mult();
   const clickPow=()=>Math.round((1+Math.floor(baseRate()/20))*mult()*10)/10;
-  $('#shop').innerHTML=ITEMS.map(it=>`<button class="item" id="buy-${it.id}"><svg aria-hidden="true"><use href="#${it.id==='sq'?'squirrel':it.id}"/></svg><span><b>${it.name}</b><small>${it.d} · 초당 +${fmtR(it.rate)}</small><br><small class="price"></small></span><span class="cnt">0</span></button>`).join('');
+  $('#shop').innerHTML=ITEMS.map(it=>`<button class="item" id="buy-${it.id}"><svg aria-hidden="true"><use href="#${it.id==='sq'?'squirrel':it.id}"/></svg><span><b class="nm"></b><small class="ds"></small><br><small class="price"></small></span><span class="cnt">0</span></button>`).join('');
+  const aShop=()=>{for(const it of ITEMS){const b=$('#buy-'+it.id),e=AEN[it.id]||[it.name,it.d];
+    b.querySelector('.nm').textContent=LT(it.name,e[0]);b.querySelector('.ds').textContent=LT(`${it.d} · 초당 +${fmtR(it.rate)}`,`${e[1]} · +${aFR(it.rate)}/s`);}};
+  const aAria=()=>{$('#tap').setAttribute('aria-label',LT('도토리 줍기','Pick up an acorn'));$('#floor').setAttribute('aria-label',LT('공장 현황','Factory floor'));};
+  aShop();aAria();
   for(const it of ITEMS)$('#buy-'+it.id).onclick=()=>{const c=cost(it);if(A.n<c)return;A.n-=c;A.own[it.id]=(A.own[it.id]||0)+1;drawFloor();paint();save();};
   const drawFloor=()=>{let h='';for(const it of ITEMS){const k=Math.min(A.own[it.id]||0,24);for(let i=0;i<k;i++)h+=`<svg aria-hidden="true"><use href="#${it.id==='sq'?'squirrel':it.id}"/></svg>`;}
-    $('#floor').innerHTML=h||'<span style="color:var(--mute);font-size:14px">아직 공장이 텅 비어 있어요.</span>';};
-  const paint=()=>{$('#aN').textContent=fmt(A.n)+'개';$('#aNfull').textContent=A.n>=1e4?Math.floor(A.n).toLocaleString('ko-KR')+'개':'';$('#aRate').textContent='초당 '+fmtR(rate())+' · 한 번에 '+fmtR(clickPow());
+    $('#floor').innerHTML=h||`<span style="color:var(--mute);font-size:14px">${LT('아직 공장이 텅 비어 있어요.','The factory is still empty.')}</span>`;};
+  const paint=()=>{$('#aN').textContent=LT(fmt(A.n)+'개',aF(A.n));$('#aNfull').textContent=LANG==='en'?(A.n>=1e6?Math.floor(A.n).toLocaleString('en-US')+' acorns':''):A.n>=1e4?Math.floor(A.n).toLocaleString('ko-KR')+'개':'';$('#aRate').textContent=LT('초당 '+fmtR(rate())+' · 한 번에 '+fmtR(clickPow()),aFR(rate())+'/s · '+aFR(clickPow())+' per tap');
     for(const it of ITEMS){const b=$('#buy-'+it.id),c=cost(it);b.disabled=A.n<c;b.classList.toggle('can',A.n>=c);
       b.style.setProperty('--p',Math.min(100,A.n/c*100).toFixed(1)+'%');
-      b.querySelector('.price').textContent='도토리 '+fmt(c)+'개'+fullNum(c);b.querySelector('.cnt').textContent=A.own[it.id]||0;}
-    if(!rebornMsg){let msg=NEWS[0][1];for(const [t,m] of NEWS)if(A.total>=t)msg=m;$('#news').textContent=msg;}
-    $('#aTotal').textContent='이번 판 누적 '+fmt(A.total)+'개'+fullNum(A.total);
+      b.querySelector('.price').textContent=LT('도토리 '+fmt(c)+'개'+fullNum(c),aF(c)+' acorns'+aFull(c));b.querySelector('.cnt').textContent=A.own[it.id]||0;}
+    if(!rebornMsg){let k=0;NEWS.forEach(([t],i)=>{if(A.total>=t)k=i;});$('#news').textContent=LT(NEWS[k][1],NEWS_EN[k]||NEWS[k][1]);}
+    $('#aTotal').textContent=LT('이번 판 누적 '+fmt(A.total)+'개'+fullNum(A.total),'This run: '+aF(A.total)+' acorns'+aFull(A.total));
     const ok=canReborn();
-    $('#aGold').innerHTML=`환생 <b>${A.rebirths}번</b> · 생산·클릭 <b>×${mult()}</b><br><span style="color:var(--mute);font-size:14px">${ok?`지금 환생하면 ×${mult()+1}이 돼요`:`이번 판 누적 ${fmt(needTotal())}개부터 환생할 수 있어요 (지금 ${fmt(A.total)}개)`}</span>`;
-    const rb=$('#aReset');rb.disabled=!ok;if(!rb.dataset.c)rb.textContent=ok?`환생 (×${mult()+1})`:'환생';};
+    $('#aGold').innerHTML=LANG==='en'
+      ?`Rebirths <b>${A.rebirths}</b> · Making & tapping <b>×${mult()}</b><br><span style="color:var(--mute);font-size:14px">${ok?`Rebirth now to become ×${mult()+1}`:`You can rebirth at ${aF(needTotal())} acorns this run (now ${aF(A.total)})`}</span>`
+      :`환생 <b>${A.rebirths}번</b> · 생산·클릭 <b>×${mult()}</b><br><span style="color:var(--mute);font-size:14px">${ok?`지금 환생하면 ×${mult()+1}이 돼요`:`이번 판 누적 ${fmt(needTotal())}개부터 환생할 수 있어요 (지금 ${fmt(A.total)}개)`}</span>`;
+    const rb=$('#aReset');rb.disabled=!ok;if(!rb.dataset.c)rb.textContent=ok?LT(`환생 (×${mult()+1})`,`Rebirth (×${mult()+1})`):LT('환생','Rebirth');};
   let rebornMsg=0;
   $('#tap').addEventListener('click',e=>{const p=clickPow();A.n+=p;A.total+=p;paint();
-    const r=$('#tap').getBoundingClientRect(),s=document.createElement('span');s.className='pop';s.textContent='+'+fmtR(p);
+    const r=$('#tap').getBoundingClientRect(),s=document.createElement('span');s.className='pop';s.textContent='+'+aFR(p);
     s.style.left=((e.clientX||r.left+r.width/2)-r.left-12)+'px';s.style.top=((e.clientY||r.top+r.height/2)-r.top-20)+'px';
     $('#tap').appendChild(s);setTimeout(()=>s.remove(),800);
     rainBurst(e.clientX||r.left+r.width/2,e.clientY||r.top+r.height/2,p);});
@@ -966,10 +999,11 @@ function start(data){
     if(!$('#v-acorn').hidden)paint();if((saveT+=dt)>3){saveT=0;save();}},100);
   $('#aReset').onclick=function(){if(!canReborn())return;
     if(this.dataset.c){const f=fresh().acorn;A.n=f.n;A.total=f.total;A.own={...f.own};A.rebirths++;delete this.dataset.c;
-      rebornMsg=1;$('#news').textContent=`공장을 허물고 다시 태어났어요! 이제 모든 게 ×${mult()}.`;setTimeout(()=>{rebornMsg=0;},6000);
+      rebornMsg=1;$('#news').textContent=LT(`공장을 허물고 다시 태어났어요! 이제 모든 게 ×${mult()}.`,`The factory was torn down and reborn! Everything is ×${mult()} now.`);setTimeout(()=>{rebornMsg=0;},6000);
       drawFloor();paint();save();}
-    else{this.dataset.c=1;this.textContent='정말 환생?';setTimeout(()=>{delete this.dataset.c;paint();},3000);}};
+    else{this.dataset.c=1;this.textContent=LT('정말 환생?','Really rebirth?');setTimeout(()=>{delete this.dataset.c;paint();},3000);}};
   drawFloor();paint();
+  LANGCB.push(()=>{aShop();aAria();drawFloor();paint();});
 
   /* ---------- kitchen ---------- */
   let pick=[];
@@ -990,23 +1024,24 @@ function start(data){
 
   /* ---------- battle ---------- */
   const UT={
-    eraser:{name:'지우개 방패병',d:'단단하고 느려요. 맨 앞줄 담당이에요.',hp:130,dmg:9,range:3,speed:26,r:9,cd:.8,gap:18},
-    pencil:{name:'연필 창병',d:'빠르게 달려가 찔러요.',hp:60,dmg:14,range:8,speed:54,r:7,cd:.6,gap:15},
-    sling:{name:'고무줄 저격수',d:'멀리서 고무줄을 쏴요. 맞으면 아파요.',hp:40,dmg:8,range:150,speed:34,r:7,cd:1.1,gap:16,shot:'band'},
-    glue:{name:'딱풀 마법사',d:'풀을 던져 적을 끈적하게 만들어요(느려짐).',hp:50,dmg:3,range:120,speed:30,r:8,cd:1.6,gap:20,shot:'glue'},
-    stapler:{name:'스테이플러 포병',d:'느리지만 철심 폭격으로 여럿을 때려요.',hp:180,dmg:22,range:190,speed:18,r:12,cd:2.6,gap:34,shot:'staple'},
-    crayon:{name:'크레파스 돌격대',d:'몸은 약하지만 떼로 우르르 몰려가요.',hp:28,dmg:7,range:5,speed:60,r:5,cd:.5,gap:10},
-    scissors:{name:'가위 쌍칼',d:'아주 빨리 달려가 싹둑싹둑 연달아 베요.',hp:45,dmg:8,range:6,speed:85,r:7,cd:.25,gap:16},
-    ruler:{name:'30cm 자 기사',d:'긴 자로 멀찍이서 찌르고 세게 밀어내요.',hp:90,dmg:16,range:24,speed:36,r:8,cd:1,gap:18,kb:14},
-    compass:{name:'컴퍼스 회오리',d:'빙글 돌며 둘레의 적을 한꺼번에 베요.',hp:85,dmg:11,range:6,speed:40,r:9,cd:.9,gap:22,aoe:28},
-    clip:{name:'클립 쌍둥이',d:'쓰러지면 작은 클립 둘로 갈라져 다시 싸워요.',hp:70,dmg:10,range:5,speed:42,r:8,cd:.7,gap:18,split:'clipS'},
-    clipS:{name:'작은 클립',hide:1,hp:25,dmg:6,range:4,speed:55,r:5,cd:.6,gap:12},
-    plane:{name:'종이비행기 특공대',d:'친구들 위로 날아가 부딪히면 펑! 둘레까지 다쳐요.',hp:20,dmg:38,range:2,speed:120,r:7,cd:0,gap:20,kami:34,fly:1},
-    tape:{name:'테이프 포수',d:'테이프를 쏴서 맞은 적을 잠깐 꽁꽁 묶어요.',hp:45,dmg:5,range:140,speed:32,r:7,cd:1.4,gap:18,shot:'tape'},
-    marker:{name:'형광펜 광선병',d:'한 줄로 쭉 그어 줄 위의 적을 모두 맞혀요.',hp:40,dmg:12,range:170,speed:28,r:7,cd:2,gap:22,shot:'beam'},
-    bandage:{name:'반창고 보건병',d:'싸우지 않고 다친 친구를 따라다니며 치료해요.',hp:50,dmg:0,range:40,speed:40,r:7,cd:.8,gap:24,heal:10},
-    sharpener:{name:'연필깎이 거인',d:'엄청 튼튼하고 한 방이 세요. 대신 아주 느려요.',hp:420,dmg:45,range:6,speed:14,r:15,cd:1.8,gap:40,kb:10}};
+    eraser:{get name(){return LT('지우개 방패병','Eraser Shield')},get d(){return LT('단단하고 느려요. 맨 앞줄 담당이에요.','Tough and slow. Holds the front line.')},hp:130,dmg:9,range:3,speed:26,r:9,cd:.8,gap:18},
+    pencil:{get name(){return LT('연필 창병','Pencil Spear')},get d(){return LT('빠르게 달려가 찔러요.','Runs in fast and pokes.')},hp:60,dmg:14,range:8,speed:54,r:7,cd:.6,gap:15},
+    sling:{get name(){return LT('고무줄 저격수','Rubber Band Sniper')},get d(){return LT('멀리서 고무줄을 쏴요. 맞으면 아파요.','Shoots rubber bands from far away. Ouch!')},hp:40,dmg:8,range:150,speed:34,r:7,cd:1.1,gap:16,shot:'band'},
+    glue:{get name(){return LT('딱풀 마법사','Glue Stick Wizard')},get d(){return LT('풀을 던져 적을 끈적하게 만들어요(느려짐).','Throws glue to make enemies sticky (slower).')},hp:50,dmg:3,range:120,speed:30,r:8,cd:1.6,gap:20,shot:'glue'},
+    stapler:{get name(){return LT('스테이플러 포병','Stapler Cannon')},get d(){return LT('느리지만 철심 폭격으로 여럿을 때려요.','Slow, but its staple bombs hit lots of enemies.')},hp:180,dmg:22,range:190,speed:18,r:12,cd:2.6,gap:34,shot:'staple'},
+    crayon:{get name(){return LT('크레파스 돌격대','Crayon Rush')},get d(){return LT('몸은 약하지만 떼로 우르르 몰려가요.','Weak, but they charge in big crowds.')},hp:28,dmg:7,range:5,speed:60,r:5,cd:.5,gap:10},
+    scissors:{get name(){return LT('가위 쌍칼','Scissor Blades')},get d(){return LT('아주 빨리 달려가 싹둑싹둑 연달아 베요.','Dashes in super fast and snips again and again.')},hp:45,dmg:8,range:6,speed:85,r:7,cd:.25,gap:16},
+    ruler:{get name(){return LT('30cm 자 기사','30cm Ruler Knight')},get d(){return LT('긴 자로 멀찍이서 찌르고 세게 밀어내요.','Pokes from far with a long ruler and pushes hard.')},hp:90,dmg:16,range:24,speed:36,r:8,cd:1,gap:18,kb:14},
+    compass:{get name(){return LT('컴퍼스 회오리','Compass Spinner')},get d(){return LT('빙글 돌며 둘레의 적을 한꺼번에 베요.','Spins around and hits every enemy nearby at once.')},hp:85,dmg:11,range:6,speed:40,r:9,cd:.9,gap:22,aoe:28},
+    clip:{get name(){return LT('클립 쌍둥이','Paper Clip Twins')},get d(){return LT('쓰러지면 작은 클립 둘로 갈라져 다시 싸워요.','When it falls, it splits into two small clips that keep fighting.')},hp:70,dmg:10,range:5,speed:42,r:8,cd:.7,gap:18,split:'clipS'},
+    clipS:{get name(){return LT('작은 클립','Small Clip')},hide:1,hp:25,dmg:6,range:4,speed:55,r:5,cd:.6,gap:12},
+    plane:{get name(){return LT('종이비행기 특공대','Paper Plane Squad')},get d(){return LT('친구들 위로 날아가 부딪히면 펑! 둘레까지 다쳐요.','Flies over friends and crashes. BOOM! Enemies nearby get hurt too.')},hp:20,dmg:38,range:2,speed:120,r:7,cd:0,gap:20,kami:34,fly:1},
+    tape:{get name(){return LT('테이프 포수','Tape Shooter')},get d(){return LT('테이프를 쏴서 맞은 적을 잠깐 꽁꽁 묶어요.','Shoots tape that ties up enemies for a moment.')},hp:45,dmg:5,range:140,speed:32,r:7,cd:1.4,gap:18,shot:'tape'},
+    marker:{get name(){return LT('형광펜 광선병','Highlighter Beam')},get d(){return LT('한 줄로 쭉 그어 줄 위의 적을 모두 맞혀요.','Draws one long line and hits every enemy on it.')},hp:40,dmg:12,range:170,speed:28,r:7,cd:2,gap:22,shot:'beam'},
+    bandage:{get name(){return LT('반창고 보건병','Bandage Medic')},get d(){return LT('싸우지 않고 다친 친구를 따라다니며 치료해요.','Doesn\'t fight. Follows hurt friends and heals them.')},hp:50,dmg:0,range:40,speed:40,r:7,cd:.8,gap:24,heal:10},
+    sharpener:{get name(){return LT('연필깎이 거인','Sharpener Giant')},get d(){return LT('엄청 튼튼하고 한 방이 세요. 대신 아주 느려요.','Super tough with a huge hit. But very, very slow.')},hp:420,dmg:45,range:6,speed:14,r:15,cd:1.8,gap:40,kb:10}};
   const TEAM=[{name:'파랑 볼펜',c:'#2453d6'},{name:'빨강 볼펜',c:'#e0332e'}];
+  const tmN=t=>LT(TEAM[t].name.replace(' 볼펜',''),['Blue','Red'][t]);
   const KC={eraser:'#2453d6',pencil:'#e0332e',sling:'#2f9e44',glue:'#7b4fd6',stapler:'#e8590c',crayon:'#d6336c',scissors:'#0c8599',ruler:'#8d5524',
     compass:'#5c7cfa',clip:'#868e96',clipS:'#868e96',plane:'#1098ad',tape:'#37b24d',marker:'#f08c00',bandage:'#c2255c',sharpener:'#343a40'};
   /* free mode (B.mode 0): every kind is its own side, bandage is a neutral medic. team mode (1): left half blue, right half red */
@@ -1023,11 +1058,11 @@ function start(data){
     for(let y=36;y<B.H;y+=28){gb.beginPath();gb.moveTo(0,y+.5);gb.lineTo(B.W,y+.5);gb.stroke();}
     gb.strokeStyle='#f3a5a5';gb.beginPath();gb.moveTo(48.5,0);gb.lineTo(48.5,B.H);gb.stroke();};
   /* terrain: grid of TC px cells. 1 wall, 2 milk, 3 crumbs, 4 tack */
-  const TR={wall:{name:'자 벽',d:'아무도 못 지나가요. 날아가는 종이비행기와 던지는 포탄은 넘어가요.',v:1,rad:7},
-    milk:{name:'엎지른 우유',d:'밟으면 철벅철벅 아주 느려져요.',v:2,rad:18},
-    crumb:{name:'지우개 가루',d:'밟으면 미끄러져 빨라지지만 이리저리 비틀거려요.',v:3,rad:18},
-    tack:{name:'압정',d:'밟으면 콕! 크게 다쳐요. 한 번 밟히면 사라져요.',v:4,gap:22},
-    erase:{name:'지우개질',d:'문지른 곳의 병사와 지형을 지워요.',v:0,rad:18}};
+  const TR={wall:{get name(){return LT('자 벽','Ruler Wall')},get d(){return LT('아무도 못 지나가요. 날아가는 종이비행기와 던지는 포탄은 넘어가요.','Nobody can pass. Flying paper planes and thrown shots go over it.')},v:1,rad:7},
+    milk:{get name(){return LT('엎지른 우유','Spilled Milk')},get d(){return LT('밟으면 철벅철벅 아주 느려져요.','Splish splash! Walking through it is very slow.')},v:2,rad:18},
+    crumb:{get name(){return LT('지우개 가루','Eraser Crumbs')},get d(){return LT('밟으면 미끄러져 빨라지지만 이리저리 비틀거려요.','Slippery! You get faster, but you wobble all over.')},v:3,rad:18},
+    tack:{get name(){return LT('압정','Thumbtack')},get d(){return LT('밟으면 콕! 크게 다쳐요. 한 번 밟히면 사라져요.','Ouch! Stepping on it hurts a lot. It vanishes after one step.')},v:4,gap:22},
+    erase:{get name(){return LT('지우개질','Eraser Rub')},get d(){return LT('문지른 곳의 병사와 지형을 지워요.','Rub to wipe out soldiers and terrain.')},v:0,rad:18}};
   const TC=10,T={g:new Uint8Array(0),c:0,r:0,dirty:true};
   const trc=$('#btr'),gt=trc.getContext('2d');
   const tAt=(x,y)=>{const i=x/TC|0,j=y/TC|0;return i<0||j<0||i>=T.c||j>=T.r?0:T.g[i+j*T.c];};
@@ -1187,7 +1222,7 @@ function start(data){
     if(fs.size>1)B.fought=true;
     else if(B.fought){B.fought=false;const f=fs.size?[...fs][0]:-1;
       if(R){const c0=B.u.filter(u=>u.t===0).length;R.hist.push([R.time,c0,B.u.length-c0]);R.end=R.time;R.win=f;showEnd();}
-      else if(!B.mode)B.win=f===-1?'무승부!':UT[f].name+' 승리!';}};
+      else if(!B.mode)B.win=()=>f===-1?LT('무승부!','Draw!'):LT(UT[f].name+' 승리!',UT[f].name+' wins!');}};
 
   const fxStep=dt=>{for(const f of B.fx){f.life-=dt;f.x+=f.vx*dt;f.y+=f.vy*dt;f.vx*=.92;f.vy*=.92;}B.fx=B.fx.filter(f=>f.life>0);
     for(const b of B.bm)b.life-=dt;B.bm=B.bm.filter(b=>b.life>0);};
@@ -1205,9 +1240,9 @@ function start(data){
       if(u.hp<u.max){const w=UT[u.k].r*2;g.fillStyle='rgba(27,26,23,.25)';g.fillRect(u.x-w/2,u.y-UT[u.k].r-7,w,2.5);g.fillStyle=colOf(u);g.fillRect(u.x-w/2,u.y-UT[u.k].r-7,w*Math.max(0,u.hp/u.max),2.5);}}
     for(const f of B.fx){g.globalAlpha=Math.min(1,f.life*3);g.fillStyle=f.c;g.fillRect(f.x-1.5,f.y-1.5,3,3);}g.globalAlpha=1;
     g.textAlign='center';
-    if(B.win){g.font=(B.W<500?'32px':'44px')+' Jua, sans-serif';g.lineWidth=8;g.strokeStyle='#fdfcf6';g.strokeText(B.win,B.W/2,B.H/2);g.fillStyle='#1b1a17';g.fillText(B.win,B.W/2,B.H/2);}
-    else if(!B.u.length){g.font='22px Jua, sans-serif';g.fillStyle='#6b665c';g.fillText(B.mode?'왼쪽은 파랑 편, 오른쪽은 빨강 편. 다 그리면 시작!':'아래에서 병사를 고르고 공책 위에 그어 보세요',B.W/2,B.H/2);}
-    if(!B.run){g.font='20px Jua, sans-serif';g.fillStyle='#1b1a17';g.textAlign='center';g.fillText('일시정지',B.W/2,B.H*.3);}
+    if(B.win){const wt=B.win();g.font=(B.W<500?'32px':'44px')+' Jua, sans-serif';g.lineWidth=8;g.strokeStyle='#fdfcf6';g.strokeText(wt,B.W/2,B.H/2);g.fillStyle='#1b1a17';g.fillText(wt,B.W/2,B.H/2);}
+    else if(!B.u.length){g.font='22px Jua, sans-serif';g.fillStyle='#6b665c';g.fillText(B.mode?LT('왼쪽은 파랑 편, 오른쪽은 빨강 편. 다 그리면 시작!','Left is Blue, right is Red. Draw, then Start!'):LT('아래에서 병사를 고르고 공책 위에 그어 보세요','Pick a soldier below and draw on the notebook'),B.W/2,B.H/2);}
+    if(!B.run){g.font='20px Jua, sans-serif';g.fillStyle='#1b1a17';g.textAlign='center';g.fillText(LT('일시정지','Paused'),B.W/2,B.H*.3);}
     const c0=B.u.filter(u=>u.t===0).length,c1=B.u.length-c0;
     if(c0!==lastC[0]||c1!==lastC[1]){lastC=[c0,c1];$('#bs0').textContent=c0;$('#bs1').textContent=c1;const tot=c0+c1||2;
       $('#bb0').style.width=((c0||(tot===2?1:0))/tot*100)+'%';$('#bb1').style.width=((c1||(tot===2?1:0))/tot*100)+'%';}
@@ -1245,16 +1280,17 @@ function start(data){
   const icons=()=>{for(const b of $('#bUnits').querySelectorAll('.ub')){const c=b.querySelector('canvas').getContext('2d');c.clearRect(0,0,80,80);
       drawU(c,b.dataset.k,KC[b.dataset.k],40,42,0,2.8,false,false);}
     for(const b of document.querySelectorAll('#v-battle .ub'))b.setAttribute('aria-pressed',String(b.dataset.k===B.kind));
-    const s=UT[B.kind],tr=TR[B.kind];$('#bInfo').textContent=tr?`${tr.name}: ${tr.d}`:`${s.name}: ${s.d} 체력 ${s.hp} · ${s.heal?'치료 '+s.heal:'공격 '+s.dmg} · 사거리 ${s.range<20?'근접':s.range}`;};
+    const s=UT[B.kind],tr=TR[B.kind];$('#bInfo').textContent=tr?`${tr.name}: ${tr.d}`:LT(`${s.name}: ${s.d} 체력 ${s.hp} · ${s.heal?'치료 '+s.heal:'공격 '+s.dmg} · 사거리 ${s.range<20?'근접':s.range}`,`${s.name}: ${s.d} HP ${s.hp} · ${s.heal?'Heal '+s.heal:'Attack '+s.dmg} · Range ${s.range<20?'Melee':s.range}`);};
   for(const id of ['#bUnits','#bTerr'])$(id).addEventListener('click',e=>{const b=e.target.closest('.ub');if(!b)return;B.kind=b.dataset.k;icons();});
+  const modeTxt=()=>B.mode?LT('팀 대전: 켜짐','Team Battle: ON'):LT('팀 대전: 꺼짐','Team Battle: OFF');
   const setMode=m=>{B.mode=m;B.started=false;B.win='';B.fought=false;for(const u of B.u){u.t=u.x<B.W/2?0:1;u.tg=null;}
-    const b=$('#bMode');b.textContent=m?'팀 대전: 켜짐':'팀 대전: 꺼짐';b.setAttribute('aria-pressed',String(!!m));
+    const b=$('#bMode');b.textContent=modeTxt();b.setAttribute('aria-pressed',String(!!m));
     $('#bScore').hidden=!m;$('#bStart').hidden=!m;lastCnt='';lastC=[-1,-1];};
   const hideEnd=()=>{B.st=null;$('#bEnd').hidden=true;$('#bStats').hidden=true;};
   const unstart=()=>{hideEnd();if(B.mode){B.started=false;$('#bStart').hidden=false;}};
   $('#bMode').onclick=()=>{hideEnd();setMode(B.mode?0:1);};
-  const fmtT=s=>s<60?Math.max(1,Math.round(s))+'초':Math.floor(s/60)+'분 '+Math.floor(s%60)+'초';
-  const winName=f=>f===-1?'무승부':TEAM[f].name.replace(' 볼펜','')+' 편 승리';
+  const fmtT=s=>s<60?Math.max(1,Math.round(s))+LT('초','s'):Math.floor(s/60)+LT('분 ','m ')+Math.floor(s%60)+LT('초','s');
+  const winName=f=>f===-1?LT('무승부','Draw'):LT(tmN(f)+' 편 승리',tmN(f)+' team wins');
   const showEnd=()=>{const f=B.st.win,h=$('#bEndT');h.textContent=winName(f)+'!';h.style.color=f===-1?'#fff':TEAM[f].c;$('#bEnd').hidden=false;};
   const icoTags=root=>{for(const c of root.querySelectorAll('canvas[data-k]')){c.width=c.height=60;drawU(c.getContext('2d'),c.dataset.k,c.dataset.c,30,32,0,2.1,false,false);}};
   const openStats=()=>{const R=B.st;if(!R)return;const f=R.win,end=R.end||R.time,H=R.hist;
@@ -1264,26 +1300,26 @@ function start(data){
     const W=520,Hh=170,l=30,r=34,tp=10,bt=24,ym=Math.max(10,Math.ceil(Math.max(...H.map(h=>Math.max(h[1],h[2])))/10)*10),
       X=s=>l+(W-l-r)*(end?s/end:0),Y=n=>tp+(Hh-tp-bt)*(1-n/ym);
     const path=i=>H.map((h,j)=>(j?`L${X(h[0]).toFixed(1)} ${Y(H[j-1][i]).toFixed(1)} `:'M')+`${X(h[0]).toFixed(1)} ${Y(h[i]).toFixed(1)}`).join(' ');
-    let svg=`<svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="시간에 따른 양 편 병사 수">`;
+    let svg=`<svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="${LT('시간에 따른 양 편 병사 수','Soldiers on each side over time')}">`;
     for(const v of [0,ym/2,ym])svg+=`<line x1="${l}" x2="${W-r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#ece8de"/><text x="${l-6}" y="${Y(v)+4}" font-size="13" text-anchor="end" fill="#6b665c">${v}</text>`;
-    for(const s of [0,end/2,end])svg+=`<text x="${X(s)}" y="${Hh-6}" font-size="13" text-anchor="middle" fill="#6b665c">${s?fmtT(s):'0초'}</text>`;
+    for(const s of [0,end/2,end])svg+=`<text x="${X(s)}" y="${Hh-6}" font-size="13" text-anchor="middle" fill="#6b665c">${s?fmtT(s):LT('0초','0s')}</text>`;
     for(const i of [1,2]){const c=TEAM[i-1].c,last=H.at(-1)[i];svg+=`<path d="${path(i)}" fill="none" stroke="${c}" stroke-width="2.5"/><circle cx="${X(end)}" cy="${Y(last)}" r="4" fill="${c}"/><text x="${X(end)+8}" y="${Y(last)+4}" font-size="14" font-weight="700" fill="${c}">${last}</text>`;}
     svg+='</svg>';
     const team=t=>{const won=t===f,ks=Object.keys(UT).filter(k=>R.start[t][k]||now[t][k]);
-      return `<div class="bmc${won?' won':''}" style="${won?`background:${TEAM[t].c};border-color:${TEAM[t].c}`:''}"><h4>${TEAM[t].name.replace(' 볼펜','')} 편${won?' · 승리':''}</h4>`+
+      return `<div class="bmc${won?' won':''}" style="${won?`background:${TEAM[t].c};border-color:${TEAM[t].c}`:''}"><h4>${LT(tmN(t)+' 편'+(won?' · 승리':''),tmN(t)+' team'+(won?' · Winner':''))}</h4>`+
         ks.map(k=>`<div class="bmr"><canvas data-k="${k}" data-c="${TEAM[t].c}"></canvas><span>${UT[k].name}</span><span>${R.start[t][k]||0} → <b>${now[t][k]||0}</b></span></div>`).join('')+
-        `<div class="bmr tot"><span>합계</span><span>${tot(t)} → ${left(t)}</span></div></div>`;};
+        `<div class="bmr tot"><span>${LT('합계','Total')}</span><span>${tot(t)} → ${left(t)}</span></div></div>`;};
     /* facts */
     const facts=[];
-    if(R.mvp)facts.push([R.mvp.k,TEAM[R.mvp.t].c,'최고의 병사',`${TEAM[R.mvp.t].name.replace(' 볼펜','')} 편 ${UT[R.mvp.k].name}이(가) 혼자 ${R.mvp.kills}명을 쓰러뜨렸어요.`]);
+    if(R.mvp)facts.push([R.mvp.k,TEAM[R.mvp.t].c,LT('최고의 병사','Top soldier'),LT(`${tmN(R.mvp.t)} 편 ${UT[R.mvp.k].name}이(가) 혼자 ${R.mvp.kills}명을 쓰러뜨렸어요.`,`${tmN(R.mvp.t)} team's ${UT[R.mvp.k].name} took down ${R.mvp.kills} ${R.mvp.kills===1?'enemy':'enemies'} all alone!`)]);
     const d=R.deaths.slice().sort((a,b)=>a-b);let bm=0,bt0=0;for(let i=0,j=0;i<d.length;i++){while(d[i]-d[j]>3)j++;if(i-j+1>bm){bm=i-j+1;bt0=d[j];}}
-    if(bm)facts.push(['sharpener','#6b665c','가장 치열했던 순간',`${fmtT(bt0)}쯤, 3초 동안 ${bm}명이 쓰러졌어요.`]);
+    if(bm)facts.push(['sharpener','#6b665c',LT('가장 치열했던 순간','Wildest moment'),LT(`${fmtT(bt0)}쯤, 3초 동안 ${bm}명이 쓰러졌어요.`,`Around ${fmtT(bt0)}, ${bm} ${bm===1?'soldier':'soldiers'} fell in just 3 seconds.`)]);
     if(f!==-1){const a=tot(f),b=tot(1-f);
-      if(a<b)facts.push(['bandage',TEAM[f].c,'역전승',`${a} 대 ${b}로 적었는데도 이겼어요.`]);
-      else facts.push(['eraser',TEAM[f].c,'살아남은 병사',`처음 ${a}명 가운데 ${left(f)}명이 끝까지 남았어요.`]);}
-    const ratio=f===-1?0:left(f)/Math.max(1,tot(f)),how=f===-1?'둘 다 모두 쓰러졌어요':ratio>=.6?'여유 있게 이겼어요':ratio>=.25?'이겼어요':'아슬아슬하게 이겼어요';
-    $('#bStBody').innerHTML=`<h3 id="bStT" style="color:${f===-1?'#1b1a17':TEAM[f].c}">${winName(f)}</h3><p class="bmsub">${fmtT(end)} 만에 ${how}.</p>`+
-      `<div class="bmc"><h4>남은 병사 수</h4>${svg}</div><div class="bmteams">${team(0)}${team(1)}</div>`+
+      if(a<b)facts.push(['bandage',TEAM[f].c,LT('역전승','Comeback win'),LT(`${a} 대 ${b}로 적었는데도 이겼어요.`,`Won even though it was ${a} vs ${b}!`)]);
+      else facts.push(['eraser',TEAM[f].c,LT('살아남은 병사','Survivors'),LT(`처음 ${a}명 가운데 ${left(f)}명이 끝까지 남았어요.`,`${left(f)} of ${a} soldiers made it to the end.`)]);}
+    const ratio=f===-1?0:left(f)/Math.max(1,tot(f)),how=f===-1?LT('둘 다 모두 쓰러졌어요','Both sides were wiped out'):ratio>=.6?LT('여유 있게 이겼어요','An easy win'):ratio>=.25?LT('이겼어요','A win'):LT('아슬아슬하게 이겼어요','A super close win');
+    $('#bStBody').innerHTML=`<h3 id="bStT" style="color:${f===-1?'#1b1a17':TEAM[f].c}">${winName(f)}</h3><p class="bmsub">${LT(`${fmtT(end)} 만에 ${how}.`,`${how} in ${fmtT(end)}.`)}</p>`+
+      `<div class="bmc"><h4>${LT('남은 병사 수','Soldiers left')}</h4>${svg}</div><div class="bmteams">${team(0)}${team(1)}</div>`+
       `<div class="bmfacts">${facts.map(([k,c,t,s])=>`<div class="bmc"><canvas data-k="${k}" data-c="${c}"></canvas><b>${t}</b><p>${s}</p></div>`).join('')}</div>`;
     icoTags($('#bStBody'));$('#bStats').hidden=false;$('#bStX').focus();};
   $('#bStat').onclick=openStats;
@@ -1296,12 +1332,17 @@ function start(data){
   $('#bStart').onclick=()=>{B.started=true;B.win='';B.fought=false;$('#bStart').hidden=true;
     const st=[{},{}];let c0=0;for(const u of B.u){u.kills=0;st[u.t][u.k]=(st[u.t][u.k]||0)+1;if(!u.t)c0++;}
     B.st={time:0,hist:[[0,c0,B.u.length-c0]],start:st,deaths:[],mvp:null,end:null,win:null};};
-  $('#bRun').onclick=function(){B.run=!B.run;this.textContent=B.run?'일시정지':'계속';};
+  $('#bRun').onclick=function(){B.run=!B.run;this.textContent=B.run?LT('일시정지','Pause'):LT('계속','Resume');};
   $('#bDemo').onclick=()=>{demo();unstart();};
   $('#bClr').onclick=()=>{B.u=[];B.p=[];B.fx=[];B.bm=[];T.g.fill(0);T.dirty=true;B.win='';B.fought=false;paper();unstart();};
   $('#bSnd').onclick=function(){B.snd=!B.snd;if(B.snd&&!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)();}catch(_){B.snd=false;}}
-    this.textContent=B.snd?'소리 켜짐':'소리 꺼짐';this.setAttribute('aria-pressed',String(B.snd));};
-  icons();
+    this.textContent=B.snd?LT('소리 켜짐','Sound On'):LT('소리 꺼짐','Sound Off');this.setAttribute('aria-pressed',String(B.snd));};
+  const bLang=()=>{cv.setAttribute('aria-label',LT('전장. 병사를 고르고 드래그해서 배치. 종류가 다른 병사끼리 싸워요. 팀 대전을 켜면 왼쪽은 파랑, 오른쪽은 빨강 편이에요','Battlefield. Pick a soldier and drag to place them. Different kinds fight each other. With Team Battle on, the left side is Blue and the right side is Red'));
+    $('#bStX').setAttribute('aria-label',LT('닫기','Close'));$('#bMode').textContent=modeTxt();
+    $('#bRun').textContent=B.run?LT('일시정지','Pause'):LT('계속','Resume');$('#bSnd').textContent=B.snd?LT('소리 켜짐','Sound On'):LT('소리 꺼짐','Sound Off');
+    for(const b of document.querySelectorAll('#v-battle .ub'))b.querySelector('span').textContent=(UT[b.dataset.k]||TR[b.dataset.k]).name;
+    lastCnt='';if(B.st&&B.st.end!=null&&!$('#bEnd').hidden)showEnd();icons();};
+  bLang();LANGCB.push(bLang);
   let bl=0;
   const loop=t=>{const dt=Math.min(.033,(t-(bl||t))/1000);bl=t;
     if(!$('#v-battle').hidden&&B.W){if(B.run){if(!B.mode||B.started)step(dt);fxStep(dt);}render(t);}
@@ -1352,9 +1393,9 @@ function start(data){
       f.type='highpass';f.frequency.value=2800;gn.gain.value=0;s.connect(f);f.connect(gn);gn.connect(cAC.destination);s.start();sizzle=gn;}
     if(sizzle&&Math.abs(v-sizLast)>.002){sizzle.gain.setTargetAtTime(v,cAC.currentTime,.12);sizLast=v;}
     if(v>0&&Math.random()<dt*heat*.9)burst(cAC.currentTime,.03,3500+Math.random()*3000,.04);};
-  const sndBtns=()=>{for(const b of document.querySelectorAll('[data-snd]')){b.textContent=sndOn()?'소리 켜짐':'소리 꺼짐';b.setAttribute('aria-pressed',String(sndOn()));}};
+  const sndBtns=()=>{for(const b of document.querySelectorAll('[data-snd]')){b.textContent=sndOn()?LT('소리 켜짐','Sound on'):LT('소리 꺼짐','Sound off');b.setAttribute('aria-pressed',String(sndOn()));}};
   for(const b of document.querySelectorAll('[data-snd]'))b.onclick=()=>{S.cookSnd=!sndOn();save();sndBtns();if(sndOn())cAudio();};
-  sndBtns();
+  sndBtns();LANGCB.push(sndBtns);
 
   const cookGame=(id,cfg)=>{
     const G={on:false,left:cfg.secs,score:0,count:0,perfect:0,acc:0,slots:[]};
@@ -1547,13 +1588,22 @@ function start(data){
 
   /* ---------- 세상에서 제일 긴 줄넘기 ---------- */
   const RP=[[.003,'🐜','개미 키만큼','개미 한 마리 키. 줄넘기는커녕 발가락에 걸려요.'],[.03,'📎','클립 길이만큼','아직 손가락 하나도 못 넘어요.'],[.18,'✏️','새 연필만큼','필통에 쏙 들어가는 줄넘기.'],[.46,'🐈','고양이 몸길이만큼','고양이는 줄넘기에 관심이 없어요.'],[1.3,'🧒','초등학생 키만큼','이제 반으로 접으면 혼자 넘을 수 있을지도.'],[5.5,'🦒','기린 키만큼','두 명이 돌리면 긴 줄넘기를 할 수 있어요.'],[11,'🚌','시내버스 길이만큼','버스 한 대를 통째로 넘는 줄.'],[16,'🏫','4층 학교 건물 높이만큼','옥상에서 늘어뜨리면 운동장에 닿아요.'],[237,'🗼','남산서울타워 높이만큼','탑 꼭대기에서 늘어뜨리면 바람에 엄청 흔들려요.'],[555,'🏙️','롯데월드타워 높이만큼','우리나라에서 제일 높은 건물이에요.'],[1947,'⛰️','한라산 높이만큼','우리나라에서 제일 높은 산. 줄을 들고 올라가면 하루가 걸려요.'],[8849,'🏔️','에베레스트산 높이만큼','세계에서 제일 높은 산이에요.'],[11000,'✈️','비행기가 나는 높이만큼','창밖 구름보다 훨씬 위까지 닿아요.'],[325000,'🚄','서울에서 부산까지만큼','곧게 쭉 이으면 이 정도. KTX로 2시간 반쯤 걸려요.'],[400000,'🛰️','우주정거장 높이만큼','우주 비행사가 줄 끝을 잡아 줄지도.'],[40075000,'🌏','지구 한 바퀴만큼','지구 허리를 한 바퀴 감는 줄.'],[384400000,'🌕','달까지만큼','빛도 1초 넘게 걸리는 거리.'],[149600000000,'☀️','태양까지만큼','빛으로도 8분 넘게 걸려요.']];
-  const lenTxt=m=>m<.01?Math.round(m*1000)+'mm':m<1?Math.round(m*100)+'cm':m<10000?(Math.round(m*10)/10).toLocaleString('ko-KR')+'m':(m/1000<1e8?Math.round(m/1000).toLocaleString('ko-KR'):won(m/1000))+'km';
-  const ratioTxt=r=>r<10?r.toFixed(1):Math.round(r).toLocaleString('ko-KR');
-  $('#ropeList').innerHTML=RP.map(([m,e,t,d],i)=>`<div class="rStage" data-i="${i}"><span class="rKnot" aria-hidden="true"></span><div class="rBody"><span class="rEm" style="font-size:${Math.min(150,56+i*6)}px" aria-hidden="true">${e}</span><h3>${t}</h3><p class="big">${lenTxt(m)}</p>${i?`<p class="rCmp">앞보다 약 ${ratioTxt(m/RP[i-1][0])}배 길어요</p>`:''}<p>${d}</p></div></div>`).join('');
-  const ropeShow=i=>{$('#ropeLen').textContent=lenTxt(RP[i][0]);$('#ropeStep').textContent=`${RP[i][2]} · ${i+1} / ${RP.length}`;};
+  /* 영어 [제목, 설명] (RP 와 같은 순서) */
+  const RPE=[['As tall as an ant','One ant tall. Forget jumping, it just trips your toes.'],['As long as a paper clip','You can’t even jump over one finger yet.'],['As long as a new pencil','A jump rope that fits in your pencil case.'],['As long as a cat','Cats are not interested in jumping rope.'],['As tall as a kid','Fold it in half and maybe you can jump by yourself.'],['As tall as a giraffe','Two people can swing it for a group jump!'],['As long as a city bus','A rope long enough to jump over a whole bus.'],['As tall as a 4-story school','Hang it from the roof and it reaches the playground.'],['As tall as Namsan Seoul Tower','Hang it from the top and it swings like crazy in the wind.'],['As tall as Lotte World Tower','The tallest building in Korea.'],['As tall as Hallasan','The tallest mountain in South Korea. Carrying the rope up takes a whole day.'],['As tall as Mount Everest','The tallest mountain in the world.'],['As high as planes fly','It reaches way above the clouds outside the window.'],['As far as Seoul to Busan','Stretched out straight, about this far. The KTX train takes about 2.5 hours.'],['As high as the space station','Maybe an astronaut will hold the other end.'],['Once around the Earth','A rope that wraps all the way around Earth’s belly.'],['All the way to the Moon','Even light takes more than 1 second to get there.'],['All the way to the Sun','Even light takes more than 8 minutes.']];
+  const rpLoc=()=>LT('ko-KR','en-US');
+  const lenTxt=m=>m<.01?Math.round(m*1000)+'mm':m<1?Math.round(m*100)+'cm':m<10000?(Math.round(m*10)/10).toLocaleString(rpLoc())+'m':(m/1000<1e8?Math.round(m/1000).toLocaleString(rpLoc()):won(m/1000))+'km';
+  const ratioTxt=r=>r<10?r.toFixed(1):Math.round(r).toLocaleString(rpLoc());
+  const rpT=i=>LANG==='en'?RPE[i]:[RP[i][2],RP[i][3]];
+  $('#ropeList').innerHTML=RP.map(([m,e],i)=>`<div class="rStage" data-i="${i}"><span class="rKnot" aria-hidden="true"></span><div class="rBody"><span class="rEm" style="font-size:${Math.min(150,56+i*6)}px" aria-hidden="true">${e}</span><h3></h3><p class="big"></p>${i?'<p class="rCmp"></p>':''}<p class="rDesc"></p></div></div>`).join('');
+  let ropeI=0;
+  const ropeShow=i=>{ropeI=i;$('#ropeLen').textContent=lenTxt(RP[i][0]);$('#ropeStep').textContent=`${rpT(i)[0]} · ${i+1} / ${RP.length}`;};
+  /* 글자 채우기 (언어가 바뀌면 다시). 요소는 그대로 두어 IntersectionObserver 가 계속 본다 */
+  const ropePaint=()=>{[...$('#ropeList').children].forEach((el,i)=>{const m=RP[i][0],[tt,dd]=rpT(i);el.querySelector('h3').textContent=tt;el.querySelector('.big').textContent=lenTxt(m);
+      const c=el.querySelector('.rCmp');if(c){const x=ratioTxt(m/RP[i-1][0]);c.textContent=LT(`앞보다 약 ${x}배 길어요`,`About ${x}× longer than the one before`);}
+      el.querySelector('.rDesc').textContent=dd;});ropeShow(ropeI);};
   const rIO=new IntersectionObserver(es=>{for(const en of es)if(en.isIntersecting)ropeShow(+en.target.dataset.i);},{rootMargin:'-45% 0px -45% 0px'});
   for(const el of $('#ropeList').children)rIO.observe(el);
-  ropeShow(0);
+  ropePaint();LANGCB.push(ropePaint);
   $('#ropeTop').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
 
   /* ---------- 급식 규칙 지키기 ---------- */
@@ -1689,7 +1739,7 @@ function start(data){
   new ResizeObserver(pzFit).observe(pz);
   const pzPos=e=>{const r=pz.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top];};
   pz.addEventListener('pointerdown',e=>{pz.setPointerCapture(e.pointerId);pzDrawing=true;pts=[pzPos(e)];pzBoard();
-    $('#pzScore').textContent='…';$('#pzCust').textContent='🧑‍🍳';$('#pzSay').textContent='빙 돌려서 시작한 곳으로 돌아오세요.';pzShow(100);});
+    $('#pzScore').textContent='…';$('#pzCust').textContent='🧑‍🍳';pzSc=null;pzMsg=['빙 돌려서 시작한 곳으로 돌아오세요.','Go all the way around, back to where you started.'];pzPaint();pzShow(100);});
   pz.addEventListener('pointermove',e=>{if(!pzDrawing)return;const p=pzPos(e),q=pts[pts.length-1];if(Math.hypot(p[0]-q[0],p[1]-q[1])<2)return;pts.push(p);
     pc.strokeStyle='#c8893d';pc.lineWidth=Math.max(6,pzW*.02);pc.lineCap='round';pc.beginPath();pc.moveTo(q[0],q[1]);pc.lineTo(p[0],p[1]);pc.stroke();
     const f=pzFitC();if(f){/* 그리는 중: 지금까지 그린 선이 원에 얼마나 붙어 있나. 너무 큰 원(거의 직선)은 깎는다 */
@@ -1703,25 +1753,44 @@ function start(data){
     const rs=pts.map(([x,y])=>Math.hypot(x-cx,y-cy));return {cx,cy,R,rs,sd:Math.sqrt(rs.reduce((a,r)=>a+(r-R)**2,0)/n)/R};};
   const pzShow=v=>{const el=$('#pzLive');if(v==null){el.hidden=true;return v;}el.hidden=false;el.textContent=(v===100&&pts.length<5?'100':v>=99.95?'100':v.toFixed(pzDrawing?0:1))+'%';el.dataset.lv=v>=90?2:v>=65?1:0;return v;};
   /* [최소 점수, 얼굴들, 손님 말들] — 점수 구간마다 무작위로 하나 */
+  /* [최소 점수, 얼굴들, 손님 말들, 영어 손님 말들(같은 순서)] */
   const PZSAY=[
-    [99.5,['👑','🤩'],['"이건 컴퍼스로 그린 거죠? 솔직히 말해요."','"수학 선생님이 이 피자를 교과서에 싣고 싶대요!"','"동그라미 대회 금메달! 피자는 덤이에요."','"너무 동그래서 굴러갈 것 같아요. 꽉 잡아요!"']],
-    [97,['😍','🤩'],['"완벽에 가까운 동그라미!"','"자로 잰 것 같아요. 아니, 자로는 동그라미를 못 재는데?"','"이 피자, 액자에 걸어 두고 싶어요."','"달님이 질투하겠어요."']],
-    [93,['😍','😋'],['"와, 거의 보름달이에요!"','"이 정도면 피자 가게 사장님 해도 되겠어요."','"한 입 먹기 아까울 만큼 동그래요."','"친구들한테 자랑할 거예요. 사진 찍어도 돼요?"']],
-    [90,['😊','😋'],['"동그랗고 맛있어 보여요!"','"합격! 치즈 듬뿍 올려 주세요."','"살짝 아쉽지만 거의 완벽해요."','"우리 엄마 피자보다 동그래요. 엄마한테는 비밀!"']],
-    [85,['😊','🙂'],['"동그래요! 손이 아주 조금 떨렸나 봐요."','"맛있겠다~ 한 조각만 먼저 주세요."','"이 정도면 바퀴로 써도 잘 굴러가겠어요."','"동그라미 학교 우등생이네요."']],
-    [80,['🙂','😄'],['"꽤 동그래요. 배고프니까 통과!"','"모서리는 없는데 살짝 통통한 데가 있네요."','"피자는 맛이 중요하죠. 맛있어 보여요!"','"보름달 하루 전날 달 같아요."']],
-    [72,['🙂','🤔'],['"조금 찌그러졌지만 괜찮아요."','"달걀 프라이 같기도 하고… 피자 맞죠?"','"한쪽이 살짝 배가 나왔어요. 많이 먹었나 봐요."','"동그라미가 기지개를 켜다 멈춘 것 같아요."']],
-    [65,['😅','🤔'],['"음… 동그라미 사촌쯤 되는 모양이네요."','"계란 모양 피자! 새로운 메뉴인가요?"','"눈 감고 먹으면 동그래요."','"피자가 바람에 살짝 날렸나 봐요."']],
-    [55,['😐','😅'],['"이건… 감자 모양인데요?"','"고구마 피자를 시킨 건 아니었는데…"','"구름 모양이네요. 맛도 구름처럼 폭신할까요?"','"피자가 춤추다가 굳었어요!"']],
-    [45,['😐','😵'],['"강아지 발바닥 모양 같아요. 귀엽긴 해요."','"이건 피자가 아니라 주먹밥 아닌가요?"','"모양이 너무 자유로워요!"','"오늘 피자가 기분이 안 좋은가 봐요."']],
-    [30,['😵','😱'],['"이 모양… 어느 나라 지도예요?"','"외계인이 주문한 피자인가요?"','"동그라미가 도망가다가 넘어졌어요!"','"피자가 아니라 아메바 같아요!"']],
-    [-1,['😭','🙀'],['"피자가 아니라 지도 같아요!"','"선생님, 이거 낙서죠? 숙제 검사받는 거 아니죠?"','"우리 고양이가 그린 줄 알았어요!"','"괜찮아요… 배만 부르면 돼요… 흑흑."']]];
+    [99.5,['👑','🤩'],['"이건 컴퍼스로 그린 거죠? 솔직히 말해요."','"수학 선생님이 이 피자를 교과서에 싣고 싶대요!"','"동그라미 대회 금메달! 피자는 덤이에요."','"너무 동그래서 굴러갈 것 같아요. 꽉 잡아요!"'],
+      ['"You used a compass, right? Be honest."','"The math teacher wants to put this pizza in the textbook!"','"Gold medal in the Circle Contest! The pizza is just a bonus."','"So round it might roll away. Hold on tight!"']],
+    [97,['😍','🤩'],['"완벽에 가까운 동그라미!"','"자로 잰 것 같아요. 아니, 자로는 동그라미를 못 재는데?"','"이 피자, 액자에 걸어 두고 싶어요."','"달님이 질투하겠어요."'],
+      ['"An almost perfect circle!"','"Like you measured it with a ruler. Wait, can rulers even measure circles?"','"I want to frame this pizza and hang it on my wall."','"The Moon is going to be jealous."']],
+    [93,['😍','😋'],['"와, 거의 보름달이에요!"','"이 정도면 피자 가게 사장님 해도 되겠어요."','"한 입 먹기 아까울 만큼 동그래요."','"친구들한테 자랑할 거예요. 사진 찍어도 돼요?"'],
+      ['"Wow, it’s almost a full moon!"','"You could run your own pizza shop!"','"So round, I almost don’t want to bite it."','"I’m showing my friends. Can I take a picture?"']],
+    [90,['😊','😋'],['"동그랗고 맛있어 보여요!"','"합격! 치즈 듬뿍 올려 주세요."','"살짝 아쉽지만 거의 완벽해요."','"우리 엄마 피자보다 동그래요. 엄마한테는 비밀!"'],
+      ['"Round and yummy-looking!"','"You pass! Extra cheese, please."','"Just a tiny bit off, but almost perfect."','"Rounder than my mom’s pizza. Don’t tell her!"']],
+    [85,['😊','🙂'],['"동그래요! 손이 아주 조금 떨렸나 봐요."','"맛있겠다~ 한 조각만 먼저 주세요."','"이 정도면 바퀴로 써도 잘 굴러가겠어요."','"동그라미 학교 우등생이네요."'],
+      ['"Round! Your hand shook just a tiny bit."','"Looks yummy~ Can I have one slice first?"','"This would roll just fine as a wheel."','"A top student at Circle School!"']],
+    [80,['🙂','😄'],['"꽤 동그래요. 배고프니까 통과!"','"모서리는 없는데 살짝 통통한 데가 있네요."','"피자는 맛이 중요하죠. 맛있어 보여요!"','"보름달 하루 전날 달 같아요."'],
+      ['"Pretty round. I’m hungry, so you pass!"','"No corners, but it’s a little chubby in one spot."','"Taste is what matters, and it looks tasty!"','"Like the Moon the night before it’s full."']],
+    [72,['🙂','🤔'],['"조금 찌그러졌지만 괜찮아요."','"달걀 프라이 같기도 하고… 피자 맞죠?"','"한쪽이 살짝 배가 나왔어요. 많이 먹었나 봐요."','"동그라미가 기지개를 켜다 멈춘 것 같아요."'],
+      ['"A little squished, but that’s okay."','"Is it a fried egg… or a pizza? It’s a pizza, right?"','"One side has a little tummy. Did it eat too much?"','"Looks like a circle that froze in the middle of a big stretch."']],
+    [65,['😅','🤔'],['"음… 동그라미 사촌쯤 되는 모양이네요."','"계란 모양 피자! 새로운 메뉴인가요?"','"눈 감고 먹으면 동그래요."','"피자가 바람에 살짝 날렸나 봐요."'],
+      ['"Hmm… it looks like a circle’s cousin."','"Egg-shaped pizza! Is that a new menu item?"','"It’s round if I close my eyes."','"Did the wind blow your pizza a little?"']],
+    [55,['😐','😅'],['"이건… 감자 모양인데요?"','"고구마 피자를 시킨 건 아니었는데…"','"구름 모양이네요. 맛도 구름처럼 폭신할까요?"','"피자가 춤추다가 굳었어요!"'],
+      ['"This is… potato-shaped?"','"I didn’t order a sweet potato pizza…"','"It’s cloud-shaped. Is it fluffy like a cloud too?"','"The pizza froze in the middle of a dance!"']],
+    [45,['😐','😵'],['"강아지 발바닥 모양 같아요. 귀엽긴 해요."','"이건 피자가 아니라 주먹밥 아닌가요?"','"모양이 너무 자유로워요!"','"오늘 피자가 기분이 안 좋은가 봐요."'],
+      ['"Looks like a puppy’s paw. Cute, though."','"Isn’t this a rice ball, not a pizza?"','"That shape is very… free!"','"I think the pizza is in a bad mood today."']],
+    [30,['😵','😱'],['"이 모양… 어느 나라 지도예요?"','"외계인이 주문한 피자인가요?"','"동그라미가 도망가다가 넘어졌어요!"','"피자가 아니라 아메바 같아요!"'],
+      ['"This shape… which country’s map is it?"','"Did an alien order this pizza?"','"The circle tried to run away and tripped!"','"That’s not a pizza, that’s an amoeba!"']],
+    [-1,['😭','🙀'],['"피자가 아니라 지도 같아요!"','"선생님, 이거 낙서죠? 숙제 검사받는 거 아니죠?"','"우리 고양이가 그린 줄 알았어요!"','"괜찮아요… 배만 부르면 돼요… 흑흑."'],
+      ['"That’s not a pizza, that’s a map!"','"Teacher, this is a doodle, right? You’re not grading it, right?"','"I thought my cat drew this!"','"It’s okay… as long as I’m full… sniff."']]];
   const pzPick=a=>a[Math.floor(Math.random()*a.length)];
+  /* [한국어, 영어] */
   const PZFAIL={
-    short:['너무 짧아요. 크게 한 바퀴 그려 보세요.','손님: "이건 피자가 아니라 점 하나인데요?"','손님: "꼬마 과자인가요? 크게 한 바퀴 부탁해요!"'],
-    small:['피자가 너무 작아요. 손님 배가 안 차요.','손님: "개미용 피자인가요? 저는 사람이에요!"','손님: "이걸로는 한 입도 안 돼요. 더 크게요!"'],
-    open:['한 바퀴를 다 돌지 않았어요. 끝까지 이어 그려 보세요.','손님: "피자가 반쪽이에요! 나머지는 누가 먹었어요?"','손님: "바나나 모양이네요. 끝까지 이어 주세요!"']};
-  const pzFail=msg=>{pzShow(null);$('#pzScore').textContent='—';$('#pzCust').textContent='🤔';$('#pzSay').textContent=msg;sfx('bad');};
+    short:[['너무 짧아요. 크게 한 바퀴 그려 보세요.','Too short. Draw one big loop!'],['손님: "이건 피자가 아니라 점 하나인데요?"','Customer: "That’s not a pizza, that’s a dot!"'],['손님: "꼬마 과자인가요? 크게 한 바퀴 부탁해요!"','Customer: "Is this a tiny cookie? One big loop, please!"']],
+    small:[['피자가 너무 작아요. 손님 배가 안 차요.','The pizza is too small. The customer is still hungry.'],['손님: "개미용 피자인가요? 저는 사람이에요!"','Customer: "Is this pizza for ants? I’m a person!"'],['손님: "이걸로는 한 입도 안 돼요. 더 크게요!"','Customer: "That’s not even one bite. Bigger, please!"']],
+    open:[['한 바퀴를 다 돌지 않았어요. 끝까지 이어 그려 보세요.','You didn’t go all the way around. Connect the ends!'],['손님: "피자가 반쪽이에요! 나머지는 누가 먹었어요?"','Customer: "It’s half a pizza! Who ate the rest?"'],['손님: "바나나 모양이네요. 끝까지 이어 주세요!"','Customer: "It’s banana-shaped. Please close the loop!"']]};
+  /* 지금 보이는 말과 점수 (언어가 바뀌면 다시 그린다) */
+  let pzMsg=['손님이 기다려요. 크게 한 바퀴!','The customer is waiting. Draw one big loop!'],pzSc=null;
+  const pzPaint=()=>{$('#pzSay').textContent=LT(pzMsg[0],pzMsg[1]);if(pzSc!=null&&!pzDrawing)$('#pzScore').textContent=pzSc.toFixed(1)+LT('점',' pts');
+    if(S.pizzaBest)$('#pzBest').textContent=LT(`최고 기록 ${S.pizzaBest.toFixed(1)}점`,`Best: ${S.pizzaBest.toFixed(1)} pts`);
+    pz.setAttribute('aria-label',LT('피자 도우를 그리는 도마','Cutting board for drawing pizza dough'));};
+  const pzFail=msg=>{pzShow(null);pzSc=null;$('#pzScore').textContent='—';$('#pzCust').textContent='🤔';pzMsg=msg;pzPaint();sfx('bad');};
   const pzBake=(cx,cy,R)=>{const path=new Path2D();path.moveTo(pts[0][0],pts[0][1]);for(const[x,y]of pts)path.lineTo(x,y);path.closePath();
     const layer=(k,fill,alpha)=>{pc.save();pc.globalAlpha=alpha||1;pc.translate(cx,cy);pc.scale(k,k);pc.translate(-cx,-cy);pc.fillStyle=fill;pc.fill(path);pc.restore();};
     pzBoard();pc.lineJoin='round';pc.fillStyle='#f0c987';pc.fill(path);pc.strokeStyle='#c8893d';pc.lineWidth=Math.max(8,R*.13);pc.stroke(path);
@@ -1741,13 +1810,13 @@ function start(data){
     const gap=Math.hypot(pts[0][0]-last[0],pts[0][1]-last[1])/R;
     const sc=Math.max(0,Math.min(100,100-sd*300-Math.max(0,gap-.2)*30));
     pzBake(cx,cy,R);pzShow(sc);
-    const [,faces,says]=PZSAY.find(([m])=>sc>=m),face=pzPick(faces),say=pzPick(says);
-    $('#pzScore').textContent=sc.toFixed(1)+'점';$('#pzCust').textContent=face;$('#pzSay').textContent='손님: '+say;
+    const [,faces,says,saysE]=PZSAY.find(([m])=>sc>=m),face=pzPick(faces),k=Math.floor(Math.random()*says.length);
+    pzSc=sc;pzMsg=['손님: '+says[k],'Customer: '+saysE[k]];$('#pzCust').textContent=face;
     if(!S.pizzaBest||sc>S.pizzaBest){S.pizzaBest=Math.round(sc*10)/10;save();}
-    $('#pzBest').textContent=`최고 기록 ${S.pizzaBest.toFixed(1)}점`;sfx(sc>=90?'perfect':sc>=65?'good':'bad');};
+    pzPaint();sfx(sc>=90?'perfect':sc>=65?'good':'bad');};
   const pzEnd=()=>{if(!pzDrawing)return;pzDrawing=false;pzJudge();};
   pz.addEventListener('pointerup',pzEnd);pz.addEventListener('pointercancel',pzEnd);
-  if(S.pizzaBest)$('#pzBest').textContent=`최고 기록 ${S.pizzaBest.toFixed(1)}점`;
+  pzPaint();LANGCB.push(pzPaint);
   ENTER.pizza=pzFit;
 
   /* ---------- 우리 반 시간여행 ---------- */
@@ -1852,6 +1921,12 @@ function start(data){
   ENTER.time=tlPaint;
 
   /* ---------- 방구 정거장 ---------- */
+  /* 영어 [이름, 설명] (id 로 찾음) */
+  const FRE={puu:['Toot','Toot! A classic, no-frills fart.'],ppong:['Pffft','Pffft~ Like a balloon losing its air.'],bbung:['Drum Fart','BOOM! The floor shook a little.'],
+    squeak:['Mouse Fart','Squeak~ A mouse ran away in surprise.'],silent:['Silent Fart','No sound at all… and that makes it even scarier.'],tuba:['Trumpet Fart','Toot-toot-toooo~ Sounds like a parade is starting.'],
+    duck:['Duck Fart','Quack! A duck walking by quacked back.'],flower:['Flower Fart','That’s weird. It smells like flowers.'],rocket:['Rocket Fart','Fart power lifted you 3 cm off the ground!'],
+    gold:['Golden Fart','A sparkly golden fart! It will become a legend.'],long:['Long, Long Fart','You held it down so long… it’s still coming out.'],
+    storm:['Fart Storm','You tapped so fast that a fart storm blew in!'],hundred:['100th Fart','100 farts! A celebration fart.']};
   const FR=[['puu','💨','뿡','뿡! 아주 기본에 충실한 방구.',30,{f0:120,f1:80,dur:.35,wob:24}],
     ['ppong','🎈','뽀옹','뽀옹~ 풍선 바람 빠지는 소리.',20,{f0:150,f1:240,dur:.3,wob:18}],
     ['bbung','🥁','북 방구','부웅! 바닥이 살짝 울렸어요.',15,{f0:70,f1:55,dur:.5,wob:14,lp:450,vol:.5}],
@@ -1864,8 +1939,9 @@ function start(data){
     ['gold','🏆','황금 방구','반짝반짝 황금 방구! 전설로 남아요.',1,{f0:110,f1:60,dur:1.1,wob:20}],
     ['long','🌬️','길고 긴 방구','꾹 누르고 있었더니… 아직도 나와요.',0],
     ['storm','🌪️','방구 폭풍','빠르게 연타했더니 방구 폭풍이 불었어요!',0],
-    ['hundred','🎉','100번째 방구','방구 100번 달성! 기념 방구.',0]].map(([id,e,n,t,w,p])=>({id,e,n,t,w,p}));
+    ['hundred','🎉','100번째 방구','방구 100번 달성! 기념 방구.',0]].map(([id,e,n,t,w,p])=>({id,e,n,t,w,p,ne:FRE[id][0],te:FRE[id][1]}));
   S.fart=S.fart||{n:0,found:[]};
+  let fLast=null,fNewOn=false;/* 마지막으로 나온 방구, 새로 찾았는지 (언어가 바뀌면 다시 그린다) */
   const fVoice=p=>{const ac=cAudio();if(!ac)return ()=>{};const t=ac.currentTime;
     const o=ac.createOscillator(),lfo=ac.createOscillator(),lg=ac.createGain(),f=ac.createBiquadFilter(),g=ac.createGain();
     o.type=p.type||'sawtooth';o.frequency.setValueAtTime(p.f0,t);o.frequency.linearRampToValueAtTime(p.f1,t+p.dur);
@@ -1875,8 +1951,11 @@ function start(data){
     o.connect(f);f.connect(g);g.connect(ac.destination);o.start(t);lfo.start(t);
     let done=false;const stop=()=>{if(done)return;done=true;const end=Math.max(ac.currentTime,t+p.dur);g.gain.setTargetAtTime(0,end,.05);o.stop(end+.4);lfo.stop(end+.4);};
     setTimeout(stop,3000);return stop;};
-  const fPaint=()=>{$('#fCnt').textContent=`방구 ${S.fart.n.toLocaleString('ko-KR')}번`;$('#fFound').textContent=`${S.fart.found.length} / ${FR.length}`;
-    $('#fDex').innerHTML=FR.map(r=>S.fart.found.includes(r.id)?`<div><span aria-hidden="true">${r.e}</span>${r.n}</div>`:'<div class="no"><span aria-hidden="true">❓</span>???</div>').join('');};
+  const fPaint=()=>{$('#fCnt').textContent=LT(`방구 ${S.fart.n.toLocaleString('ko-KR')}번`,`Farts: ${S.fart.n.toLocaleString('en-US')}`);$('#fFound').textContent=`${S.fart.found.length} / ${FR.length}`;
+    $('#fDex').innerHTML=FR.map(r=>S.fart.found.includes(r.id)?`<div><span aria-hidden="true">${r.e}</span>${LT(r.n,r.ne)}</div>`:'<div class="no"><span aria-hidden="true">❓</span>???</div>').join('');
+    $('#fSay').textContent=fLast?fLast.e+' '+LT(fLast.t,fLast.te):LT('눌러 보세요.','Press it!');
+    $('#fNew').textContent=fNewOn?LT(`새 방구 발견! (${S.fart.found.length} / ${FR.length})`,`New fart found! (${S.fart.found.length} / ${FR.length})`):'';
+    $('#fBtn').setAttribute('aria-label',LT('방구 버튼','Fart button'));};
   const fPuff=()=>{const b=$('#fBox'),s=document.createElement('span');s.className='fPuff';s.textContent='💨';s.setAttribute('aria-hidden','true');
     s.style.left=(35+Math.random()*30)+'%';s.style.top='45%';s.style.setProperty('--dx',(Math.random()*120-60)+'px');b.appendChild(s);setTimeout(()=>s.remove(),1000);};
   let fDown=0,fStop=null,fPick=null;const fTaps=[];
@@ -1888,14 +1967,14 @@ function start(data){
     if(S.fart.n%100===0)r=by('hundred');else if(held>=1200)r=by('long');else if(fTaps.length>=6){r=by('storm');fTaps.length=0;for(let i=0;i<5;i++)setTimeout(fPuff,i*90);}
     const isNew=!S.fart.found.includes(r.id);if(isNew)S.fart.found.push(r.id);
     if(r.id==='gold'||r.id==='hundred')sfx('perfect');else if(isNew)setTimeout(()=>sfx('bonus'),250);
-    $('#fSay').textContent=r.e+' '+r.t;$('#fNew').textContent=isNew?`새 방구 발견! (${S.fart.found.length} / ${FR.length})`:'';fPaint();save();};
+    fLast=r;fNewOn=isNew;fPaint();save();};
   const fBtn=$('#fBtn');
   fBtn.addEventListener('pointerdown',e=>{e.preventDefault();fPress();});
   for(const k of ['pointerup','pointerleave','pointercancel'])fBtn.addEventListener(k,fRelease);
   fBtn.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();fPress();}});
   fBtn.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();fRelease();}});
   fBtn.addEventListener('contextmenu',e=>e.preventDefault());
-  fPaint();
+  fPaint();LANGCB.push(fPaint);
 
   /* ===== 구구단 엘리베이터 =====
      손님이 a×b층을 외치면 답을 입력. 맞히면 그 층으로 이동, 틀리거나 시간 초과면 하트 -1.
@@ -1904,34 +1983,38 @@ function start(data){
   const GGP=['🧑','👩','👦','👧','👴','👵','🧑‍🚒','👮','🧑‍🍳','🧑‍🚀','🐶','🐰','🐼','🦊','🐸','🐧'];
   const GGASK=[q=>`${q}층 가 주세요!`,q=>`${q}층이요! 급해요!`,q=>`음… ${q}층이요.`,q=>`${q}층에 친구가 기다려요.`,q=>`${q}층! 엘리베이터 출발~`];
   const GGTHX=['고마워요!','딱 맞았어요!','역시 엘리베이터 박사!','빠르다!','띵동~ 도착!','덕분에 안 늦었어요!'];
+  const GGASK_EN=[q=>`Floor ${q}, please!`,q=>`Floor ${q}! I'm in a hurry!`,q=>`Umm… floor ${q}.`,q=>`My friend is waiting on floor ${q}.`,q=>`Floor ${q}! Let's go~`];
+  const GGTHX_EN=['Thank you!','Spot on!','You are an elevator expert!','So fast!',"Ding dong~ we're here!","I'm not late, thanks to you!"];
   const gg={on:false,busy:false,a:0,b:0,inp:'',life:3,n:0,t0:0,lim:10000,fl:1,last:'',vip:false,tm:0};
   const ggPick=a=>a[Math.floor(Math.random()*a.length)];
-  const ggPaint=()=>{$('#ggLife').textContent='❤️'.repeat(gg.life)+'🤍'.repeat(3-gg.life);$('#ggScore').textContent=`손님 ${gg.n}명`;
-    $('#ggAns').textContent=gg.inp||' ';$('#ggBest').textContent=S.gugu.best?`최고 기록 손님 ${S.gugu.best}명`:'';};
+  const GGBTN={start:['시작!','Start!'],again:['다시 시작','Play again'],busy:['영업 중…','Riding…']};let ggBtnK='start';
+  const ggBtn=k=>{ggBtnK=k;$('#ggStart').textContent=LT(...GGBTN[k]);};
+  const ggPaint=()=>{$('#ggLife').textContent='❤️'.repeat(gg.life)+'🤍'.repeat(3-gg.life);$('#ggLife').setAttribute('aria-label',LT('남은 하트','Hearts left'));$('#ggScore').textContent=LT(`손님 ${gg.n}명`,`${gg.n} rider${gg.n===1?'':'s'}`);
+    $('#ggAns').textContent=gg.inp||' ';$('#ggBest').textContent=S.gugu.best?LT(`최고 기록 손님 ${S.gugu.best}명`,`Best: ${S.gugu.best} rider${S.gugu.best===1?'':'s'}`):'';};
   const ggDansPaint=()=>{$('#ggDans').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',S.gugu.dans.includes(+b.dataset.d)));};
-  for(let d=2;d<=9;d++){const b=document.createElement('button');b.type='button';b.dataset.d=d;b.textContent=d+'단';
+  for(let d=2;d<=9;d++){const b=document.createElement('button');b.type='button';b.dataset.d=d;b.textContent=LT(d+'단','×'+d);
     b.onclick=()=>{if(gg.on)return;const i=S.gugu.dans.indexOf(d);if(i>=0){if(S.gugu.dans.length>1)S.gugu.dans.splice(i,1);}else S.gugu.dans.push(d);ggDansPaint();save();};
     $('#ggDans').appendChild(b);}
-  for(const k of ['1','2','3','4','5','6','7','8','9','←','0','확인']){const b=document.createElement('button');b.type='button';b.textContent=k;
-    if(k==='확인')b.className='ok';if(k==='←')b.setAttribute('aria-label','지우기');b.onclick=()=>ggKey(k);$('#ggPad').appendChild(b);}
+  for(const k of ['1','2','3','4','5','6','7','8','9','←','0','확인']){const b=document.createElement('button');b.type='button';b.textContent=k==='확인'?LT('확인','OK'):k;
+    if(k==='확인')b.className='ok';if(k==='←')b.setAttribute('aria-label',LT('지우기','Delete'));b.onclick=()=>ggKey(k);$('#ggPad').appendChild(b);}
   const ggSay=t=>{$('#ggSay').textContent=t;};
   const ggMissPaint=()=>{const top=Object.entries(S.gugu.miss).sort((x,y)=>y[1]-x[1]).slice(0,5);
-    $('#ggMiss').textContent=top.length?'자주 틀린 문제: '+top.map(([k,c])=>{const [a,b]=k.split('x');return `${a}×${b}=${a*b} (${c}번)`;}).join(', '):'';};
+    $('#ggMiss').textContent=top.length?LT('자주 틀린 문제: ','Often missed: ')+top.map(([k,c])=>{const [a,b]=k.split('x');return `${a}×${b}=${a*b} (${LT(c+'번',c===1?'once':c+' times')})`;}).join(', '):'';};
   const ggNext=()=>{if(!gg.on)return;let a,b,k;
     do{a=ggPick(S.gugu.dans);b=2+Math.floor(Math.random()*8);k=a+'x'+b;}while(k===gg.last);
     gg.a=a;gg.b=b;gg.last=k;gg.inp='';gg.busy=false;gg.vip=(gg.n+1)%10===0;
     $('#ggIn').textContent=gg.vip?'🐱':ggPick(GGP);$('#ggCar').classList.add('open');
-    $('#ggQ').textContent=`${a} × ${b}`;ggSay(gg.vip?`👑 솔캣 VIP 손님! ${a}×${b}층으로 모셔 주세요.`:ggPick(GGASK)(`${a}×${b}`));
+    $('#ggQ').textContent=`${a} × ${b}`;ggSay(gg.vip?LT(`👑 솔캣 VIP 손님! ${a}×${b}층으로 모셔 주세요.`,`👑 Solcat VIP rider! Please take me to floor ${a}×${b}.`):ggPick(LT(GGASK,GGASK_EN))(`${a}×${b}`));
     gg.lim=Math.max(4000,10000-gg.n*250);gg.t0=performance.now();ggPaint();};
   const ggLoop=()=>{if(!gg.on)return;
-    if(location.hash!=='#gugu'){gg.on=false;$('#ggStart').disabled=false;$('#ggStart').textContent='시작!';return;}/* 다른 화면으로 나가면 영업 중단 */
+    if(location.hash!=='#gugu'){gg.on=false;$('#ggStart').disabled=false;ggBtn('start');return;}/* 다른 화면으로 나가면 영업 중단 */
     if(!gg.busy){const left=1-(performance.now()-gg.t0)/gg.lim;const bar=$('#ggBar');bar.style.width=Math.max(0,left)*100+'%';bar.classList.toggle('low',left<.3);
       if(left<=0)ggFail('late');}
     requestAnimationFrame(ggLoop);};
   const ggMiss=()=>{const k=gg.a+'x'+gg.b;S.gugu.miss[k]=(S.gugu.miss[k]||0)+1;};
   const ggFail=why=>{gg.busy=true;gg.life--;ggMiss();sfx('bad');const c=gg.a*gg.b;
-    if(why==='late'){$('#ggCar').classList.remove('open');$('#ggIn').textContent='';ggSay(`😠 너무 늦어요! 계단으로 갈래요. (${gg.a}×${gg.b}=${c})`);}
-    else{const q=$('#ggQBox');q.classList.remove('shake');void q.offsetWidth;q.classList.add('shake');ggSay(`😵 ${gg.inp}층이 아니에요! ${gg.a}×${gg.b}=${c}이에요.`);}
+    if(why==='late'){$('#ggCar').classList.remove('open');$('#ggIn').textContent='';ggSay(LT(`😠 너무 늦어요! 계단으로 갈래요. (${gg.a}×${gg.b}=${c})`,`😠 Too slow! I'll take the stairs. (${gg.a}×${gg.b}=${c})`));}
+    else{const q=$('#ggQBox');q.classList.remove('shake');void q.offsetWidth;q.classList.add('shake');ggSay(LT(`😵 ${gg.inp}층이 아니에요! ${gg.a}×${gg.b}=${c}이에요.`,`😵 Not floor ${gg.inp}! ${gg.a}×${gg.b}=${c}.`));}
     ggPaint();save();clearTimeout(gg.tm);gg.tm=setTimeout(()=>{gg.life<=0?ggEnd():ggNext();},1800);};
   const ggGo=()=>{gg.busy=true;const to=gg.a*gg.b,from=gg.fl;sfx('good');$('#ggCar').classList.remove('open');
     const sh=$('#ggShaft');sh.classList.remove('up','dn');
@@ -1940,23 +2023,29 @@ function start(data){
       const iv=setInterval(()=>{i++;gg.fl=from+Math.sign(to-from)*i;$('#ggFl').textContent=gg.fl;if(i%4===1)sfx('flip');
         if(i>=steps){clearInterval(iv);sh.classList.remove('up','dn');ggArrive();}},dt);},450);};
   const ggArrive=()=>{gg.n+=gg.vip?3:1;$('#ggCar').classList.add('open');
-    ggSay(gg.vip?'🐱 냐옹! VIP 손님은 3명으로 쳐 줘요!':`${gg.fl}층 도착! ${ggPick(GGTHX)}`);if(gg.vip||gg.n%10===0)sfx('perfect');
+    ggSay(gg.vip?LT('🐱 냐옹! VIP 손님은 3명으로 쳐 줘요!','🐱 Meow! A VIP rider counts as 3!'):LT(`${gg.fl}층 도착! ${ggPick(GGTHX)}`,`Floor ${gg.fl}! ${ggPick(GGTHX_EN)}`));if(gg.vip||gg.n%10===0)sfx('perfect');
     ggPaint();gg.tm=setTimeout(()=>{$('#ggIn').textContent='';gg.tm=setTimeout(ggNext,350);},700);};
-  const ggEnd=()=>{gg.on=false;$('#ggCar').classList.remove('open');$('#ggIn').textContent='';$('#ggQ').textContent='? × ?';gg.inp='';
+  const ggEndSay=()=>ggSay(LT(`🛗 영업 끝! 손님 ${gg.n}명을 태웠어요.${gg.nb?' 새 최고 기록!':''}`,`🛗 Closing time! You carried ${gg.n} rider${gg.n===1?'':'s'}.${gg.nb?' New best!':''}`));
+  const ggEnd=()=>{gg.on=false;gg.done=true;$('#ggCar').classList.remove('open');$('#ggIn').textContent='';$('#ggQ').textContent='? × ?';gg.inp='';
     const best=gg.n>S.gugu.best;if(best)S.gugu.best=gg.n;save();
-    ggSay(`🛗 영업 끝! 손님 ${gg.n}명을 태웠어요.${best&&gg.n?' 새 최고 기록!':''}`);if(best&&gg.n)sfx('perfect');
-    $('#ggStart').disabled=false;$('#ggStart').textContent='다시 시작';ggPaint();ggMissPaint();};
+    gg.nb=!!(best&&gg.n);ggEndSay();if(best&&gg.n)sfx('perfect');
+    $('#ggStart').disabled=false;ggBtn('again');ggPaint();ggMissPaint();};
   const ggKey=k=>{if(!gg.on||gg.busy)return;
     if(k==='←')gg.inp=gg.inp.slice(0,-1);
     else if(k==='확인'){if(!gg.inp)return;+gg.inp===gg.a*gg.b?ggGo():ggFail('wrong');return;}
     else if(gg.inp.length<2)gg.inp=(gg.inp+k).replace(/^0+(?=\d)/,'');
     ggPaint();};
-  $('#ggStart').onclick=()=>{if(gg.on)return;clearTimeout(gg.tm);Object.assign(gg,{on:true,busy:false,life:3,n:0,last:''});
-    $('#ggStart').disabled=true;$('#ggStart').textContent='영업 중…';$('#ggMiss').textContent='';ggNext();requestAnimationFrame(ggLoop);
+  $('#ggStart').onclick=()=>{if(gg.on)return;clearTimeout(gg.tm);Object.assign(gg,{on:true,busy:false,life:3,n:0,last:'',done:false});
+    $('#ggStart').disabled=true;ggBtn('busy');$('#ggMiss').textContent='';ggNext();requestAnimationFrame(ggLoop);
     if(matchMedia('(max-width:720px)').matches)$('#ggPad').parentElement.scrollIntoView({block:'end'});/* 모바일: 엘리베이터~숫자 패드가 한 화면에 */};
   document.addEventListener('keydown',e=>{if($('#v-gugu').hidden||!gg.on)return;
     if(/^[0-9]$/.test(e.key))ggKey(e.key);else if(e.key==='Backspace')ggKey('←');else if(e.key==='Enter')ggKey('확인');else return;e.preventDefault();});
   ggDansPaint();ggPaint();ggMissPaint();
+  const ggLang=()=>{$('#ggDans').querySelectorAll('button').forEach(b=>{b.textContent=LT(b.dataset.d+'단','×'+b.dataset.d);});
+    const pad=$('#ggPad');pad.querySelector('.ok').textContent=LT('확인','OK');[...pad.children].find(b=>b.textContent==='←')?.setAttribute('aria-label',LT('지우기','Delete'));
+    ggBtn(ggBtnK);ggPaint();
+    if(!gg.on){ggMissPaint();if(gg.done)ggEndSay();else ggSay(LT('시작을 누르면 첫 손님이 타요.','Press Start and the first rider hops in.'));}};
+  LANGCB.push(ggLang);ggLang();
 
   /* ===== 시계 맞히기 =====
      10문제, 두 종류를 섞어서 낸다.
@@ -1966,8 +2055,10 @@ function start(data){
   S.clock=S.clock||{lv:'easy',best:{}};
   const CKLV={easy:['쉬움 (정각·30분)',30],mid:['보통 (15분)',15],hard:['어려움 (5분)',5]};
   const CKSAY=['학교 가는 시간이에요.','쉬는 시간이 시작돼요.','급식 시간이에요!','솔캣이 낮잠에서 깨는 시간이에요.','학원 버스가 와요.','만화 시작 시간이에요!','놀이터에서 친구를 만나기로 했어요.','잘 시간이에요. 쿨쿨.'];
+  const CKLV_EN={easy:'Easy (:00 · :30)',mid:'Normal (15 min)',hard:'Hard (5 min)'};const ckLvName=k=>LT(CKLV[k][0],CKLV_EN[k]);
+  const CKSAY_EN=['Time to go to school.','Break time is starting.','Lunch time!','Time for Solcat to wake up from a nap.','The after-school bus is here.','My cartoon is starting!',"I'm meeting a friend at the playground.",'Time for bed. Zzz.'];
   const ck={on:false,n:0,ok:0,q:null,T:0,t0:0,t1:0,busy:false,drag:false,pm:0};
-  const ckTxt=T=>{const h=Math.floor(T/60)||12,m=T%60;return m?`${h}시 ${m}분`:`${h}시`;};
+  const ckTxt=T=>{const h=Math.floor(T/60)||12,m=T%60;return LT(m?`${h}시 ${m}분`:`${h}시`,m?`${h}:${String(m).padStart(2,'0')}`:`${h} o'clock`);};
   /* 조사: '시'로 끝나면 받침 없음(를/가/예요), '분'은 받침 있음(을/이/이에요) */
   const ckJ=(s,a,b)=>s+(s.endsWith('분')?a:b);
   const ckSvg=$('#ckSvg');
@@ -1990,23 +2081,23 @@ function start(data){
     const swap=(m/5)%12*60+h*5;if(swap%s===0)set.add(swap%720);/* 긴바늘·짧은바늘을 바꿔 읽은 답 */
     for(const c of [T+60,T-60,T+s,T-s,T+60+s,T-60-s])if(set.size<4)set.add((c+720)%720);
     while(set.size<4)set.add(ckRand());return ckShuffle([...set].slice(0,4));};
-  const ckPaint=()=>{$('#ckNo').textContent=`문제 ${Math.min(ck.n,10)} / 10`;$('#ckScore').textContent=`⭐ ${ck.ok}`;
-    const b=S.clock.best[S.clock.lv];$('#ckBest').textContent=b?`${CKLV[S.clock.lv][0]} 최고 기록: ⭐ ${b.ok} · ${b.t}초`:'';};
-  const ckTime=()=>{$('#ckTime').textContent=(ck.t0?((ck.t1||performance.now())-ck.t0)/1000:0).toFixed(1)+'초';};
+  const ckPaint=()=>{$('#ckNo').textContent=LT(`문제 ${Math.min(ck.n,10)} / 10`,`Question ${Math.min(ck.n,10)} / 10`);$('#ckScore').textContent=`⭐ ${ck.ok}`;
+    const b=S.clock.best[S.clock.lv];$('#ckBest').textContent=b?LT(`${ckLvName(S.clock.lv)} 최고 기록: ⭐ ${b.ok} · ${b.t}초`,`${ckLvName(S.clock.lv)} best: ⭐ ${b.ok} · ${b.t}s`):'';};
+  const ckTime=()=>{$('#ckTime').textContent=(ck.t0?((ck.t1||performance.now())-ck.t0)/1000:0).toFixed(1)+LT('초','s');};
   setInterval(()=>{if(ck.on&&!$('#v-clock').hidden)ckTime();},100);
   const ckLvPaint=()=>{$('#ckLv').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lv===S.clock.lv));};
-  for(const k in CKLV){const b=document.createElement('button');b.type='button';b.dataset.lv=k;b.textContent=CKLV[k][0];
+  for(const k in CKLV){const b=document.createElement('button');b.type='button';b.dataset.lv=k;b.textContent=ckLvName(k);
     b.onclick=()=>{if(ck.on)return;S.clock.lv=k;save();ckLvPaint();ckPaint();};$('#ckLv').appendChild(b);}
   const ckNext=()=>{ck.busy=false;ck.n++;if(ck.n>10){ckEnd();return;}
     const T=ckRand(),type=Math.random()<.5?'read':'set';ck.q={T,type};
-    $('#ckMsg').textContent=CKSAY[Math.floor(Math.random()*CKSAY.length)];
-    if(type==='read'){$('#ckQ').textContent='지금은 몇 시일까요?';ckDraw(T);$('#ckHr').hidden=true;$('#ckOk').hidden=true;ckSvg.classList.remove('drag');
+    $('#ckMsg').textContent=LT(CKSAY,CKSAY_EN)[Math.floor(Math.random()*CKSAY.length)];
+    if(type==='read'){$('#ckQ').textContent=LT('지금은 몇 시일까요?','What time is it?');ckDraw(T);$('#ckHr').hidden=true;$('#ckOk').hidden=true;ckSvg.classList.remove('drag');
       $('#ckCh').innerHTML=ckChoices(T).map(c=>`<button type="button" data-t="${c}">${ckTxt(c)}</button>`).join('');}
-    else{let s;do{s=ckRand();}while(s===T);ck.T=s;ckDraw(s);$('#ckQ').textContent=`${ckJ(ckTxt(T),'을','를')} 만들어요`;$('#ckCh').innerHTML='';
+    else{let s;do{s=ckRand();}while(s===T);ck.T=s;ckDraw(s);$('#ckQ').textContent=LT(`${ckJ(ckTxt(T),'을','를')} 만들어요`,`Set the clock to ${ckTxt(T)}`);$('#ckCh').innerHTML='';
       $('#ckHr').hidden=false;$('#ckOk').hidden=false;ckSvg.classList.add('drag');}
     ckPaint();};
-  const ckJudge=(good,shown)=>{ck.busy=true;if(good){ck.ok++;sfx('good');$('#ckMsg').textContent=`딩동! ${ckJ(ckTxt(ck.q.T),'이','가')} 맞아요.`;}
-    else{sfx('bad');$('#ckMsg').textContent=`앗, ${ckJ(shown,'이','가')} 아니라 ${ckJ(ckTxt(ck.q.T),'이에요','예요')}. 시계를 잘 보세요.`;ckDraw(ck.q.T);}
+  const ckJudge=(good,shown)=>{ck.busy=true;if(good){ck.ok++;sfx('good');$('#ckMsg').textContent=LT(`딩동! ${ckJ(ckTxt(ck.q.T),'이','가')} 맞아요.`,`Ding dong! ${ckTxt(ck.q.T)} is right.`);}
+    else{sfx('bad');$('#ckMsg').textContent=LT(`앗, ${ckJ(shown,'이','가')} 아니라 ${ckJ(ckTxt(ck.q.T),'이에요','예요')}. 시계를 잘 보세요.`,`Oops, it's not ${shown}. It's ${ckTxt(ck.q.T)}. Look closely at the clock.`);ckDraw(ck.q.T);}
     ckPaint();setTimeout(ckNext,good?900:2200);};
   $('#ckCh').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b||!ck.on||ck.busy)return;const c=+b.dataset.t,good=c===ck.q.T;
     b.classList.add(good?'ok':'bad');if(!good)$('#ckCh').querySelector(`[data-t="${ck.q.T}"]`)?.classList.add('ok');ckJudge(good,ckTxt(c));});
@@ -2014,7 +2105,7 @@ function start(data){
   /* 포기: 틀린 것으로 치고 시계를 정답으로 돌려 보여 준 뒤 다음 문제로 */
   $('#ckGive').onclick=()=>{if(!ck.on||ck.busy)return;ck.busy=true;sfx('pop');const T=ck.q.T;ckDraw(T);
     $('#ckCh').querySelector(`[data-t="${T}"]`)?.classList.add('ok');
-    $('#ckMsg').textContent=`정답은 ${ckJ(ckTxt(T),'이에요','예요')}. 다음 문제로 가요.`;ckPaint();setTimeout(ckNext,2200);};
+    $('#ckMsg').textContent=LT(`정답은 ${ckJ(ckTxt(T),'이에요','예요')}. 다음 문제로 가요.`,`The answer is ${ckTxt(T)}. On to the next one!`);ckPaint();setTimeout(ckNext,2200);};
   const ckHour=d=>{if(!ck.on||ck.busy||ck.q.type!=='set')return;ck.T=(ck.T+d+720)%720;ckDraw(ck.T);sfx('flip');};
   $('#ckHm').onclick=()=>ckHour(-60);$('#ckHp').onclick=()=>ckHour(60);
   /* 바늘 끌기: 손가락이 닿은 곳에서 가까운 바늘(긴바늘/짧은바늘)을 잡는다.
@@ -2036,14 +2127,22 @@ function start(data){
     $('#ckH').classList.remove('grab');$('#ckM').classList.remove('grab');};
   ckSvg.addEventListener('pointermove',ckMove);
   for(const k of ['pointerup','pointercancel','lostpointercapture'])ckSvg.addEventListener(k,ckUp);
+  const ckEndSay=()=>{const {t,nb}=ck.res;
+    $('#ckQ').textContent=ck.ok===10?LT('🎉 10문제 다 맞혔어요!','🎉 All 10 correct!'):LT(`⭐ ${ck.ok}개 맞혔어요`,`⭐ ${ck.ok} correct`);
+    $('#ckMsg').textContent=LT((ck.ok>=9?'시계 박사예요! ':ck.ok>=6?'잘했어요! ':'조금만 더 연습해요. ')+`${t}초 걸렸어요.`+(nb?' 새 최고 기록!':''),(ck.ok>=9?'Clock expert! ':ck.ok>=6?'Well done! ':'Keep practicing! ')+`It took ${t}s.`+(nb?' New best!':''));};
   const ckEnd=()=>{ck.on=false;ck.t1=performance.now();ckTime();const t=Math.round((ck.t1-ck.t0)/100)/10,lv=S.clock.lv,b=S.clock.best[lv];
     const nb=!b||ck.ok>b.ok||(ck.ok===b.ok&&t<b.t);if(nb)S.clock.best[lv]={ok:ck.ok,t};save();
-    $('#ckQ').textContent=ck.ok===10?'🎉 10문제 다 맞혔어요!':`⭐ ${ck.ok}개 맞혔어요`;$('#ckCh').innerHTML='';$('#ckHr').hidden=true;$('#ckOk').hidden=true;ckSvg.classList.remove('drag');
-    $('#ckMsg').textContent=(ck.ok>=9?'시계 박사예요! ':ck.ok>=6?'잘했어요! ':'조금만 더 연습해요. ')+`${t}초 걸렸어요.`+(nb?' 새 최고 기록!':'');
-    if(nb||ck.ok===10)sfx('perfect');if(ck.ok===10)toast('🎉 시계 박사! 10문제 다 맞혔어요');
-    $('#ckGo').textContent='다시 시작';$('#ckGo').disabled=false;$('#ckGive').hidden=true;ck.n=10;ckPaint();};
-  $('#ckGo').onclick=()=>{Object.assign(ck,{on:true,n:0,ok:0,t0:performance.now(),t1:0});$('#ckGo').disabled=true;$('#ckGo').textContent='푸는 중…';$('#ckGive').hidden=false;ckNext();};
+    ck.res={t,nb};ckEndSay();$('#ckCh').innerHTML='';$('#ckHr').hidden=true;$('#ckOk').hidden=true;ckSvg.classList.remove('drag');
+    if(nb||ck.ok===10)sfx('perfect');if(ck.ok===10)toast(LT('🎉 시계 박사! 10문제 다 맞혔어요','🎉 Clock expert! All 10 correct'));
+    $('#ckGo').textContent=LT('다시 시작','Play again');$('#ckGo').disabled=false;$('#ckGive').hidden=true;ck.n=10;ckPaint();};
+  $('#ckGo').onclick=()=>{Object.assign(ck,{on:true,n:0,ok:0,t0:performance.now(),t1:0,res:null});$('#ckGo').disabled=true;$('#ckGo').textContent=LT('푸는 중…','Solving…');$('#ckGive').hidden=false;ckNext();};
   ckDraw(10*60+10,true);ckLvPaint();ckPaint();
+  const ckLang=()=>{ckSvg.setAttribute('aria-label',LT('바늘 시계','Analog clock'));
+    $('#ckLv').querySelectorAll('button').forEach(b=>{b.textContent=ckLvName(b.dataset.lv);});
+    $('#ckGo').textContent=ck.on?LT('푸는 중…','Solving…'):ck.res?LT('다시 시작','Play again'):LT('시작','Start');
+    if(!ck.on){if(ck.res)ckEndSay();else $('#ckQ').textContent=LT('시작을 누르세요','Press Start');}
+    ckPaint();ckTime();};
+  LANGCB.push(ckLang);ckLang();
 
   /* ===== 받아쓰기 낱말 퍼즐 =====
      그림·설명(어려움은 소리 [가치]도)을 보고 글자 조각을 차례로 눌러 낱말 완성. 10문제.
