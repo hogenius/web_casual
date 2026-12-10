@@ -354,7 +354,7 @@ body.bfull{overflow:hidden}
 .wdTiles button{min-height:62px;border:3px solid #1b1a17;border-radius:14px;background:#fff;color:#1b1a17;font-family:Jua,sans-serif;font-size:30px;box-shadow:3px 3px 0 #1b1a17;touch-action:manipulation}
 .wdTiles button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #1b1a17}
 .wdTiles button:disabled{opacity:.25;box-shadow:none}
-.wdAct{display:flex;gap:10px;justify-content:center}
+.wdAct{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 @media(max-width:720px){.wdPic{font-size:52px;min-height:58px}.wdBox{gap:4px}.wdHint{font-size:17px}.wdSlot{width:52px;height:56px;font-size:30px}.wdTiles button{min-height:54px;font-size:26px}.wdTiles{gap:8px}}
 /* 모바일: 엘리베이터를 가로 한 줄로 줄여 문제·숫자 패드가 한 화면에 들어오게 */
 @media(max-width:720px){
@@ -738,7 +738,7 @@ body.bfull{overflow:hidden}
 <section id="v-word" hidden>
 <div class="band wrap">
 <div class="top"><a class="back" href="#">← 놀이터</a><h2>받아쓰기 낱말 퍼즐</h2></div>
-<p class="lead">문제는 10개예요. 그림과 설명을 보고, 글자 조각을 차례대로 눌러 낱말을 만들어요. 🔊를 누르면 낱말을 읽어 줘요. 비슷한 글자가 섞여 있으니 받침을 잘 보세요.</p>
+<p class="lead">문제는 10개예요. 그림과 설명을 보고, 글자 조각을 차례대로 눌러 낱말을 만들어요. 🔊를 누르면 낱말을 읽어 줘요. 모르겠으면 🏳️ 포기를 눌러 정답을 보고 넘어가요. 비슷한 글자가 섞여 있으니 받침을 잘 보세요.</p>
 <div class="ckLv" id="wdLv"><span style="color:var(--mute);font-size:15px">난이도</span></div>
 <div class="stage">
 <div class="panel wdBox">
@@ -747,7 +747,7 @@ body.bfull{overflow:hidden}
 <p class="wdSnd" id="wdSnd"></p>
 <div class="wdSlots" id="wdSlots" aria-live="polite"></div>
 <div class="wdTiles" id="wdTiles"></div>
-<div class="wdAct"><button class="btn ghost" id="wdSay" type="button">🔊 듣기</button><button class="btn ghost" id="wdDel" type="button">⌫ 지우기</button></div>
+<div class="wdAct"><button class="btn ghost" id="wdSay" type="button">🔊 듣기</button><button class="btn ghost" id="wdDel" type="button">⌫ 지우기</button><button class="btn ghost" id="wdGive" type="button">🏳️ 포기</button></div>
 </div>
 <div class="panel">
 <div class="ckStat"><span id="wdNo">문제 0 / 10</span><span id="wdScore">⭐ 0</span></div>
@@ -2064,6 +2064,11 @@ function start(data){
   $('#wdSlots').addEventListener('click',e=>{const s=e.target.closest('.wdSlot');if(!s||!wd.on||wd.busy)return;const k=[...$('#wdSlots').children].indexOf(s);
     if(k<wd.pick.length){wd.pick.length=k;sfx('pop');wdSlots();}});
   $('#wdSay').onclick=()=>wdSay(wd.w?.[0]);
+  /* 포기: 이 문제는 틀린 것으로 치고 정답을 보여 준 뒤 다음 문제로 */
+  $('#wdGive').onclick=()=>{if(!wd.on||wd.busy)return;const w=wd.w[0];wd.busy=true;sfx('pop');
+    $('#wdSlots').className='wdSlots ok';$('#wdSlots').innerHTML=[...w].map(c=>`<span class="wdSlot">${c}</span>`).join('');
+    $('#wdTiles').querySelectorAll('button').forEach(b=>b.disabled=true);
+    $('#wdMsg').textContent=`정답은 '${w}'${wdJ(w,'이에요','예요').slice(w.length)}. 다음 문제로 가요.`;wdPaint();setTimeout(wdNext,2200);};
   const wdEnd=()=>{wd.on=false;wd.t1=performance.now();wdTime();const t=Math.round((wd.t1-wd.t0)/100)/10,lv=S.word.lv,b=S.word.best[lv];
     const nb=!b||wd.ok>b.ok||(wd.ok===b.ok&&t<b.t);if(nb)S.word.best[lv]={ok:wd.ok,t};save();
     $('#wdPic').textContent=wd.ok===10?'🏆':'📝';$('#wdHint').textContent=wd.ok===10?'🎉 10문제 다 맞혔어요!':`⭐ ${wd.ok}개 맞혔어요`;$('#wdSnd').textContent='';
