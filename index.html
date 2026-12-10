@@ -30,7 +30,10 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--bl);outline-offset:
 .logo h1 svg{width:.9em;height:.9em}
 .logo p{margin:0;color:var(--mute)}
 /* 홈 카드: neal.fun처럼 넓은 직사각형(약 2.6:1). 왼쪽 제목, 오른쪽 그림. PC 3열 → 태블릿 2열 → 모바일 1열 */
-#v-home .band{max-width:1440px;padding-inline:max(3vw,16px)}
+#v-home .band{max-width:1440px;padding-inline:max(3vw,16px);position:relative}
+.langBtn{position:absolute;top:clamp(12px,2vw,24px);right:max(3vw,16px);min-height:40px;padding:0 16px;border:3px solid #1b1a17;border-radius:999px;background:#fff;color:#1b1a17;font-family:Jua,sans-serif;font-size:17px;box-shadow:3px 3px 0 #1b1a17;cursor:pointer}
+.langBtn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #1b1a17}
+@media(max-width:760px){.langBtn{position:static;display:block;margin:-8px 0 6px auto;min-height:34px;padding:0 12px;font-size:15px}}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:clamp(24px,4vw,44px)}
 .card{display:flex;aspect-ratio:2.6/1;text-decoration:none;color:#1b1a17;border:3px solid #1b1a17;border-radius:16px;overflow:hidden;background:#fff;box-shadow:4px 4px 0 #1b1a17;transition:transform .15s,box-shadow .15s}
 .card:hover{transform:translate(-2px,-3px);box-shadow:6px 7px 0 #1b1a17}
@@ -403,81 +406,82 @@ body.bfull{overflow:hidden}
 <main>
 <section id="v-home">
 <div class="band wrap">
-<div class="logo"><h1>솔캣<svg aria-hidden="true"><use href="#logo"/></svg>놀이터</h1><p>맥락 없이 재밌는 웹 장난감</p></div>
+<button class="langBtn" id="langBtn" type="button" aria-label="Change language / 언어 바꾸기">EN</button>
+<div class="logo"><h1 data-en="Solcat&lt;svg aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#logo&quot;/&gt;&lt;/svg&gt;Playground">솔캣<svg aria-hidden="true"><use href="#logo"/></svg>놀이터</h1><p data-en="Silly little web toys, no context needed">맥락 없이 재밌는 웹 장난감</p></div>
 <div class="grid">
 <a class="card" href="#ramen">
 <span class="art" style="background:#ff7a1a"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="270" cy="34" r="60" fill="#ff9a4d"/><path d="M160 0 Q166 60 160 104" stroke="#9fd4ff" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M78 92 h164 v62 q0 30 -30 30 h-104 q-30 0 -30 -30z" fill="#d4d8de" stroke="#1b1a17" stroke-width="5"/><rect x="83" y="112" width="154" height="44" fill="#7cc4ff"/><path d="M83 128 h154" stroke="#ffd23f" stroke-width="4" stroke-dasharray="10 6"/><path d="M78 92 h164" stroke="#1b1a17" stroke-width="8" stroke-linecap="round"/><rect x="40" y="104" width="38" height="12" rx="6" fill="#1b1a17"/><rect x="242" y="104" width="38" height="12" rx="6" fill="#1b1a17"/><path d="M98 100 q8 -12 16 0 q8 12 16 0 q8 -12 16 0" stroke="#fff" stroke-width="4" fill="none" opacity=".7"/></svg></span>
-<span class="cap"><h2>라면 물 맞추기</h2><p>눈금까지 딱! 그런데 물은 손을 뗀 뒤에도 조금 더 나와요.</p></span>
+<span class="cap"><h2><span data-en="Ramen Water Pour">라면 물 맞추기</span></h2><p data-en="Fill it to the line! But the water keeps flowing a little after you let go.">눈금까지 딱! 그런데 물은 손을 뗀 뒤에도 조금 더 나와요.</p></span>
 </a>
 <a class="card" href="#acorn">
 <span class="art" style="background:#2f9e5b"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="60" cy="40" r="70" fill="#47b673"/><rect x="0" y="160" width="320" height="40" fill="#7a4a22"/><use href="#acorn" x="110" y="30" width="110" height="120"/><use href="#squirrel" x="20" y="96" width="76" height="76"/><use href="#squirrel" x="232" y="100" width="70" height="70" transform="translate(534 0) scale(-1 1)"/><use href="#acorn" x="250" y="140" width="28" height="28"/><use href="#acorn" x="60" y="150" width="22" height="22"/></svg></span>
-<span class="cap"><h2>도토리 공장</h2><p>한 알씩 줍다가 다람쥐를 고용하고, 결국 로켓까지 쏴요.</p></span>
+<span class="cap"><h2><span data-en="Acorn Factory">도토리 공장</span></h2><p data-en="Pick acorns one by one, hire squirrels, and end up launching rockets.">한 알씩 줍다가 다람쥐를 고용하고, 결국 로켓까지 쏴요.</p></span>
 </a>
 <a class="card" href="#kitchen">
 <span class="art" style="background:#3f7cf2"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="270" cy="170" r="80" fill="#5b92ff"/><path d="M70 100 h180 q-8 74 -90 74 q-82 0 -90 -74z" fill="#fff" stroke="#1b1a17" stroke-width="5"/><ellipse cx="160" cy="100" rx="90" ry="18" fill="#f4f0e6" stroke="#1b1a17" stroke-width="5"/><circle cx="130" cy="96" r="14" fill="#ff6b3d"/><circle cx="168" cy="92" r="12" fill="#ffd23f" stroke="#fff" stroke-width="5"/><path d="M186 100 q14 -14 30 -4" stroke="#2f9e5b" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M100 60 l6 -14 6 14 14 6 -14 6 -6 14 -6 -14 -14 -6z M226 40 l4 -9 4 9 9 4 -9 4 -4 9 -4 -9 -9 -4z" fill="#ffd23f" stroke="#1b1a17" stroke-width="2"/></svg></span>
-<span class="cap"><h2>부엌 연금술</h2><p>재료 두 개를 섞어 한식을 하나씩 발견해요. 김치볶음밥까지 갈 수 있을까요?</p></span>
+<span class="cap"><h2><span data-en="Kitchen Alchemy">부엌 연금술</span></h2><p data-en="Mix two ingredients to discover Korean dishes. Can you make it all the way to kimchi fried rice?">재료 두 개를 섞어 한식을 하나씩 발견해요. 김치볶음밥까지 갈 수 있을까요?</p></span>
 </a>
 <a class="card" href="#battle">
 <span class="art" style="background:#fdfcf6"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g stroke="#cfe0f6" stroke-width="2"><path d="M0 40h320M0 72h320M0 104h320M0 136h320M0 168h320"/></g><path d="M36 0v200" stroke="#f3a5a5" stroke-width="2"/><path d="M150 70 l12 22 -20 8 24 10 -16 18 26 -4 4 24 10 -22 20 16 -4 -26 24 -4 -22 -12 12 -22 -24 10 -6 -24 -8 24z" fill="#ffd23f" stroke="#1b1a17" stroke-width="3" stroke-linejoin="round"/><g id="cp"><rect x="-14" y="-5" width="22" height="10" fill="#ffcf3a" stroke="#1b1a17" stroke-width="2.5"/><path d="M8 -5 L18 0 L8 5z" fill="#f6d7a8" stroke="#1b1a17" stroke-width="2.5"/><path d="M14 -2 L18 0 L14 2z" fill="#2453d6"/><rect x="-19" y="-5" width="5" height="10" fill="#f7a6b8" stroke="#1b1a17" stroke-width="2.5"/></g><use href="#cp" x="70" y="62"/><use href="#cp" x="92" y="96"/><use href="#cp" x="64" y="128"/><use href="#cp" x="100" y="150"/><use href="#cp" x="120" y="74"/><g id="ce"><rect x="-13" y="-10" width="26" height="20" rx="4" fill="#fbe3e8" stroke="#1b1a17" stroke-width="2.5"/><rect x="-13" y="0" width="26" height="8" fill="#e0332e" stroke="#1b1a17" stroke-width="2.5"/><circle cx="-6" cy="-5" r="1.8" fill="#1b1a17"/><circle cx="-1" cy="-5" r="1.8" fill="#1b1a17"/></g><use href="#ce" x="236" y="70"/><use href="#ce" x="262" y="104"/><use href="#ce" x="230" y="136"/><use href="#ce" x="270" y="160"/><use href="#ce" x="284" y="70"/><path d="M200 150 q10 -12 18 0 q8 12 16 -2" fill="none" stroke="#e0332e" stroke-width="3" opacity=".5"/></svg></span>
-<span class="cap"><h2>공책 대전</h2><p>문구 병사를 공책 위에 그어서 소환하면 알아서 싸워요. 파랑 볼펜 대 빨강 볼펜!</p></span>
+<span class="cap"><h2><span data-en="Notebook Battle">공책 대전</span></h2><p data-en="Draw stationery soldiers on the notebook and they fight on their own. Blue pen vs. red pen!">문구 병사를 공책 위에 그어서 소환하면 알아서 싸워요. 파랑 볼펜 대 빨강 볼펜!</p></span>
 </a>
 <a class="card" href="#grill">
 <span class="art" style="background:#3a3d44"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="280" cy="30" r="70" fill="#4a4e57"/><path d="M40 60v120M80 60v120M120 60v120M160 60v120M200 60v120M240 60v120M280 60v120" stroke="#6b707a" stroke-width="6"/><rect x="56" y="80" width="124" height="56" rx="10" fill="#d08a52" stroke="#1b1a17" stroke-width="5"/><rect x="60" y="95" width="116" height="7" fill="#f4d38e"/><rect x="60" y="115" width="116" height="6" fill="#f4d38e"/><path d="M210 96 Q250 80 262 112 Q266 138 240 140 L238 126 Q250 124 246 112 Q240 100 212 110Z M210 96 L196 86 L200 106 L212 110Z" fill="#ff8448" stroke="#1b1a17" stroke-width="4" stroke-linejoin="round"/><path d="M100 70 q-8 -16 4 -30 M136 66 q8 -18 -2 -34" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".6"/><path d="M50 200 q10 -26 20 -6 q6 -20 16 0 q8 -24 18 6z M190 200 q10 -26 20 -6 q6 -20 16 0 q8 -24 18 6z" fill="#ff7a1a"/></svg></span>
-<span class="cap"><h2>고기 굽기</h2><p>아래쪽만 익어요. 언제 뒤집을지가 전부예요. 연기가 나면 이미 늦었어요.</p></span>
+<span class="cap"><h2><span data-en="Meat Grill">고기 굽기</span></h2><p data-en="Only the bottom side cooks. Timing the flip is everything. If you see smoke, it’s already too late.">아래쪽만 익어요. 언제 뒤집을지가 전부예요. 연기가 나면 이미 늦었어요.</p></span>
 </a>
 <a class="card" href="#bungeo">
 <span class="art" style="background:#ffd23f"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="50" cy="180" r="90" fill="#ffe17a"/><g transform="translate(40 34) scale(1.5)"><path d="M14 35 Q30 8 70 10 Q92 12 98 35 Q92 58 70 60 Q30 62 14 35Z M94 35 L116 14 Q108 35 116 56Z" fill="#e2a042" stroke="#1b1a17" stroke-width="3.4" stroke-linejoin="round"/><circle cx="32" cy="30" r="4" fill="#1b1a17"/><path d="M40 22 Q46 35 40 48 M52 18 Q58 35 52 52 M64 18 Q70 35 64 52 M76 20 Q82 35 76 50" stroke="#1b1a17" stroke-width="2.5" fill="none" opacity=".4"/></g><g transform="translate(150 104) scale(1.1)"><path d="M14 35 Q30 8 70 10 Q92 12 98 35 Q92 58 70 60 Q30 62 14 35Z M94 35 L116 14 Q108 35 116 56Z" fill="#d48a2e" stroke="#1b1a17" stroke-width="4" stroke-linejoin="round"/><circle cx="32" cy="30" r="4" fill="#1b1a17"/><path d="M40 22 Q46 35 40 48 M52 18 Q58 35 52 52 M64 18 Q70 35 64 52" stroke="#1b1a17" stroke-width="2.5" fill="none" opacity=".4"/></g><path d="M250 60 q-8 -14 2 -26 q8 -12 0 -24 M278 70 q-8 -14 2 -26" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".8"/></svg></span>
-<span class="cap"><h2>붕어빵 굽기</h2><p>반죽, 팥, 뒤집기, 꺼내기. 손님이 기다려요. 슈크림 시킨 손님에게 팥을 주면 곤란해요.</p></span>
+<span class="cap"><h2><span data-en="Fish Bread Bakery">붕어빵 굽기</span></h2><p data-en="Batter, red bean, flip, take out. Customers are waiting. Don’t hand red bean to the custard customer!">반죽, 팥, 뒤집기, 꺼내기. 손님이 기다려요. 슈크림 시킨 손님에게 팥을 주면 곤란해요.</p></span>
 </a>
 <a class="card" href="#tako">
 <span class="art" style="background:#ff6b8b"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="270" cy="40" r="60" fill="#ff8fa7"/><path d="M30 100 H290 L262 172 H58Z" fill="#e9d3a5" stroke="#1b1a17" stroke-width="5" stroke-linejoin="round"/><g stroke="#1b1a17" stroke-width="4"><circle cx="82" cy="104" r="26" fill="#d98a3a"/><circle cx="134" cy="104" r="26" fill="#cf7f30"/><circle cx="186" cy="104" r="26" fill="#d98a3a"/><circle cx="238" cy="104" r="26" fill="#cf7f30"/></g><path d="M58 98 q13 -12 26 0 t26 0 t26 0 t26 0 t26 0 t26 0 t26 0" stroke="#5a2e14" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M62 108 l13 -9 l13 9 l13 -9 l13 9 l13 -9 l13 9 l13 -9 l13 9 l13 -9 l13 9 l13 -9 l13 9 l13 -9 l13 9" stroke="#fff" stroke-width="4" fill="none" stroke-linejoin="round"/><g fill="#3c8d2f"><circle cx="76" cy="90" r="3"/><circle cx="120" cy="94" r="3"/><circle cx="150" cy="88" r="3"/><circle cx="196" cy="92" r="3"/><circle cx="226" cy="88" r="3"/><circle cx="250" cy="96" r="3"/></g><path d="M268 40 L222 96" stroke="#e8c98a" stroke-width="6" stroke-linecap="round"/></svg></span>
-<span class="cap"><h2>타코야끼 굴리기</h2><p>열두 구멍을 동시에 돌봐요. 굴리고, 또 굴리고, 소스 뿌려 포장해요.</p></span>
+<span class="cap"><h2><span data-en="Takoyaki Roll">타코야끼 굴리기</span></h2><p data-en="Watch twelve holes at once. Roll, roll again, add sauce and pack them up.">열두 구멍을 동시에 돌봐요. 굴리고, 또 굴리고, 소스 뿌려 포장해요.</p></span>
 </a>
 <a class="card" href="#money">
 <span class="art" style="background:#ffd23f"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="270" cy="36" r="72" fill="#ffe17a"/><g stroke="#1b1a17" stroke-width="4" stroke-linejoin="round"><rect x="58" y="128" width="160" height="42" rx="6" fill="#6fbf83"/><rect x="72" y="100" width="160" height="42" rx="6" fill="#86d29a"/><rect x="50" y="72" width="160" height="42" rx="6" fill="#a2e3b2"/></g><circle cx="130" cy="93" r="13" fill="none" stroke="#1b1a17" stroke-width="3"/><path d="M66 82 v22 M194 82 v22" stroke="#1b1a17" stroke-width="3"/><g stroke="#1b1a17" stroke-width="4" fill="#ffb800"><ellipse cx="262" cy="166" rx="34" ry="12"/><ellipse cx="262" cy="152" rx="34" ry="12"/><ellipse cx="262" cy="138" rx="34" ry="12"/></g><path d="M250 132 h24" stroke="#1b1a17" stroke-width="3"/><path d="M40 40 l5 -12 5 12 12 5 -12 5 -5 12 -5 -12 -12 -5z" fill="#fff" stroke="#1b1a17" stroke-width="2.5"/></svg></span>
-<span class="cap"><h2>용돈 100억 쓰기</h2><p>어느 날 생긴 100억 원. 떡볶이부터 전용 비행기까지 다 써 봐요.</p></span>
+<span class="cap"><h2><span data-en="Spend 10 Billion Won">용돈 100억 쓰기</span></h2><p data-en="One day you get 10 billion won. Spend it all, from tteokbokki to a private jet.">어느 날 생긴 100억 원. 떡볶이부터 전용 비행기까지 다 써 봐요.</p></span>
 </a>
 <a class="card" href="#rope">
 <span class="art" style="background:#9fd4ff"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="#fff"><circle cx="40" cy="30" r="3"/><circle cx="150" cy="22" r="2.5"/><circle cx="200" cy="60" r="2"/><circle cx="110" cy="56" r="2"/></g><circle cx="268" cy="46" r="28" fill="#fff6c8" stroke="#1b1a17" stroke-width="4"/><circle cx="260" cy="40" r="5" fill="#efe2a0"/><circle cx="276" cy="54" r="4" fill="#efe2a0"/><rect y="168" width="320" height="32" fill="#7cc46b"/><path d="M168 168 v-70 l12 -20 l12 20 v70z" fill="#e8e8e8" stroke="#1b1a17" stroke-width="4" stroke-linejoin="round"/><path d="M70 142 C 120 -30, 230 -20, 246 62" fill="none" stroke="#ff6b8b" stroke-width="7" stroke-linecap="round"/><circle cx="62" cy="122" r="14" fill="#ffd9b3" stroke="#1b1a17" stroke-width="4"/><path d="M62 136 v22 M62 144 l-12 8 M62 144 l10 -4 M62 158 l-10 12 M62 158 l10 12" stroke="#1b1a17" stroke-width="5" stroke-linecap="round"/></svg></span>
-<span class="cap"><h2>세상에서 제일 긴 줄넘기</h2><p>줄을 계속 늘리면 기린, 남산타워, 에베레스트를 지나 달까지 가요.</p></span>
+<span class="cap"><h2><span data-en="World’s Longest Jump Rope">세상에서 제일 긴 줄넘기</span></h2><p data-en="Keep stretching the rope past a giraffe, Namsan Tower and Everest, all the way to the Moon.">줄을 계속 늘리면 기린, 남산타워, 에베레스트를 지나 달까지 가요.</p></span>
 </a>
 <a class="card" href="#lunch">
 <span class="art" style="background:#7fd3c4"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="40" y="34" width="240" height="144" rx="22" fill="#cfd6dd" stroke="#1b1a17" stroke-width="5"/><g stroke="#8a96a3" stroke-width="3"><rect x="56" y="48" width="64" height="46" rx="10" fill="#ff8a7a"/><rect x="128" y="48" width="64" height="46" rx="10" fill="#8fd18a"/><rect x="200" y="48" width="64" height="46" rx="10" fill="#d6a06a"/><rect x="56" y="104" width="100" height="58" rx="12" fill="#fff"/><rect x="164" y="104" width="100" height="58" rx="12" fill="#ffe27a"/></g><circle cx="282" cy="38" r="24" fill="#2f9e5b" stroke="#1b1a17" stroke-width="4"/><path d="M270 38 l8 9 l16 -18" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-<span class="cap"><h2>급식 규칙 지키기</h2><p>식판을 채울수록 규칙이 늘어나요. 김치는 꼭, 고기는 딱 하나!</p></span>
+<span class="cap"><h2><span data-en="School Lunch Rules">급식 규칙 지키기</span></h2><p data-en="The fuller the tray, the more rules appear. Kimchi is a must, and only one meat!">식판을 채울수록 규칙이 늘어나요. 김치는 꼭, 고기는 딱 하나!</p></span>
 </a>
 <a class="card" href="#pizza">
 <span class="art" style="background:#ffb35c"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="160" cy="104" r="80" fill="none" stroke="#1b1a17" stroke-width="3" stroke-dasharray="8 8" opacity=".45"/><path d="M160 30 C 212 26, 240 62, 236 104 C 240 152, 204 182, 156 178 C 108 182, 82 148, 86 102 C 82 60, 114 34, 160 30Z" fill="#f0c987" stroke="#c8893d" stroke-width="10"/><path d="M160 46 C 202 44, 222 70, 222 104 C 222 140, 196 164, 158 164 C 118 166, 100 140, 100 104 C 100 70, 122 48, 160 46Z" fill="#d9412b"/><path d="M150 58 C 190 56, 210 78, 210 104 C 212 134, 190 152, 160 152 C 126 154, 112 132, 112 106 C 112 80, 128 60, 150 58Z" fill="#ffd95a" opacity=".9"/><g fill="#b8322a" stroke="#1b1a17" stroke-width="3"><circle cx="138" cy="84" r="11"/><circle cx="186" cy="90" r="11"/><circle cx="150" cy="132" r="11"/><circle cx="194" cy="132" r="10"/></g><path d="M174 112 q6 -8 12 0 q-6 8 -12 0z M126 110 q6 -8 12 0 q-6 8 -12 0z" fill="#2f9e5b"/></svg></span>
-<span class="cap"><h2>완벽한 동그라미 피자</h2><p>손가락으로 도우를 한 바퀴! 얼마나 동그란지 손님이 평가해요.</p></span>
+<span class="cap"><h2><span data-en="Perfect Circle Pizza">완벽한 동그라미 피자</span></h2><p data-en="Trace the dough in one loop! The customer rates how round it is.">손가락으로 도우를 한 바퀴! 얼마나 동그란지 손님이 평가해요.</p></span>
 </a>
 <a class="card" href="#time">
 <span class="art" style="background:#8a5cf6"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="40" cy="30" r="60" fill="#9c78f8"/><path d="M0 128 H320" stroke="#fff" stroke-width="6" stroke-dasharray="22 10"/><g fill="#ffd23f" stroke="#1b1a17" stroke-width="3"><circle cx="64" cy="128" r="9"/><circle cx="168" cy="128" r="9"/><circle cx="264" cy="128" r="9"/></g><text x="64" y="104" font-size="50" text-anchor="middle">🦖</text><text x="168" y="104" font-size="44" text-anchor="middle">👑</text><text x="264" y="104" font-size="44" text-anchor="middle">🎒</text><path d="M110 166 h100 m-14 -10 l14 10 l-14 10" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-<span class="cap"><h2>우리 반 시간여행</h2><p>빅뱅에서 출발해 공룡, 한글, 거북선을 지나 지금 교실까지 가요.</p></span>
+<span class="cap"><h2><span data-en="Class Time Travel">우리 반 시간여행</span></h2><p data-en="Start at the Big Bang and pass dinosaurs, Hangul and the turtle ship on the way to today’s classroom.">빅뱅에서 출발해 공룡, 한글, 거북선을 지나 지금 교실까지 가요.</p></span>
 </a>
 <a class="card" href="#fart">
 <span class="art" style="background:#c7f0a6"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="128" cy="112" r="58" fill="#ffd23f" stroke="#1b1a17" stroke-width="5"/><text x="128" y="132" font-size="56" text-anchor="middle">💨</text><g fill="#eefbe3" stroke="#1b1a17" stroke-width="4"><circle cx="236" cy="66" r="26"/><circle cx="262" cy="82" r="22"/><circle cx="214" cy="88" r="20"/><circle cx="268" cy="150" r="14"/><circle cx="286" cy="160" r="11"/></g><path d="M44 50 q10 -10 20 0 M40 170 q10 -10 20 0" stroke="#1b1a17" stroke-width="4" fill="none" stroke-linecap="round"/></svg></span>
-<span class="cap"><h2>방구 정거장</h2><p>누를 때마다 다른 방구! 숨은 방구 13가지를 모두 찾아보세요.</p></span>
+<span class="cap"><h2><span data-en="Fart Station">방구 정거장</span></h2><p data-en="A different fart every press! Can you find all 13 hidden farts?">누를 때마다 다른 방구! 숨은 방구 13가지를 모두 찾아보세요.</p></span>
 </a>
 <a class="card" href="#gugu">
 <span class="art" style="background:#9ad0ff"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="100" y="6" width="130" height="200" fill="#e6e9ee" stroke="#1b1a17" stroke-width="5"/><rect x="132" y="18" width="66" height="34" rx="6" fill="#1b1a17"/><text x="165" y="45" font-size="26" text-anchor="middle" fill="#ff5a3c" font-family="Jua,sans-serif">42</text><rect x="118" y="62" width="94" height="134" fill="#ffe9a8" stroke="#1b1a17" stroke-width="5"/><text x="165" y="176" font-size="62" text-anchor="middle">🐱</text><rect x="118" y="62" width="20" height="134" fill="#c7ccd3" stroke="#1b1a17" stroke-width="4"/><rect x="192" y="62" width="20" height="134" fill="#c7ccd3" stroke="#1b1a17" stroke-width="4"/><g fill="#ffd23f" stroke="#1b1a17" stroke-width="3"><circle cx="252" cy="104" r="12"/><circle cx="252" cy="140" r="12"/></g><path d="M246 108l6-8 6 8M246 136l6 8 6-8" stroke="#1b1a17" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 46h68a12 12 0 0 1 12 12v18a12 12 0 0 1-12 12h-40l-14 14v-14h-14a12 12 0 0 1-12-12v-18a12 12 0 0 1 12-12z" fill="#fff" stroke="#1b1a17" stroke-width="4"/><text x="54" y="76" font-size="24" text-anchor="middle" fill="#1b1a17" font-family="Jua,sans-serif">6×7</text></svg></span>
-<span class="cap"><h2>구구단 엘리베이터</h2><p>손님이 외친 구구단 층으로 쓩! 늦으면 손님이 계단으로 가 버려요.</p></span>
+<span class="cap"><h2><span data-en="Times Table Elevator">구구단 엘리베이터</span></h2><p data-en="Zoom to the floor the customer shouts! Too slow and they take the stairs.">손님이 외친 구구단 층으로 쓩! 늦으면 손님이 계단으로 가 버려요.</p></span>
 </a>
 <a class="card" href="#clock">
 <span class="art" style="background:#ffb35c"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="150" cy="104" r="78" fill="#fff" stroke="#1b1a17" stroke-width="6"/><g fill="#1b1a17" font-family="Jua,sans-serif" font-size="20" text-anchor="middle"><text x="150" y="48">12</text><text x="210" y="111">3</text><text x="150" y="172">6</text><text x="90" y="111">9</text></g><path d="M150 104 L176 66" stroke="#1b1a17" stroke-width="9" stroke-linecap="round"/><path d="M150 104 L96 104" stroke="#ff7a1a" stroke-width="6" stroke-linecap="round"/><circle cx="150" cy="104" r="7" fill="#1b1a17"/><circle cx="96" cy="34" r="14" fill="#ffd23f" stroke="#1b1a17" stroke-width="4"/><circle cx="204" cy="34" r="14" fill="#ffd23f" stroke="#1b1a17" stroke-width="4"/><rect x="242" y="128" width="66" height="40" rx="12" fill="#fff" stroke="#1b1a17" stroke-width="4"/><text x="275" y="155" font-size="20" text-anchor="middle" font-family="Jua,sans-serif" fill="#1b1a17">?시?분</text></svg></span>
-<span class="cap"><h2>시계 맞히기</h2><p>바늘을 보고 몇 시인지 맞히고, 말한 시각으로 바늘을 돌려요.</p></span>
+<span class="cap"><h2><span data-en="Clock Reading">시계 맞히기</span></h2><p data-en="Read the hands to tell the time, then turn the hands to the time you’re given.">바늘을 보고 몇 시인지 맞히고, 말한 시각으로 바늘을 돌려요.</p></span>
 </a>
 <a class="card" href="#word">
 <span class="art" style="background:#b8e986"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="30" y="20" width="200" height="170" rx="10" fill="#fff" stroke="#1b1a17" stroke-width="5"/><g stroke="#9ad0ff" stroke-width="3"><path d="M44 64h172M44 104h172M44 144h172"/></g><path d="M60 20v170" stroke="#ff8a7a" stroke-width="3"/><text x="130" y="96" font-size="64" text-anchor="middle">🍎</text><g font-family="Jua,sans-serif" font-size="30" text-anchor="middle" fill="#1b1a17"><rect x="86" y="118" width="46" height="50" rx="8" fill="#fff6cf" stroke="#1b1a17" stroke-width="4"/><text x="109" y="154">사</text><rect x="140" y="118" width="46" height="50" rx="8" fill="#fff" stroke="#1b1a17" stroke-width="4" stroke-dasharray="7 5"/></g><g font-family="Jua,sans-serif" font-size="28" text-anchor="middle" fill="#1b1a17"><rect x="246" y="40" width="54" height="54" rx="10" fill="#ffd23f" stroke="#1b1a17" stroke-width="4" transform="rotate(8 273 67)"/><text x="273" y="78" transform="rotate(8 273 67)">과</text><rect x="240" y="112" width="54" height="54" rx="10" fill="#fff" stroke="#1b1a17" stroke-width="4" transform="rotate(-10 267 139)"/><text x="267" y="150" transform="rotate(-10 267 139)">고</text></g></svg></span>
-<span class="cap"><h2>받아쓰기 낱말 퍼즐</h2><p>그림을 보고 글자 조각을 골라 낱말을 완성해요. 헷갈리는 받침을 조심!</p></span>
+<span class="cap"><h2><span data-en="Korean Spelling Puzzle">받아쓰기 낱말 퍼즐</span></h2><p data-en="Pick letter tiles to spell the Korean word for each picture. (Korean only)">그림을 보고 글자 조각을 골라 낱말을 완성해요. 헷갈리는 받침을 조심!</p></span>
 </a>
 </div>
 </div>
 <footer class="foot">
-<p class="ftNew"><span class="ftBadge">새 소식</span> <span id="ftUpd">12월 10일 · 새 장난감 '받아쓰기 낱말 퍼즐', '시계 맞히기', '구구단 엘리베이터'가 생기고, 용돈 100억 쓰기 살 거리가 67가지로 늘었습니다</span></p>
-<p>장난감 <b id="ftCnt"></b>개 · 로그인 없음 · 개인정보를 모으지 않습니다 · 방문 수만 쿠키 없이 익명으로 셉니다</p>
-<p>기록은 이 브라우저에만 저장됩니다 · <button class="ftClr" id="ftClr" type="button">기록 지우기</button></p>
-<p class="ftDad">솔이야 게임 재밌게 하렴 - 아빠가</p>
-<p><a class="ftCoffee" href="https://buymeacoffee.com/hogenius" target="_blank" rel="noopener">☕ 재미있게 쓰셨다면 커피 한 잔 후원해 주세요 (어른용)</a></p>
-<p>© 2026 솔캣 놀이터 · solcat.my</p>
+<p class="ftNew"><span class="ftBadge" data-en="News">새 소식</span> <span id="ftUpd" data-en="Dec 10 · New toys: Korean Spelling Puzzle, Clock Reading and Times Table Elevator. Spend 10 Billion Won now has 67 things to buy. English is coming to each game step by step">12월 10일 · 새 장난감 '받아쓰기 낱말 퍼즐', '시계 맞히기', '구구단 엘리베이터'가 생기고, 용돈 100억 쓰기 살 거리가 67가지로 늘었습니다</span></p>
+<p><span data-en="Toys:">장난감</span> <b id="ftCnt"></b><span data-en="">개</span><span data-en=" · No login · No personal data collected · Visits are counted anonymously without cookies"> · 로그인 없음 · 개인정보를 모으지 않습니다 · 방문 수만 쿠키 없이 익명으로 셉니다</span></p>
+<p><span data-en="Records are saved only in this browser ·">기록은 이 브라우저에만 저장됩니다 ·</span> <button class="ftClr" id="ftClr" type="button" data-en="Clear records">기록 지우기</button></p>
+<p class="ftDad" data-en="Have fun playing, Sol! – Dad">솔이야 게임 재밌게 하렴 - 아빠가</p>
+<p><a class="ftCoffee" href="https://buymeacoffee.com/hogenius" target="_blank" rel="noopener" data-en="☕ Enjoyed it? Buy us a coffee (for grown-ups)">☕ 재미있게 쓰셨다면 커피 한 잔 후원해 주세요 (어른용)</a></p>
+<p data-en="© 2026 Solcat Playground · solcat.my">© 2026 솔캣 놀이터 · solcat.my</p>
 </footer>
 </section>
 
@@ -810,6 +814,17 @@ function start(data){
   /* routing */
   const views=['ramen','acorn','kitchen','battle','grill','bungeo','tako','money','rope','lunch','pizza','time','fart','gugu','clock','word'];
   const ENTER={};/* 화면에 들어올 때 할 일 (아래 각 게임에서 등록) */
+  /* ===== 언어 (한국어/영어) =====
+     data-en 이 붙은 요소는 영어일 때 그 값(HTML)으로, 한국어일 때 원래 내용으로 바꾼다.
+     JS 문구는 LT(한국어, 영어). 처음 방문은 브라우저 언어가 한국어가 아니면 영어. 고른 언어는 solcat-lang 에 저장.
+     아직 영어가 없는 게임 화면은 한국어 그대로 */
+  let LANG='ko';try{LANG=localStorage.getItem('solcat-lang')||((navigator.language||'ko').toLowerCase().startsWith('ko')?'ko':'en');}catch(e){}
+  const LT=(ko,en)=>LANG==='en'?en:ko;
+  const langApply=()=>{document.documentElement.lang=LANG;document.title=LT('솔캣 놀이터','Solcat Playground');
+    document.querySelectorAll('[data-en]').forEach(el=>{if(el.dataset.ko==null)el.dataset.ko=el.innerHTML;el.innerHTML=LANG==='en'?el.dataset.en:el.dataset.ko;});
+    $('#langBtn').textContent=LT('EN','한국어');const n=$('#ftCnt');if(n)n.textContent=document.querySelectorAll('#v-home .card').length;};
+  $('#langBtn').onclick=()=>{LANG=LANG==='en'?'ko':'en';try{localStorage.setItem('solcat-lang',LANG);}catch(e){}langApply();};
+  langApply();
   $('#ftCnt').textContent=document.querySelectorAll('#v-home .card').length;
   /* 인기순 정렬: GoatCounter 공개 카운터(게임별 /#게임 조회 수)로 많이 한 게임을 앞에 둔다.
      받은 숫자는 6시간 동안 저장해 두고, 새로 받은 순서는 다음 방문부터 적용(보는 중에 카드가 움직이지 않게).
@@ -819,7 +834,7 @@ function start(data){
    const apply=c=>{if(!c)return;const sum=Object.values(c).reduce((a,b)=>a+b,0);if(sum<30)return;
      const sorted=[...cards].sort((a,b)=>(c[key(b)]||0)-(c[key(a)]||0)||orig.get(key(a))-orig.get(key(b)));
      sorted.forEach((a,i)=>{grid.appendChild(a);a.querySelector('.hot')?.remove();
-       if(i<3&&c[key(a)])a.querySelector('.cap h2').insertAdjacentHTML('afterbegin','<span class="hot" title="인기 게임">🔥</span>');});};
+       if(i<3&&c[key(a)])a.querySelector('.cap h2').insertAdjacentHTML('afterbegin',`<span class="hot" title="${LT('인기 게임','Popular')}">🔥</span>`);});};
    let saved=null;try{saved=JSON.parse(localStorage.getItem(RK));}catch(e){}
    if(saved?.c)apply(saved.c);
    if(!saved||Date.now()-saved.t>6*36e5){
@@ -829,8 +844,8 @@ function start(data){
        try{localStorage.setItem(RK,JSON.stringify({t:Date.now(),c}));}catch(e){}if(!saved?.c)apply(c);});}}
   let ftClrT=0;/* 두 번 눌러야 지운다: 첫 번째는 경고, 4초 안에 다시 누르면 삭제 */
   $('#ftClr').onclick=e=>{const b=e.currentTarget;
-    if(!b.classList.contains('warn')){b.classList.add('warn');b.textContent='정말 지울까요? 도토리와 최고 기록이 모두 사라집니다. 한 번 더 누르면 지워집니다';
-      clearTimeout(ftClrT);ftClrT=setTimeout(()=>{b.classList.remove('warn');b.textContent='기록 지우기';},4000);return;}
+    if(!b.classList.contains('warn')){b.classList.add('warn');b.textContent=LT('정말 지울까요? 도토리와 최고 기록이 모두 사라집니다. 한 번 더 누르면 지워집니다','Really clear? All acorns and best scores will be gone. Press again to clear');
+      clearTimeout(ftClrT);ftClrT=setTimeout(()=>{b.classList.remove('warn');b.textContent=LT('기록 지우기','Clear records');},4000);return;}
     try{localStorage.removeItem('ttanjit-lab')}catch(err){}S=fresh();location.reload();};
   const route=()=>{const h=location.hash.slice(1);const v=views.includes(h)?h:'home';
     for(const id of ['home',...views])$('#v-'+id).hidden=id!==v;
