@@ -476,7 +476,7 @@ body.bfull{overflow:hidden}
 </div>
 </div>
 <footer class="foot">
-<p class="ftNew"><span class="ftBadge" data-en="News">새 소식</span> <span id="ftUpd" data-en="Dec 10 · New toys: Korean Spelling Puzzle, Clock Reading and Times Table Elevator. Spend 10 Billion Won now has 67 things to buy. English is coming to each game step by step">12월 10일 · 새 장난감 '받아쓰기 낱말 퍼즐', '시계 맞히기', '구구단 엘리베이터'가 생기고, 용돈 100억 쓰기 살 거리가 67가지로 늘었습니다</span></p>
+<p class="ftNew"><span class="ftBadge" data-en="News">새 소식</span> <span id="ftUpd" data-en="Dec 10 · New toys: Korean Spelling Puzzle, Clock Reading and Times Table Elevator. Spend 10 Billion Won now has 67 things to buy. Every game can now be played in English!">12월 10일 · 새 장난감 '받아쓰기 낱말 퍼즐', '시계 맞히기', '구구단 엘리베이터'가 생기고, 용돈 100억 쓰기 살 거리가 67가지로 늘었습니다</span></p>
 <p><span data-en="Toys:">장난감</span> <b id="ftCnt"></b><span data-en="">개</span><span data-en=" · No login · No personal data collected · Visits are counted anonymously without cookies"> · 로그인 없음 · 개인정보를 모으지 않습니다 · 방문 수만 쿠키 없이 익명으로 셉니다</span></p>
 <p><span data-en="Records are saved only in this browser ·">기록은 이 브라우저에만 저장됩니다 ·</span> <button class="ftClr" id="ftClr" type="button" data-en="Clear records">기록 지우기</button></p>
 <p class="ftDad" data-en="Have fun playing, Sol! – Dad">솔이야 게임 재밌게 하렴 - 아빠가</p>
@@ -524,10 +524,10 @@ body.bfull{overflow:hidden}
 
 <section id="v-kitchen" hidden>
 <div class="band wrap">
-<div class="top"><a class="back" href="#">← 놀이터</a><h2>부엌 연금술</h2></div>
-<p class="lead">재료를 두 개 고르면 섞여요. 새로 만든 요리는 다시 재료가 돼요. 노란 칩은 최근에 발견한 거예요.</p>
+<div class="top"><a class="back" href="#" data-en="← Playground">← 놀이터</a><h2 data-en="Kitchen Alchemy">부엌 연금술</h2></div>
+<p class="lead" data-en="Pick two ingredients to mix them. Every new dish becomes an ingredient too. Yellow chips are your newest finds.">재료를 두 개 고르면 섞여요. 새로 만든 요리는 다시 재료가 돼요. 노란 칩은 최근에 발견한 거예요.</p>
 <div class="mix"><div class="slot" id="kA">재료 1</div><span class="op">+</span><div class="slot" id="kB">재료 2</div><span class="op eq">=</span><div class="slot res" id="kR">?</div></div>
-<div class="row" style="margin-top:14px;justify-content:space-between"><span>발견 <b class="jua" id="kCount" style="font-size:22px">0</b></span><button class="btn ghost" id="kReset">냉장고 비우기</button></div>
+<div class="row" style="margin-top:14px;justify-content:space-between"><span><span data-en="Found">발견</span> <b class="jua" id="kCount" style="font-size:22px">0</b></span><button class="btn ghost" id="kReset">냉장고 비우기</button></div>
 <div class="meter"><i id="kBar" style="width:0"></i></div>
 <div class="pantry" id="pantry"></div>
 </div>
@@ -554,15 +554,15 @@ body.bfull{overflow:hidden}
 
 <section id="v-grill" hidden>
 <div class="band wrap">
-<div class="top"><a class="back" href="#">← 놀이터</a><h2>고기 굽기</h2></div>
-<p class="lead">빈 자리를 누르면 재료가 올라가고, 재료를 누르면 뒤집혀요. 불에 닿은 아래쪽만 익어요. 재료 아래 막대는 윗면·아랫면이 익은 정도예요. 아랫면 막대가 <b>초록 칸</b>에 들어오면 뒤집고, 두 막대가 다 초록 칸이면 반짝이는 "접시로"를 누르세요! 빨갛게 넘치면 탄 거예요.</p>
+<div class="top"><a class="back" href="#" data-en="← Playground">← 놀이터</a><h2 data-en="Meat Grill">고기 굽기</h2></div>
+<p class="lead" data-en="Tap an empty spot to put food on, and tap the food to flip it. Only the side touching the fire cooks. The bars under the food show how cooked the top and bottom are. When the bottom bar reaches the &lt;b&gt;green box&lt;/b&gt;, flip it. When both bars are in the green, tap the shiny &quot;Serve&quot; button! If a bar goes red, it's burnt.">빈 자리를 누르면 재료가 올라가고, 재료를 누르면 뒤집혀요. 불에 닿은 아래쪽만 익어요. 재료 아래 막대는 윗면·아랫면이 익은 정도예요. 아랫면 막대가 <b>초록 칸</b>에 들어오면 뒤집고, 두 막대가 다 초록 칸이면 반짝이는 "접시로"를 누르세요! 빨갛게 넘치면 탄 거예요.</p>
 <div class="stage">
 <div class="board" id="grillB"></div>
 <div class="panel">
-<div class="row" style="justify-content:space-between"><span>남은 시간</span><span class="big" id="grillTime">60초</span></div>
-<div class="row" style="justify-content:space-between"><span>점수</span><span class="big" id="grillScore" style="color:var(--or)">0</span></div>
+<div class="row" style="justify-content:space-between"><span data-en="Time left">남은 시간</span><span class="big" id="grillTime">60초</span></div>
+<div class="row" style="justify-content:space-between"><span data-en="Score">점수</span><span class="big" id="grillScore" style="color:var(--or)">0</span></div>
 <p class="cmsg" id="grillMsg">시작을 누르면 60초 동안 구워요.</p>
-<p style="margin:0 0 12px">다음 재료: <b class="jua" id="grillNext" style="font-size:20px"></b></p>
+<p style="margin:0 0 12px"><span data-en="Next:">다음 재료:</span> <b class="jua" id="grillNext" style="font-size:20px"></b></p>
 <div class="row"><button class="btn" id="grillGo">시작</button><button class="tm" data-snd aria-pressed="true">소리 켜짐</button><span id="grillBest" style="color:var(--mute);font-size:14px"></span></div>
 </div>
 </div>
@@ -571,16 +571,16 @@ body.bfull{overflow:hidden}
 
 <section id="v-bungeo" hidden>
 <div class="band wrap">
-<div class="top"><a class="back" href="#">← 놀이터</a><h2>붕어빵 굽기</h2></div>
-<p class="lead">틀을 누를 때마다 반죽 붓기 → 속 넣기 → 뒤집기 → 꺼내기 순서로 진행돼요. 틀 아래 막대는 앞면·뒷면이 익은 정도예요. 막대가 <b>초록 칸</b>에 들어오고 안내 글자가 초록으로 반짝이면 뒤집거나 꺼낼 때예요. 손님이 주문한 맛을 다 채우면 보너스!</p>
+<div class="top"><a class="back" href="#" data-en="← Playground">← 놀이터</a><h2 data-en="Fish Bread Bakery">붕어빵 굽기</h2></div>
+<p class="lead" data-en="Each tap on a mold goes to the next step: pour batter → add filling → flip → take out. The bars under the mold show how cooked the front and back are. When a bar reaches the &lt;b&gt;green box&lt;/b&gt; and the hint text flashes green, it's time to flip or take it out. Fill the customer's whole order for a bonus! (Fish bread is a fish-shaped Korean pastry.)">틀을 누를 때마다 반죽 붓기 → 속 넣기 → 뒤집기 → 꺼내기 순서로 진행돼요. 틀 아래 막대는 앞면·뒷면이 익은 정도예요. 막대가 <b>초록 칸</b>에 들어오고 안내 글자가 초록으로 반짝이면 뒤집거나 꺼낼 때예요. 손님이 주문한 맛을 다 채우면 보너스!</p>
 <div class="stage">
 <div class="board" id="bungeoB"></div>
 <div class="panel">
-<div class="row" style="justify-content:space-between"><span>남은 시간</span><span class="big" id="bungeoTime">75초</span></div>
-<div class="row" style="justify-content:space-between"><span>점수</span><span class="big" id="bungeoScore" style="color:var(--or)">0</span></div>
+<div class="row" style="justify-content:space-between"><span data-en="Time left">남은 시간</span><span class="big" id="bungeoTime">75초</span></div>
+<div class="row" style="justify-content:space-between"><span data-en="Score">점수</span><span class="big" id="bungeoScore" style="color:var(--or)">0</span></div>
 <p class="cmsg" id="bungeoMsg">시작을 누르면 손님이 와요.</p>
 <div class="order" id="bungeoOrder"></div>
-<div class="row" style="margin:0 0 12px"><span>넣을 속</span><button class="tm" id="bfRed" aria-pressed="true">팥</button><button class="tm" id="bfCream" aria-pressed="false">슈크림</button></div>
+<div class="row" style="margin:0 0 12px"><span data-en="Filling">넣을 속</span><button class="tm" id="bfRed" aria-pressed="true" data-en="Red bean">팥</button><button class="tm" id="bfCream" aria-pressed="false" data-en="Custard">슈크림</button></div>
 <div class="row"><button class="btn" id="bungeoGo">시작</button><button class="tm" data-snd aria-pressed="true">소리 켜짐</button><span id="bungeoBest" style="color:var(--mute);font-size:14px"></span></div>
 </div>
 </div>
@@ -589,17 +589,17 @@ body.bfull{overflow:hidden}
 
 <section id="v-tako" hidden>
 <div class="band wrap">
-<div class="top"><a class="back" href="#">← 놀이터</a><h2>타코야끼 굴리기</h2></div>
-<p class="lead">구멍을 누르면 반죽과 문어가 들어가요. 테두리가 노릇해지면 굴리고, 한 번 더 굴리고, 꺼내요. 배에 6개가 모이면 토핑을 올려 포장해 보세요.</p>
+<div class="top"><a class="back" href="#" data-en="← Playground">← 놀이터</a><h2 data-en="Takoyaki Roll">타코야끼 굴리기</h2></div>
+<p class="lead" data-en="Tap a hole to add batter and octopus. When the edge turns golden, roll it, roll it once more, then take it out. When 6 balls are in the tray, add toppings and pack it up!">구멍을 누르면 반죽과 문어가 들어가요. 테두리가 노릇해지면 굴리고, 한 번 더 굴리고, 꺼내요. 배에 6개가 모이면 토핑을 올려 포장해 보세요.</p>
 <div class="stage">
 <div class="board" id="takoB"></div>
 <div class="panel">
-<div class="row" style="justify-content:space-between"><span>남은 시간</span><span class="big" id="takoTime">90초</span></div>
-<div class="row" style="justify-content:space-between"><span>점수</span><span class="big" id="takoScore" style="color:var(--or)">0</span></div>
+<div class="row" style="justify-content:space-between"><span data-en="Time left">남은 시간</span><span class="big" id="takoTime">90초</span></div>
+<div class="row" style="justify-content:space-between"><span data-en="Score">점수</span><span class="big" id="takoScore" style="color:var(--or)">0</span></div>
 <p class="cmsg" id="takoMsg">시작을 누르면 철판이 달궈져요.</p>
-<div class="row" style="justify-content:space-between"><span>포장 배</span><span class="jua" id="takoCnt" style="font-size:20px">0 / 6</span></div>
+<div class="row" style="justify-content:space-between"><span data-en="Tray">포장 배</span><span class="jua" id="takoCnt" style="font-size:20px">0 / 6</span></div>
 <svg id="takoBoat" viewBox="0 0 240 110" aria-label="타코야끼 포장 배"></svg>
-<div class="row" style="margin:6px 0 12px"><button class="tm" data-top="sauce" disabled>소스</button><button class="tm" data-top="mayo" disabled>마요네즈</button><button class="tm" data-top="bonito" disabled>가쓰오부시</button><button class="tm" data-top="nori" disabled>파래</button><button class="btn ghost" id="takoPack" disabled>포장하기</button></div>
+<div class="row" style="margin:6px 0 12px"><button class="tm" data-top="sauce" disabled data-en="Sauce">소스</button><button class="tm" data-top="mayo" disabled data-en="Mayo">마요네즈</button><button class="tm" data-top="bonito" disabled data-en="Bonito flakes">가쓰오부시</button><button class="tm" data-top="nori" disabled data-en="Seaweed">파래</button><button class="btn ghost" id="takoPack" disabled data-en="Pack it">포장하기</button></div>
 <div class="row"><button class="btn" id="takoGo">시작</button><button class="tm" data-snd aria-pressed="true">소리 켜짐</button><span id="takoBest" style="color:var(--mute);font-size:14px"></span></div>
 </div>
 </div>
@@ -608,19 +608,19 @@ body.bfull{overflow:hidden}
 
 <section id="v-money" hidden>
 <div class="band wrap" style="padding-bottom:18px">
-<div class="top"><a class="back" href="#">← 놀이터</a><h2>용돈 100억 쓰기</h2></div>
-<p class="lead" style="margin-bottom:0">어느 날 용돈으로 100억 원을 받았어요. 사고 싶은 걸 마음껏 사 보세요. 먹을 것부터 무인도, 착한 일까지 67가지가 있어요. 위의 버튼으로 종류를 골라 볼 수 있어요. 다 쓰려면 생각보다 오래 걸려요. 가격은 대략이에요.</p>
+<div class="top"><a class="back" href="#" data-en="← Playground">← 놀이터</a><h2 data-en="Spend 10 Billion Won">용돈 100억 쓰기</h2></div>
+<p class="lead" style="margin-bottom:0" data-en="One day you got 10 billion won as pocket money! Buy anything you want. There are 67 things, from snacks to a desert island and even good deeds. Use the buttons above to pick a category. Spending it all takes longer than you think. Prices are rough guesses.">어느 날 용돈으로 100억 원을 받았어요. 사고 싶은 걸 마음껏 사 보세요. 먹을 것부터 무인도, 착한 일까지 67가지가 있어요. 위의 버튼으로 종류를 골라 볼 수 있어요. 다 쓰려면 생각보다 오래 걸려요. 가격은 대략이에요.</p>
 </div>
 <div class="stickyBar"><div class="wrap"><span class="big" id="mLeft">100억원</span><span class="sub" id="mLeftFull"></span><div class="mProg" aria-hidden="true"><i id="mProg"></i></div></div></div>
 <div class="band wrap" style="padding-top:18px">
 <div class="mTabs" id="mTabs" role="group" aria-label="종류 고르기"></div>
 <div class="mGrid" id="mGrid"></div>
 <div class="panel" style="margin-top:22px">
-<h3 style="margin:0;font-size:24px">영수증</h3>
+<h3 style="margin:0;font-size:24px" data-en="Receipt">영수증</h3>
 <ul id="mList"></ul>
-<div class="row" style="justify-content:space-between;font-family:Jua,sans-serif;font-size:20px"><span>합계</span><span id="mSum">0원</span></div>
+<div class="row" style="justify-content:space-between;font-family:Jua,sans-serif;font-size:20px"><span data-en="Total">합계</span><span id="mSum">0원</span></div>
 <p class="cmsg" id="mMsg"></p>
-<div class="row"><button class="btn ghost" id="mReset">전부 환불</button><button class="tm" data-snd aria-pressed="true">소리 켜짐</button></div>
+<div class="row"><button class="btn ghost" id="mReset" data-en="Refund all">전부 환불</button><button class="tm" data-snd aria-pressed="true">소리 켜짐</button></div>
 </div>
 </div>
 </section>
@@ -637,13 +637,13 @@ body.bfull{overflow:hidden}
 
 <section id="v-lunch" hidden>
 <div class="band wrap">
-<div class="top"><a class="back" href="#">← 놀이터</a><h2>급식 규칙 지키기</h2></div>
-<p class="lead">음식을 눌러 식판에 담아요. 식판의 칸을 누르면 빠져요. 규칙을 모두 지키면 새 규칙이 하나씩 늘어나요. 열 가지를 한꺼번에 지킬 수 있을까요? 식단표는 스무 가지라 날마다 규칙이 달라요.</p>
+<div class="top"><a class="back" href="#" data-en="← Playground">← 놀이터</a><h2 data-en="School Lunch Rules">급식 규칙 지키기</h2></div>
+<p class="lead" data-en="Tap a food to put it on your tray. Tap a spot on the tray to take it off. Keep every rule and a new rule pops up, one by one. Can you keep all ten at once? There are twenty menus, so the rules change every day! (Some rules count the Korean letters in food names, shown small on each food.)">음식을 눌러 식판에 담아요. 식판의 칸을 누르면 빠져요. 규칙을 모두 지키면 새 규칙이 하나씩 늘어나요. 열 가지를 한꺼번에 지킬 수 있을까요? 식단표는 스무 가지라 날마다 규칙이 달라요.</p>
 <div class="stage">
 <div><div class="lStick"><div class="tray" id="lTray"></div><div class="lMini"><span id="lMiniTxt"></span></div></div><div class="lFoods" id="lFoods"></div></div>
 <div class="panel">
-<div class="row" style="justify-content:space-between;margin-bottom:8px"><span class="jua" id="lPat" style="font-size:20px"></span><button class="tm" id="lPatNext">다른 식단표</button></div>
-<div class="row" style="justify-content:space-between"><span style="color:var(--mute);font-size:14px">규칙을 다 지키면 다음 규칙이 저절로 나와요.</span><span>규칙 <span class="jua" id="lLv" style="font-size:20px">1 / 10</span></span></div>
+<div class="row" style="justify-content:space-between;margin-bottom:8px"><span class="jua" id="lPat" style="font-size:20px"></span><button class="tm" id="lPatNext" data-en="Other menu">다른 식단표</button></div>
+<div class="row" style="justify-content:space-between"><span style="color:var(--mute);font-size:14px" data-en="Keep all the rules and the next rule shows up by itself.">규칙을 다 지키면 다음 규칙이 저절로 나와요.</span><span><span data-en="Rule">규칙</span> <span class="jua" id="lLv" style="font-size:20px">1 / 10</span></span></div>
 <ul id="lRules"></ul>
 <p class="cmsg" id="lMsg">먼저 식판을 모두 채우세요.</p>
 <div class="row"><button class="btn ghost" id="lReset">시작</button><span class="jua" id="lTime" role="timer" aria-label="걸린 시간" style="font-size:28px;margin-left:auto;font-variant-numeric:tabular-nums">0.0초</span></div>
@@ -671,8 +671,8 @@ body.bfull{overflow:hidden}
 
 <section id="v-time" hidden>
 <div class="band wrap">
-<div class="top"><a class="back" href="#">← 놀이터</a><h2>우리 반 시간여행</h2></div>
-<p class="lead">빅뱅부터 지금 교실까지, 옆으로 밀면서 가 보세요. 사건 사이의 줄이 길수록 오래 걸린 시간이에요. 아래 버튼을 누르면 그 시대로 바로 가요.</p>
+<div class="top"><a class="back" href="#" data-en="← Playground">← 놀이터</a><h2 data-en="Class Time Travel">우리 반 시간여행</h2></div>
+<p class="lead" data-en="Swipe sideways to travel from the Big Bang all the way to your classroom today. The longer the line between two events, the more time passed. Press a button below to jump straight to that era.">빅뱅부터 지금 교실까지, 옆으로 밀면서 가 보세요. 사건 사이의 줄이 길수록 오래 걸린 시간이에요. 아래 버튼을 누르면 그 시대로 바로 가요.</p>
 <div class="tlEras" id="tlEras"></div>
 <div class="tlBar"><button class="btn ghost" id="tlPrev" aria-label="이전 사건">◀</button><span class="big" id="tlNow">약 6,600만 년 전</span><span id="tlAgo" style="color:var(--mute)"></span><button class="btn ghost" id="tlNext" aria-label="다음 사건" style="margin-left:auto">▶</button></div>
 <div id="tlWrap" tabindex="0" aria-label="역사 연표, 옆으로 스크롤"><div id="tlTrack"></div></div>
@@ -743,9 +743,9 @@ body.bfull{overflow:hidden}
 </section>
 <section id="v-word" hidden>
 <div class="band wrap">
-<div class="top"><a class="back" href="#">← 놀이터</a><h2>받아쓰기 낱말 퍼즐</h2></div>
-<p class="lead">문제는 10개예요. 그림과 설명을 보고, 글자 조각을 차례대로 눌러 낱말을 만들어요. 🔊를 누르면 낱말을 읽어 줘요. 모르겠으면 🏳️ 포기를 눌러 정답을 보고 넘어가요. 비슷한 글자가 섞여 있으니 받침을 잘 보세요.</p>
-<div class="ckLv" id="wdLv"><span style="color:var(--mute);font-size:15px">난이도</span></div>
+<div class="top"><a class="back" href="#" data-en="← Playground">← 놀이터</a><h2 data-en="Korean Spelling Puzzle">받아쓰기 낱말 퍼즐</h2></div>
+<p class="lead" data-en="A Korean spelling game with 10 puzzles. Look at the picture and the hint, then tap the Korean letter tiles in order to build the word. Tap 🔊 to hear the word read aloud. Stuck? Tap 🏳️ Give up to see the answer and move on. Some letters look alike, so check the bottom consonant (batchim) carefully!">문제는 10개예요. 그림과 설명을 보고, 글자 조각을 차례대로 눌러 낱말을 만들어요. 🔊를 누르면 낱말을 읽어 줘요. 모르겠으면 🏳️ 포기를 눌러 정답을 보고 넘어가요. 비슷한 글자가 섞여 있으니 받침을 잘 보세요.</p>
+<div class="ckLv" id="wdLv"><span style="color:var(--mute);font-size:15px" data-en="Level">난이도</span></div>
 <div class="stage">
 <div class="panel wdBox">
 <div class="wdPic" id="wdPic" aria-hidden="true">📝</div>
@@ -753,7 +753,7 @@ body.bfull{overflow:hidden}
 <p class="wdSnd" id="wdSnd"></p>
 <div class="wdSlots" id="wdSlots" aria-live="polite"></div>
 <div class="wdTiles" id="wdTiles"></div>
-<div class="wdAct"><button class="btn ghost" id="wdSay" type="button">🔊 듣기</button><button class="btn ghost" id="wdDel" type="button">⌫ 지우기</button><button class="btn ghost" id="wdGive" type="button">🏳️ 포기</button></div>
+<div class="wdAct"><button class="btn ghost" id="wdSay" type="button" data-en="🔊 Listen">🔊 듣기</button><button class="btn ghost" id="wdDel" type="button" data-en="⌫ Delete">⌫ 지우기</button><button class="btn ghost" id="wdGive" type="button" data-en="🏳️ Give up">🏳️ 포기</button></div>
 </div>
 <div class="panel">
 <div class="ckStat"><span id="wdNo">문제 0 / 10</span><span id="wdScore">⭐ 0</span></div>
@@ -1006,21 +1006,26 @@ function start(data){
   LANGCB.push(()=>{aShop();aAria();drawFloor();paint();});
 
   /* ---------- kitchen ---------- */
-  let pick=[];
-  const drawPantry=()=>{$('#pantry').innerHTML=S.found.map(f=>`<button class="chip${S.fresh.includes(f)?' new':''}${pick.includes(f)?' sel':''}" data-f="${f}">${f}</button>`).join('');
+  let pick=[],kRes=null;/* kRes: 결과칸 상태 [종류,요리] (언어 바꿀 때 다시 그리기용) */
+  const KEN={"물": "Water", "불": "Fire", "쌀": "Rice", "밀가루": "Flour", "계란": "Egg", "배추": "Napa cabbage", "고춧가루": "Chili powder", "소금": "Salt", "끓는 물": "Boiling water", "불린 쌀": "Soaked rice", "밥": "Bap (cooked rice)", "누룽지": "Nurungji (crispy rice)", "숭늉": "Sungnyung (rice tea)", "반죽": "Dough", "수제비": "Sujebi (dough soup)", "빵": "Bread", "면": "Noodles", "국수": "Guksu (noodle soup)", "비빔국수": "Bibim guksu (spicy noodles)", "절인 배추": "Salted cabbage", "김치": "Kimchi", "양념": "Yangnyeom (spicy sauce)", "겉절이": "Geotjeori (fresh kimchi)", "김치찌개": "Kimchi jjigae (stew)", "김치밥": "Kimchi rice", "김치볶음밥": "Kimchi fried rice", "완벽한 김치볶음밥": "Perfect kimchi fried rice", "계란 프라이": "Fried egg", "삶은 계란": "Boiled egg", "찜질방 세트": "Jjimjilbang set (sauna snack)", "계란밥": "Egg rice", "주먹밥": "Jumeokbap (rice ball)", "김치주먹밥": "Kimchi rice ball", "토스트": "Toast", "김치찌개 라면": "Kimchi stew ramen"};/* 요리 영어 이름 (표시용, 저장 값은 한글 그대로) */
+  const kN=f=>LANG==='en'?(KEN[f]||f):f;
+  const kSlots=()=>{$('#kA').textContent=pick[0]?kN(pick[0]):LT('재료 1','Ingredient 1');$('#kB').textContent=pick[1]?kN(pick[1]):LT('재료 2','Ingredient 2');
+    $('#kR').textContent=!kRes?'?':kRes[0]==='none'?LT('아무 일도 없어요','Nothing happened'):kRes[0]==='known'?kN(kRes[1])+LT(' (이미 앎)',' (already found)'):kRes[0]==='new'?kN(kRes[1])+'!':LT('모든 요리를 발견했어요!','You found every dish!');};
+  const kRstTxt=b=>{b.textContent=b.dataset.c?LT('정말 비울까요?','Really empty it?'):LT('냉장고 비우기','Empty the fridge');};
+  const drawPantry=()=>{$('#pantry').innerHTML=S.found.map(f=>`<button class="chip${S.fresh.includes(f)?' new':''}${pick.includes(f)?' sel':''}" data-f="${f}">${kN(f)}</button>`).join('');
     $('#kCount').textContent=S.found.length+' / '+TOTAL;$('#kBar').style.width=(S.found.length/TOTAL*100)+'%';};
   $('#pantry').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const f=b.dataset.f;
-    if(pick.length===2)pick=[];pick.push(f);
-    $('#kA').textContent=pick[0]||'재료 1';$('#kB').textContent=pick[1]||'재료 2';$('#kR').textContent='?';
+    if(pick.length===2)pick=[];pick.push(f);kRes=null;
     if(pick.length===2){const res=BOOK[KEY(pick[0],pick[1])];
-      if(!res){$('#kR').textContent='아무 일도 없어요';}
-      else if(S.found.includes(res)){$('#kR').textContent=res+' (이미 앎)';}
-      else{S.found.push(res);S.fresh=[res,...S.fresh].slice(0,3);$('#kR').textContent=res+'!';save();
-        if(S.found.length===TOTAL)$('#kR').textContent='모든 요리를 발견했어요!';}}
-    drawPantry();});
-  $('#kReset').onclick=function(){if(this.dataset.c){const f=fresh();S.found=f.found;S.fresh=f.fresh;pick=[];$('#kA').textContent='재료 1';$('#kB').textContent='재료 2';$('#kR').textContent='?';delete this.dataset.c;this.textContent='냉장고 비우기';drawPantry();save();}
-    else{this.dataset.c=1;this.textContent='정말 비울까요?';setTimeout(()=>{delete this.dataset.c;this.textContent='냉장고 비우기';},3000);}};
-  drawPantry();
+      if(!res){kRes=['none'];}
+      else if(S.found.includes(res)){kRes=['known',res];}
+      else{S.found.push(res);S.fresh=[res,...S.fresh].slice(0,3);kRes=['new',res];save();
+        if(S.found.length===TOTAL)kRes=['all'];}}
+    kSlots();drawPantry();});
+  $('#kReset').onclick=function(){if(this.dataset.c){const f=fresh();S.found=f.found;S.fresh=f.fresh;pick=[];kRes=null;kSlots();delete this.dataset.c;kRstTxt(this);drawPantry();save();}
+    else{this.dataset.c=1;kRstTxt(this);setTimeout(()=>{delete this.dataset.c;kRstTxt(this);},3000);}};
+  const kLang=()=>{kSlots();kRstTxt($('#kReset'));drawPantry();};
+  kLang();LANGCB.push(kLang);
 
   /* ---------- battle ---------- */
   const UT={
@@ -1397,12 +1402,18 @@ function start(data){
   for(const b of document.querySelectorAll('[data-snd]'))b.onclick=()=>{S.cookSnd=!sndOn();save();sndBtns();if(sndOn())cAudio();};
   sndBtns();LANGCB.push(sndBtns);
 
+  /* 요리 게임 점수 표기: 영어는 en-US 숫자 */
+  const cFmt=n=>LANG==='en'?Math.floor(n).toLocaleString('en-US'):fmt(n);
   const cookGame=(id,cfg)=>{
     const G={on:false,left:cfg.secs,score:0,count:0,perfect:0,acc:0,slots:[]};
     const el=s=>$('#'+id+s),board=el('B');
     board.innerHTML=Array.from({length:cfg.n},(_,i)=>`<div class="cs"><button class="food" data-i="${i}" aria-label="${i+1}번 자리"></button>${cfg.gauge?'<svg class="gauge" viewBox="0 0 100 25" aria-hidden="true"></svg>':''}${cfg.takeOut?`<button class="take" data-t="${i}" disabled>접시로</button>`:'<span class="hint"></span>'}</div>`).join('');
     const cells=[...board.children];
-    G.msg=t=>{el('Msg').textContent=t;};
+    /* 메시지는 함수로도 받음(언어 바뀌면 다시 그림) */
+    G.msg=t=>{G.lm=t;el('Msg').textContent=typeof t==='function'?t():t;};
+    const labels=()=>{for(const b of board.querySelectorAll('[data-i]'))b.setAttribute('aria-label',LT(`${+b.dataset.i+1}번 자리`,`Spot ${+b.dataset.i+1}`));
+      for(const b of board.querySelectorAll('[data-t]'))b.textContent=LT('접시로','Serve');
+      el('Go').textContent=G.played?LT('다시 하기','Play again'):LT('시작','Start');};
     G.serve=(i,pts,word,perfect)=>{G.score+=pts;G.count++;if(perfect)G.perfect++;G.msg(word);G.slots[i]=cfg.empty();sfx(perfect?'perfect':pts>=50?'good':'bad');
       const s=document.createElement('span');s.className='pop';s.textContent='+'+pts;s.style.left='38%';s.style.top='20%';cells[i].appendChild(s);setTimeout(()=>s.remove(),800);};
     const parts=cells.map(c=>[c.querySelector('.food'),c.querySelector('.take,.hint'),c.querySelector('.gauge')]);
@@ -1410,27 +1421,30 @@ function start(data){
     G.paint=()=>{parts.forEach(([f,x,gz],i)=>{const s=G.slots[i];f.innerHTML=cfg.draw(s,G);if(gz)gz.innerHTML=cfg.gauge(s,G);
         if(cfg.takeOut)x.disabled=!G.on||!cfg.canTake(s);else x.textContent=G.on?cfg.hint(s):'';
         x.classList.toggle('ready',G.on&&!!cfg.ready?.(s));});
-      el('Time').textContent=Math.ceil(G.left)+'초';el('Score').textContent=fmt(G.score);cfg.panel?.(G);};
-    const showBest=()=>{const b=S.cook[id];el('Best').textContent=b!=null?'최고 '+fmt(b)+'점':'';};
+      el('Time').textContent=Math.ceil(G.left)+LT('초','s');el('Score').textContent=cFmt(G.score);cfg.panel?.(G);};
+    const showBest=()=>{const b=S.cook[id];el('Best').textContent=b!=null?LT('최고 '+fmt(b)+'점','Best '+cFmt(b)):'';};
     const reset=()=>{G.slots=Array.from({length:cfg.n},()=>cfg.empty());G.score=0;G.count=0;G.perfect=0;cfg.reset?.(G);};
     board.addEventListener('click',e=>{const f=e.target.closest('[data-i]'),t=e.target.closest('[data-t]');if(!f&&!t)return;
-      if(!G.on){G.msg('먼저 시작 버튼을 눌러요!');return;}
+      if(!G.on){G.msg(()=>LT('먼저 시작 버튼을 눌러요!','Press Start first!'));return;}
       if(f)cfg.tap(G,+f.dataset.i);else cfg.takeOut(G,+t.dataset.t);G.paint();});
-    el('Go').onclick=()=>{reset();G.on=true;G.left=cfg.secs;G.msg(cfg.hello);el('Go').disabled=true;G.paint();sfx('start');};
-    const end=()=>{G.on=false;G.left=0;const old=S.cook[id],rk=cfg.ranks.find(([v])=>G.score>=v)[1];
-      let m=`끝! ${fmt(G.score)}점, ${G.count}개 중 완벽 ${G.perfect}개. 등급: ${rk}.`;
-      if(old==null||G.score>old){S.cook[id]=G.score;save();if(old!=null)m+=' 최고 기록!';}
-      el('Go').disabled=false;el('Go').textContent='다시 하기';G.paint();G.msg(m);showBest();sfx('end');};
+    el('Go').onclick=()=>{reset();G.on=true;G.left=cfg.secs;G.msg(LT(...cfg.hello));el('Go').disabled=true;G.paint();sfx('start');};
+    const end=()=>{G.on=false;G.left=0;const old=S.cook[id],rk=cfg.ranks.find(([v])=>G.score>=v),sc=G.score,cn=G.count,pf=G.perfect;
+      let nb=false;
+      if(old==null||G.score>old){S.cook[id]=G.score;save();if(old!=null)nb=true;}
+      const m=()=>LT(`끝! ${fmt(sc)}점, ${cn}개 중 완벽 ${pf}개. 등급: ${rk[1]}.`+(nb?' 최고 기록!':''),`Done! ${cFmt(sc)} points, ${pf} perfect out of ${cn}. Rank: ${rk[2]}.`+(nb?' New best!':''));
+      G.played=true;el('Go').disabled=false;el('Go').textContent=LT('다시 하기','Play again');G.paint();G.msg(m);showBest();sfx('end');};
     G.tick=dt=>{if(!G.on)return 0;G.left-=dt;let heat=0;for(const s of G.slots){cfg.cook(s,dt);const d=cfg.heat(s);if(d!=null)heat+=d>1.15?2:1;}
       if(G.left<=0){end();return 0;}if((G.acc+=dt)>=.1){G.acc=0;G.paint();}return heat;};
-    reset();G.paint();showBest();
+    reset();G.paint();showBest();labels();G.msg(()=>LT(...cfg.intro));
+    LANGCB.push(()=>{labels();G.paint();showBest();if(typeof G.lm==='function')G.msg(G.lm);});
     return G;};
 
   /* 고기 굽기: 아래 면(b)만 익고, 누르면 위아래(a,b)가 바뀐다 */
   const MEAT={
-    pork:{name:'삼겹살',sec:6,c:[[0,'#f3a29b'],[1,'#d08a52'],[1.4,'#7a4520'],[1.8,'#2a1a12']],f:[[0,'#fbefe8'],[1,'#f4d38e'],[1.4,'#a8692c'],[1.8,'#2a1a12']]},
-    shrimp:{name:'새우',sec:3.5,c:[[0,'#b8c2c9'],[1,'#ff8448'],[1.4,'#a8401a'],[1.8,'#3a1a10']]},
-    mush:{name:'버섯',sec:3,c:[[0,'#efe6d6'],[1,'#d9a35a'],[1.4,'#8a5524'],[1.8,'#2a1a12']]}};
+    pork:{name:'삼겹살',en:'Pork belly',sec:6,c:[[0,'#f3a29b'],[1,'#d08a52'],[1.4,'#7a4520'],[1.8,'#2a1a12']],f:[[0,'#fbefe8'],[1,'#f4d38e'],[1.4,'#a8692c'],[1.8,'#2a1a12']]},
+    shrimp:{name:'새우',en:'Shrimp',sec:3.5,c:[[0,'#b8c2c9'],[1,'#ff8448'],[1.4,'#a8401a'],[1.8,'#3a1a10']]},
+    mush:{name:'버섯',en:'Mushroom',sec:3,c:[[0,'#efe6d6'],[1,'#d9a35a'],[1.4,'#8a5524'],[1.8,'#2a1a12']]}};
+  const meatN=k=>LT(MEAT[k].name,MEAT[k].en);
   const MK=Object.keys(MEAT),pickMeat=()=>MK[Math.random()*MK.length|0];
   /* side: 뒤집을 때마다 0/1. 1이면 그림을 위아래로 반전(뒤집힌 면) */
   const meatSVG=(k,top,bot,side)=>{const m=MEAT[k],ct=shadeOf(m.c,top),cb=shadeOf(m.c,bot);
@@ -1447,13 +1461,14 @@ function start(data){
     return `<g${side?' transform="translate(0 70) scale(1 -1)"':''}>${h}</g>`;};
   /* 익힘 막대: 초록 칸(0.85~1.15)이 딱 좋음 */
   const gaugeRow=(y,label,d,col)=>{const W=74,x0=24,max=1.6,w=W*Math.min(d,max)/max;
-    return `<text x="0" y="${y+7}" font-family="Jua" font-size="8" fill="#e8e3d8">${label}</text><rect x="${x0}" y="${y}" width="${W}" height="8" rx="2" fill="#15161a" stroke="#8a8f99" stroke-width="1"/>`
+    return `<text x="0" y="${y+7}" font-family="Jua" font-size="${label.length>4?6.5:8}" fill="#e8e3d8">${label}</text><rect x="${x0}" y="${y}" width="${W}" height="8" rx="2" fill="#15161a" stroke="#8a8f99" stroke-width="1"/>`
       +`<rect x="${x0}" y="${y}" width="${w.toFixed(1)}" height="8" rx="2" fill="${d>1.4?'#e0332e':col}"/>`
       +`<rect x="${x0+W*.85/max}" y="${y-1.5}" width="${W*.3/max}" height="11" rx="2" fill="none" stroke="#5cd68a" stroke-width="2"/>`;};
   const grill=cookGame('grill',{n:6,secs:60,
     empty:()=>({k:null,a:0,b:0,side:0,ft:-1e9}),
     reset:G=>{G.next=pickMeat();},
-    hello:'빈 자리를 눌러 재료를 올려요.',
+    intro:['시작을 누르면 60초 동안 구워요.','Press Start to grill for 60 seconds.'],
+    hello:['빈 자리를 눌러 재료를 올려요.','Tap an empty spot to put food on the grill.'],
     tap:(G,i)=>{const s=G.slots[i];if(!s.k){s.k=G.next;s.a=0;s.b=0;s.side=0;G.next=pickMeat();sfx('place');return;}
       /* 데이터는 바로 뒤집고, 그림은 애니메이션 중간(납작해진 순간)에 바뀜 */
       [s.a,s.b]=[s.b,s.a];s.side^=1;s.ft=performance.now();sfx('flip');
@@ -1461,43 +1476,46 @@ function start(data){
     heat:s=>s.k?s.b:null,
     canTake:s=>!!s.k,
     ready:s=>s.k&&s.a>=.85&&s.b>=.85&&Math.max(s.a,s.b)<=1.4,
-    gauge:s=>s.k?gaugeRow(1,'윗면',s.a,shadeOf(MEAT[s.k].c,s.a))+gaugeRow(14,'아랫면',s.b,shadeOf(MEAT[s.k].c,s.b)):'',
+    gauge:s=>s.k?gaugeRow(1,LT('윗면','Top'),s.a,shadeOf(MEAT[s.k].c,s.a))+gaugeRow(14,LT('아랫면','Bottom'),s.b,shadeOf(MEAT[s.k].c,s.b)):'',
     takeOut:(G,i)=>{const s=G.slots[i];if(!s.k)return;const pts=gradeOf(s.a)+gradeOf(s.b);
-      const w=Math.max(s.a,s.b)>1.4?'앗, 탔어요…':Math.min(s.a,s.b)<.55?'아직 덜 익었어요!':pts===100?'완벽하게 구웠어요!':'맛있게 구웠어요.';
-      G.serve(i,pts,MEAT[s.k].name+': '+w,pts===100);},
+      const w=Math.max(s.a,s.b)>1.4?LT('앗, 탔어요…','Oops, it\'s burnt…'):Math.min(s.a,s.b)<.55?LT('아직 덜 익었어요!','Not cooked yet!'):pts===100?LT('완벽하게 구웠어요!','Perfectly grilled!'):LT('맛있게 구웠어요.','Nicely grilled.');
+      G.serve(i,pts,meatN(s.k)+': '+w,pts===100);},
     cook:(s,dt)=>{if(s.k)s.b+=dt/MEAT[s.k].sec;},
     draw:(s,G)=>{const mid=performance.now()-s.ft<170;/* 애니 전반부는 뒤집기 전 모습 */
       return `<svg viewBox="0 -16 100 86" aria-hidden="true">${s.k?(mid?meatSVG(s.k,s.b,s.a,s.side^1):meatSVG(s.k,s.a,s.b,s.side))+smokeSVG(s.b,50,20)
-      :`<rect x="12" y="16" width="76" height="38" rx="10" fill="none" stroke="#8a8f99" stroke-width="2.5" stroke-dasharray="6 5"/><text x="50" y="40" text-anchor="middle" font-family="Jua" font-size="12" fill="#e8e3d8">${G.on?'+ '+MEAT[G.next].name:''}</text>`}</svg>`;},
-    panel:G=>{$('#grillNext').textContent=MEAT[G.next].name;},
-    ranks:[[2000,'고기 굽기 장인'],[1200,'캠핑장 에이스'],[500,'집게 견습생'],[-1,'불 조심 새싹']]});
+      :`<rect x="12" y="16" width="76" height="38" rx="10" fill="none" stroke="#8a8f99" stroke-width="2.5" stroke-dasharray="6 5"/><text x="50" y="40" text-anchor="middle" font-family="Jua" font-size="12" fill="#e8e3d8">${G.on?'+ '+meatN(G.next):''}</text>`}</svg>`;},
+    panel:G=>{$('#grillNext').textContent=meatN(G.next);},
+    ranks:[[2000,'고기 굽기 장인','Grill Master'],[1200,'캠핑장 에이스','Camping Ace'],[500,'집게 견습생','Tong Trainee'],[-1,'불 조심 새싹','Careful Sprout']]});
 
   /* 붕어빵: 반죽(아래 a 익음) → 속 → 뒤집기(b 익음) → 꺼내기 */
   const FISH=[[0,'#f6e7b8'],[1,'#e2a042'],[1.4,'#8a4f1c'],[1.8,'#2a1a12']],FILLC={팥:'#6b2f2f',슈크림:'#ffe08a'};
   const FISHP='M14 35 Q30 8 70 10 Q92 12 98 35 Q92 58 70 60 Q30 62 14 35Z M94 35 L116 14 Q108 35 116 56Z';
   const WHO=['학원 가는 어린이','배고픈 고양이','퇴근한 아빠','산책 나온 할머니','줄넘기 선수','지구에 놀러 온 외계인','시험 끝난 형','눈사람'];
+  const WHO_EN=['Kid on the way to class','Hungry cat','Dad home from work','Grandma on a walk','Jump-rope champ','Alien visiting Earth','Big brother after exams','Snowman'];
+  const FILLN=f=>LT(f,{팥:'Red bean',슈크림:'Custard'}[f]),whoN=G=>LT(WHO[G.order.wi],WHO_EN[G.order.wi]);
   const newOrder=G=>{const n=1+(Math.random()*3|0),need={팥:0,슈크림:0};for(let i=0;i<n;i++)need[Math.random()<.5?'팥':'슈크림']++;
-    G.order={who:WHO[Math.random()*WHO.length|0],need};};
+    G.order={wi:Math.random()*WHO.length|0,need};};
   const bungeo=cookGame('bungeo',{n:6,secs:75,
     empty:()=>({st:0,a:0,b:0,f:null,ft:-1e9}),
     reset:G=>{newOrder(G);},
-    hello:'틀을 눌러 반죽을 부어요.',
+    intro:['시작을 누르면 손님이 와요.','Press Start and customers will come.'],
+    hello:['틀을 눌러 반죽을 부어요.','Tap a mold to pour the batter.'],
     tap:(G,i)=>{const s=G.slots[i];
       if(s.st===0){s.st=1;s.a=0;s.b=0;sfx('pour');}else if(s.st===1){s.st=2;s.f=G.fill;sfx('plop');}else if(s.st===2){s.st=3;s.ft=performance.now();sfx('flip');
         const f=G.food(i);f.classList.remove('flipx');void f.offsetWidth;f.classList.add('flipx');setTimeout(G.paint,175);}
       else{const burnt=s.a>1.4||s.b>1.4,pts=burnt?0:gradeOf(s.a)+gradeOf(s.b),n=G.order.need;let w;
-        if(burnt)w='탄 붕어빵은 손님이 안 받아요…';
-        else if(n[s.f]>0){n[s.f]--;w=`${s.f} 붕어빵 전달!`;
-          if(!n.팥&&!n.슈크림){G.score+=50;w+=` ${G.order.who} 만족! 보너스 +50`;newOrder(G);setTimeout(()=>sfx('bonus'),250);}}
-        else w=`이 손님은 ${s.f} 맛을 안 시켰어요.`;
-        if(!burnt&&Math.min(s.a,s.b)<.55)w+=' (덜 익었어요)';
+        if(burnt)w=LT('탄 붕어빵은 손님이 안 받아요…','Nobody wants burnt fish bread…');
+        else if(n[s.f]>0){n[s.f]--;w=LT(`${s.f} 붕어빵 전달!`,`${FILLN(s.f)} fish bread served!`);
+          if(!n.팥&&!n.슈크림){G.score+=50;w+=LT(` ${whoN(G)} 만족! 보너스 +50`,` ${whoN(G)} is happy! Bonus +50`);newOrder(G);setTimeout(()=>sfx('bonus'),250);}}
+        else w=LT(`이 손님은 ${s.f} 맛을 안 시켰어요.`,`This customer didn't order ${FILLN(s.f)}.`);
+        if(!burnt&&Math.min(s.a,s.b)<.55)w+=LT(' (덜 익었어요)',' (undercooked)');
         G.serve(i,pts,w,pts===100);}},
     cook:(s,dt)=>{if(s.st===1||s.st===2)s.a+=dt/4;else if(s.st===3)s.b+=dt/4;},
     heat:s=>s.st===0?null:s.st===3?s.b:s.a,
-    hint:s=>['반죽 붓기','속 넣기','뒤집기','꺼내기'][s.st],
+    hint:s=>LANG==='en'?['Pour','Fill','Flip','Take out'][s.st]:['반죽 붓기','속 넣기','뒤집기','꺼내기'][s.st],
     /* 지금 눌러야 할 때: 아랫면이 초록 칸에 들어옴 */
     ready:s=>{const d=s.st===3?s.b:s.a;return s.st>0&&d>=.85&&d<=1.4;},
-    gauge:s=>s.st?gaugeRow(1,'앞면',s.a,shadeOf(FISH,s.a))+gaugeRow(14,'뒷면',s.b,shadeOf(FISH,s.b)):'',
+    gauge:s=>s.st?gaugeRow(1,LT('앞면','Front'),s.a,shadeOf(FISH,s.a))+gaugeRow(14,LT('뒷면','Back'),s.b,shadeOf(FISH,s.b)):'',
     draw:s=>{const P=(f,st,w)=>`<path d="${FISHP}" fill="${f}" stroke="${st}" stroke-width="${w}" stroke-linejoin="round"/>`;let h;
       const mid=s.st===3&&performance.now()-s.ft<170;/* 애니 전반부는 뒤집기 전 모습 */
       if(s.st===0)h=P('#25272c','#5d626b',3);
@@ -1506,8 +1524,8 @@ function start(data){
       /* 뒤집은 뒤: 구운 앞면이 위로, 머리 방향이 좌우 반전 */
       else{const cb=shadeOf(FISH,s.b);h='<g transform="translate(130 0) scale(-1 1)">'+P(cb,cb,9)+P(shadeOf(FISH,s.a),'#1b1a17',3)+'<circle cx="32" cy="30" r="4" fill="#1b1a17"/><path d="M40 22 Q46 35 40 48 M52 18 Q58 35 52 52 M64 18 Q70 35 64 52 M76 20 Q82 35 76 50" stroke="#1b1a17" stroke-width="2" fill="none" opacity=".35"/><path d="M22 42 Q28 46 34 42" stroke="#1b1a17" stroke-width="2" fill="none"/></g>'+smokeSVG(s.b,64,24);}
       return `<svg viewBox="0 -16 124 86" aria-hidden="true">${h}</svg>`;},
-    panel:G=>{const n=G.order.need;$('#bungeoOrder').innerHTML=`<b class="jua" style="font-size:20px">${G.order.who}</b><br>주문: ${['팥','슈크림'].filter(k=>n[k]).map(k=>`${k} ${n[k]}개`).join(' · ')}`;},
-    ranks:[[1800,'붕어빵 장인'],[1000,'포장마차 사장님'],[400,'겨울 알바생'],[-1,'반죽 새싹']]});
+    panel:G=>{const n=G.order.need;$('#bungeoOrder').innerHTML=`<b class="jua" style="font-size:20px">${whoN(G)}</b><br>${LT('주문','Order')}: ${['팥','슈크림'].filter(k=>n[k]).map(k=>LT(`${k} ${n[k]}개`,`${FILLN(k)} ×${n[k]}`)).join(' · ')}`;},
+    ranks:[[1800,'붕어빵 장인','Fish Bread Master'],[1000,'포장마차 사장님','Street Stall Boss'],[400,'겨울 알바생','Winter Helper'],[-1,'반죽 새싹','Batter Sprout']]});
   const setFill=f=>{bungeo.fill=f;$('#bfRed').setAttribute('aria-pressed',String(f==='팥'));$('#bfCream').setAttribute('aria-pressed',String(f==='슈크림'));};
   $('#bfRed').onclick=()=>setFill('팥');$('#bfCream').onclick=()=>setFill('슈크림');setFill('팥');
 
@@ -1519,21 +1537,22 @@ function start(data){
     if(G.tops.has('mayo'))h+='<path d="M30 56 l12 -8 l12 8 l12 -8 l12 8 l12 -8 l12 8 l12 -8 l12 8 l12 -8 l12 8 l12 -8 l12 8 l12 -8 l12 8" stroke="#fff" stroke-width="3" fill="none" stroke-linejoin="round"/>';
     if(G.tops.has('bonito'))for(let i=0;i<14;i++){const x=32+(i*37)%170,y=38+(i*13)%22;h+=`<rect x="${x}" y="${y}" width="7" height="4" rx="1" fill="#e8a98a" transform="rotate(${(i*47)%90-45} ${x+3} ${y+2})"/>`;}
     if(G.tops.has('nori'))for(let i=0;i<22;i++)h+=`<circle cx="${32+(i*29)%176}" cy="${40+(i*17)%26}" r="1.8" fill="#3c8d2f"/>`;
-    $('#takoBoat').innerHTML=h;$('#takoCnt').textContent=G.boat.length+' / 6';
+    $('#takoBoat').innerHTML=h;$('#takoBoat').setAttribute('aria-label',LT('타코야끼 포장 배','Takoyaki tray'));$('#takoCnt').textContent=G.boat.length+' / 6';
     for(const b of document.querySelectorAll('[data-top]'))b.disabled=!G.on||G.boat.length<6||G.tops.has(b.dataset.top);
     $('#takoPack').disabled=!G.on||G.boat.length<6;};
   const tako=cookGame('tako',{n:12,secs:90,
     empty:()=>({st:0,d:[0,0,0]}),
     reset:G=>{G.boat=[];G.tops=new Set();},
-    hello:'구멍을 눌러 반죽과 문어를 넣어요.',
+    intro:['시작을 누르면 철판이 달궈져요.','Press Start to heat up the pan.'],
+    hello:['구멍을 눌러 반죽과 문어를 넣어요.','Tap a hole to add batter and octopus.'],
     tap:(G,i)=>{const s=G.slots[i];if(s.st<3){if(s.st===0){s.d=[0,0,0];sfx('pour');}else sfx('flip');s.st++;return;}
-      if(G.boat.length>=6){G.msg('배가 꽉 찼어요. 토핑 올리고 포장부터!');sfx('bad');return;}
+      if(G.boat.length>=6){G.msg(LT('배가 꽉 찼어요. 토핑 올리고 포장부터!','The tray is full. Add toppings and pack it first!'));sfx('bad');return;}
       const pts=Math.round((gradeOf(s.d[0])+gradeOf(s.d[1])+gradeOf(s.d[2]))*2/3);
       G.boat.push(shadeOf(TAKO,s.d[1]));
-      G.serve(i,pts,Math.max(...s.d)>1.4?'까맣게 탄 타코야끼…':Math.min(...s.d)<.55?'속이 아직 말랑말랑…':pts===100?'완벽한 동그라미!':'동글동글 잘 익었어요.',pts===100);},
+      G.serve(i,pts,Math.max(...s.d)>1.4?LT('까맣게 탄 타코야끼…','Burnt black takoyaki…'):Math.min(...s.d)<.55?LT('속이 아직 말랑말랑…','Still gooey inside…'):pts===100?LT('완벽한 동그라미!','A perfect ball!'):LT('동글동글 잘 익었어요.','Nice and round!'),pts===100);},
     cook:(s,dt)=>{if(s.st>0)s.d[s.st-1]+=dt/3;},
     heat:s=>s.st>0?s.d[s.st-1]:null,
-    hint:s=>['반죽+문어','굴리기','한 번 더','꺼내기'][s.st],
+    hint:s=>LANG==='en'?['Batter','Roll','Again','Take out'][s.st]:['반죽+문어','굴리기','한 번 더','꺼내기'][s.st],
     draw:s=>{let h='<circle cx="50" cy="50" r="42" fill="#1f2125" stroke="#5d626b" stroke-width="3"/>';
       if(s.st>0){const cur=s.d[s.st-1];h+=`<circle cx="50" cy="50" r="38" fill="none" stroke="${shadeOf(TAKO,cur)}" stroke-width="5"/>`;
         if(s.st===1)h+='<circle cx="50" cy="50" r="34" fill="#f3e3b0"/><rect x="42" y="44" width="16" height="12" rx="4" fill="#c4466e" stroke="#1b1a17" stroke-width="2"/><circle cx="36" cy="38" r="3" fill="#fff" opacity=".7"/><circle cx="64" cy="62" r="2.5" fill="#fff" opacity=".7"/>';
@@ -1542,9 +1561,9 @@ function start(data){
         h+=smokeSVG(cur,50,30);}
       return `<svg viewBox="0 -10 100 110" aria-hidden="true">${h}</svg>`;},
     panel:drawBoat,
-    ranks:[[3000,'타코야끼 장인'],[1800,'축제 포장마차'],[700,'꼬치 견습생'],[-1,'동그라미 새싹']]});
+    ranks:[[3000,'타코야끼 장인','Takoyaki Master'],[1800,'축제 포장마차','Festival Stall Star'],[700,'꼬치 견습생','Skewer Trainee'],[-1,'동그라미 새싹','Little Ball Sprout']]});
   for(const b of document.querySelectorAll('[data-top]'))b.onclick=()=>{tako.tops.add(b.dataset.top);tako.paint();sfx('pop');};
-  $('#takoPack').onclick=()=>{const bonus=20+tako.tops.size*10;tako.score+=bonus;tako.boat=[];tako.tops=new Set();tako.paint();tako.msg(`포장 완료! 보너스 +${bonus}`);sfx('bonus');};
+  $('#takoPack').onclick=()=>{const bonus=20+tako.tops.size*10;tako.score+=bonus;tako.boat=[];tako.tops=new Set();tako.paint();tako.msg(LT(`포장 완료! 보너스 +${bonus}`,`Packed! Bonus +${bonus}`));sfx('bonus');};
 
   const CG={grill,bungeo,tako};
   let cl=0;
@@ -1557,6 +1576,9 @@ function start(data){
   /* ---------- 용돈 100억 쓰기 ---------- */
   const MCAT={snack:'먹을 것',play:'놀이·학교',pet:'동물',trip:'여행·체험',ride:'탈것',place:'가게·집',wow:'깜짝 놀랄 것',good:'착한 일'};
   const MI=[['snack','tteok','🍢','떡볶이 1인분',4500],['snack','icecream','🍦','아이스크림',1500],['snack','ramyun','🍜','컵라면',1300],['snack','bungeoppang','🐟','붕어빵 3개',2000],['snack','tanghulu','🍡','탕후루',4000],['snack','bubbletea','🧋','버블티',5500],['snack','malatang','🥣','마라탕',13000],['snack','chicken','🍗','치킨 한 마리',22000],['snack','pizza','🍕','피자 한 판',25000],['snack','cake','🎂','생일 케이크',38000],['snack','classsnack','🧁','우리 반 모두에게 간식 쏘기',150000],['snack','classtteok','🥘','우리 반 1년 치 떡볶이',49275000],['snack','lifeice','🍨','평생 매일 아이스크림 (80년)',43800000],['play','slime','🫧','슬라임 만들기 세트',8000],['play','comic','📚','만화책 한 권',6000],['play','ball','⚽','축구공',35000],['play','shoes','👟','운동화',89000],['play','claw','🧸','인형 뽑기 100번',100000],['play','blocks','🧱','커다란 블록 세트',150000],['play','trampoline','🤸','마당 트램펄린',300000],['play','console','🎮','게임기',400000],['play','robotdog','🤖','로봇 강아지',3000000],['play','laptop','💻','노트북',1500000],['play','piano','🎹','피아노',5000000],['play','library','📖','학교 도서관에 책 1만 권',150000000],['pet','goldfish','🐠','금붕어 한 마리',3000],['pet','hamster','🐹','햄스터와 집',60000],['pet','catfood','🐱','고양이 사료 1년 치',600000],['pet','zooday','🦒','동물원 사육사 체험 하루',200000],['pet','dogyear','🐶','강아지와 1년 살기 비용',3000000],['pet','horse','🐴','말 한 마리',30000000],['pet','aquarium','🐬','집에 커다란 수족관',80000000],['trip','park','🎢','놀이공원 자유이용권',62000],['trip','waterpark','🏊','워터파크 하루',60000],['trip','pension','🏡','수영장 펜션 1박',400000],['trip','jeju','✈️','제주도 가족여행',3000000],['trip','japan','🗾','일본 가족여행',4000000],['trip','antarctic','🐧','남극 탐험 여행',60000000],['trip','world','🌏','가족 세계 일주 1년',100000000],['trip','space','🚀','우주여행 티켓',600000000],['ride','bike','🚲','자전거',300000],['ride','kickboard','🛴','전동 킥보드',600000],['ride','car','🚗','작은 자동차',15000000],['ride','camper','🚐','캠핑카',90000000],['ride','bus','🚌','버스 한 대',250000000],['ride','firetruck','🚒','소방차',400000000],['ride','yacht','🛥️','요트',2000000000],['ride','heli','🚁','헬리콥터',3000000000],['ride','jet','🛩️','작은 전용 비행기',5000000000],['place','bungeoshop','🏪','붕어빵 가게 차리기',20000000],['place','store','🏬','편의점 차리기',300000000],['place','parkrent','🎡','놀이공원 하루 통째로 빌리기',300000000],['place','carousel','🎠','회전목마',500000000],['place','kidscafe','🛝','나만의 키즈카페',800000000],['place','apt','🏢','아파트 한 채',1000000000],['place','island','🏝️','작은 무인도',2000000000],['wow','ring','💍','다이아몬드 반지',10000000],['wow','gold','🪙','금덩어리 1kg',180000000],['wow','fossil','🦖','진짜 공룡 화석',1500000000],['wow','statue','🗿','내 얼굴 동상 세우기',50000000],['wow','fireworks','🎆','우리 동네 불꽃놀이',30000000],['good','coal','🔥','연탄 한 장 기부',900],['good','tree','🌳','나무 한 그루 심기',10000],['good','shelter','🐕','유기견 보호소 사료 1년',5000000],['good','playground','🛝','동네 놀이터 새로 고치기',200000000],['good','well','🚰','먼 나라에 우물 하나',5000000],['good','school','🏫','먼 나라에 학교 짓기',300000000]].map(([cat,id,e,n,p])=>({cat,id,e,n,p})).sort((a,b)=>a.p-b.p);
+  const MI_EN={"tteok":"Tteokbokki (1 serving)","icecream":"Ice cream","ramyun":"Cup ramen","bungeoppang":"3 bungeoppang (fish bread)","tanghulu":"Tanghulu (candied fruit)","bubbletea":"Bubble tea","malatang":"Malatang (spicy soup)","chicken":"A whole fried chicken","pizza":"A whole pizza","cake":"Birthday cake","classsnack":"Snacks for my whole class","classtteok":"A year of tteokbokki for my class","lifeice":"Ice cream every day for life (80 years)","slime":"Slime-making kit","comic":"A comic book","ball":"Soccer ball","shoes":"Sneakers","claw":"100 tries at the claw machine","blocks":"Giant block set","trampoline":"Backyard trampoline","console":"Game console","robotdog":"Robot dog","laptop":"Laptop","piano":"Piano","library":"10,000 books for the school library","goldfish":"A goldfish","hamster":"A hamster and its house","catfood":"A year of cat food","zooday":"A day as a zookeeper","dogyear":"A year of living with a puppy","horse":"A horse","aquarium":"A giant fish tank at home","park":"Theme park day pass","waterpark":"A day at the water park","pension":"One night at a pool villa","jeju":"Family trip to Jeju Island","japan":"Family trip to Japan","antarctic":"Trip to explore Antarctica","world":"A year-long family trip around the world","space":"Ticket to space","bike":"Bicycle","kickboard":"Electric scooter","car":"Small car","camper":"Camper van","bus":"A whole bus","firetruck":"Fire truck","yacht":"Yacht","heli":"Helicopter","jet":"Small private jet","bungeoshop":"Open a fish bread stand","store":"Open a convenience store","parkrent":"Rent a whole theme park for a day","carousel":"Merry-go-round","kidscafe":"My own kids’ play café","apt":"An apartment","island":"A small desert island","ring":"Diamond ring","gold":"1 kg gold bar","fossil":"A real dinosaur fossil","statue":"A statue of my face","fireworks":"Fireworks show for my town","coal":"Donate a coal briquette (keeps homes warm)","tree":"Plant a tree","shelter":"A year of food for a dog shelter","playground":"Fix up the neighborhood playground","well":"A water well for a faraway country","school":"Build a school in a faraway country"};
+  const MCAT_EN={"snack":"Food","play":"Play & School","pet":"Animals","trip":"Trips & Fun","ride":"Rides","place":"Shops & Homes","wow":"Wow!","good":"Good Deeds"};
+  const mN=it=>LT(it.n,MI_EN[it.id]),mW=n=>won(n)+LT('원',' won');
   const MALL=1e10;S.money=S.money||{};
   const mSpent=()=>MI.reduce((a,it)=>a+(S.money[it.id]||0)*it.p,0);
   const mOf=el=>MI.find(x=>x.id===el.closest('.mItem').dataset.id);
@@ -1566,16 +1588,16 @@ function start(data){
     for(const el of $('#mGrid').children)el.hidden=k!=='all'&&el.dataset.cat!==k;};
   $('#mGrid').innerHTML=MI.map(it=>`<div class="mItem" data-id="${it.id}" data-cat="${it.cat}"><span class="em" aria-hidden="true">${it.e}</span><b>${it.n}</b><span class="pr">${won(it.p)}원</span><div class="ctl"><button class="sell">팔기</button><input type="number" min="0" inputmode="numeric" aria-label="${it.n} 개수"><button class="buy">사기</button></div></div>`).join('');
   const mPaint=()=>{const spent=mSpent(),left=MALL-spent;
-    $('#mLeft').textContent=won(left)+'원';
-    $('#mLeftFull').textContent=left.toLocaleString('ko-KR')+'원 남음';
+    $('#mLeft').textContent=mW(left);
+    $('#mLeftFull').textContent=LT(left.toLocaleString('ko-KR')+'원 남음','left to spend');
     $('#mProg').style.width=(spent/MALL*100)+'%';
     for(const el of $('#mGrid').children){const it=mOf(el),c=S.money[it.id]||0,inp=el.querySelector('input');
       if(document.activeElement!==inp)inp.value=c;
       el.querySelector('.sell').disabled=!c;el.querySelector('.buy').disabled=it.p>left;el.classList.toggle('own',c>0);}
     const got=MI.filter(it=>S.money[it.id]);
-    $('#mList').innerHTML=got.length?got.map(it=>`<li><span>${it.e} ${it.n} × ${S.money[it.id].toLocaleString('ko-KR')}</span><span>${won(it.p*S.money[it.id])}원</span></li>`).join(''):'<li><span>아직 아무것도 안 샀어요.</span></li>';
-    $('#mSum').textContent=won(spent)+'원';
-    $('#mMsg').textContent=left<MI[0].p?'100억을 다 썼어요! 이제 다음 용돈을 기다릴 시간.':spent>=MALL/2?'벌써 절반 넘게 썼어요. 그래도 아직 많이 남았어요.':spent?'':'무엇부터 살까요?';
+    $('#mList').innerHTML=got.length?got.map(it=>`<li><span>${it.e} ${mN(it)} × ${S.money[it.id].toLocaleString(LT('ko-KR','en-US'))}</span><span>${mW(it.p*S.money[it.id])}</span></li>`).join(''):`<li><span>${LT('아직 아무것도 안 샀어요.',"You haven't bought anything yet.")}</span></li>`;
+    $('#mSum').textContent=mW(spent);
+    $('#mMsg').textContent=left<MI[0].p?LT('100억을 다 썼어요! 이제 다음 용돈을 기다릴 시간.','You spent all 10 billion won! Now it\'s time to wait for your next pocket money.'):spent>=MALL/2?LT('벌써 절반 넘게 썼어요. 그래도 아직 많이 남았어요.','You already spent more than half. But there\'s still a lot left!'):spent?'':LT('무엇부터 살까요?','What will you buy first?');
     save();};
   $('#mGrid').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const it=mOf(b),c=S.money[it.id]||0;
     if(b.classList.contains('buy')&&it.p<=MALL-mSpent()){S.money[it.id]=c+1;sfx('pop');}
@@ -1584,7 +1606,13 @@ function start(data){
   $('#mGrid').addEventListener('change',e=>{const inp=e.target;if(inp.tagName!=='INPUT')return;const it=mOf(inp),c=S.money[it.id]||0;
     const max=c+Math.floor((MALL-mSpent())/it.p);S.money[it.id]=Math.max(0,Math.min(max,Math.floor(+inp.value)||0));mPaint();});
   $('#mReset').onclick=()=>{S.money={};mPaint();};
-  mPaint();
+  const mLang=()=>{$('#mTabs').setAttribute('aria-label',LT('종류 고르기','Pick a category'));
+    for(const b of $('#mTabs').children){const k=b.dataset.cat;b.textContent=k==='all'?LT('전체','All'):LT(MCAT[k],MCAT_EN[k]);}
+    for(const el of $('#mGrid').children){const it=mOf(el),n=mN(it);el.querySelector('b').textContent=n;el.querySelector('.pr').textContent=mW(it.p);
+      el.querySelector('input').setAttribute('aria-label',LT(`${it.n} 개수`,`How many: ${n}`));
+      el.querySelector('.sell').textContent=LT('팔기','Sell');el.querySelector('.buy').textContent=LT('사기','Buy');}
+    mPaint();};
+  mLang();LANGCB.push(mLang);
 
   /* ---------- 세상에서 제일 긴 줄넘기 ---------- */
   const RP=[[.003,'🐜','개미 키만큼','개미 한 마리 키. 줄넘기는커녕 발가락에 걸려요.'],[.03,'📎','클립 길이만큼','아직 손가락 하나도 못 넘어요.'],[.18,'✏️','새 연필만큼','필통에 쏙 들어가는 줄넘기.'],[.46,'🐈','고양이 몸길이만큼','고양이는 줄넘기에 관심이 없어요.'],[1.3,'🧒','초등학생 키만큼','이제 반으로 접으면 혼자 넘을 수 있을지도.'],[5.5,'🦒','기린 키만큼','두 명이 돌리면 긴 줄넘기를 할 수 있어요.'],[11,'🚌','시내버스 길이만큼','버스 한 대를 통째로 넘는 줄.'],[16,'🏫','4층 학교 건물 높이만큼','옥상에서 늘어뜨리면 운동장에 닿아요.'],[237,'🗼','남산서울타워 높이만큼','탑 꼭대기에서 늘어뜨리면 바람에 엄청 흔들려요.'],[555,'🏙️','롯데월드타워 높이만큼','우리나라에서 제일 높은 건물이에요.'],[1947,'⛰️','한라산 높이만큼','우리나라에서 제일 높은 산. 줄을 들고 올라가면 하루가 걸려요.'],[8849,'🏔️','에베레스트산 높이만큼','세계에서 제일 높은 산이에요.'],[11000,'✈️','비행기가 나는 높이만큼','창밖 구름보다 훨씬 위까지 닿아요.'],[325000,'🚄','서울에서 부산까지만큼','곧게 쭉 이으면 이 정도. KTX로 2시간 반쯤 걸려요.'],[400000,'🛰️','우주정거장 높이만큼','우주 비행사가 줄 끝을 잡아 줄지도.'],[40075000,'🌏','지구 한 바퀴만큼','지구 허리를 한 바퀴 감는 줄.'],[384400000,'🌕','달까지만큼','빛도 1초 넘게 걸리는 거리.'],[149600000000,'☀️','태양까지만큼','빛으로도 8분 넘게 걸려요.']];
@@ -1682,53 +1710,110 @@ function start(data){
     ['갈색 금지',['noBrown','nodup','meat1','kimchi','green','desFruit','riceNotWhite','soupGreen','color4','s11']],
     ['급식왕 결승',['color4','sideCol','first','meat1','egg1','rsCol','noKimchi','desFruit','short','s14']]];
   /*LUNCH-RULES-END*/
+  const LF_EN=['White Rice','Multigrain Rice','Curry Rice','Seaweed Soup','Kimchi Stew','Doenjang Soup','Egg Soup',
+    'Cabbage Kimchi','Kkakdugi','Spinach Namul','Broccoli','Bean Sprouts','Bulgogi','Pork Cutlet','Fried Sausage','Egg Roll','Fried Anchovies','Braised Potato',
+    'Milk','Yogurt','Apple','Tangerine'];
+  const lN=f=>LT(f.n,LF_EN[f.id]),lSub=f=>(LANG==='en'?f.n+' ':'')+'★'.repeat(f.star);/* 영어일 때는 한글 이름을 작게 같이 보여 줌(글자 수 규칙용) */
+  const RL_EN={
+    kimchi:'You must take a kimchi side dish (Cabbage Kimchi or Kkakdugi).',
+    noKimchi:'No kimchi side dishes today.',
+    green:'You need at least one green side dish.',
+    green2:'You need 2 or more green foods on the whole tray.',
+    meat1:'Take exactly one meat side dish.',
+    noMeat:'Veggie day! No meat side dishes.',
+    nodup:"You can't take the same side dish twice.",
+    rsCol:'Rice and soup must be different colors.',
+    red2:'Only up to 2 red foods on the whole tray.',
+    red1:'You need at least one red food.',
+    desWhite:'Dessert must be white.',
+    desFruit:'Dessert must be fruit (Apple or Tangerine).',
+    egg1:'Exactly one egg food on the tray.',
+    egg0:'Egg allergy! No egg foods.',
+    len10:'Count the Korean letters (like 김) in the 3 side dish names: 10 or more in total.',
+    soupNotRed:'The soup must not be red.',
+    riceNotWhite:'Any rice except White Rice.',
+    curry:'Curry day! The rice must be Curry Rice.',
+    yellow2:'Take 2 or more yellow foods.',
+    brown1:'Only up to 1 brown food on the whole tray.',
+    white1:'Only up to 1 white food on the whole tray.',
+    sideCol:'The 3 side dishes must all be different colors.',
+    star3x2:'Take 2 or more 3-star foods.',
+    noStar1:'No 1-star foods.',
+    soup3:"The soup's Korean name must have exactly 3 letters.",
+    rsLen:'The Korean names of the rice and the soup must have the same number of letters.',
+    color3:"You can't have 3 or more foods of the same color.",
+    first:'The Korean names of the side dishes must all start with different letters.',
+    short:"Every side dish's Korean name must have 4 letters or fewer.",
+    noRed:'No red foods at all.',
+    noBrown:'No brown foods at all.',
+    desMilk:'Drink Milk for dessert.',
+    orange:'You must take an orange food.',
+    meat2:'Take 2 or more meat side dishes.',
+    white2:'Take 2 or more white foods.',
+    riceWhite:'The rice must be White Rice.',
+    kimchi2:'Take 2 kimchi side dishes.',
+    long1:'Take at least one side dish whose Korean name has 5 letters.',
+    rdCol:'Rice and dessert must be the same color.',
+    sideStar6:'The stars of the 3 side dishes must add up to 6 or more.',
+    sideStar5:'The stars of the 3 side dishes must add up to 5 or fewer.',
+    soupGreen:'The soup must be green.',
+    noGreen:'No green side dishes.',
+    color4:'Your tray needs 4 or more different colors.'};
+  for(const k in RL)RL[k][2]=RL_EN[k]||(/^s\d+$/.test(k)?`Add up all the nutrition stars (★): exactly ${k.slice(1)}.`:RL[k][0]);
+  const LP_EN=['Basic Menu','Veggie Day','Curry Day','Egg Allergy','Strong & Healthy','Rainbow Menu','Light Menu','Kimchi Lover','Letter Game','Nutritionist Test',
+    'Meat Party','No Spicy, Please','Tangerine Day','White Menu','Double Kimchi','Light Sides','Power Sides','Rice & Dessert Buddies','No Brown','Lunch King Final'];
+  const lPN=()=>LT(LP[LRp][0],LP_EN[LRp]);
   S.lunchBestP=S.lunchBestP||(S.lunchBest?{0:S.lunchBest}:{});
   let LRp=S.lunchP|0;if(!LP[LRp])LRp=0;
   let LR=LP[LRp][1].map(k=>RL[k]);
-  const LCAT={rice:'밥',soup:'국',side:'반찬',des:'후식'};
+  const LCAT={rice:'밥',soup:'국',side:'반찬',des:'후식'},LCAT_EN={rice:'Rice',soup:'Soup',side:'Side dish',des:'Dessert'},lCat=c=>LT(LCAT[c],LCAT_EN[c]);
   const L={rice:null,soup:null,sides:[null,null,null],des:null,lv:1,t0:0,t1:0,newRule:false};
   const lTray=()=>{const sides=L.sides.filter(Boolean),all=[L.rice,L.soup,...sides,L.des].filter(Boolean);return {rice:L.rice,soup:L.soup,des:L.des,sides,all};};
   const lFull=()=>L.rice&&L.soup&&L.des&&L.sides.every(Boolean);
   const stars=n=>'★'.repeat(n);
-  const slotHTML=(f,key,lab,cls)=>`<button class="slot ${cls}${f?' full':''}" data-slot="${key}" style="${f?'background:'+LC[f.col]:''}" aria-label="${lab} 칸${f?': '+f.n+', 눌러서 빼기':', 비어 있음'}">${f?`${f.n}<small>${stars(f.star)}</small>`:`<span class="lab">${lab}</span>`}</button>`;
-  $('#lFoods').innerHTML=['rice','soup','side','des'].map(c=>`<h4>${LCAT[c]}</h4><div class="lChips">${LF.filter(f=>f.cat===c).map(f=>`<button class="fchip" data-food="${f.id}" style="background:${LC[f.col]}">${f.n}<small>${stars(f.star)}</small></button>`).join('')}</div>`).join('');
-  const lTime=()=>{const s=L.t0?((L.t1||performance.now())-L.t0)/1000:0;$('#lTime').textContent=s.toFixed(1)+'초';};
+  const slotHTML=(f,key,lab,cls)=>`<button class="slot ${cls}${f?' full':''}" data-slot="${key}" style="${f?'background:'+LC[f.col]:''}" aria-label="${LT(`${lab} 칸${f?': '+f.n+', 눌러서 빼기':', 비어 있음'}`,`${lab} spot${f?': '+lN(f)+', tap to remove':', empty'}`)}">${f?`${lN(f)}<small>${lSub(f)}</small>`:`<span class="lab">${lab}</span>`}</button>`;
+  const lFoodsPaint=()=>{$('#lFoods').innerHTML=['rice','soup','side','des'].map(c=>`<h4>${lCat(c)}</h4><div class="lChips">${LF.filter(f=>f.cat===c).map(f=>`<button class="fchip" data-food="${f.id}" style="background:${LC[f.col]}">${lN(f)}<small>${lSub(f)}</small></button>`).join('')}</div>`).join('');};
+  lFoodsPaint();
+  const lTime=()=>{const s=L.t0?((L.t1||performance.now())-L.t0)/1000:0;$('#lTime').textContent=s.toFixed(1)+LT('초','s');};
   setInterval(()=>{if(!$('#v-lunch').hidden&&L.t0&&!L.t1)lTime();},100);
   const lPaint=()=>{
-    $('#lTray').innerHTML=L.sides.map((f,i)=>slotHTML(f,'s'+i,'반찬','')).join('')+slotHTML(L.rice,'rice','밥','low')+slotHTML(L.soup,'soup','국','low')+slotHTML(L.des,'des','후식','low');
+    $('#lTray').innerHTML=L.sides.map((f,i)=>slotHTML(f,'s'+i,lCat('side'),'')).join('')+slotHTML(L.rice,'rice',lCat('rice'),'low')+slotHTML(L.soup,'soup',lCat('soup'),'low')+slotHTML(L.des,'des',lCat('des'),'low');
     const t=lTray(),full=lFull();let okAll=full,okN=full?1:0;
-    $('#lRules').innerHTML=`<li class="${full?'ok':'no'}"><span class="mk">${full?'✔':'✘'}</span><span>식판의 모든 칸을 채워요.</span></li>`+LR.slice(0,L.lv).map(([txt,ck],i)=>{const ok=ck(t);if(!ok)okAll=false;else okN++;
-      return `<li class="${ok?'ok':'no'}${L.newRule&&i===L.lv-1?' new':''}"><span class="mk">${ok?'✔':'✘'}</span><span>${txt}</span></li>`;}).join('');
+    $('#lRules').innerHTML=`<li class="${full?'ok':'no'}"><span class="mk">${full?'✔':'✘'}</span><span>${LT('식판의 모든 칸을 채워요.','Fill every spot on the tray.')}</span></li>`+LR.slice(0,L.lv).map(([txt,ck,en],i)=>{const ok=ck(t);if(!ok)okAll=false;else okN++;
+      return `<li class="${ok?'ok':'no'}${L.newRule&&i===L.lv-1?' new':''}"><span class="mk">${ok?'✔':'✘'}</span><span>${LT(txt,en)}</span></li>`;}).join('');
     L.newRule=false;
     $('#lLv').textContent=`${L.lv} / ${LR.length}`;
     const last=L.lv===LR.length;
     /* 모바일 식판 아래 요약 줄 */
-    $('#lMiniTxt').textContent=L.t1?'🎉 급식 완성!':!L.t0?'▲ 위의 시작 버튼을 누르세요':okAll?'✔ 규칙을 다 지켰어요!':`규칙 ${okN} / ${L.lv+1}개 지킴`;
+    $('#lMiniTxt').textContent=L.t1?LT('🎉 급식 완성!','🎉 Lunch complete!'):!L.t0?LT('▲ 위의 시작 버튼을 누르세요','▲ Press the Start button above'):okAll?LT('✔ 규칙을 다 지켰어요!','✔ All rules kept!'):LT(`규칙 ${okN} / ${L.lv+1}개 지킴`,`Rules kept: ${okN} / ${L.lv+1}`);
     if(L.t1)return;
-    if(!L.t0){$('#lMsg').textContent='시작 버튼을 누르면 스톱워치가 돌아가요.';return;}
+    if(!L.t0){$('#lMsg').textContent=LT('시작 버튼을 누르면 스톱워치가 돌아가요.','Press Start and the stopwatch begins.');return;}
     /* 지금까지의 규칙을 다 지킨 순간: 성공 토스트 → 다음 규칙 자동 추가 (마지막이면 급식 완성) */
-    if(okAll){toast('✔ 규칙 성공! '+LR[L.lv-1][0]);if(last){lFinish();return;}L.lv++;L.newRule=true;sfx('good');lPaint();return;}
-    $('#lMsg').textContent=full?'✘ 표시된 규칙을 확인하세요.':'먼저 식판을 모두 채우세요.';};
+    if(okAll){toast(LT('✔ 규칙 성공! '+LR[L.lv-1][0],'✔ Rule cleared! '+LR[L.lv-1][2]));if(last){lFinish();return;}L.lv++;L.newRule=true;sfx('good');lPaint();return;}
+    $('#lMsg').textContent=full?LT('✘ 표시된 규칙을 확인하세요.','✘ Check the rules marked ✘.'):LT('먼저 식판을 모두 채우세요.','First, fill up the whole tray.');};
   $('#lFoods').addEventListener('click',e=>{const b=e.target.closest('[data-food]');if(!b||L.t1)return;const f=LF[+b.dataset.food];
-    if(!L.t0){$('#lMsg').textContent='먼저 시작 버튼을 누르세요.';sfx('bad');return;}
-    if(f.cat==='side'){const i=L.sides.indexOf(null);if(i<0){$('#lMsg').textContent='반찬 칸이 꽉 찼어요. 식판의 반찬을 눌러 빼세요.';sfx('bad');return;}L.sides[i]=f;}
+    if(!L.t0){$('#lMsg').textContent=LT('먼저 시작 버튼을 누르세요.','Press the Start button first.');sfx('bad');return;}
+    if(f.cat==='side'){const i=L.sides.indexOf(null);if(i<0){$('#lMsg').textContent=LT('반찬 칸이 꽉 찼어요. 식판의 반찬을 눌러 빼세요.','The side dish spots are full. Tap a side dish on the tray to take it off.');sfx('bad');return;}L.sides[i]=f;}
     else L[f.cat]=f;
     sfx('place');lPaint();});
   $('#lTray').addEventListener('click',e=>{const b=e.target.closest('[data-slot]');if(!b||L.t1)return;const k=b.dataset.slot;
     if(k[0]==='s'&&k!=='soup')L.sides[+k[1]]=null;else L[k]=null;sfx('flip');lPaint();});
   function lFinish(){if(L.t1)return;
-    L.t1=performance.now();lTime();const sec=Math.round((L.t1-L.t0)/100)/10;$('#lReset').textContent='다시 시작';
+    L.t1=performance.now();lTime();const sec=Math.round((L.t1-L.t0)/100)/10;$('#lReset').textContent=LT('다시 시작','Restart');
     const bp=S.lunchBestP;if(bp[LRp]==null||sec<bp[LRp])bp[LRp]=sec;save();
-    $('#lMsg').textContent=`급식 완성! "${LP[LRp][0]}" 열 가지 규칙을 ${sec}초 만에 지켰어요. 영양사 선생님이 박수를 쳐요.`;$('#lMiniTxt').textContent='🎉 급식 완성!';toast(`🎉 급식 완성! ${sec}초`);sfx('perfect');lBestShow();}
+    L.sec=sec;lDone();$('#lMiniTxt').textContent=LT('🎉 급식 완성!','🎉 Lunch complete!');toast(LT(`🎉 급식 완성! ${sec}초`,`🎉 Lunch complete! ${sec}s`));sfx('perfect');lBestShow();}
   const lBestShow=()=>{const b=S.lunchBestP[LRp],done=Object.keys(S.lunchBestP).length;
-    $('#lPat').textContent=`${LRp+1}번 식단표: ${LP[LRp][0]}`;
-    $('#lBest').textContent=(b!=null?`이 식단표 최고 기록 ${b}초 · `:'')+`완성한 식단표 ${done} / ${LP.length}`;};
+    $('#lPat').textContent=LT(`${LRp+1}번 식단표: ${LP[LRp][0]}`,`Menu ${LRp+1}: ${lPN()}`);
+    $('#lBest').textContent=(b!=null?LT(`이 식단표 최고 기록 ${b}초 · `,`Best for this menu: ${b}s · `):'')+LT(`완성한 식단표 ${done} / ${LP.length}`,`Menus completed: ${done} / ${LP.length}`);};
   const lRestart=go=>{Object.assign(L,{rice:null,soup:null,sides:[null,null,null],des:null,lv:1,t0:go?performance.now():0,t1:0});
-    $('#lReset').textContent=go?'다시 시작':'시작';lTime();lBestShow();lPaint();if(go)sfx('good');};
+    $('#lReset').textContent=go?LT('다시 시작','Restart'):LT('시작','Start');lTime();lBestShow();lPaint();if(go)sfx('good');};
   $('#lReset').onclick=()=>lRestart(true);
   $('#lMiniTxt').onclick=()=>$('#lRules').scrollIntoView({block:'center'});/* 요약 줄을 누르면 규칙 목록으로 */
   $('#lPatNext').onclick=()=>{LRp=(LRp+1)%LP.length;S.lunchP=LRp;save();LR=LP[LRp][1].map(k=>RL[k]);lRestart(false);};
-  lBestShow();lPaint();
+  const lDone=()=>{const sec=L.sec;$('#lMsg').textContent=LT(`급식 완성! "${LP[LRp][0]}" 열 가지 규칙을 ${sec}초 만에 지켰어요. 영양사 선생님이 박수를 쳐요.`,`Lunch complete! You kept all ten "${LP_EN[LRp]}" rules in ${sec}s. The lunch lady is clapping for you!`);};
+  const lLang=()=>{lFoodsPaint();$('#lReset').textContent=L.t0?LT('다시 시작','Restart'):LT('시작','Start');$('#lTime').setAttribute('aria-label',LT('걸린 시간','Time taken'));lTime();lBestShow();lPaint();
+    if(L.t1)lDone();};
+  lBestShow();lPaint();LANGCB.push(lLang);lLang();
 
   /* ---------- 완벽한 동그라미 피자 ---------- */
   const pz=$('#pzCv'),pc=pz.getContext('2d');let pzW=0,pts=[],pzDrawing=false;
@@ -1901,13 +1986,18 @@ function start(data){
     [NOW,'🎒',NOW+'년','지금 우리 교실','여기가 바로 지금! 오늘 일도 언젠가 역사가 돼요.','n']];
   const TLERA=[['u','우주'],['e','선캄브리아 시대'],['p','고생대'],['m','중생대'],['c','신생대'],['h','옛날 역사'],['n','가까운 역사']];
   const yDiff=(a,b)=>b-a-(a<0&&b>0?1:0);/* 0년이 없으니 기원전→기원후는 1년 뺀다 */
+  /* 영어 표시: [표시, 제목, 설명] (마지막 null = 올해 숫자) */
+  const TL_EN=[["13.8 billion years ago", "The Big Bang", "The universe suddenly started growing from one tiny, super-hot point. Time and space began then too."], ["13.6 billion years ago", "The first stars shine", "Hydrogen and helium gas clumped together, and the first stars lit up."], ["13 billion years ago", "Galaxies grow", "Stars gathered into huge galaxies like our Milky Way."], ["4.6 billion years ago", "The Sun is born", "A cloud of gas and dust in the Milky Way squeezed together and became the Sun."], ["4.5 billion years ago", "Earth is born", "Rocks and dust around the Sun crashed and stuck together to make Earth. From here until about 540 million years ago is called the Precambrian."], ["4.5 billion years ago", "The Moon forms", "Scientists think a Mars-sized object hit Earth, and the flying pieces came together to make the Moon."], ["4.4 billion years ago", "The first oceans", "As hot Earth cooled down, rain fell for a very, very long time and made the oceans."], ["3.8 billion years ago", "First life", "Scientists think tiny living things first appeared in the sea."], ["3.5 billion years ago", "Stromatolites", "Rocks built up layer by layer by tiny cyanobacteria. They still grow on beaches in Australia today."], ["2.4 billion years ago", "Oxygen fills the air", "Oxygen made from sunlight by cyanobacteria started building up in the sea and air."], ["2 billion years ago", "Cells with a nucleus", "More complex life appeared, with a nucleus inside each cell. The cells in your body are like this too."], ["720 million years ago", "Snowball Earth", "Scientists think almost the whole Earth was once covered in ice."], ["570 million years ago", "Ediacaran creatures", "Squishy creatures with no bones or shells lived on the sea floor."], ["540 million years ago", "The Cambrian explosion", "Lots of animals with eyes, shells and legs appeared at once, including trilobites. The Paleozoic Era begins."], ["470 million years ago", "Plants move onto land", "Small plants like moss climbed onto land for the first time."], ["375 million years ago", "Fish peek at the land", "Tiktaalik, a fish with strong leg-like fins, lived in shallow water near the shore."], ["320 million years ago", "Giant forests, giant dragonflies", "Thick fern forests grew, and dragonflies with wings almost 70cm wide flew around. Those buried forests became coal."], ["252 million years ago", "The biggest mass extinction", "Huge volcanoes erupted and 9 out of 10 sea creatures died out. The Paleozoic ends and the Mesozoic begins."], ["230 million years ago", "The first dinosaurs", "The first dinosaurs, about the size of a dog, appeared. All the land was one giant continent called Pangaea."], ["200 million years ago", "Little mammals", "Mouse-sized mammals lived quietly under the dinosaurs' feet."], ["175 million years ago", "Continents split apart", "Pangaea began to break up, and the pieces slowly drifted into today's continents."], ["150 million years ago", "Archaeopteryx", "A dinosaur with feathers and wings. It's a clue that birds came from dinosaurs."], ["130 million years ago", "The first flowers", "Flowering plants appeared and spread along with insects like bees."], ["68 million years ago", "Tyrannosaurus rex", "The most famous meat-eating dinosaur walked around North America."], ["66 million years ago", "The dinosaurs disappear", "After a giant asteroid hit Earth, all dinosaurs except birds died out. The Cenozoic Era begins."], ["50 million years ago", "Whale ancestors", "The four-legged ancestors of whales slowly moved into the sea."], ["7 million years ago", "Humans and chimps split", "Scientists think the ancestors of humans and chimpanzees started going separate ways."], ["3.2 million years ago", "Lucy", "A fossil of an Australopithecus that walked on two legs. She was named after a Beatles song played the day she was found."], ["2.6 million years ago", "First stone tools and the Ice Age", "People broke stones to make sharp tools. Around then, the ice ages began, turning cold and warm again and again."], ["1 million years ago", "Using fire", "Signs of fire were found in a cave. Fire cooked food and kept people warm."], ["300,000 years ago", "People like us appear", "Homo sapiens, the same kind of human as us, appeared in Africa."], ["60,000 years ago", "Out of Africa", "People left Africa and spread to Asia, Europe and Australia."], ["40,000 years ago", "Cave paintings", "People painted animals and handprints on cave walls. They are the oldest pictures we still have."], ["15,000 years ago", "Dogs become friends", "Wolves living near people became dogs. Scientists are still working out exactly when."], ["12,000 years ago", "Farming begins", "The last ice age ended. People planted wheat and barley and settled down in one place."], ["10,000 years ago", "Comb-pattern pottery", "Stone Age people in Korea built villages by rivers and made pottery decorated with comb-like lines."], ["c. 3200 BC", "Writing begins", "People in Mesopotamia pressed wedge-shaped letters into clay tablets. Written records began."], ["c. 2560 BC", "The pyramids", "Egypt built King Khufu's Great Pyramid. It has more than 2 million stone blocks!"], ["2333 BC", "Gojoseon", "An old book, Samguk Yusa, says Dangun founded Gojoseon, the first Korean kingdom, in this year."], ["c. 1000 BC", "Dolmens", "Bronze Age people made tombs out of giant stones. Korea has lots of these dolmens."], ["776 BC", "The first Olympics", "Records say there was a running race at Olympia in Greece."], ["221 BC", "Qin unites China", "The First Emperor of Qin joined China into one country and had the northern walls linked together."], ["57 BC", "Silla is founded", "Legend says Bak Hyeokgeose founded the Korean kingdom of Silla."], ["37 BC", "Goguryeo is founded", "Legend says Jumong, a great archer, founded the Korean kingdom of Goguryeo."], ["18 BC", "Baekje is founded", "Legend says Onjo, Jumong's son, founded Baekje. Now it's Korea's Three Kingdoms period!"], ["AD 372", "Goguryeo's royal school", "King Sosurim of Goguryeo opened Taehak, a national school, and welcomed Buddhism."], ["AD 414", "The Gwanggaeto Stele", "King Jangsu carved his father King Gwanggaeto's great deeds on a huge stone."], ["AD 676", "Silla unites Korea", "Silla drove out the army of Tang China and united the Three Kingdoms."], ["AD 698", "Balhae is founded", "Dae Joyeong founded Balhae to carry on from Goguryeo."], ["AD 751", "Bulguksa and Seokguram", "Silla people made Bulguksa Temple bigger and started building the Seokguram cave temple."], ["AD 828", "Jang Bogo's sea base", "Jang Bogo built the Cheonghaejin base on Wando Island and led trade across the sea."], ["AD 918", "Goryeo is founded", "Wang Geon founded Goryeo. People say the English name \"Korea\" comes from Goryeo!"], ["AD 993", "Seo Hui's smart talk", "Seo Hui sent the Khitan army home just by talking, and even won land!"], ["1019", "The Battle of Gwiju", "General Gang Gam-chan beat the Khitan army in a big battle at Gwiju."], ["1145", "Samguk Sagi", "Kim Busik and others wrote the history of the Three Kingdoms in a book, Samguk Sagi."], ["1251", "Tripitaka Koreana finished", "After many years, more than 80,000 carved wooden printing blocks of Buddhist texts were finished."], ["1377", "Jikji", "The oldest book still around today that was printed with metal type."], ["1392", "Joseon is founded", "Yi Seong-gye founded the Joseon dynasty."], ["1441", "The rain gauge", "Korea made a rain gauge to measure how much rain fell."], ["1443", "Hangul is created", "King Sejong made the Korean alphabet, Hunminjeongeum. He shared it with all the people in 1446."], ["1492", "Columbus sails", "Columbus crossed the Atlantic Ocean and reached the Americas."], ["1592", "The Imjin War and turtle ships", "Admiral Yi Sun-sin protected the seas with his turtle ships."], ["1610", "Donguibogam", "Heo Jun gathered knowledge about the body and healing herbs into a medical book, Donguibogam."], ["1796", "Hwaseong Fortress", "Under King Jeongjo, Hwaseong Fortress in Suwon was finished using a crane designed by Jeong Yak-yong."], ["1876", "Opening the country", "Korea signed the Treaty of Ganghwa and began trading with other countries."], ["1879", "A long-lasting light bulb", "Edison made a light bulb that stayed on for a long time, and nights started getting brighter."], ["1903", "The first airplane", "The Wright brothers flew the first airplane with an engine. For 12 seconds!"], ["1919", "March 1st Movement", "People all over Korea waved Korea's flag and shouted for independence."], ["1945", "Liberation Day", "On August 15, Korea got its country back."], ["1950", "The Korean War", "South and North Korea fought a war for 3 years. That's why we still hope for peace."], ["1969", "Footprints on the Moon", "An astronaut from Apollo 11 became the first person to walk on the Moon."], ["1988", "Seoul Olympics", "The Summer Olympics were held in Seoul."], ["2002", "World Cup top 4", "Korea reached the top 4 in the World Cup it hosted with Japan."], ["2007", "Smartphones", "Smartphones, computers you hold in your hand, came out and spread fast."], ["2018", "PyeongChang Winter Olympics", "The Winter Olympics were held in PyeongChang, Gangwon Province."], [null, "Our classroom now", "This is right now! Today will become history someday too."]];
+  const TLERA_EN={u:'Space',e:'Precambrian',p:'Paleozoic',m:'Mesozoic',c:'Cenozoic',h:'Long ago',n:'Modern times'};
+  const tlLab=i=>LANG==='en'?(TL_EN[i][0]||String(NOW)):TL[i][2];
+  const tlEra=k=>LANG==='en'?TLERA_EN[k]:TLERA.find(e=>e[0]===k)[1];
   $('#tlTrack').innerHTML=TL.map(([y,e,lab,t,d],i)=>(i?`<div class="tlGap" style="width:${Math.round(60+105*Math.log10(yDiff(TL[i-1][0],y)+1))}px"><span>${won(yDiff(TL[i-1][0],y))}년</span></div>`:'')+`<article class="tlEv"><span class="tlEm" aria-hidden="true">${e}</span><span class="tlY">${lab}</span><h3>${t}</h3><p>${d}</p></article>`).join('');
   const tlW=$('#tlWrap'),tlEvs=[...tlW.querySelectorAll('.tlEv')];
   const tlCur=()=>{const mid=tlW.getBoundingClientRect().left+tlW.clientWidth/2;let best=0,bd=1e9;
     tlEvs.forEach((el,i)=>{const r=el.getBoundingClientRect(),d=Math.abs(r.left+r.width/2-mid);if(d<bd){bd=d;best=i;}});return best;};
-  const tlPaint=()=>{const i=tlCur(),y=TL[i][0];$('#tlNow').textContent=TL[i][2];
+  const tlPaint=()=>{const i=tlCur(),y=TL[i][0];$('#tlNow').textContent=tlLab(i);
     const era=TLERA.find(e=>e[0]===TL[i][5]);
-    $('#tlAgo').textContent=`${era[1]} · ${i+1} / ${TL.length}`+(y===NOW?' · 바로 지금':y<-5000?'':` · 지금으로부터 ${yDiff(y,NOW).toLocaleString('ko-KR')}년 전`);
+    $('#tlAgo').textContent=`${tlEra(era[0])} · ${i+1} / ${TL.length}`+(y===NOW?LT(' · 바로 지금',' · Right now'):y<-5000?'':LT(` · 지금으로부터 ${yDiff(y,NOW).toLocaleString('ko-KR')}년 전`,` · ${yDiff(y,NOW).toLocaleString('en-US')} years ago`));
     for(const b of $('#tlEras').children)b.setAttribute('aria-pressed',String(b.dataset.e===era[0]));
     tlEvs.forEach((el,j)=>el.classList.toggle('on',j===i));$('#tlPrev').disabled=i===0;$('#tlNext').disabled=i===TL.length-1;};
   let tlT=0,tlTs=0;/* 부드럽게 이동하는 중에 또 누르면 목표 기준으로 한 칸 더 */
@@ -1918,6 +2008,12 @@ function start(data){
   $('#tlPrev').onclick=()=>tlGo(-1);$('#tlNext').onclick=()=>tlGo(1);
   $('#tlEras').innerHTML=TLERA.map(([k,n])=>`<button data-e="${k}" aria-pressed="false">${n}</button>`).join('');
   $('#tlEras').addEventListener('click',e=>{const b=e.target.closest('[data-e]');if(!b)return;const j=TL.findIndex(t=>t[5]===b.dataset.e);tlTs=0;tlGo(j-tlCur(),true);});
+  const tlText=()=>{tlEvs.forEach((el,i)=>{el.querySelector('.tlY').textContent=tlLab(i);el.querySelector('h3').textContent=LT(TL[i][3],TL_EN[i][1]);el.querySelector('p').textContent=LT(TL[i][4],TL_EN[i][2]);});
+    tlW.querySelectorAll('.tlGap span').forEach((s,j)=>{const n=yDiff(TL[j][0],TL[j+1][0]);s.textContent=won(n)+LT('년',n===1?' yr':' yrs');});
+    for(const b of $('#tlEras').children)b.textContent=tlEra(b.dataset.e);
+    $('#tlPrev').setAttribute('aria-label',LT('이전 사건','Previous event'));$('#tlNext').setAttribute('aria-label',LT('다음 사건','Next event'));
+    tlW.setAttribute('aria-label',LT('역사 연표, 옆으로 스크롤','History timeline, scroll sideways'));};
+  tlText();LANGCB.push(tlText);
   ENTER.time=tlPaint;
 
   /* ---------- 방구 정거장 ---------- */
@@ -2150,6 +2246,9 @@ function start(data){
      낱말: [낱말, 그림, 설명, 헷갈리는 글자, 소리(어려움)] */
   S.word=S.word||{lv:'easy',best:{}};
   const WDLV={easy:'쉬움 (그림 낱말)',mid:'보통 (헷갈리는 받침)',hard:'어려움 (소리와 다른 글자)'};
+  const WDLV_EN={"easy":"Easy (picture words)","mid":"Medium (tricky final consonants)","hard":"Hard (spelled differently than said)"};const wdLvName=k=>LT(WDLV[k],WDLV_EN[k]);
+  /* 영어 설명 (WD와 같은 순서) */
+  const WD_EN={"easy":["A red, crunchy fruit","It flutters over flowers","Choo-choo! It runs long and fast","A long, yellow fruit","A white, creamy drink","Long ears, hop hop hop","A water animal with a huge mouth","A bird that quacks and swims","Purple fruit that grows in bunches","You wear it on your head","It spins a web for its home","A tiny insect that walks in a line","Press the keys to play music","Wash your hands with it and get bubbles","The biggest animal in the sea","An animal with dark patches around its eyes","Snip snip! It cuts paper","Tick tock, it tells the time","Two wheels, zoom zoom"],"mid":["Where meals are cooked (kitchen)","A bird that crows \"cock-a-doodle-doo!\"","A pretty thing that blooms in spring","A place with lots of trees","When the sun is up (the opposite of night)","The part in the middle of your leg that bends","The teeth at the front of your mouth","Cube-shaped kimchi made from radish","You hang clothes on it","The hard part at the tips of your fingers","You scoop rice with it (spoon)","Two sticks to pick up food","Bright light from the sun","Catching fish with a rod","What you put in a flower pot (soil)","A field where vegetables grow","A bird that hoots at night (owl)","A red, spicy rice cake dish","A sea animal that walks sideways (crab)"],"hard":["Together with a friend","The sun coming up in the morning","The soup part of a stew or ramen","The name of an old Korean kingdom","It puts roots in the ground and grows","The year before this one","Where you study with friends","Starting school for the first time","I like it!","The opposite of \"a little\"","Sit on a chair and rest (\"sit\")","Without a speck of dust (cleanly)","What you do on a birthday (congratulate)","Doing something you don’t really have to","The oldest child among brothers and sisters","Reading a book out loud (\"reading\")","Put the basket down on the floor (\"put down\")"]};
   const WD={
     easy:[['사과','🍎','빨갛고 아삭한 과일','샤구'],['나비','🦋','꽃 위를 팔랑팔랑 날아요','너베'],['기차','🚂','칙칙폭폭 길게 달려요','지챠'],['바나나','🍌','노랗고 길쭉한 과일','버너'],
       ['우유','🥛','하얗고 고소한 마실 거리','오요'],['토끼','🐰','귀가 길고 깡충깡충 뛰어요','도키'],['하마','🦛','입이 아주 큰 물속 동물','허머'],['오리','🦆','꽥꽥 헤엄치는 새','어이'],
@@ -2168,18 +2267,19 @@ function start(data){
       ['축하','🎂','생일을 ○○해요','추카','추카'],['굳이','🙅','꼭 그렇게 하지 않아도 될 일을','구지','구지'],['맏이','👦','형제 중 첫째','마지','마지'],
       ['읽기','📖','책을 소리 내어 ○○','익일끼','일끼'],['놓아','🧺','바구니를 바닥에 내려 ○○','노나','노아']]
   };
-  const wd={on:false,n:0,ok:0,w:null,pick:[],t0:0,t1:0,busy:false,list:[]};
+  const wd={on:false,n:0,ok:0,w:null,pick:[],t0:0,t1:0,busy:false,list:[],res:null};
+  const wdHintOf=w=>LT(w[2],WD_EN[S.word.lv][WD[S.word.lv].indexOf(w)]),wdSndOf=w=>w[4]?LT(`소리: [${w[4]}]`,`Sounds like: [${w[4]}]`):'';
   const wdJ=(s,a,b)=>{const c=s.charCodeAt(s.length-1)-0xAC00;return s+(c>=0&&c<11172&&c%28?a:b);};
   const wdShuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
   const wdCan='speechSynthesis' in window&&typeof SpeechSynthesisUtterance==='function';
   if(!wdCan)$('#wdSay').hidden=true;
   const wdSay=w=>{if(!wdCan||!w)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(w);u.lang='ko-KR';u.rate=.8;speechSynthesis.speak(u);}catch(e){}};
-  const wdPaint=()=>{$('#wdNo').textContent=`문제 ${Math.min(wd.n,10)} / 10`;$('#wdScore').textContent=`⭐ ${wd.ok}`;
-    const b=S.word.best[S.word.lv];$('#wdBest').textContent=b?`${WDLV[S.word.lv]} 최고 기록: ⭐ ${b.ok} · ${b.t}초`:'';};
-  const wdTime=()=>{$('#wdTime').textContent=(wd.t0?((wd.t1||performance.now())-wd.t0)/1000:0).toFixed(1)+'초';};
+  const wdPaint=()=>{$('#wdNo').textContent=LT(`문제 ${Math.min(wd.n,10)} / 10`,`Question ${Math.min(wd.n,10)} / 10`);$('#wdScore').textContent=`⭐ ${wd.ok}`;
+    const b=S.word.best[S.word.lv];$('#wdBest').textContent=b?LT(`${WDLV[S.word.lv]} 최고 기록: ⭐ ${b.ok} · ${b.t}초`,`Best (${WDLV_EN[S.word.lv]}): ⭐ ${b.ok} · ${b.t}s`):'';};
+  const wdTime=()=>{$('#wdTime').textContent=(wd.t0?((wd.t1||performance.now())-wd.t0)/1000:0).toFixed(1)+LT('초','s');};
   setInterval(()=>{if(wd.on&&!$('#v-word').hidden)wdTime();},100);
   const wdLvPaint=()=>{$('#wdLv').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lv===S.word.lv));};
-  for(const k in WDLV){const b=document.createElement('button');b.type='button';b.dataset.lv=k;b.textContent=WDLV[k];
+  for(const k in WDLV){const b=document.createElement('button');b.type='button';b.dataset.lv=k;b.textContent=wdLvName(k);
     b.onclick=()=>{if(wd.on)return;S.word.lv=k;save();wdLvPaint();wdPaint();};$('#wdLv').appendChild(b);}
   const wdSlots=()=>{const w=wd.w[0];$('#wdSlots').className='wdSlots';
     $('#wdSlots').innerHTML=[...w].map((_,i)=>{const p=wd.pick[i];return `<span class="wdSlot${p!=null?' on':''}">${p!=null?wd.tiles[p]:''}</span>`;}).join('');
@@ -2190,12 +2290,12 @@ function start(data){
     for(const c of w[3])if(!tiles.includes(c)&&tiles.length<8)tiles.push(c);
     const more=wdShuffle(pool.flatMap(x=>[...x[0]]));for(const c of more){if(tiles.length>=8)break;if(!tiles.includes(c))tiles.push(c);}
     wd.tiles=wdShuffle(tiles);
-    $('#wdPic').textContent=w[1];$('#wdHint').textContent=w[2];$('#wdSnd').textContent=w[4]?`소리: [${w[4]}]`:'';
+    $('#wdPic').textContent=w[1];$('#wdHint').textContent=wdHintOf(w);$('#wdSnd').textContent=wdSndOf(w);
     $('#wdTiles').innerHTML=wd.tiles.map((c,i)=>`<button type="button" data-i="${i}">${c}</button>`).join('');
-    $('#wdMsg').textContent=`${ans.length}글자 낱말이에요.`;wdSlots();wdPaint();};
+    $('#wdMsg').textContent=LT(`${ans.length}글자 낱말이에요.`,`It's a ${ans.length}-letter word.`);wdSlots();wdPaint();};
   const wdJudge=()=>{const w=wd.w[0],got=wd.pick.map(i=>wd.tiles[i]).join(''),good=got===w;wd.busy=true;
-    if(good){wd.ok++;sfx('good');$('#wdMsg').textContent=`딩동! '${w}' 맞아요.`;wdSlots();$('#wdSlots').classList.add('ok');}
-    else{sfx('bad');$('#wdMsg').textContent=`앗, '${got}'${wdJ(got,'이','가').slice(got.length)} 아니라 '${w}'${wdJ(w,'이에요','예요').slice(w.length)}.`;wdSlots();$('#wdSlots').classList.add('bad');
+    if(good){wd.ok++;sfx('good');$('#wdMsg').textContent=LT(`딩동! '${w}' 맞아요.`,`Ding dong! '${w}' is right.`);wdSlots();$('#wdSlots').classList.add('ok');}
+    else{sfx('bad');$('#wdMsg').textContent=LT(`앗, '${got}'${wdJ(got,'이','가').slice(got.length)} 아니라 '${w}'${wdJ(w,'이에요','예요').slice(w.length)}.`,`Oops, not '${got}'. It's '${w}'.`);wdSlots();$('#wdSlots').classList.add('bad');
       setTimeout(()=>{$('#wdSlots').className='wdSlots ok';$('#wdSlots').innerHTML=[...w].map(c=>`<span class="wdSlot">${c}</span>`).join('');},900);}
     wdPaint();setTimeout(wdNext,good?1000:2600);};
   $('#wdTiles').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b||!wd.on||wd.busy)return;const i=+b.dataset.i;if(wd.pick.includes(i))return;
@@ -2208,18 +2308,27 @@ function start(data){
   $('#wdGive').onclick=()=>{if(!wd.on||wd.busy)return;const w=wd.w[0];wd.busy=true;sfx('pop');
     $('#wdSlots').className='wdSlots ok';$('#wdSlots').innerHTML=[...w].map(c=>`<span class="wdSlot">${c}</span>`).join('');
     $('#wdTiles').querySelectorAll('button').forEach(b=>b.disabled=true);
-    $('#wdMsg').textContent=`정답은 '${w}'${wdJ(w,'이에요','예요').slice(w.length)}. 다음 문제로 가요.`;wdPaint();setTimeout(wdNext,2200);};
+    $('#wdMsg').textContent=LT(`정답은 '${w}'${wdJ(w,'이에요','예요').slice(w.length)}. 다음 문제로 가요.`,`The answer is '${w}'. On to the next one!`);wdPaint();setTimeout(wdNext,2200);};
+  const wdEndSay=()=>{const {t,nb}=wd.res;
+    $('#wdHint').textContent=wd.ok===10?LT('🎉 10문제 다 맞혔어요!','🎉 You got all 10 right!'):LT(`⭐ ${wd.ok}개 맞혔어요`,`⭐ You got ${wd.ok} right`);
+    $('#wdMsg').textContent=LT((wd.ok>=9?'받아쓰기 왕이에요! ':wd.ok>=6?'잘했어요! ':'조금만 더 연습해요. ')+`${t}초 걸렸어요.`+(nb?' 새 최고 기록!':''),
+      (wd.ok>=9?'Spelling champ! ':wd.ok>=6?'Great job! ':'Keep practicing! ')+`It took ${t}s.`+(nb?' New best record!':''));};
   const wdEnd=()=>{wd.on=false;wd.t1=performance.now();wdTime();const t=Math.round((wd.t1-wd.t0)/100)/10,lv=S.word.lv,b=S.word.best[lv];
     const nb=!b||wd.ok>b.ok||(wd.ok===b.ok&&t<b.t);if(nb)S.word.best[lv]={ok:wd.ok,t};save();
-    $('#wdPic').textContent=wd.ok===10?'🏆':'📝';$('#wdHint').textContent=wd.ok===10?'🎉 10문제 다 맞혔어요!':`⭐ ${wd.ok}개 맞혔어요`;$('#wdSnd').textContent='';
+    $('#wdPic').textContent=wd.ok===10?'🏆':'📝';$('#wdSnd').textContent='';
     $('#wdSlots').innerHTML='';$('#wdTiles').innerHTML='';
-    $('#wdMsg').textContent=(wd.ok>=9?'받아쓰기 왕이에요! ':wd.ok>=6?'잘했어요! ':'조금만 더 연습해요. ')+`${t}초 걸렸어요.`+(nb?' 새 최고 기록!':'');
-    if(nb||wd.ok===10)sfx('perfect');if(wd.ok===10)toast('🎉 받아쓰기 왕! 10문제 다 맞혔어요');
-    $('#wdGo').textContent='다시 시작';$('#wdGo').disabled=false;wd.n=10;wdPaint();};
-  $('#wdGo').onclick=()=>{Object.assign(wd,{on:true,n:0,ok:0,t0:performance.now(),t1:0,list:wdShuffle([...WD[S.word.lv]]).slice(0,10)});
-    $('#wdGo').disabled=true;$('#wdGo').textContent='푸는 중…';wdNext();
+    wd.res={t,nb};wdEndSay();
+    if(nb||wd.ok===10)sfx('perfect');if(wd.ok===10)toast(LT('🎉 받아쓰기 왕! 10문제 다 맞혔어요','🎉 Spelling champ! You got all 10 right'));
+    $('#wdGo').textContent=LT('다시 시작','Play again');$('#wdGo').disabled=false;wd.n=10;wdPaint();};
+  $('#wdGo').onclick=()=>{Object.assign(wd,{on:true,n:0,ok:0,t0:performance.now(),t1:0,list:wdShuffle([...WD[S.word.lv]]).slice(0,10),res:null});
+    $('#wdGo').disabled=true;$('#wdGo').textContent=LT('푸는 중…','Solving…');wdNext();
     if(innerWidth<=720)$('.wdBox').scrollIntoView({block:'start',behavior:'smooth'});};
-  wdLvPaint();wdPaint();
+  const wdLang=()=>{$('#wdLv').querySelectorAll('button').forEach(b=>{b.textContent=wdLvName(b.dataset.lv);});
+    $('#wdGo').textContent=wd.on?LT('푸는 중…','Solving…'):wd.res?LT('다시 시작','Play again'):LT('시작','Start');
+    if(wd.on&&wd.w){$('#wdHint').textContent=wdHintOf(wd.w);$('#wdSnd').textContent=wdSndOf(wd.w);}
+    else if(wd.res)wdEndSay();else $('#wdHint').textContent=LT('시작을 누르세요','Press Start');
+    wdPaint();wdTime();};
+  wdLvPaint();wdPaint();LANGCB.push(wdLang);wdLang();
 
   route();
 }
