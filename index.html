@@ -360,6 +360,13 @@ body.bfull{overflow:hidden}
 .wdTiles button:disabled{opacity:.25;box-shadow:none}
 .wdAct{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 @media(max-width:720px){.wdPic{font-size:52px;min-height:58px}.wdBox{gap:4px}.wdHint{font-size:17px}.wdSlot{width:52px;height:56px;font-size:30px}.wdTiles button{min-height:54px;font-size:26px}.wdTiles{gap:8px}}
+/* chop (솔캣 채소 썰기) */
+.chBox{position:relative}
+#chCv{width:100%;aspect-ratio:4/3;display:block;border:3px solid #1b1a17;border-radius:18px;touch-action:none;cursor:crosshair;box-shadow:5px 5px 0 #1b1a17;background:#fff6e0;user-select:none;-webkit-user-select:none}
+.chStat{display:flex;justify-content:space-between;align-items:center;font-family:Jua,sans-serif;font-size:22px}
+.chStat .big{font-size:40px;color:var(--or)}
+.chHearts{font-size:26px;letter-spacing:2px}
+@media(max-width:720px){.chStat .big{font-size:32px}#v-chop .stage>.panel{order:-1;padding:12px 14px}#v-chop .cmsg{min-height:1.5em;margin:6px 0}}
 /* 모바일: 엘리베이터를 가로 한 줄로 줄여 문제·숫자 패드가 한 화면에 들어오게 */
 @media(max-width:720px){
   .ggShaft{flex-direction:row;min-height:0;padding:10px 12px;gap:12px;background-size:100% 50px}
@@ -473,10 +480,14 @@ body.bfull{overflow:hidden}
 <span class="art" style="background:#b8e986"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="30" y="20" width="200" height="170" rx="10" fill="#fff" stroke="#1b1a17" stroke-width="5"/><g stroke="#9ad0ff" stroke-width="3"><path d="M44 64h172M44 104h172M44 144h172"/></g><path d="M60 20v170" stroke="#ff8a7a" stroke-width="3"/><text x="130" y="96" font-size="64" text-anchor="middle">🍎</text><g font-family="Jua,sans-serif" font-size="30" text-anchor="middle" fill="#1b1a17"><rect x="86" y="118" width="46" height="50" rx="8" fill="#fff6cf" stroke="#1b1a17" stroke-width="4"/><text x="109" y="154">사</text><rect x="140" y="118" width="46" height="50" rx="8" fill="#fff" stroke="#1b1a17" stroke-width="4" stroke-dasharray="7 5"/></g><g font-family="Jua,sans-serif" font-size="28" text-anchor="middle" fill="#1b1a17"><rect x="246" y="40" width="54" height="54" rx="10" fill="#ffd23f" stroke="#1b1a17" stroke-width="4" transform="rotate(8 273 67)"/><text x="273" y="78" transform="rotate(8 273 67)">과</text><rect x="240" y="112" width="54" height="54" rx="10" fill="#fff" stroke="#1b1a17" stroke-width="4" transform="rotate(-10 267 139)"/><text x="267" y="150" transform="rotate(-10 267 139)">고</text></g></svg></span>
 <span class="cap"><h2><span data-en="Korean Spelling Puzzle">받아쓰기 낱말 퍼즐</span></h2><p data-en="Pick letter tiles to spell the Korean word for each picture. (Korean only)">그림을 보고 글자 조각을 골라 낱말을 완성해요. 헷갈리는 받침을 조심!</p></span>
 </a>
+<a class="card" href="#chop">
+<span class="art" style="background:#ff9eb5"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M60 196 q100 -40 200 0" fill="#c97b3c" stroke="#1b1a17" stroke-width="5"/><g font-size="46" text-anchor="middle"><text x="70" y="78" transform="rotate(-20 70 62)">🥕</text><text x="248" y="70" transform="rotate(18 248 54)">🍉</text><text x="160" y="132">🍎</text></g><path d="M40 150 L290 30" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".9"/><path d="M40 150 L290 30" stroke="#1b1a17" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 10"/><g fill="#ffd23f" stroke="#1b1a17" stroke-width="3"><circle cx="118" cy="40" r="6"/><circle cx="210" cy="150" r="5"/><circle cx="292" cy="130" r="4"/></g></svg></span>
+<span class="cap"><h2><span data-en="Solcat Chop Chop">솔캣 채소 썰기</span></h2><p data-en="Swipe to slice the veggies and fruit Solcat tosses up. Don’t cut the soccer ball!">솔캣이 던져 올린 채소와 과일을 손가락으로 쓱 썰어요. 축구공은 자르면 안 돼요!</p></span>
+</a>
 </div>
 </div>
 <footer class="foot">
-<p class="ftNew"><span class="ftBadge" data-en="News">새 소식</span> <span id="ftUpd" data-en="Dec 10 · New toys: Korean Spelling Puzzle, Clock Reading and Times Table Elevator. Spend 10 Billion Won now has 67 things to buy. Every game can now be played in English!">12월 10일 · 새 장난감 '받아쓰기 낱말 퍼즐', '시계 맞히기', '구구단 엘리베이터'가 생기고, 용돈 100억 쓰기 살 거리가 67가지로 늘었습니다</span></p>
+<p class="ftNew"><span class="ftBadge" data-en="News">새 소식</span> <span id="ftUpd" data-en="Dec 10 · New toys: Solcat Chop Chop, Korean Spelling Puzzle, Clock Reading and Times Table Elevator. Spend 10 Billion Won now has 67 things to buy. Every game can now be played in English!">12월 10일 · 새 장난감 '솔캣 채소 썰기', '받아쓰기 낱말 퍼즐', '시계 맞히기', '구구단 엘리베이터'가 생기고, 용돈 100억 쓰기 살 거리가 67가지로 늘었습니다</span></p>
 <p><span data-en="Toys:">장난감</span> <b id="ftCnt"></b><span data-en="">개</span><span data-en=" · No login · No personal data collected · Visits are counted anonymously without cookies"> · 로그인 없음 · 개인정보를 모으지 않습니다 · 방문 수만 쿠키 없이 익명으로 셉니다</span></p>
 <p><span data-en="Records are saved only in this browser ·">기록은 이 브라우저에만 저장됩니다 ·</span> <button class="ftClr" id="ftClr" type="button" data-en="Clear records">기록 지우기</button></p>
 <p class="ftDad" data-en="Have fun playing, Sol! – Dad">솔이야 게임 재밌게 하렴 - 아빠가</p>
@@ -764,6 +775,21 @@ body.bfull{overflow:hidden}
 </div>
 </div>
 </section>
+<section id="v-chop" hidden>
+<div class="band wrap">
+<div class="top"><a class="back" href="#" data-en="← Playground">← 놀이터</a><h2 data-en="Solcat Chop Chop">솔캣 채소 썰기</h2></div>
+<p class="lead" data-en="Solcat tosses veggies and fruit out of the pot. Swipe with your finger (or mouse) to slice them! Slice several in one swipe for a combo bonus, and the golden sweet potato is worth big points. If something falls without being sliced, or you slice the ⚽ soccer ball, you lose a heart. Three hearts and the kitchen closes!">솔캣이 냄비에서 채소와 과일을 던져 올려요. 손가락(또는 마우스)으로 쓱 그어서 썰어요! 한 번에 여러 개를 썰면 콤보 보너스, 황금 고구마는 큰 점수예요. 썰지 못하고 떨어뜨리거나 ⚽ 축구공을 자르면 하트가 하나 줄어요. 하트 3개가 다 없어지면 끝!</p>
+<div class="stage">
+<div class="chBox"><canvas id="chCv"></canvas></div>
+<div class="panel">
+<div class="chStat"><span data-en="Score">점수</span><span class="big" id="chScore">0</span></div>
+<div class="chStat"><span class="chHearts" id="chHearts">❤️❤️❤️</span><span id="chBestLine" style="font-size:16px;color:var(--mute)"></span></div>
+<p class="cmsg" id="chMsg" aria-live="polite"></p>
+<div class="row"><button class="btn" id="chGo" type="button"></button><button class="btn ghost" type="button" data-snd></button></div>
+</div>
+</div>
+</div>
+</section>
 </main>
 
 <script>
@@ -812,7 +838,7 @@ function start(data){
   window.claude?.hot?.snapshot?.(()=>S);
 
   /* routing */
-  const views=['ramen','acorn','kitchen','battle','grill','bungeo','tako','money','rope','lunch','pizza','time','fart','gugu','clock','word'];
+  const views=['ramen','acorn','kitchen','battle','grill','bungeo','tako','money','rope','lunch','pizza','time','fart','gugu','clock','word','chop'];
   const ENTER={};/* 화면에 들어올 때 할 일 (아래 각 게임에서 등록) */
   /* ===== 언어 (한국어/영어) =====
      data-en 이 붙은 요소는 영어일 때 그 값(HTML)으로, 한국어일 때 원래 내용으로 바꾼다.
@@ -2330,6 +2356,104 @@ function start(data){
     wdPaint();wdTime();};
   wdLvPaint();wdPaint();LANGCB.push(wdLang);wdLang();
 
+
+  /* ===== 솔캣 채소 썰기 =====
+     캔버스 논리 크기 800x600. 냄비(아래 가운데)에서 재료를 위로 던지고 중력으로 떨어진다.
+     포인터를 끄는 선분과 재료 원이 닿으면 썰림 → 두 조각 + 즙 방울.
+     한 번 긋기(누름~뗌)에 3개 이상 썰면 콤보 보너스(+썬 개수). 황금 고구마 +10, 놓쳐도 하트는 안 줄어듦.
+     썰지 못하고 떨어진 채소·과일, 썬 축구공 → 하트 -1. 하트 0이면 끝. 시간이 갈수록 더 자주, 더 많이 던진다 */
+  S.chop=S.chop||{best:0};
+  const CHK=[{e:'🥕',ko:'당근',en:'Carrot',c:'#ff8a1f',r:48},{e:'🥒',ko:'오이',en:'Cucumber',c:'#7cc35a',r:48},{e:'🧅',ko:'양파',en:'Onion',c:'#f3e3c0',r:46},
+    {e:'🍎',ko:'사과',en:'Apple',c:'#ff5a5a',r:46},{e:'🍉',ko:'수박',en:'Watermelon',c:'#ff4d6d',r:56},{e:'🍍',ko:'파인애플',en:'Pineapple',c:'#ffd23f',r:52}];
+  const CHG={e:'🍠',ko:'황금 고구마',en:'Golden sweet potato',c:'#ffd23f',r:48,gold:true},CHB={e:'⚽',ko:'축구공',en:'Soccer ball',r:44,ball:true};
+  const chCv=$('#chCv'),chX=chCv.getContext('2d'),CW=800,CH=600;
+  const ch={on:false,over:false,score:0,hearts:3,t:0,next:0,obj:[],bits:[],drops:[],trail:[],pops:[],swipe:0,down:false,last:null,cnt:{},flash:0};
+  const chFit=()=>{const r=chCv.getBoundingClientRect();if(!r.width)return;const d=Math.min(2,window.devicePixelRatio||1);
+    chCv.width=Math.round(r.width*d);chCv.height=Math.round(r.width*.75*d);chX.setTransform(chCv.width/CW,0,0,chCv.height/CH,0,0);};
+  window.addEventListener('resize',chFit);
+  const chPaint=()=>{$('#chScore').textContent=ch.score.toLocaleString(LT('ko-KR','en-US'));
+    $('#chHearts').textContent='❤️'.repeat(Math.max(0,ch.hearts))+'🤍'.repeat(3-Math.max(0,ch.hearts));
+    $('#chHearts').setAttribute('aria-label',LT(`하트 ${ch.hearts}개`,`${ch.hearts} hearts`));
+    $('#chBestLine').textContent=S.chop.best?LT(`최고 ${S.chop.best.toLocaleString('ko-KR')}점`,`Best ${S.chop.best.toLocaleString('en-US')}`):'';
+    $('#chGo').textContent=ch.on?LT('써는 중…','Chopping…'):ch.over?LT('다시 시작','Play again'):LT('시작','Start');$('#chGo').disabled=ch.on;
+    chCv.setAttribute('aria-label',LT('채소를 써는 도마','Chopping board'));};
+  let chEndInfo=null;
+  const chEndSay=()=>{if(!chEndInfo)return;const {nb,top}=chEndInfo;
+    $('#chMsg').textContent=LT(`끝! ${ch.score.toLocaleString('ko-KR')}점이에요.`,`Done! You scored ${ch.score.toLocaleString('en-US')}.`)
+      +(top?LT(` 제일 많이 썬 건 ${top.e} ${top.ko} ${chEndInfo.n}개.`,` You sliced the most ${top.en.toLowerCase()}s: ${top.e} ×${chEndInfo.n}.`):'')+(nb?LT(' 새 최고 기록!',' New best!'):'');};
+  const chIntro=()=>{if(!ch.on&&!ch.over)$('#chMsg').textContent=LT('시작을 누르면 솔캣이 던지기 시작해요.','Press Start and Solcat starts tossing!');};
+  LANGCB.push(()=>{chPaint();if(ch.over)chEndSay();else chIntro();});
+  const chSlice=()=>{if(!cAudio())return;const t0=cAC.currentTime;burst(t0,.07,4200,.16);tone(1400,t0,.05,'sine',.05,700);};
+  const chToss=()=>{const lv=Math.min(1,ch.t/90),n=1+Math.floor(Math.random()*(1+lv*3.2));
+    for(let k=0;k<n;k++){const rnd=Math.random();
+      const kind=rnd<.07+lv*.08?CHB:rnd<.12+lv*.08?CHG:CHK[Math.floor(Math.random()*CHK.length)];
+      const x=260+Math.random()*280,tx=120+Math.random()*560,vy=-(720+Math.random()*180),flight=-2*vy/900;
+      ch.obj.push({k:kind,x,y:CH+40,vx:(tx-x)/flight,vy,rot:Math.random()*6,vr:(Math.random()-.5)*5,born:ch.t+k*.18});}
+    ch.next=ch.t+Math.max(.7,1.7-lv*1.0)+Math.random()*.5;};
+  const chLose=why=>{ch.hearts--;ch.flash=.35;sfx('bad');chPaint();
+    if(why)$('#chMsg').textContent=why;
+    if(ch.hearts<=0)chEnd();};
+  const chEnd=()=>{ch.on=false;ch.over=true;let top=null,n=0;for(const k of CHK)if((ch.cnt[k.e]||0)>n){n=ch.cnt[k.e];top=k;}
+    const nb=ch.score>(S.chop.best||0);if(nb){S.chop.best=ch.score;save();}chEndInfo={nb,top,n};chEndSay();sfx(nb?'perfect':'end');
+    if(nb&&ch.score>0)toast(LT(`🔪 새 최고 기록! ${ch.score.toLocaleString('ko-KR')}점`,`🔪 New best! ${ch.score.toLocaleString('en-US')}`));chPaint();};
+  const chCut=(o,ang)=>{o.cut=true;const k=o.k;
+    if(k.ball){chLose(LT('앗, 축구공을 잘랐어요! 하트 -1','Oops, you sliced the soccer ball! −1 heart'));
+      for(let i=0;i<10;i++)ch.drops.push({x:o.x,y:o.y,vx:(Math.random()-.5)*400,vy:(Math.random()-.5)*400,c:'#999',l:.5});return;}
+    chSlice();ch.swipe++;const pts=k.gold?10:1;ch.score+=pts;ch.cnt[k.e]=(ch.cnt[k.e]||0)+1;
+    ch.pops.push({x:o.x,y:o.y-20,txt:'+'+pts,l:.8,gold:!!k.gold});if(k.gold)sfx('bonus');
+    for(const s of [-1,1])ch.bits.push({k,x:o.x,y:o.y,vx:o.vx*.4+Math.cos(ang+Math.PI/2)*s*120,vy:o.vy*.3-60+Math.sin(ang+Math.PI/2)*s*120,rot:o.rot,vr:o.vr+s*3,ang,s,l:1.6});
+    for(let i=0;i<12;i++)ch.drops.push({x:o.x,y:o.y,vx:(Math.random()-.5)*500,vy:(Math.random()-.7)*420,c:k.c,l:.6+Math.random()*.4});
+    chPaint();};
+  const chSwipeEnd=()=>{if(ch.swipe>=3&&ch.on){const b=ch.swipe;ch.score+=b;sfx('good');
+      ch.pops.push({x:ch.last?.x??CW/2,y:(ch.last?.y??CH/2)-40,txt:LT(`${b}개 한 번에! +${b}`,`${b} in one swipe! +${b}`),l:1.2,combo:true});chPaint();}
+    ch.swipe=0;};
+  const chPt=e=>{const r=chCv.getBoundingClientRect();return {x:(e.clientX-r.left)/r.width*CW,y:(e.clientY-r.top)/r.height*CH,t:performance.now()};};
+  const segHit=(a,b,o,r)=>{const dx=b.x-a.x,dy=b.y-a.y,L=dx*dx+dy*dy;let u=L?((o.x-a.x)*dx+(o.y-a.y)*dy)/L:0;u=Math.max(0,Math.min(1,u));
+    const px=a.x+u*dx-o.x,py=a.y+u*dy-o.y;return px*px+py*py<r*r;};
+  chCv.addEventListener('pointerdown',e=>{e.preventDefault();ch.down=true;ch.swipe=0;ch.last=chPt(e);ch.trail=[ch.last];try{chCv.setPointerCapture(e.pointerId);}catch(_){}});
+  chCv.addEventListener('pointermove',e=>{if(!ch.down)return;const p=chPt(e),a=ch.last;ch.last=p;ch.trail.push(p);
+    if(!ch.on)return;const ang=Math.atan2(p.y-a.y,p.x-a.x);
+    for(const o of ch.obj)if(!o.cut&&o.born<=ch.t&&segHit(a,p,o,o.k.r+6))chCut(o,ang);});
+  for(const k of ['pointerup','pointercancel','lostpointercapture'])chCv.addEventListener(k,()=>{if(!ch.down)return;ch.down=false;chSwipeEnd();});
+  const chDraw=()=>{const x=chX;x.clearRect(0,0,CW,CH);
+    x.fillStyle='#fff6e0';x.fillRect(0,0,CW,CH);x.strokeStyle='rgba(201,123,60,.18)';x.lineWidth=2;
+    for(let i=1;i<8;i++){x.beginPath();x.moveTo(0,i*80);x.lineTo(CW,i*80);x.stroke();}
+    /* 냄비와 솔캣 */
+    x.fillStyle='#c7ccd3';x.strokeStyle='#1b1a17';x.lineWidth=5;x.beginPath();x.moveTo(300,CH-60);x.lineTo(500,CH-60);x.lineTo(480,CH+10);x.lineTo(320,CH+10);x.closePath();x.fill();x.stroke();
+    x.font='56px serif';x.textAlign='center';x.textBaseline='middle';x.fillText('🐱',560,CH-58);
+    x.textBaseline='middle';
+    for(const d of ch.drops){x.globalAlpha=Math.max(0,d.l*1.4);x.fillStyle=d.c;x.beginPath();x.arc(d.x,d.y,5,0,7);x.fill();}x.globalAlpha=1;
+    for(const o of ch.obj){if(o.cut||o.born>ch.t)continue;x.save();x.translate(o.x,o.y);x.rotate(o.rot);
+      if(o.k.gold){x.shadowColor='#ffd23f';x.shadowBlur=28;}x.font=`${o.k.r*2}px serif`;x.fillText(o.k.e,0,4);x.restore();}
+    for(const b of ch.bits){x.save();x.globalAlpha=Math.min(1,b.l);x.translate(b.x,b.y);x.rotate(b.ang);x.beginPath();x.rect(-80,b.s<0?-80:0,160,80);x.clip();
+      x.rotate(b.rot-b.ang);x.font=`${b.k.r*2}px serif`;x.fillText(b.k.e,0,4);x.restore();}
+    const now=performance.now(),tr=ch.trail.filter(p=>now-p.t<140);
+    if(tr.length>1){x.lineCap='round';x.lineJoin='round';
+      for(let i=1;i<tr.length;i++){const f=1-(now-tr[i].t)/140;x.strokeStyle=`rgba(255,255,255,${.9*f})`;x.lineWidth=4+12*f;x.beginPath();x.moveTo(tr[i-1].x,tr[i-1].y);x.lineTo(tr[i].x,tr[i].y);x.stroke();
+        x.strokeStyle=`rgba(27,26,23,${.5*f})`;x.lineWidth=2;x.stroke();}}
+    for(const p of ch.pops){x.globalAlpha=Math.min(1,p.l*2);x.font=p.combo?'bold 34px Jua,sans-serif':'bold 30px Jua,sans-serif';x.lineWidth=6;x.strokeStyle='#1b1a17';
+      x.strokeText(p.txt,p.x,p.y);x.fillStyle=p.gold||p.combo?'#ffd23f':'#fff';x.fillText(p.txt,p.x,p.y);}x.globalAlpha=1;
+    if(ch.flash>0){x.fillStyle=`rgba(255,60,60,${ch.flash})`;x.fillRect(0,0,CW,CH);}
+    if(!ch.on){x.fillStyle='rgba(27,26,23,.45)';x.fillRect(0,CH/2-46,CW,92);x.fillStyle='#fff';x.font='40px Jua,sans-serif';
+      x.fillText(ch.over?LT('끝! 다시 시작을 눌러요','Done! Press Play again'):LT('시작을 누르세요','Press Start'),CW/2,CH/2);}};
+  let chPrev=0;
+  const chLoop=ts=>{requestAnimationFrame(chLoop);if($('#v-chop').hidden){chPrev=0;return;}
+    if(!chCv.width||Math.abs(chCv.getBoundingClientRect().width*Math.min(2,window.devicePixelRatio||1)-chCv.width)>2)chFit();
+    const dt=chPrev?Math.min(.05,(ts-chPrev)/1000):0;chPrev=ts;
+    if(ch.on){ch.t+=dt;if(ch.t>=ch.next)chToss();
+      for(const o of ch.obj){if(o.born>ch.t)continue;o.vy+=900*dt;o.x+=o.vx*dt;o.y+=o.vy*dt;o.rot+=o.vr*dt;
+        if(!o.cut&&o.vy>0&&o.y>CH+o.k.r+10){o.cut=true;o.gone=true;if(!o.k.ball&&!o.k.gold&&ch.on)chLose(LT(`${o.k.e} 놓쳤어요! 하트 -1`,`Missed a ${o.k.e}! −1 heart`));}}
+      ch.obj=ch.obj.filter(o=>!(o.cut&&(o.gone||o.y>CH+60))&&o.y<CH+200);}
+    for(const b of ch.bits){b.vy+=900*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;b.rot+=b.vr*dt;b.l-=dt;}ch.bits=ch.bits.filter(b=>b.l>0&&b.y<CH+80);
+    for(const d of ch.drops){d.vy+=700*dt;d.x+=d.vx*dt;d.y+=d.vy*dt;d.l-=dt;}ch.drops=ch.drops.filter(d=>d.l>0);
+    for(const p of ch.pops){p.y-=40*dt;p.l-=dt;}ch.pops=ch.pops.filter(p=>p.l>0);
+    ch.flash=Math.max(0,ch.flash-dt);chDraw();};
+  requestAnimationFrame(chLoop);
+  $('#chGo').onclick=()=>{Object.assign(ch,{on:true,over:false,score:0,hearts:3,t:0,next:.6,obj:[],bits:[],drops:[],pops:[],cnt:{},flash:0});chEndInfo=null;
+    $('#chMsg').textContent=LT('쓱! 그어서 썰어요. 축구공은 조심!','Swipe to slice! Watch out for the soccer ball!');sfx('start');chPaint();
+    if(innerWidth<=720)chCv.scrollIntoView({block:'center',behavior:'smooth'});};
+  ENTER.chop=()=>{chFit();chPaint();};
+  chPaint();chIntro();
   route();
 }
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
