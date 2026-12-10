@@ -197,6 +197,9 @@ body.bfull{overflow:hidden}
 .mGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
 .mItem{border:3px solid #1b1a17;border-radius:14px;background:#fff;color:#1b1a17;padding:12px 10px;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;box-shadow:3px 3px 0 #1b1a17}
 .mItem.own{background:#fff8d6}
+.mTabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.mTabs button{min-height:40px;padding:0 14px;border:2px solid var(--line);border-radius:999px;background:var(--bg);font-family:Jua,sans-serif;font-size:16px}
+.mTabs button[aria-pressed=true]{background:var(--ye);color:#1b1a17;border-color:#1b1a17}
 .mItem .em{font-size:44px;line-height:1.15}
 .mItem b{font-family:Jua,sans-serif;font-weight:400;font-size:18px;word-break:keep-all;line-height:1.2}
 .mItem .pr{color:#1f7a45;font-size:15px}
@@ -424,7 +427,7 @@ body.bfull{overflow:hidden}
 </div>
 </div>
 <footer class="foot">
-<p class="ftNew"><span class="ftBadge">새 소식</span> <span id="ftUpd">12월 10일 · 새 장난감 '구구단 엘리베이터'가 생겼습니다</span></p>
+<p class="ftNew"><span class="ftBadge">새 소식</span> <span id="ftUpd">12월 10일 · 새 장난감 '구구단 엘리베이터'가 생기고, 용돈 100억 쓰기 살 거리가 67가지로 늘었습니다</span></p>
 <p>장난감 <b id="ftCnt"></b>개 · 로그인 없음 · 개인정보를 모으지 않습니다 · 방문 수만 쿠키 없이 익명으로 셉니다</p>
 <p>기록은 이 브라우저에만 저장됩니다 · <button class="ftClr" id="ftClr" type="button">기록 지우기</button></p>
 <p class="ftDad">솔이야 게임 재밌게 하렴 - 아빠가</p>
@@ -557,10 +560,11 @@ body.bfull{overflow:hidden}
 <section id="v-money" hidden>
 <div class="band wrap" style="padding-bottom:18px">
 <div class="top"><a class="back" href="#">← 놀이터</a><h2>용돈 100억 쓰기</h2></div>
-<p class="lead" style="margin-bottom:0">어느 날 용돈으로 100억 원을 받았어요. 사고 싶은 걸 마음껏 사 보세요. 다 쓰려면 생각보다 오래 걸려요. 가격은 대략이에요.</p>
+<p class="lead" style="margin-bottom:0">어느 날 용돈으로 100억 원을 받았어요. 사고 싶은 걸 마음껏 사 보세요. 먹을 것부터 무인도, 착한 일까지 67가지가 있어요. 위의 버튼으로 종류를 골라 볼 수 있어요. 다 쓰려면 생각보다 오래 걸려요. 가격은 대략이에요.</p>
 </div>
 <div class="stickyBar"><div class="wrap"><span class="big" id="mLeft">100억원</span><span class="sub" id="mLeftFull"></span><div class="mProg" aria-hidden="true"><i id="mProg"></i></div></div></div>
 <div class="band wrap" style="padding-top:18px">
+<div class="mTabs" id="mTabs" role="group" aria-label="종류 고르기"></div>
 <div class="mGrid" id="mGrid"></div>
 <div class="panel" style="margin-top:22px">
 <h3 style="margin:0;font-size:24px">영수증</h3>
@@ -1383,11 +1387,16 @@ function start(data){
   requestAnimationFrame(cookLoop);
 
   /* ---------- 용돈 100억 쓰기 ---------- */
-  const MI=[['tteok','🍢','떡볶이 1인분',4500],['icecream','🍦','아이스크림',1500],['ramyun','🍜','컵라면',1300],['chicken','🍗','치킨 한 마리',22000],['comic','📚','만화책 한 권',6000],['ball','⚽','축구공',35000],['shoes','👟','운동화',89000],['park','🎢','놀이공원 자유이용권',62000],['bike','🚲','자전거',300000],['console','🎮','게임기',400000],['laptop','💻','노트북',1500000],['jeju','✈️','제주도 가족여행',3000000],['piano','🎹','피아노',5000000],['car','🚗','작은 자동차',15000000],['classtteok','🥘','우리 반 1년 치 떡볶이',49275000],['camper','🚐','캠핑카',90000000],['gold','🪙','금덩어리 1kg',180000000],['bus','🚌','버스 한 대',250000000],['store','🏪','편의점 차리기',300000000],['carousel','🎠','회전목마',500000000],['space','🚀','우주여행 티켓',600000000],['apt','🏢','아파트 한 채',1000000000],['yacht','🛥️','요트',2000000000],['jet','🛩️','작은 전용 비행기',5000000000]].map(([id,e,n,p])=>({id,e,n,p}));
+  const MCAT={snack:'먹을 것',play:'놀이·학교',pet:'동물',trip:'여행·체험',ride:'탈것',place:'가게·집',wow:'깜짝 놀랄 것',good:'착한 일'};
+  const MI=[['snack','tteok','🍢','떡볶이 1인분',4500],['snack','icecream','🍦','아이스크림',1500],['snack','ramyun','🍜','컵라면',1300],['snack','bungeoppang','🐟','붕어빵 3개',2000],['snack','tanghulu','🍡','탕후루',4000],['snack','bubbletea','🧋','버블티',5500],['snack','malatang','🥣','마라탕',13000],['snack','chicken','🍗','치킨 한 마리',22000],['snack','pizza','🍕','피자 한 판',25000],['snack','cake','🎂','생일 케이크',38000],['snack','classsnack','🧁','우리 반 모두에게 간식 쏘기',150000],['snack','classtteok','🥘','우리 반 1년 치 떡볶이',49275000],['snack','lifeice','🍨','평생 매일 아이스크림 (80년)',43800000],['play','slime','🫧','슬라임 만들기 세트',8000],['play','comic','📚','만화책 한 권',6000],['play','ball','⚽','축구공',35000],['play','shoes','👟','운동화',89000],['play','claw','🧸','인형 뽑기 100번',100000],['play','blocks','🧱','커다란 블록 세트',150000],['play','trampoline','🤸','마당 트램펄린',300000],['play','console','🎮','게임기',400000],['play','robotdog','🤖','로봇 강아지',3000000],['play','laptop','💻','노트북',1500000],['play','piano','🎹','피아노',5000000],['play','library','📖','학교 도서관에 책 1만 권',150000000],['pet','goldfish','🐠','금붕어 한 마리',3000],['pet','hamster','🐹','햄스터와 집',60000],['pet','catfood','🐱','고양이 사료 1년 치',600000],['pet','zooday','🦒','동물원 사육사 체험 하루',200000],['pet','dogyear','🐶','강아지와 1년 살기 비용',3000000],['pet','horse','🐴','말 한 마리',30000000],['pet','aquarium','🐬','집에 커다란 수족관',80000000],['trip','park','🎢','놀이공원 자유이용권',62000],['trip','waterpark','🏊','워터파크 하루',60000],['trip','pension','🏡','수영장 펜션 1박',400000],['trip','jeju','✈️','제주도 가족여행',3000000],['trip','japan','🗾','일본 가족여행',4000000],['trip','antarctic','🐧','남극 탐험 여행',60000000],['trip','world','🌏','가족 세계 일주 1년',100000000],['trip','space','🚀','우주여행 티켓',600000000],['ride','bike','🚲','자전거',300000],['ride','kickboard','🛴','전동 킥보드',600000],['ride','car','🚗','작은 자동차',15000000],['ride','camper','🚐','캠핑카',90000000],['ride','bus','🚌','버스 한 대',250000000],['ride','firetruck','🚒','소방차',400000000],['ride','yacht','🛥️','요트',2000000000],['ride','heli','🚁','헬리콥터',3000000000],['ride','jet','🛩️','작은 전용 비행기',5000000000],['place','bungeoshop','🏪','붕어빵 가게 차리기',20000000],['place','store','🏬','편의점 차리기',300000000],['place','parkrent','🎡','놀이공원 하루 통째로 빌리기',300000000],['place','carousel','🎠','회전목마',500000000],['place','kidscafe','🛝','나만의 키즈카페',800000000],['place','apt','🏢','아파트 한 채',1000000000],['place','island','🏝️','작은 무인도',2000000000],['wow','ring','💍','다이아몬드 반지',10000000],['wow','gold','🪙','금덩어리 1kg',180000000],['wow','fossil','🦖','진짜 공룡 화석',1500000000],['wow','statue','🗿','내 얼굴 동상 세우기',50000000],['wow','fireworks','🎆','우리 동네 불꽃놀이',30000000],['good','coal','🔥','연탄 한 장 기부',900],['good','tree','🌳','나무 한 그루 심기',10000],['good','shelter','🐕','유기견 보호소 사료 1년',5000000],['good','playground','🛝','동네 놀이터 새로 고치기',200000000],['good','well','🚰','먼 나라에 우물 하나',5000000],['good','school','🏫','먼 나라에 학교 짓기',300000000]].map(([cat,id,e,n,p])=>({cat,id,e,n,p})).sort((a,b)=>a.p-b.p);
   const MALL=1e10;S.money=S.money||{};
   const mSpent=()=>MI.reduce((a,it)=>a+(S.money[it.id]||0)*it.p,0);
   const mOf=el=>MI.find(x=>x.id===el.closest('.mItem').dataset.id);
-  $('#mGrid').innerHTML=MI.map(it=>`<div class="mItem" data-id="${it.id}"><span class="em" aria-hidden="true">${it.e}</span><b>${it.n}</b><span class="pr">${won(it.p)}원</span><div class="ctl"><button class="sell">팔기</button><input type="number" min="0" inputmode="numeric" aria-label="${it.n} 개수"><button class="buy">사기</button></div></div>`).join('');
+  $('#mTabs').innerHTML=[['all','전체'],...Object.entries(MCAT)].map(([k,n])=>`<button type="button" data-cat="${k}" aria-pressed="${k==='all'}">${n}</button>`).join('');
+  $('#mTabs').onclick=e=>{const b=e.target.closest('[data-cat]');if(!b)return;const k=b.dataset.cat;/* 종류별로 골라 보기 */
+    for(const x of $('#mTabs').children)x.setAttribute('aria-pressed',x===b);
+    for(const el of $('#mGrid').children)el.hidden=k!=='all'&&el.dataset.cat!==k;};
+  $('#mGrid').innerHTML=MI.map(it=>`<div class="mItem" data-id="${it.id}" data-cat="${it.cat}"><span class="em" aria-hidden="true">${it.e}</span><b>${it.n}</b><span class="pr">${won(it.p)}원</span><div class="ctl"><button class="sell">팔기</button><input type="number" min="0" inputmode="numeric" aria-label="${it.n} 개수"><button class="buy">사기</button></div></div>`).join('');
   const mPaint=()=>{const spent=mSpent(),left=MALL-spent;
     $('#mLeft').textContent=won(left)+'원';
     $('#mLeftFull').textContent=left.toLocaleString('ko-KR')+'원 남음';
@@ -1398,7 +1407,7 @@ function start(data){
     const got=MI.filter(it=>S.money[it.id]);
     $('#mList').innerHTML=got.length?got.map(it=>`<li><span>${it.e} ${it.n} × ${S.money[it.id].toLocaleString('ko-KR')}</span><span>${won(it.p*S.money[it.id])}원</span></li>`).join(''):'<li><span>아직 아무것도 안 샀어요.</span></li>';
     $('#mSum').textContent=won(spent)+'원';
-    $('#mMsg').textContent=left<1300?'100억을 다 썼어요! 이제 다음 용돈을 기다릴 시간.':spent>=MALL/2?'벌써 절반 넘게 썼어요. 그래도 아직 많이 남았어요.':spent?'':'무엇부터 살까요?';
+    $('#mMsg').textContent=left<MI[0].p?'100억을 다 썼어요! 이제 다음 용돈을 기다릴 시간.':spent>=MALL/2?'벌써 절반 넘게 썼어요. 그래도 아직 많이 남았어요.':spent?'':'무엇부터 살까요?';
     save();};
   $('#mGrid').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const it=mOf(b),c=S.money[it.id]||0;
     if(b.classList.contains('buy')&&it.p<=MALL-mSpent()){S.money[it.id]=c+1;sfx('pop');}
