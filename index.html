@@ -2400,12 +2400,15 @@ function start(data){
   const chIntro=()=>{if(!ch.on&&!ch.over)$('#chMsg').textContent=LT('시작을 누르면 솔캣이 던지기 시작해요.','Press Start and Solcat starts tossing!');};
   LANGCB.push(()=>{chPaint();if(ch.over)chEndSay();else chIntro();});
   const chSlice=()=>{if(!cAudio())return;const t0=cAC.currentTime;burst(t0,.07,4200,.16);tone(1400,t0,.05,'sine',.05,700);};
-  const chToss=()=>{const lv=Math.min(1,ch.t/90),n=1+Math.floor(Math.random()*(1+lv*3.2));
+  /* 난이도: 10초마다 1단계씩 올라 12단계(2분)에서 멈춘다. f=0→1
+     한 번에 던지는 수 1개→최대 5개, 간격 1.8~2.2초→0.7~1.1초, 축구공 6%→20%, 날아가는 속도 1배→1.3배(높이는 같음) */
+  const CHMAX=12,chLv=()=>Math.min(CHMAX,Math.floor(ch.t/10));
+  const chToss=()=>{const L=chLv(),lv=L/CHMAX,n=1+Math.floor(Math.random()*(1+L/3));
     for(let k=0;k<n;k++){const rnd=Math.random();
-      const kind=rnd<.07+lv*.08?CHB:rnd<.12+lv*.08?CHG:CHK[Math.floor(Math.random()*CHK.length)];
+      const kind=rnd<.06+lv*.14?CHB:rnd<.11+lv*.14?CHG:CHK[Math.floor(Math.random()*CHK.length)];
       const x=260+Math.random()*280,tx=120+Math.random()*560,vy=-(720+Math.random()*180)*Math.sqrt(CH/600),flight=-2*vy/900;
       ch.obj.push({k:kind,x,y:CH+40,vx:(tx-x)/flight,vy,rot:Math.random()*6,vr:(Math.random()-.5)*5,born:ch.t+k*.18});}
-    ch.next=ch.t+Math.max(.7,1.7-lv*1.0)+Math.random()*.5;};
+    ch.next=ch.t+1.8-lv*1.1+Math.random()*.4;};
   const chLose=why=>{ch.hearts--;ch.flash=.35;sfx('bad');chPaint();
     if(why)$('#chMsg').textContent=why;
     if(ch.hearts<=0)chEnd();};
@@ -2456,8 +2459,11 @@ function start(data){
   const chLoop=ts=>{requestAnimationFrame(chLoop);if($('#v-chop').hidden){chPrev=0;return;}
     if(!chCv.width||Math.abs(chCv.getBoundingClientRect().width*Math.min(2,window.devicePixelRatio||1)-chCv.width)>2)chFit();
     const dt=chPrev?Math.min(.05,(ts-chPrev)/1000):0;chPrev=ts;
-    if(ch.on){ch.t+=dt;if(ch.t>=ch.next)chToss();
-      for(const o of ch.obj){if(o.born>ch.t)continue;o.vy+=900*dt;o.x+=o.vx*dt;o.y+=o.vy*dt;o.rot+=o.vr*dt;
+    if(ch.on){ch.t+=dt;const L=chLv();
+      if(L>ch.lv){ch.lv=L;ch.sp=1+L/CHMAX*.3;sfx('pop');
+        ch.pops.push({x:CW/2,y:CH*.3,txt:L>=CHMAX?LT('최고 단계!','Max level!'):LT(`${L+1}단계! 더 빨라져요`,`Level ${L+1}! Faster!`),l:1.4,combo:true});}
+      if(ch.t>=ch.next)chToss();const ds=dt*ch.sp;
+      for(const o of ch.obj){if(o.born>ch.t)continue;o.vy+=900*ds;o.x+=o.vx*ds;o.y+=o.vy*ds;o.rot+=o.vr*ds;
         if(!o.cut&&o.vy>0&&o.y>CH+o.k.r+10){o.cut=true;o.gone=true;if(!o.k.ball&&!o.k.gold&&ch.on)chLose(LT(`${o.k.e} 놓쳤어요! 하트 -1`,`Missed a ${o.k.e}! −1 heart`));}}
       ch.obj=ch.obj.filter(o=>!(o.cut&&(o.gone||o.y>CH+60))&&o.y<CH+200);}
     for(const b of ch.bits){b.vy+=900*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;b.rot+=b.vr*dt;b.l-=dt;}ch.bits=ch.bits.filter(b=>b.l>0&&b.y<CH+80);
@@ -2465,7 +2471,7 @@ function start(data){
     for(const p of ch.pops){p.y-=40*dt;p.l-=dt;}ch.pops=ch.pops.filter(p=>p.l>0);
     ch.flash=Math.max(0,ch.flash-dt);chDraw();};
   requestAnimationFrame(chLoop);
-  $('#chGo').onclick=()=>{Object.assign(ch,{on:true,over:false,score:0,hearts:3,t:0,next:.6,obj:[],bits:[],drops:[],pops:[],cnt:{},flash:0});chEndInfo=null;
+  $('#chGo').onclick=()=>{Object.assign(ch,{on:true,over:false,score:0,hearts:3,t:0,lv:0,sp:1,next:.6,obj:[],bits:[],drops:[],pops:[],cnt:{},flash:0});chEndInfo=null;
     $('#chMsg').textContent=LT('쓱! 그어서 썰어요. 축구공은 조심!','Swipe to slice! Watch out for the soccer ball!');sfx('start');chPaint();
     if(innerWidth<=720)chCv.scrollIntoView({block:'center',behavior:'smooth'});};
   ENTER.chop=()=>{chFit();chPaint();};
