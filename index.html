@@ -339,6 +339,23 @@ body.bfull{overflow:hidden}
 .ckCh button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #1b1a17}
 .ckStat{display:flex;justify-content:space-between;align-items:center;font-family:Jua,sans-serif;font-size:20px}
 @media(max-width:720px){#ckSvg{width:min(78vw,300px)}.ckQ{font-size:26px;margin:2px 0 8px}.ckCh button{min-height:50px;font-size:20px}}
+/* word (받아쓰기 낱말 퍼즐) */
+.wdBox{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}
+.wdPic{font-size:96px;line-height:1.1;min-height:106px}
+.wdHint{font-size:19px;margin:0;word-break:keep-all}
+.wdSnd{font-family:Jua,sans-serif;font-size:22px;color:#c2410c;margin:0;min-height:1.2em}
+.wdSlots{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:6px 0 2px}
+.wdSlot{width:60px;height:66px;border:3px dashed #1b1a17;border-radius:12px;background:#fff;color:#1b1a17;font-family:Jua,sans-serif;font-size:36px;display:grid;place-items:center}
+.wdSlot.on{border-style:solid;background:#fff6cf}
+.wdSlots.ok .wdSlot{background:#8fd18a;border-style:solid}
+.wdSlots.bad{animation:ggshake .4s}
+.wdSlots.bad .wdSlot{background:#ff8a7a;border-style:solid}
+.wdTiles{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:8px 0 10px}
+.wdTiles button{min-height:62px;border:3px solid #1b1a17;border-radius:14px;background:#fff;color:#1b1a17;font-family:Jua,sans-serif;font-size:30px;box-shadow:3px 3px 0 #1b1a17;touch-action:manipulation}
+.wdTiles button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #1b1a17}
+.wdTiles button:disabled{opacity:.25;box-shadow:none}
+.wdAct{display:flex;gap:10px;justify-content:center}
+@media(max-width:720px){.wdPic{font-size:52px;min-height:58px}.wdBox{gap:4px}.wdHint{font-size:17px}.wdSlot{width:52px;height:56px;font-size:30px}.wdTiles button{min-height:54px;font-size:26px}.wdTiles{gap:8px}}
 /* 모바일: 엘리베이터를 가로 한 줄로 줄여 문제·숫자 패드가 한 화면에 들어오게 */
 @media(max-width:720px){
   .ggShaft{flex-direction:row;min-height:0;padding:10px 12px;gap:12px;background-size:100% 50px}
@@ -358,7 +375,7 @@ body.bfull{overflow:hidden}
 @media(max-width:720px){.stage{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.mix{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}.mix .op.eq{display:none}.mix .res{grid-column:1/-1}}
-@media(prefers-reduced-motion:reduce){.card,#tap svg,.tlEv,#fBtn{transition:none}.fPuff{display:none}.ggDoor{transition:none}.ggShaft.up,.ggShaft.dn,.ggQ.shake,.toast{animation:none}#ckSvg .hand{transition:none}#lRules li.new{animation:none}.pop{animation:none;display:none}.food.flip,.food.flipx,.take.ready,.hint.ready{animation:none}}
+@media(prefers-reduced-motion:reduce){.card,#tap svg,.tlEv,#fBtn{transition:none}.fPuff{display:none}.ggDoor{transition:none}.ggShaft.up,.ggShaft.dn,.ggQ.shake,.wdSlots.bad,.toast{animation:none}#ckSvg .hand{transition:none}#lRules li.new{animation:none}.pop{animation:none;display:none}.food.flip,.food.flipx,.take.ready,.hint.ready{animation:none}}
 </style>
 </head>
 <body>
@@ -447,10 +464,14 @@ body.bfull{overflow:hidden}
 <span class="art" style="background:#ffb35c"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="150" cy="104" r="78" fill="#fff" stroke="#1b1a17" stroke-width="6"/><g fill="#1b1a17" font-family="Jua,sans-serif" font-size="20" text-anchor="middle"><text x="150" y="48">12</text><text x="210" y="111">3</text><text x="150" y="172">6</text><text x="90" y="111">9</text></g><path d="M150 104 L176 66" stroke="#1b1a17" stroke-width="9" stroke-linecap="round"/><path d="M150 104 L96 104" stroke="#ff7a1a" stroke-width="6" stroke-linecap="round"/><circle cx="150" cy="104" r="7" fill="#1b1a17"/><circle cx="96" cy="34" r="14" fill="#ffd23f" stroke="#1b1a17" stroke-width="4"/><circle cx="204" cy="34" r="14" fill="#ffd23f" stroke="#1b1a17" stroke-width="4"/><rect x="242" y="128" width="66" height="40" rx="12" fill="#fff" stroke="#1b1a17" stroke-width="4"/><text x="275" y="155" font-size="20" text-anchor="middle" font-family="Jua,sans-serif" fill="#1b1a17">?시?분</text></svg></span>
 <span class="cap"><h2>시계 맞히기</h2><p>바늘을 보고 몇 시인지 맞히고, 말한 시각으로 바늘을 돌려요.</p></span>
 </a>
+<a class="card" href="#word">
+<span class="art" style="background:#b8e986"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="30" y="20" width="200" height="170" rx="10" fill="#fff" stroke="#1b1a17" stroke-width="5"/><g stroke="#9ad0ff" stroke-width="3"><path d="M44 64h172M44 104h172M44 144h172"/></g><path d="M60 20v170" stroke="#ff8a7a" stroke-width="3"/><text x="130" y="96" font-size="64" text-anchor="middle">🍎</text><g font-family="Jua,sans-serif" font-size="30" text-anchor="middle" fill="#1b1a17"><rect x="86" y="118" width="46" height="50" rx="8" fill="#fff6cf" stroke="#1b1a17" stroke-width="4"/><text x="109" y="154">사</text><rect x="140" y="118" width="46" height="50" rx="8" fill="#fff" stroke="#1b1a17" stroke-width="4" stroke-dasharray="7 5"/></g><g font-family="Jua,sans-serif" font-size="28" text-anchor="middle" fill="#1b1a17"><rect x="246" y="40" width="54" height="54" rx="10" fill="#ffd23f" stroke="#1b1a17" stroke-width="4" transform="rotate(8 273 67)"/><text x="273" y="78" transform="rotate(8 273 67)">과</text><rect x="240" y="112" width="54" height="54" rx="10" fill="#fff" stroke="#1b1a17" stroke-width="4" transform="rotate(-10 267 139)"/><text x="267" y="150" transform="rotate(-10 267 139)">고</text></g></svg></span>
+<span class="cap"><h2>받아쓰기 낱말 퍼즐</h2><p>그림을 보고 글자 조각을 골라 낱말을 완성해요. 헷갈리는 받침을 조심!</p></span>
+</a>
 </div>
 </div>
 <footer class="foot">
-<p class="ftNew"><span class="ftBadge">새 소식</span> <span id="ftUpd">12월 10일 · 새 장난감 '시계 맞히기'와 '구구단 엘리베이터'가 생기고, 용돈 100억 쓰기 살 거리가 67가지로 늘었습니다</span></p>
+<p class="ftNew"><span class="ftBadge">새 소식</span> <span id="ftUpd">12월 10일 · 새 장난감 '받아쓰기 낱말 퍼즐', '시계 맞히기', '구구단 엘리베이터'가 생기고, 용돈 100억 쓰기 살 거리가 67가지로 늘었습니다</span></p>
 <p>장난감 <b id="ftCnt"></b>개 · 로그인 없음 · 개인정보를 모으지 않습니다 · 방문 수만 쿠키 없이 익명으로 셉니다</p>
 <p>기록은 이 브라우저에만 저장됩니다 · <button class="ftClr" id="ftClr" type="button">기록 지우기</button></p>
 <p class="ftDad">솔이야 게임 재밌게 하렴 - 아빠가</p>
@@ -714,6 +735,29 @@ body.bfull{overflow:hidden}
 </div>
 </div>
 </section>
+<section id="v-word" hidden>
+<div class="band wrap">
+<div class="top"><a class="back" href="#">← 놀이터</a><h2>받아쓰기 낱말 퍼즐</h2></div>
+<p class="lead">문제는 10개예요. 그림과 설명을 보고, 글자 조각을 차례대로 눌러 낱말을 만들어요. 🔊를 누르면 낱말을 읽어 줘요. 비슷한 글자가 섞여 있으니 받침을 잘 보세요.</p>
+<div class="ckLv" id="wdLv"><span style="color:var(--mute);font-size:15px">난이도</span></div>
+<div class="stage">
+<div class="panel wdBox">
+<div class="wdPic" id="wdPic" aria-hidden="true">📝</div>
+<p class="wdHint" id="wdHint">시작을 누르세요</p>
+<p class="wdSnd" id="wdSnd"></p>
+<div class="wdSlots" id="wdSlots" aria-live="polite"></div>
+<div class="wdTiles" id="wdTiles"></div>
+<div class="wdAct"><button class="btn ghost" id="wdSay" type="button">🔊 듣기</button><button class="btn ghost" id="wdDel" type="button">⌫ 지우기</button></div>
+</div>
+<div class="panel">
+<div class="ckStat"><span id="wdNo">문제 0 / 10</span><span id="wdScore">⭐ 0</span></div>
+<p class="cmsg" id="wdMsg" aria-live="polite"></p>
+<div class="row"><button class="btn" id="wdGo" type="button">시작</button><span class="jua" id="wdTime" style="font-size:24px;margin-left:auto;font-variant-numeric:tabular-nums">0.0초</span></div>
+<p id="wdBest" style="color:var(--mute);font-size:14px;margin:10px 0 0"></p>
+</div>
+</div>
+</div>
+</section>
 </main>
 
 <script>
@@ -758,7 +802,7 @@ function start(data){
   window.claude?.hot?.snapshot?.(()=>S);
 
   /* routing */
-  const views=['ramen','acorn','kitchen','battle','grill','bungeo','tako','money','rope','lunch','pizza','time','fart','gugu','clock'];
+  const views=['ramen','acorn','kitchen','battle','grill','bungeo','tako','money','rope','lunch','pizza','time','fart','gugu','clock','word'];
   const ENTER={};/* 화면에 들어올 때 할 일 (아래 각 게임에서 등록) */
   $('#ftCnt').textContent=document.querySelectorAll('#v-home .card').length;
   let ftClrT=0;/* 두 번 눌러야 지운다: 첫 번째는 경고, 4초 안에 다시 누르면 삭제 */
@@ -1959,6 +2003,78 @@ function start(data){
     $('#ckGo').textContent='다시 시작';$('#ckGo').disabled=false;ck.n=10;ckPaint();};
   $('#ckGo').onclick=()=>{Object.assign(ck,{on:true,n:0,ok:0,t0:performance.now(),t1:0});$('#ckGo').disabled=true;$('#ckGo').textContent='푸는 중…';ckNext();};
   ckDraw(10*60+10,true);ckLvPaint();ckPaint();
+
+  /* ===== 받아쓰기 낱말 퍼즐 =====
+     그림·설명(어려움은 소리 [가치]도)을 보고 글자 조각을 차례로 눌러 낱말 완성. 10문제.
+     조각 = 정답 글자 + 헷갈리는 글자(받침·모음이 비슷하거나 소리 나는 대로 쓴 것) + 같은 난이도 다른 낱말의 글자로 8개 채움.
+     낱말: [낱말, 그림, 설명, 헷갈리는 글자, 소리(어려움)] */
+  S.word=S.word||{lv:'easy',best:{}};
+  const WDLV={easy:'쉬움 (그림 낱말)',mid:'보통 (헷갈리는 받침)',hard:'어려움 (소리와 다른 글자)'};
+  const WD={
+    easy:[['사과','🍎','빨갛고 아삭한 과일','샤구'],['나비','🦋','꽃 위를 팔랑팔랑 날아요','너베'],['기차','🚂','칙칙폭폭 길게 달려요','지챠'],['바나나','🍌','노랗고 길쭉한 과일','버너'],
+      ['우유','🥛','하얗고 고소한 마실 거리','오요'],['토끼','🐰','귀가 길고 깡충깡충 뛰어요','도키'],['하마','🦛','입이 아주 큰 물속 동물','허머'],['오리','🦆','꽥꽥 헤엄치는 새','어이'],
+      ['포도','🍇','송이송이 보라색 과일','보토'],['모자','🧢','머리에 써요','무쟈'],['거미','🕷️','줄을 쳐서 집을 지어요','가매'],['개미','🐜','줄지어 가는 작은 곤충','게메'],
+      ['피아노','🎹','건반을 눌러 연주해요','비야'],['비누','🧼','손을 씻으면 거품이 보글보글','피노'],['고래','🐋','바다에서 가장 큰 동물','구레'],['너구리','🦝','눈가가 까만 동물','노두'],
+      ['가위','✂️','종이를 싹둑 잘라요','거의'],['시계','🕰️','째깍째깍 시간을 알려요','세개'],['자전거','🚲','두 바퀴로 씽씽','저잔']],
+    mid:[['부엌','🍳','밥을 짓는 곳','억업'],['닭','🐔','꼬끼오! 하고 우는 새','닥달'],['꽃','🌷','봄에 피는 예쁜 것','꼳꼿'],['숲','🌲','나무가 많이 모인 곳','숩숫'],
+      ['낮','☀️','해가 떠 있는 때 (밤의 반대)','낟낫'],['무릎','🦵','다리 가운데 접히는 곳','릅룹'],['앞니','🦷','입 앞쪽에 난 이','압암'],['깍두기','🥢','무로 만든 네모 김치','깎꺽'],
+      ['옷걸이','👕','옷을 걸어 두는 것','옫거리'],['손톱','💅','손가락 끝의 단단한 것','똡솜'],['숟가락','🥄','밥을 떠먹어요','숫까'],['젓가락','🥢','두 개로 반찬을 집어요','젇까'],
+      ['햇빛','🌞','해에서 오는 밝은 빛','핻빗'],['낚시','🎣','물고기를 잡아요','낙씨'],['흙','🪴','화분에 담는 것','흑흘'],['밭','🥕','채소를 기르는 곳','받밧'],
+      ['부엉이','🦉','밤에 부엉부엉 우는 새','붱엉어'],['떡볶이','🌶️','빨갛고 매콤한 떡 요리','뽁복기'],['꽃게','🦀','옆으로 걷는 바다 동물','꼳께']],
+    hard:[['같이','👫','친구랑 함께','갇가치','가치'],['해돋이','🌅','아침에 해가 떠오르는 것','돗도지','해도지'],['국물','🍲','찌개나 라면의 물','궁굼','궁물'],
+      ['신라','👑','옛날 나라 이름','실날','실라'],['식물','🌱','땅에 뿌리를 내리고 자라요','싱싴','싱물'],['작년','📅','올해의 바로 전 해','장잔','장년'],
+      ['학교','🏫','친구들과 공부하는 곳','꾜하','학꾜'],['입학','🎒','학교에 처음 들어가요','이팍','이팍'],['좋아요','👍','마음에 들어요','조좃','조아요'],
+      ['많이','🍙','적게의 반대','마니만','마니'],['앉아','🪑','의자에 ○○ 쉬어요','안자','안자'],['깨끗이','🧽','먼지 하나 없이','끄시끗','깨끄시'],
+      ['축하','🎂','생일을 ○○해요','추카','추카'],['굳이','🙅','꼭 그렇게 하지 않아도 될 일을','구지','구지'],['맏이','👦','형제 중 첫째','마지','마지'],
+      ['읽기','📖','책을 소리 내어 ○○','익일끼','일끼'],['놓아','🧺','바구니를 바닥에 내려 ○○','노나','노아']]
+  };
+  const wd={on:false,n:0,ok:0,w:null,pick:[],t0:0,t1:0,busy:false,list:[]};
+  const wdJ=(s,a,b)=>{const c=s.charCodeAt(s.length-1)-0xAC00;return s+(c>=0&&c<11172&&c%28?a:b);};
+  const wdShuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+  const wdCan='speechSynthesis' in window&&typeof SpeechSynthesisUtterance==='function';
+  if(!wdCan)$('#wdSay').hidden=true;
+  const wdSay=w=>{if(!wdCan||!w)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(w);u.lang='ko-KR';u.rate=.8;speechSynthesis.speak(u);}catch(e){}};
+  const wdPaint=()=>{$('#wdNo').textContent=`문제 ${Math.min(wd.n,10)} / 10`;$('#wdScore').textContent=`⭐ ${wd.ok}`;
+    const b=S.word.best[S.word.lv];$('#wdBest').textContent=b?`${WDLV[S.word.lv]} 최고 기록: ⭐ ${b.ok} · ${b.t}초`:'';};
+  const wdTime=()=>{$('#wdTime').textContent=(wd.t0?((wd.t1||performance.now())-wd.t0)/1000:0).toFixed(1)+'초';};
+  setInterval(()=>{if(wd.on&&!$('#v-word').hidden)wdTime();},100);
+  const wdLvPaint=()=>{$('#wdLv').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lv===S.word.lv));};
+  for(const k in WDLV){const b=document.createElement('button');b.type='button';b.dataset.lv=k;b.textContent=WDLV[k];
+    b.onclick=()=>{if(wd.on)return;S.word.lv=k;save();wdLvPaint();wdPaint();};$('#wdLv').appendChild(b);}
+  const wdSlots=()=>{const w=wd.w[0];$('#wdSlots').className='wdSlots';
+    $('#wdSlots').innerHTML=[...w].map((_,i)=>{const p=wd.pick[i];return `<span class="wdSlot${p!=null?' on':''}">${p!=null?wd.tiles[p]:''}</span>`;}).join('');
+    $('#wdTiles').querySelectorAll('button').forEach((b,i)=>b.disabled=wd.pick.includes(i)||wd.busy);};
+  const wdNext=()=>{wd.busy=false;wd.n++;if(wd.n>10){wdEnd();return;}
+    const pool=WD[S.word.lv],w=wd.list[wd.n-1];wd.w=w;wd.pick=[];
+    const ans=[...w[0]],tiles=[...ans];
+    for(const c of w[3])if(!tiles.includes(c)&&tiles.length<8)tiles.push(c);
+    const more=wdShuffle(pool.flatMap(x=>[...x[0]]));for(const c of more){if(tiles.length>=8)break;if(!tiles.includes(c))tiles.push(c);}
+    wd.tiles=wdShuffle(tiles);
+    $('#wdPic').textContent=w[1];$('#wdHint').textContent=w[2];$('#wdSnd').textContent=w[4]?`소리: [${w[4]}]`:'';
+    $('#wdTiles').innerHTML=wd.tiles.map((c,i)=>`<button type="button" data-i="${i}">${c}</button>`).join('');
+    $('#wdMsg').textContent=`${ans.length}글자 낱말이에요.`;wdSlots();wdPaint();};
+  const wdJudge=()=>{const w=wd.w[0],got=wd.pick.map(i=>wd.tiles[i]).join(''),good=got===w;wd.busy=true;
+    if(good){wd.ok++;sfx('good');$('#wdMsg').textContent=`딩동! '${w}' 맞아요.`;wdSlots();$('#wdSlots').classList.add('ok');}
+    else{sfx('bad');$('#wdMsg').textContent=`앗, '${got}'${wdJ(got,'이','가').slice(got.length)} 아니라 '${w}'${wdJ(w,'이에요','예요').slice(w.length)}.`;wdSlots();$('#wdSlots').classList.add('bad');
+      setTimeout(()=>{$('#wdSlots').className='wdSlots ok';$('#wdSlots').innerHTML=[...w].map(c=>`<span class="wdSlot">${c}</span>`).join('');},900);}
+    wdPaint();setTimeout(wdNext,good?1000:2600);};
+  $('#wdTiles').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b||!wd.on||wd.busy)return;const i=+b.dataset.i;if(wd.pick.includes(i))return;
+    wd.pick.push(i);sfx('place');wdSlots();if(wd.pick.length===wd.w[0].length)wdJudge();});
+  $('#wdDel').onclick=()=>{if(!wd.on||wd.busy||!wd.pick.length)return;wd.pick.pop();sfx('pop');wdSlots();};
+  $('#wdSlots').addEventListener('click',e=>{const s=e.target.closest('.wdSlot');if(!s||!wd.on||wd.busy)return;const k=[...$('#wdSlots').children].indexOf(s);
+    if(k<wd.pick.length){wd.pick.length=k;sfx('pop');wdSlots();}});
+  $('#wdSay').onclick=()=>wdSay(wd.w?.[0]);
+  const wdEnd=()=>{wd.on=false;wd.t1=performance.now();wdTime();const t=Math.round((wd.t1-wd.t0)/100)/10,lv=S.word.lv,b=S.word.best[lv];
+    const nb=!b||wd.ok>b.ok||(wd.ok===b.ok&&t<b.t);if(nb)S.word.best[lv]={ok:wd.ok,t};save();
+    $('#wdPic').textContent=wd.ok===10?'🏆':'📝';$('#wdHint').textContent=wd.ok===10?'🎉 10문제 다 맞혔어요!':`⭐ ${wd.ok}개 맞혔어요`;$('#wdSnd').textContent='';
+    $('#wdSlots').innerHTML='';$('#wdTiles').innerHTML='';
+    $('#wdMsg').textContent=(wd.ok>=9?'받아쓰기 왕이에요! ':wd.ok>=6?'잘했어요! ':'조금만 더 연습해요. ')+`${t}초 걸렸어요.`+(nb?' 새 최고 기록!':'');
+    if(nb||wd.ok===10)sfx('perfect');if(wd.ok===10)toast('🎉 받아쓰기 왕! 10문제 다 맞혔어요');
+    $('#wdGo').textContent='다시 시작';$('#wdGo').disabled=false;wd.n=10;wdPaint();};
+  $('#wdGo').onclick=()=>{Object.assign(wd,{on:true,n:0,ok:0,t0:performance.now(),t1:0,list:wdShuffle([...WD[S.word.lv]]).slice(0,10)});
+    $('#wdGo').disabled=true;$('#wdGo').textContent='푸는 중…';wdNext();
+    if(innerWidth<=720)$('.wdBox').scrollIntoView({block:'start',behavior:'smooth'});};
+  wdLvPaint();wdPaint();
 
   route();
 }
