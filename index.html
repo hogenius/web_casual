@@ -418,6 +418,25 @@ body.bfull{overflow:hidden}
 .rnPad button.on{transform:translate(3px,3px);box-shadow:1px 1px 0 #1b1a17}
 @media(max-width:720px),(pointer:coarse){.rnPad{display:block}}
 #skCv{width:100%;aspect-ratio:1/1;display:block;border:3px solid #1b1a17;border-radius:18px;touch-action:none;box-shadow:5px 5px 0 #1b1a17;background:#9ad0ff;user-select:none;-webkit-user-select:none}
+#ptBoard{background:#fffaf0;color:#1b1a17;border:3px solid #1b1a17;border-radius:18px;box-shadow:5px 5px 0 #1b1a17;padding:16px 12px;max-width:480px;margin:0 auto;font-family:Jua,sans-serif}
+.ptPair{display:flex;gap:10px;justify-content:center;align-items:flex-start}
+.ptSw{flex:1;text-align:center;font-size:18px}
+.ptCir{width:min(150px,34vw);aspect-ratio:1;border-radius:50%;border:4px solid #1b1a17;margin:0 auto 6px;transition:background-color .35s;background:#fff;position:relative}
+.ptBowl{box-shadow:inset 0 -10px 0 rgba(0,0,0,.12)}
+.ptBowl.empty::after{content:attr(data-t);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#9a8f80;font-size:15px}
+#ptDrops{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;min-height:16px;padding:0 4px}
+#ptDrops i{width:12px;height:12px;border-radius:50% 0 50% 50%;transform:rotate(-45deg);border:1.5px solid #1b1a17}
+#ptTubes{display:flex;gap:8px;justify-content:center;margin:14px 0 12px;flex-wrap:wrap}
+.ptTube{width:62px;height:88px;border:3px solid #1b1a17;border-radius:14px;background:#fff;color:#1b1a17;font-family:Jua,sans-serif;font-size:15px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 0 6px;cursor:pointer;box-shadow:3px 3px 0 #1b1a17;position:relative;touch-action:manipulation}
+.ptTube::before{content:'';position:absolute;top:8px;left:50%;width:36px;height:36px;margin-left:-18px;border-radius:50% 0 50% 50%;transform:rotate(-45deg);background:var(--c);border:3px solid #1b1a17}
+.ptTube:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #1b1a17}
+.ptTube:disabled{opacity:.35;cursor:default}
+.ptTube[hidden]{display:none}
+.ptBtns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.ptBtns .btn{font-size:16px;padding:8px 14px}
+#ptRes{text-align:center;font-size:19px;min-height:1.4em;margin-top:10px;line-height:1.4}
+#lkCv{width:100%;max-width:480px;margin:0 auto;aspect-ratio:24/25;display:block;border:3px solid #1b1a17;border-radius:18px;touch-action:manipulation;box-shadow:5px 5px 0 #1b1a17;background:#cdeaa0;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+@media(max-width:720px){#v-paint .stage,#v-road .stage{gap:12px}#v-paint .stage>.panel,#v-road .stage>.panel{padding:10px 14px;order:-1}#v-paint .chStat .big,#v-road .chStat .big{font-size:30px}#v-paint .lead,#v-road .lead{margin-bottom:10px;font-size:15px}#v-paint .cmsg,#v-road .cmsg{min-height:1.5em;margin:6px 0}}
 #buCv{width:100%;max-width:480px;margin:0 auto;aspect-ratio:3/4;display:block;border:3px solid #1b1a17;border-radius:18px;touch-action:none;box-shadow:5px 5px 0 #1b1a17;background:#ffe9c7;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 @media(max-width:720px){#v-burger .stage{gap:12px}#v-burger .stage>.panel{padding:10px 14px;order:-1}#v-burger .chStat .big{font-size:30px}#v-burger .lead{margin-bottom:10px;font-size:15px}#v-burger .cmsg{min-height:1.5em;margin:6px 0}}
 #gtCv{width:100%;max-width:480px;margin:0 auto;aspect-ratio:3/4;display:block;border:3px solid #1b1a17;border-radius:18px;touch-action:none;box-shadow:5px 5px 0 #1b1a17;background:#9fd479;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
@@ -618,6 +637,14 @@ body.bfull{overflow:hidden}
 <span class="art" style="background:#ffe9c7"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g stroke="#1b1a17" stroke-width="4" stroke-linejoin="round"><path d="M96 176h104q8 0 8-8v-6H88v6q0 8 8 8z" fill="#e0a052"/><rect x="92" y="146" width="112" height="16" rx="7" fill="#6b3a1e"/><path d="M88 146h120l-10 8-8-6-10 8-10-8-10 8-10-8-10 8-10-8-10 8-10-8-10 8-8-6z" fill="#ffd23f"/><path d="M86 140q10-10 20 0t20 0 20 0 20 0 20 0 20 0v6H86z" fill="#7ccf4a"/><path d="M98 134q50-56 100 0z" fill="#e8a85a"/><path d="M118 46q32-34 64 0z" fill="#e8a85a"/><rect x="124" y="80" width="52" height="12" rx="6" fill="#6b3a1e"/></g><g fill="#fff"><ellipse cx="132" cy="118" rx="4" ry="2.5"/><ellipse cx="150" cy="110" rx="4" ry="2.5"/><ellipse cx="168" cy="118" rx="4" ry="2.5"/></g><path d="M150 56v14M150 94v10" stroke="#1b1a17" stroke-width="3" stroke-dasharray="4 5"/><text x="258" y="150" font-size="44" text-anchor="middle">🐱</text><text x="46" y="70" font-size="30" text-anchor="middle">🧦</text><rect x="228" y="20" width="76" height="66" rx="8" fill="#fff" stroke="#1b1a17" stroke-width="3"/><g font-family="Jua,sans-serif" font-size="13" fill="#1b1a17"><text x="238" y="40">✓ 빵</text><text x="238" y="58">✓ 패티</text><text x="238" y="76">· 치즈</text></g></svg></span>
 <span class="cap"><h2><span data-en="Solcat Burger Shop">솔캣 버거 가게</span></h2><p data-en="Ingredients fall from the sky! Move the plate and catch them in the order on the ticket.">하늘에서 햄버거 재료가 떨어져요! 접시를 움직여 주문서 순서대로 받아서 쌓아요.</p></span>
 </a>
+<a class="card" href="#paint" data-date="2026-12-11">
+<span class="art" style="background:#fff4e0"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g stroke="#1b1a17" stroke-width="4" stroke-linejoin="round"><path d="M40 112c0-44 46-72 96-66 48 6 74 40 62 70-8 20-34 14-40 30-6 18 14 34-14 40-58 12-104-28-104-74z" fill="#fde7c2"/><circle cx="78" cy="96" r="14" fill="#e8322b"/><circle cx="110" cy="72" r="14" fill="#ffd21f"/><circle cx="148" cy="76" r="14" fill="#2a5f99"/><circle cx="166" cy="108" r="12" fill="#fff"/><circle cx="96" cy="128" r="12" fill="#222"/><path d="M212 100h28" stroke-width="5"/><path d="M234 90l12 10-12 10" fill="none" stroke-width="5"/><circle cx="276" cy="100" r="30" fill="#4c9a3a"/></g><text x="276" y="160" font-size="34" text-anchor="middle">🖌️</text></svg></span>
+<span class="cap"><h2><span data-en="Paint Mixing">색깔 섞기 물감</span></h2><p data-en="Mix red, yellow and blue drops to match the target color. Can you make the exact shade?">빨강·노랑·파랑 물감을 한 방울씩 섞어서 주어진 색을 똑같이 만들어요. 몇 방울씩 넣어야 할까요?</p></span>
+</a>
+<a class="card" href="#road" data-date="2026-12-11">
+<span class="art" style="background:#cdeaa0"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g stroke="#7bb04a" stroke-width="3" fill="#a8d877"><rect x="70" y="40" width="60" height="60" rx="8"/><rect x="130" y="40" width="60" height="60" rx="8"/><rect x="190" y="40" width="60" height="60" rx="8"/><rect x="70" y="100" width="60" height="60" rx="8"/><rect x="130" y="100" width="60" height="60" rx="8"/><rect x="190" y="100" width="60" height="60" rx="8"/></g><path d="M40 70H160V130H280" fill="none" stroke="#6b4a2b" stroke-width="30" stroke-linejoin="round"/><path d="M40 70H160V130H280" fill="none" stroke="#ffd86b" stroke-width="22" stroke-linejoin="round"/><path d="M220 100v60" stroke="#6b4a2b" stroke-width="30"/><path d="M220 103v54" stroke="#f1dcb0" stroke-width="22"/><text x="30" y="62" font-size="38" text-anchor="middle">🐱</text><text x="292" y="122" font-size="34" text-anchor="middle">🐟</text><path d="M168 30a16 16 0 1 1 14 18" fill="none" stroke="#1b1a17" stroke-width="4"/><path d="M186 40l-4 10-9-6" fill="none" stroke="#1b1a17" stroke-width="4"/></svg></span>
+<span class="cap"><h2><span data-en="Solcat Road Link">솔캣 길 잇기</span></h2><p data-en="Tap the tiles to turn them and connect a road from Solcat to the fish!">길 조각을 눌러 빙글빙글 돌려서 솔캣이 생선까지 걸어갈 길을 이어 줘요!</p></span>
+</a>
 <a class="card" href="#chop" data-date="2026-12-10">
 <span class="art" style="background:#ff9eb5"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M60 196 q100 -40 200 0" fill="#c97b3c" stroke="#1b1a17" stroke-width="5"/><g font-size="46" text-anchor="middle"><text x="70" y="78" transform="rotate(-20 70 62)">🥕</text><text x="248" y="70" transform="rotate(18 248 54)">🍉</text><text x="160" y="132">🍎</text></g><path d="M40 150 L290 30" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".9"/><path d="M40 150 L290 30" stroke="#1b1a17" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 10"/><g fill="#ffd23f" stroke="#1b1a17" stroke-width="3"><circle cx="118" cy="40" r="6"/><circle cx="210" cy="150" r="5"/><circle cx="292" cy="130" r="4"/></g></svg></span>
 <span class="cap"><h2><span data-en="Solcat Chop Chop">솔캣 채소 썰기</span></h2><p data-en="Swipe to slice the veggies and fruit Solcat tosses up. Don’t cut the soccer ball!">솔캣이 던져 올린 채소와 과일을 손가락으로 쓱 썰어요. 축구공은 자르면 안 돼요!</p></span>
@@ -627,10 +654,10 @@ body.bfull{overflow:hidden}
 <div class="fbar" id="fbar" inert><p><a class="ftCoffee" href="https://buymeacoffee.com/hogenius" target="_blank" rel="noopener" data-en="☕ Enjoyed it? Buy us a coffee (for grown-ups)">☕ 재미있으셨다면 커피 한 잔 후원해 주세요(어른용)</a></p>
 <p data-en="© 2026 Solcat Playground · solcat.my">© 2026 솔캣 놀이터 · solcat.my</p></div>
 <footer class="foot">
-<p class="ftNew"><span class="ftBadge" data-en="News">새 소식</span> <span id="ftUpd" data-en="Dec 11 · New toys: Solcat Burger Shop, Number Gates, Paper Plane Landing, Solcat Penalty Kicks, Find Hidden Solcat, Block Fill, Box Tower, Solcat Dash, Solcat Poop Dodge and Parcel Packing. Every game now has its own how-to-play page!">12월 11일 · 새 장난감 '솔캣 버거 가게', '숫자 문 통과', '종이비행기 착지', '솔캣 승부차기', '숨은 솔캣 찾기', '블록 채우기', '상자 탑 쌓기', '솔캣 달리기', '솔캣 똥 피하기', '택배 차곡차곡'이 생기고, 놀이마다 설명서 페이지가 생겼습니다</span></p>
+<p class="ftNew"><span class="ftBadge" data-en="News">새 소식</span> <span id="ftUpd" data-en="Dec 11 · New toys: Solcat Road Link, Paint Mixing, Solcat Burger Shop, Number Gates, Paper Plane Landing, Solcat Penalty Kicks, Find Hidden Solcat, Block Fill, Box Tower, Solcat Dash, Solcat Poop Dodge and Parcel Packing. Every game now has its own how-to-play page!">12월 11일 · 새 장난감 '솔캣 길 잇기', '색깔 섞기 물감', '솔캣 버거 가게', '숫자 문 통과', '종이비행기 착지', '솔캣 승부차기', '숨은 솔캣 찾기', '블록 채우기', '상자 탑 쌓기', '솔캣 달리기', '솔캣 똥 피하기', '택배 차곡차곡'이 생기고, 놀이마다 설명서 페이지가 생겼습니다</span></p>
 <p><span data-en="Toys:">장난감</span> <b id="ftCnt"></b><span data-en="">개</span><span data-en=" · No login · We never ask for personal information ·"> · 로그인 없음 · 개인정보를 받지 않습니다 ·</span> <a href="/privacy.html" data-en="Privacy policy">개인정보처리방침</a></p>
 <p><span data-en="Records are saved only in this browser ·">기록은 이 브라우저에만 저장됩니다 ·</span> <button class="ftClr" id="ftClr" type="button" data-en="Clear records">기록 지우기</button></p>
-<p class="ftGuide"><span data-en="How to play:">놀이 설명서:</span> <a href="/burger/" data-en="Solcat Burger Shop">솔캣 버거 가게</a> · <a href="/gate/" data-en="Number Gates">숫자 문 통과</a> · <a href="/plane/" data-en="Paper Plane Landing">종이비행기 착지</a> · <a href="/kick/" data-en="Solcat Penalty Kicks">솔캣 승부차기</a> · <a href="/find/" data-en="Find Hidden Solcat">숨은 솔캣 찾기</a> · <a href="/block/" data-en="Block Fill">블록 채우기</a> · <a href="/stack/" data-en="Box Tower">상자 탑 쌓기</a> · <a href="/run/" data-en="Solcat Dash">솔캣 달리기</a> · <a href="/poop/" data-en="Solcat Poop Dodge">솔캣 똥 피하기</a> · <a href="/pack/" data-en="Parcel Packing">택배 차곡차곡</a> · <a href="/chop/" data-en="Solcat Chop Chop">솔캣 채소 썰기</a> · <a href="/word/" data-en="Korean Spelling Puzzle">받아쓰기 낱말 퍼즐</a> · <a href="/clock/" data-en="Clock Reading">시계 맞히기</a> · <a href="/gugu/" data-en="Times Table Elevator">구구단 엘리베이터</a> · <a href="/ramen/" data-en="Ramen Water Pour">라면 물 맞추기</a> · <a href="/acorn/" data-en="Acorn Factory">도토리 공장</a> · <a href="/kitchen/" data-en="Kitchen Alchemy">부엌 연금술</a> · <a href="/battle/" data-en="Notebook Battle">공책 대전</a> · <a href="/grill/" data-en="Meat Grill">고기 굽기</a> · <a href="/bungeo/" data-en="Fish Bread Bakery">붕어빵 굽기</a> · <a href="/money/" data-en="Spend 10 Billion Won">용돈 100억 쓰기</a> · <a href="/rope/" data-en="World’s Longest Jump Rope">세상에서 제일 긴 줄넘기</a> · <a href="/lunch/" data-en="School Lunch Rules">급식 규칙 지키기</a> · <a href="/pizza/" data-en="Perfect Circle Pizza">완벽한 동그라미 피자</a> · <a href="/time/" data-en="Class Time Travel">우리 반 시간여행</a> · <a href="/fart/" data-en="Fart Station">방구 정거장</a></p>
+<p class="ftGuide"><span data-en="How to play:">놀이 설명서:</span> <a href="/road/" data-en="Solcat Road Link">솔캣 길 잇기</a> · <a href="/paint/" data-en="Paint Mixing">색깔 섞기 물감</a> · <a href="/burger/" data-en="Solcat Burger Shop">솔캣 버거 가게</a> · <a href="/gate/" data-en="Number Gates">숫자 문 통과</a> · <a href="/plane/" data-en="Paper Plane Landing">종이비행기 착지</a> · <a href="/kick/" data-en="Solcat Penalty Kicks">솔캣 승부차기</a> · <a href="/find/" data-en="Find Hidden Solcat">숨은 솔캣 찾기</a> · <a href="/block/" data-en="Block Fill">블록 채우기</a> · <a href="/stack/" data-en="Box Tower">상자 탑 쌓기</a> · <a href="/run/" data-en="Solcat Dash">솔캣 달리기</a> · <a href="/poop/" data-en="Solcat Poop Dodge">솔캣 똥 피하기</a> · <a href="/pack/" data-en="Parcel Packing">택배 차곡차곡</a> · <a href="/chop/" data-en="Solcat Chop Chop">솔캣 채소 썰기</a> · <a href="/word/" data-en="Korean Spelling Puzzle">받아쓰기 낱말 퍼즐</a> · <a href="/clock/" data-en="Clock Reading">시계 맞히기</a> · <a href="/gugu/" data-en="Times Table Elevator">구구단 엘리베이터</a> · <a href="/ramen/" data-en="Ramen Water Pour">라면 물 맞추기</a> · <a href="/acorn/" data-en="Acorn Factory">도토리 공장</a> · <a href="/kitchen/" data-en="Kitchen Alchemy">부엌 연금술</a> · <a href="/battle/" data-en="Notebook Battle">공책 대전</a> · <a href="/grill/" data-en="Meat Grill">고기 굽기</a> · <a href="/bungeo/" data-en="Fish Bread Bakery">붕어빵 굽기</a> · <a href="/money/" data-en="Spend 10 Billion Won">용돈 100억 쓰기</a> · <a href="/rope/" data-en="World’s Longest Jump Rope">세상에서 제일 긴 줄넘기</a> · <a href="/lunch/" data-en="School Lunch Rules">급식 규칙 지키기</a> · <a href="/pizza/" data-en="Perfect Circle Pizza">완벽한 동그라미 피자</a> · <a href="/time/" data-en="Class Time Travel">우리 반 시간여행</a> · <a href="/fart/" data-en="Fart Station">방구 정거장</a></p>
 <p class="ftDad" data-en="Have fun playing, Sol! – Dad">솔이야 게임 재밌게 하렴 - 아빠가</p>
 <p><a class="ftCoffee" href="https://buymeacoffee.com/hogenius" target="_blank" rel="noopener" data-en="☕ Enjoyed it? Buy us a coffee (for grown-ups)">☕ 재미있으셨다면 커피 한 잔 후원해 주세요(어른용)</a></p>
 <p data-en="© 2026 Solcat Playground · solcat.my">© 2026 솔캣 놀이터 · solcat.my</p>
@@ -1064,6 +1091,42 @@ body.bfull{overflow:hidden}
 </div>
 </div>
 </section>
+<section id="v-paint" hidden>
+<div class="band wrap">
+<div class="top"><a class="back" href="#" data-en="← Playground">← 놀이터</a><h2 data-en="Paint Mixing">색깔 섞기 물감</h2></div>
+<p class="lead" data-en="Tap the paint tubes to drop paint into your bowl, then press Done when it matches the target color. Red + yellow makes orange, yellow + blue makes green! White and black join later. 10 colors per game, up to 100 points each.">물감 튜브를 누르면 그릇에 한 방울씩 들어가요. 왼쪽 색과 똑같아졌다 싶으면 '완성!'을 눌러요. 빨강+노랑은 주황, 노랑+파랑은 초록! 중간부터 하양·검정 물감도 생겨요. 한 판에 10가지 색, 색마다 100점까지 받아요.</p>
+<div class="stage">
+<div class="chBox"><div id="ptBoard">
+<div class="ptPair"><div class="ptSw"><div class="ptCir" id="ptGoal"></div><span data-en="Target">만들 색</span></div><div class="ptSw"><div class="ptCir ptBowl empty" id="ptMix" data-t="비어 있어요"></div><span data-en="My paint">내 물감</span><div id="ptDrops"></div></div></div>
+<div id="ptTubes"></div>
+<div class="ptBtns"><button class="btn ghost" id="ptUndo" type="button" data-en="↶ Remove one">↶ 한 방울 빼기</button><button class="btn ghost" id="ptClear" type="button" data-en="Empty">비우기</button><button class="btn" id="ptDone" type="button"></button></div>
+<div id="ptRes" aria-live="polite"></div>
+</div></div>
+<div class="panel">
+<div class="chStat"><span data-en="Score">점수</span><span class="big" id="ptScore">0</span></div>
+<div class="chStat"><span id="ptRound"></span><span id="ptBestLine" style="font-size:16px;color:var(--mute)"></span></div>
+<p class="cmsg" id="ptMsg" aria-live="polite"></p>
+<div class="row"><button class="btn" id="ptGo" type="button"></button><button class="btn ghost" type="button" data-snd></button></div>
+</div>
+</div>
+</div>
+</section>
+<section id="v-road" hidden>
+<div class="band wrap">
+<div class="top"><a class="back" href="#" data-en="← Playground">← 놀이터</a><h2 data-en="Solcat Road Link">솔캣 길 잇기</h2></div>
+<p class="lead" data-en="Tap a tile to turn it a quarter. Link the road from Solcat on the left to the fish on the right! Connected road turns yellow. Fewer turns earn more stars.">길 조각을 누르면 한 번에 90도씩 돌아가요. 왼쪽의 솔캣부터 오른쪽 생선까지 길을 이어 주세요! 솔캣과 이어진 길은 노랗게 바뀌어요. 적게 돌릴수록 별을 많이 받아요.</p>
+<div class="stage">
+<div class="chBox"><canvas id="lkCv"></canvas></div>
+<div class="panel">
+<div class="chStat"><span data-en="Stage">단계</span><span class="big" id="lkStage">-</span></div>
+<div class="chStat"><span id="lkMoves"></span><span id="lkStars"></span></div>
+<div class="chStat"><span></span><span id="lkBestLine" style="font-size:16px;color:var(--mute)"></span></div>
+<p class="cmsg" id="lkMsg" aria-live="polite"></p>
+<div class="row"><button class="btn" id="lkGo" type="button"></button><button class="btn ghost" type="button" data-snd></button></div>
+</div>
+</div>
+</div>
+</section>
 </main>
 
 <script>
@@ -1112,7 +1175,7 @@ function start(data){
   window.claude?.hot?.snapshot?.(()=>S);
 
   /* routing */
-  const views=['ramen','acorn','kitchen','battle','grill','bungeo','money','rope','lunch','pizza','time','fart','gugu','clock','word','chop','pack','poop','run','stack','block','find','kick','plane','gate','burger'];
+  const views=['ramen','acorn','kitchen','battle','grill','bungeo','money','rope','lunch','pizza','time','fart','gugu','clock','word','chop','pack','poop','run','stack','block','find','kick','plane','gate','burger','paint','road'];
   const ENTER={};/* 화면에 들어올 때 할 일 (아래 각 게임에서 등록) */
   /* ===== 언어 (한국어/영어) =====
      data-en 이 붙은 요소는 영어일 때 그 값(HTML)으로, 한국어일 때 원래 내용으로 바꾼다.
@@ -3807,6 +3870,158 @@ function start(data){
   ENTER.burger=()=>{buFit();buPaint();buSay();};
   buPaint();buSay();
 
+  /* ===== 색깔 섞기 물감 =====
+     물감 방울 수의 비율로 색을 만든다. 빨강·노랑·파랑은 RYB 정육면체 삼선형 보간(최대값으로 나눠 0~1)으로 섞고,
+     하양·검정은 방울 수 비율만큼 흰색/검은색과 평균한다. 그래서 같은 비율이면 방울 수가 달라도 같은 색이 된다(2:1 = 4:2).
+     목표 색도 같은 함수로 만든 레시피라 정확히 맞출 수 있다. 점수는 Lab 색차(ΔE76)로 100-ΔE×1.2.
+     10판. 4판부터 하양, 7판부터 검정. */
+  S.paint=S.paint||{best:0};
+  const PTK=['r','y','b','w','k'],PTN={r:['빨강','Red'],y:['노랑','Yellow'],b:['파랑','Blue'],w:['하양','White'],k:['검정','Black']};
+  const ptRYB=(r,y,b)=>{const C=[[1,1,1],[1,0,0],[1,1,0],[1,.5,0],[.163,.373,.6],[.5,0,.5],[0,.66,.2],[.2,.094,0]],l=(a,c,s)=>a+(c-a)*s;
+    return [0,1,2].map(i=>l(l(l(C[0][i],C[1][i],r),l(C[2][i],C[3][i],r),y),l(l(C[4][i],C[5][i],r),l(C[6][i],C[7][i],r),y),b));};
+  const ptCount=d=>{const n={r:0,y:0,b:0,w:0,k:0};for(const k of d)n[k]++;return n;};
+  const ptRGB=n=>{const tot=n.r+n.y+n.b+n.w+n.k;if(!tot)return null;const nc=n.r+n.y+n.b;let base=[1,1,1];
+    if(nc){const m=Math.max(n.r,n.y,n.b);base=ptRYB(n.r/m,n.y/m,n.b/m);}return base.map(v=>(v*nc+n.w)/tot);};
+  const ptHex=c=>'#'+c.map(v=>Math.round(Math.max(0,Math.min(1,v))*255).toString(16).padStart(2,'0')).join('');
+  const ptLab=c=>{const f=v=>v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4),[r,g,b]=c.map(f),h=s=>s>.008856?Math.cbrt(s):7.787*s+16/116;
+    const X=h((r*.4124+g*.3576+b*.1805)/.95047),Y=h(r*.2126+g*.7152+b*.0722),Z=h((r*.0193+g*.1192+b*.9505)/1.08883);return [116*Y-16,500*(X-Y),200*(Y-Z)];};
+  const ptAcc=(a,b)=>{const p=ptLab(a),q=ptLab(b);return Math.round(Math.max(0,100-Math.hypot(p[0]-q[0],p[1]-q[1],p[2]-q[2])*1.2));};
+  const pt={on:false,over:false,i:0,total:0,goal:null,drops:[],sub:false,prev:''};
+  const ptRi=n=>1+Math.floor(Math.random()*n),ptSh=a=>a.slice().sort(()=>Math.random()-.5);
+  const ptMake=i=>{const g={r:0,y:0,b:0,w:0,k:0},[a,b]=ptSh(['r','y','b']);
+    if(i<3){g[a]=ptRi(3);g[b]=ptRi(3);}
+    else if(i<6){if(Math.random()<.45){g.r=ptRi(2);g.y=ptRi(2);g.b=ptRi(2);}else{g[a]=ptRi(3);g[b]=Math.random()<.5?0:ptRi(2);g.w=ptRi(2);}}
+    else{const r=Math.random();if(r<.4){g[a]=ptRi(3);g[b]=ptRi(2);g.k=1;}else if(r<.7){g[a]=ptRi(2);g.w=ptRi(3);g.k=1;}else{g[a]=ptRi(2);g[b]=ptRi(2);g.w=ptRi(2);}}
+    return g;};
+  const ptNewGoal=()=>{let g,h,n=0;do{g=ptMake(pt.i);h=ptHex(ptRGB(g));}while(h===pt.prev&&++n<20);pt.goal=g;pt.prev=h;pt.drops=[];pt.sub=false;};
+  const ptRecipe=g=>{const ks=PTK.filter(k=>g[k]),gcd=(a,b)=>b?gcd(b,a%b):a,d=ks.reduce((s,k)=>gcd(s,g[k]),0)||1;
+    return ks.map(k=>`${PTN[k][LANG==='en'?1:0]} ${g[k]/d}`).join(' + ');};
+  const ptTubes=$('#ptTubes');
+  for(const k of PTK){const bt=document.createElement('button');bt.type='button';bt.className='ptTube';bt.dataset.k=k;bt.style.setProperty('--c',ptHex(ptRGB({r:0,y:0,b:0,w:0,k:0,[k]:1})));
+    bt.onclick=()=>{if(!pt.on||pt.sub)return;if(pt.drops.length>=12){toast(LT('그릇이 가득 찼어요','The bowl is full'));return;}pt.drops.push(k);sfx('pour');ptRender();};ptTubes.appendChild(bt);}
+  const ptRender=()=>{const g=$('#ptGoal'),m=$('#ptMix');
+    g.style.backgroundColor=pt.goal?ptHex(ptRGB(pt.goal)):'#fff';
+    const c=ptRGB(ptCount(pt.drops));m.style.backgroundColor=c?ptHex(c):'#fff';m.classList.toggle('empty',!c);m.dataset.t=LT('비어 있어요','Empty');
+    $('#ptDrops').innerHTML=pt.drops.map(k=>`<i style="background:${ptHex(ptRGB({r:0,y:0,b:0,w:0,k:0,[k]:1}))}"></i>`).join('');
+    for(const bt of ptTubes.children){const k=bt.dataset.k;bt.textContent=PTN[k][LANG==='en'?1:0];bt.hidden=(k==='w'&&pt.i<3)||(k==='k'&&pt.i<6);bt.disabled=!pt.on||pt.sub;}
+    $('#ptUndo').disabled=$('#ptClear').disabled=!pt.on||pt.sub||!pt.drops.length;
+    $('#ptDone').textContent=!pt.sub?LT('완성!','Done!'):pt.i>=9?LT('결과 보기','See result'):LT('다음 색 ▶','Next color ▶');$('#ptDone').disabled=!pt.on;};
+  const ptPaint=()=>{$('#ptScore').textContent=pt.total;$('#ptRound').textContent=pt.on||pt.over?LT(`🎨 ${Math.min(10,pt.i+1)} / 10번째 색`,`🎨 Color ${Math.min(10,pt.i+1)} / 10`):'';
+    $('#ptBestLine').textContent=S.paint.best?LT(`최고 ${S.paint.best}점`,`Best ${S.paint.best}`):'';
+    $('#ptGo').textContent=pt.on?LT('처음부터','Restart'):pt.over?LT('다시 하기','Play again'):LT('시작','Start');};
+  const ptSay=s=>{$('#ptMsg').textContent=s!=null?s:pt.over?LT(`끝! 10가지 색으로 ${pt.total}점을 받았어요.`,`Finished! ${pt.total} points for 10 colors.`):pt.on?LT('물감을 섞어 왼쪽 색을 만들어요.','Mix paint to match the left color.'):LT('시작을 누르면 첫 번째 색이 나와요.','Press Start to get the first color.');};
+  LANGCB.push(()=>{ptRender();ptPaint();ptSay();});
+  const ptStart=()=>{Object.assign(pt,{on:true,over:false,i:0,total:0,prev:''});ptNewGoal();$('#ptRes').textContent='';sfx('start');ptRender();ptPaint();ptSay();};
+  let ptRestartT=0;
+  $('#ptGo').onclick=()=>{if(pt.on&&pt.i>0&&performance.now()-ptRestartT>2500){ptRestartT=performance.now();toast(LT('한 번 더 누르면 처음부터 해요','Tap again to restart'));return;}ptStart();};
+  $('#ptUndo').onclick=()=>{if(!pt.on||pt.sub)return;pt.drops.pop();sfx('plop');ptRender();};
+  $('#ptClear').onclick=()=>{if(!pt.on||pt.sub)return;pt.drops=[];sfx('plop');ptRender();};
+  $('#ptDone').onclick=()=>{if(!pt.on)return;
+    if(!pt.sub){if(!pt.drops.length){toast(LT('물감을 먼저 넣어 주세요','Add some paint first'));return;}
+      const a=ptAcc(ptRGB(pt.goal),ptRGB(ptCount(pt.drops)));pt.total+=a;pt.sub=true;
+      const st=a>=95?'⭐⭐⭐':a>=85?'⭐⭐':a>=70?'⭐':'';const w=a>=95?LT('완벽해요!','Perfect!'):a>=85?LT('거의 똑같아요!','Almost the same!'):a>=70?LT('비슷해요!','Close!'):LT('조금 달라요','A bit different');
+      sfx(a>=95?'perfect':a>=70?'good':'bad');
+      $('#ptRes').textContent=`${w} ${a}${LT('점','pts')} ${st}`;$('#ptRes').append(document.createElement('br'),LT(`정답 비율: ${ptRecipe(pt.goal)}`,`Recipe: ${ptRecipe(pt.goal)}`));
+      ptRender();ptPaint();return;}
+    if(pt.i>=9){pt.on=false;pt.over=true;const nb=pt.total>(S.paint.best||0);if(nb){S.paint.best=pt.total;save();toast(LT(`🎨 새 최고 기록! ${pt.total}점`,`🎨 New best! ${pt.total}`));}
+      sfx('end');ptRender();ptPaint();ptSay(LT(`끝! 10가지 색으로 ${pt.total}점을 받았어요.`,`Finished! ${pt.total} points for 10 colors.`)+(nb?LT(' 새 최고 기록!',' New best!'):''));return;}
+    pt.i++;ptNewGoal();$('#ptRes').textContent='';
+    if(pt.i===3)toast(LT('새 물감이 생겼어요: 하양!','New paint: White!'));if(pt.i===6)toast(LT('새 물감이 생겼어요: 검정!','New paint: Black!'));
+    sfx('flip');ptRender();ptPaint();ptSay();};
+  ENTER.paint=()=>{ptRender();ptPaint();ptSay();};
+  ptRender();ptPaint();ptSay();
+
+  /* ===== 솔캣 길 잇기 =====
+     n×n 길 조각(열린 방향 비트: 북1 동2 남4 서8)을 눌러 시계 방향으로 돌린다. 왼쪽 (sr,0) 칸의 서쪽에서 들어가
+     오른쪽 (gr,n-1) 칸의 동쪽으로 나가는 길이 이어지면 성공(BFS, 갈림길 조각으로 다른 길이 생겨도 인정).
+     퍼즐은 무작위 경로(DFS)를 먼저 만들고 그 위에 맞는 조각을 놓은 뒤 나머지를 아무 조각으로 채우고 모두 돌려 섞어서, 항상 풀린다.
+     기준 횟수(par) = 경로 조각을 정답 방향으로 돌리는 최소 횟수 합. 크기: 1단계 4, 2~3단계 5, 4~6단계 6, 그 뒤 7. */
+  S.road=S.road||{best:0};
+  const lkCv=$('#lkCv'),lkX=lkCv.getContext('2d'),LKW=480,LKH=500,LKX0=48,LKY0=64,LKS=384;
+  const LKD={1:[-1,0],2:[0,1],4:[1,0],8:[0,-1]},lkOpp=d=>((d<<2)|(d>>2))&15,lkRot=m=>((m<<1)|(m>>3))&15;
+  const lk={on:false,ph:'idle',stage:0,n:4,m:[],a:[],sr:0,gr:0,moves:0,par:0,stars:0,reach:null,walk:null,wt:0,winT:0,lastStars:0};
+  const lkRnd=n=>Math.floor(Math.random()*n);
+  const lkGen=n=>{for(let t=0;t<400;t++){const sr=lkRnd(n),gr=lkRnd(n),seen=new Uint8Array(n*n),path=[];let steps=0,found=null;
+      const go=(r,c)=>{if(found||steps++>3000)return;seen[r*n+c]=1;path.push([r,c]);
+        if(r===gr&&c===n-1)found=path.slice();else for(const d of [1,2,4,8].sort(()=>Math.random()-.5)){const nr=r+LKD[d][0],nc=c+LKD[d][1];
+          if(nr>=0&&nr<n&&nc>=0&&nc<n&&!seen[nr*n+nc])go(nr,nc);if(found)break;}
+        seen[r*n+c]=0;path.pop();};
+      go(sr,0);if(!found)continue;const L=found.length;if(L<n+Math.floor(n/2)||L>n*n*.6)continue;return {sr,gr,path:found};}
+    const sr=lkRnd(n),gr=lkRnd(n),path=[];for(let c=0;c<n;c++)path.push([sr,c]);for(let r=sr;r!==gr;){r+=gr>sr?1:-1;path.push([r,n-1]);}return {sr,gr,path};};
+  const lkDir=(a,b)=>b[0]<a[0]?1:b[1]>a[1]?2:b[0]>a[0]?4:8;
+  const lkSolve=()=>{const n=lk.n,s=lk.sr*n;lk.reach=new Uint8Array(n*n);const par=new Int16Array(n*n).fill(-1);
+    if(!(lk.m[s]&8))return null;const q=[s];lk.reach[s]=1;
+    while(q.length){const i=q.shift(),r=Math.floor(i/n),c=i%n;for(const d of [1,2,4,8]){if(!(lk.m[i]&d))continue;const nr=r+LKD[d][0],nc=c+LKD[d][1];
+      if(nr<0||nr>=n||nc<0||nc>=n)continue;const j=nr*n+nc;if(lk.reach[j]||!(lk.m[j]&lkOpp(d)))continue;lk.reach[j]=1;par[j]=i;q.push(j);}}
+    const g=lk.gr*n+n-1;if(!lk.reach[g]||!(lk.m[g]&2))return null;const route=[];for(let i=g;i!==-1;i=par[i])route.unshift(i);return route;};
+  const lkNew=()=>{const n=lk.n=lk.stage<=1?4:lk.stage<=3?5:lk.stage<=6?6:7,{sr,gr,path}=lkGen(n);lk.sr=sr;lk.gr=gr;
+    const target=new Array(n*n).fill(0),onPath=new Uint8Array(n*n);
+    path.forEach((p,i)=>{const a=i?lkDir(p,path[i-1]):8,b=i<path.length-1?lkDir(p,path[i+1]):2;target[p[0]*n+p[1]]=a|b;onPath[p[0]*n+p[1]]=1;});
+    const FILL=[5,5,5,3,3,3,3,7,7];
+    lk.m=target.map((v,i)=>onPath[i]?v:FILL[lkRnd(FILL.length)]);
+    lk.m=lk.m.map(v=>{for(let k=lkRnd(4);k>0;k--)v=lkRot(v);return v;});
+    let guard=0;while(lkSolve()&&guard++<8){const p=path[lkRnd(path.length)],i=p[0]*n+p[1];lk.m[i]=lkRot(lk.m[i]);}
+    lk.par=0;path.forEach(p=>{const i=p[0]*n+p[1];let v=lk.m[i],k=0;while(v!==target[i]&&k<4){v=lkRot(v);k++;}lk.par+=k;});
+    lk.a=new Array(n*n).fill(0);lk.moves=0;lk.ph='play';lk.walk=null;lkSolve();};
+  const lkPaint=()=>{$('#lkStage').textContent=lk.on?lk.stage:'-';$('#lkMoves').textContent=lk.on?LT(`🔄 ${lk.moves}번 돌림`,`🔄 ${lk.moves} turns`):'';
+    $('#lkStars').textContent=lk.stars?`⭐ ${lk.stars}`:'';$('#lkBestLine').textContent=S.road.best?LT(`최고 ${S.road.best}단계`,`Best: stage ${S.road.best}`):'';
+    $('#lkGo').textContent=lk.on?LT('새 길로 바꾸기','New puzzle'):LT('시작','Start');
+    lkCv.setAttribute('aria-label',LT('길 조각을 돌려 솔캣과 생선을 잇는 판','Board of road tiles to link Solcat and the fish'));};
+  const lkSay=s=>{$('#lkMsg').textContent=s!=null?s:!lk.on?LT('시작을 누르면 첫 번째 길이 나와요.','Press Start for the first road.'):
+    LT(`조각을 눌러 돌려요. 기준 ${lk.par}번 안에 이으면 별 3개!`,`Tap tiles to turn them. Link it in ${lk.par} turns for 3 stars!`);};
+  LANGCB.push(()=>{lkPaint();lkSay();});
+  const lkStart=()=>{Object.assign(lk,{on:true,stage:1,stars:0});lkNew();sfx('start');lkPaint();lkSay();if(innerWidth<=720)lkCv.parentNode.scrollIntoView({block:'center',behavior:'smooth'});};
+  $('#lkGo').onclick=()=>{if(!lk.on){lkStart();return;}if(lk.ph!=='play')return;lkNew();sfx('flip');lkPaint();lkSay();};
+  const lkCell=e=>{const r=lkCv.getBoundingClientRect(),x=(e.clientX-r.left)*LKW/r.width,y=(e.clientY-r.top)*LKH/r.height,cs=LKS/lk.n;
+    const c=Math.floor((x-LKX0)/cs),rr=Math.floor((y-LKY0)/cs);return c>=0&&c<lk.n&&rr>=0&&rr<lk.n?rr*lk.n+c:-1;};
+  lkCv.addEventListener('pointerdown',e=>{e.preventDefault();if(!lk.on){lkStart();return;}if(lk.ph!=='play')return;const i=lkCell(e);if(i<0)return;
+    lk.m[i]=lkRot(lk.m[i]);lk.a[i]+=Math.PI/2;lk.moves++;sfx('flip');const route=lkSolve();
+    if(route){lk.ph='walk';const n=lk.n,cs=LKS/n,cen=i=>[LKX0+(i%n+.5)*cs,LKY0+(Math.floor(i/n)+.5)*cs];
+      lk.walk=[[LKX0-26,LKY0+(lk.sr+.5)*cs],...route.map(cen),[LKX0+LKS+26,LKY0+(lk.gr+.5)*cs]];lk.wt=0;sfx('good');
+      lk.lastStars=lk.moves<=lk.par?3:lk.moves<=lk.par+4?2:1;lk.stars+=lk.lastStars;}
+    lkPaint();});
+  lkCv.addEventListener('contextmenu',e=>e.preventDefault());
+  const lkFit=()=>{const r=lkCv.getBoundingClientRect();if(!r.width)return;const d=Math.min(3,window.devicePixelRatio||1);
+    lkCv.width=Math.round(r.width*d);lkCv.height=Math.round(r.height*d);lkX.setTransform(lkCv.width/LKW,0,0,lkCv.height/LKH,0,0);};
+  window.addEventListener('resize',lkFit);
+  const lkRoad=(x,m,cs,lit)=>{const w=cs*.42,h=cs/2;x.lineCap='butt';
+    for(const [col,lw] of [['#6b4a2b',w+7],[lit?'#ffd86b':'#f1dcb0',w]]){x.strokeStyle=col;x.lineWidth=lw;x.beginPath();
+      for(const d of [1,2,4,8])if(m&d){x.moveTo(0,0);x.lineTo(LKD[d][1]*h,LKD[d][0]*h);}x.stroke();x.fillStyle=col;x.beginPath();x.arc(0,0,lw/2,0,7);x.fill();}
+    if(lit){x.fillStyle='rgba(160,110,40,.45)';for(const d of [1,2,4,8])if(m&d){const px=LKD[d][1]*h*.55,py=LKD[d][0]*h*.55;x.beginPath();x.arc(px,py,w*.09,0,7);x.fill();}}};
+  const lkPath=(t,pts)=>{let L=0;const seg=[];for(let i=1;i<pts.length;i++){const l=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);seg.push(l);L+=l;}
+    let d=Math.min(t,L);for(let i=0;i<seg.length;i++){if(d<=seg[i]){const f=seg[i]?d/seg[i]:0;return [pts[i][0]+(pts[i+1][0]-pts[i][0])*f,pts[i][1]+(pts[i+1][1]-pts[i][1])*f,t>=L];}d-=seg[i];}
+    return [pts[pts.length-1][0],pts[pts.length-1][1],true];};
+  const lkEmo=(x,e,px,py,sz)=>{x.fillStyle='#000';x.font=sz+'px serif';x.textAlign='center';x.textBaseline='middle';x.fillText(e,px,py);};
+  const lkDraw=()=>{const x=lkX;x.fillStyle='#cdeaa0';x.fillRect(0,0,LKW,LKH);
+    x.fillStyle='#1b1a17';x.font='24px Jua,sans-serif';x.textAlign='center';x.textBaseline='middle';
+    x.fillText(lk.on?LT(`${lk.stage}단계 · ${lk.n}×${lk.n}`,`Stage ${lk.stage} · ${lk.n}×${lk.n}`):LT('솔캣 길 잇기','Solcat Road Link'),LKW/2,32);
+    if(!lk.on){for(let r=0;r<4;r++)for(let c=0;c<4;c++){const cs=LKS/4;x.fillStyle='#a8d877';x.strokeStyle='#7bb04a';x.lineWidth=2;x.beginPath();
+        if(x.roundRect)x.roundRect(LKX0+c*cs+2,LKY0+r*cs+2,cs-4,cs-4,10);else x.rect(LKX0+c*cs+2,LKY0+r*cs+2,cs-4,cs-4);x.fill();x.stroke();}
+      x.fillStyle='rgba(27,26,23,.55)';x.fillRect(0,LKY0+LKS/2-34,LKW,68);x.fillStyle='#fff';x.font='30px Jua,sans-serif';x.fillText(LT('누르면 시작','Tap to start'),LKW/2,LKY0+LKS/2);return;}
+    const n=lk.n,cs=LKS/n,sy=LKY0+(lk.sr+.5)*cs,gy=LKY0+(lk.gr+.5)*cs,sLit=lk.reach&&lk.reach[lk.sr*n]&&(lk.m[lk.sr*n]&8);
+    for(const [y0,lit,x0,x1] of [[sy,sLit,0,LKX0],[gy,lk.ph!=='play',LKX0+LKS,LKW]]){x.save();x.translate((x0+x1)/2,y0);x.lineCap='butt';
+      for(const [col,lw] of [['#6b4a2b',cs*.42+7],[lit?'#ffd86b':'#f1dcb0',cs*.42]]){x.strokeStyle=col;x.lineWidth=lw;x.beginPath();x.moveTo(-(x1-x0)/2,0);x.lineTo((x1-x0)/2,0);x.stroke();}x.restore();}
+    for(let i=0;i<n*n;i++){const c=i%n,r=Math.floor(i/n),px=LKX0+c*cs,py=LKY0+r*cs;
+      x.fillStyle='#a8d877';x.strokeStyle='#7bb04a';x.lineWidth=2;x.beginPath();if(x.roundRect)x.roundRect(px+2,py+2,cs-4,cs-4,Math.min(10,cs*.12));else x.rect(px+2,py+2,cs-4,cs-4);x.fill();x.stroke();
+      x.save();x.beginPath();x.rect(px,py,cs,cs);x.clip();x.translate(px+cs/2,py+cs/2);x.rotate(-lk.a[i]);lkRoad(x,lk.m[i],cs,lk.reach&&lk.reach[i]);x.restore();}
+    const fishY=gy,catSz=Math.min(46,cs*.7);lkEmo(x,'🐟',LKW-22,fishY,Math.min(40,cs*.6));
+    let cp=[22,sy];if(lk.walk){const p=lkPath(lk.wt,lk.walk);cp=[p[0],p[1]];}lkEmo(x,lk.ph==='win'?'😻':'🐱',cp[0],cp[1],catSz);
+    if(lk.ph==='win'){x.fillStyle='rgba(27,26,23,.55)';x.fillRect(0,LKY0+LKS/2-40,LKW,80);x.fillStyle='#fff';x.font='30px Jua,sans-serif';
+      x.fillText(LT('도착! ','Arrived! ')+'⭐'.repeat(lk.lastStars),LKW/2,LKY0+LKS/2);}};
+  let lkPrev=0;
+  const lkLoop=ts=>{requestAnimationFrame(lkLoop);if($('#v-road').hidden){lkPrev=0;return;}
+    if(!lkCv.width||Math.abs(lkCv.getBoundingClientRect().width*Math.min(3,window.devicePixelRatio||1)-lkCv.width)>2)lkFit();
+    const dt=Math.max(0,Math.min(.04,lkPrev?(ts-lkPrev)/1000:0));lkPrev=ts;
+    for(let i=0;i<lk.a.length;i++)if(lk.a[i]>0)lk.a[i]=Math.max(0,lk.a[i]-dt*14);
+    if(lk.ph==='walk'){lk.wt+=dt*300;if(lkPath(lk.wt,lk.walk)[2]){lk.ph='win';lk.winT=0;sfx('perfect');
+        if(lk.stage>(S.road.best||0)){S.road.best=lk.stage;save();}
+        lkSay(LT(`${lk.stage}단계 성공! ${lk.moves}번 돌렸어요(기준 ${lk.par}번).`,`Stage ${lk.stage} cleared in ${lk.moves} turns (target ${lk.par}).`));lkPaint();}}
+    else if(lk.ph==='win'){lk.winT+=dt;if(lk.winT>1.6){lk.stage++;lkNew();lkPaint();lkSay();}}
+    lkDraw();};
+  requestAnimationFrame(lkLoop);
+  ENTER.road=()=>{lkFit();lkPaint();lkSay();};
+  lkPaint();lkSay();
+
   /* ===== 택배 차곡차곡 =====
      트럭 짐칸(W×H 칸)을 택배 상자로 빈틈없이 채우는 퍼즐. 상자는 짐칸을 무작위로 쪼개서 만들기 때문에 항상 답이 있다.
      상자를 끌어 짐칸에 놓고, 톡 누르면 90도 돈다(짐칸 안에서 돌릴 자리가 없으면 아래 칸으로 돌아감).
@@ -3922,6 +4137,8 @@ function start(data){
   /* 친구에게 보내기: 게임마다 제목 줄 오른쪽에 버튼. solcat.my/#게임 링크와 (기록이 있으면) 자랑 문구를 보낸다.
      휴대폰은 기본 공유 창(카톡 등), 공유 창이 없으면 클립보드에 복사. 보낸 횟수는 GoatCounter 이벤트 share-게임 */
   const BRAG={
+    paint:()=>S.paint.best&&LT(`색깔 섞기 물감 ${S.paint.best}점!`,`I scored ${S.paint.best} in Paint Mixing!`),
+    road:()=>S.road.best&&LT(`솔캣 길 잇기 ${S.road.best}단계까지 깼어요!`,`I cleared ${S.road.best} stages of Solcat Road Link!`),
     burger:()=>S.burger.best&&LT(`솔캣 버거 가게 ${S.burger.best}점!`,`I scored ${S.burger.best} at the Solcat Burger Shop!`),
     gate:()=>S.gate.best&&LT(`숫자 문 통과 ${S.gate.best}단계 깼어!`,`I cleared stage ${S.gate.best} of Number Gates!`),
     plane:()=>S.plane.best&&LT(`종이비행기 ${S.plane.best}점!`,`I scored ${S.plane.best} in Paper Plane Landing!`),
