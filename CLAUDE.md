@@ -8,7 +8,7 @@
 - 대상: **초등학생**. 쉬운 말, 폭력·개인정보 수집 없음 (만 14세 미만 개인정보 규정 고려).
 - 광고: 2026-12-11 사용자 결정으로 Google AdSense 도입. 비맞춤 광고만, 홈 화면에만(게임 화면·조작 버튼 근처 금지). 방침은 `privacy.html` (광고·통계 바뀌면 같이 고칠 것).
 - neal.fun 스타일 참고 사이트지만 **그대로 베끼기 금지**. 장르·메커닉만 빌리고 이름·그림·레벨은 직접 창작.
-- 단일 파일 유지: `index.html` 하나 (HTML+CSS+JS). 외부 의존성은 Google Fonts(Jua 제목, Gowun Dodum 본문)만.
+- 게임은 단일 파일 `index.html` (HTML+CSS+JS)에. 게임별 소개 페이지 `/<게임>/index.html`, `og/<게임>.png`, `sitemap.xml`은 `python tools/gen_pages.py` + `bash tools/render_og.sh`로 생성 (새 게임 추가 시 PAGES·ORDER에 글 추가 후 재생성). 외부 의존성은 Google Fonts(Jua 제목, Gowun Dodum 본문)만.
 - `localStorage` 키 `ttanjit-lab` 바꾸지 말 것 (기존 기록 호환).
 - 결제(도메인 구매 등)는 사용자가 직접. Claude는 결제 정보 입력 안 함.
 

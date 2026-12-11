@@ -90,6 +90,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--bl);outline-offset:
 .foot .ftNew{color:var(--ink,#1b1a17);font-size:15px;margin-bottom:8px}
 .ftBadge{display:inline-block;background:var(--ye);color:#1b1a17;border:2px solid #1b1a17;border-radius:999px;padding:0 10px;font-size:13px;font-weight:700}
 .ftClr{background:none;border:0;padding:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer;min-height:32px}
+.foot .ftGuide{font-size:13px;max-width:900px;margin:10px auto}.foot .ftGuide a{color:inherit}
 .foot .ftDad{margin:12px 0;font-family:Jua,sans-serif;font-size:20px;color:var(--ink)}
 .ftClr.warn{color:light-dark(#c92a2a,#ff8787);font-weight:700}
 .ftCoffee{display:inline-block;padding:8px 16px;border:2px solid var(--ink);border-radius:999px;background:#ffdd00;color:#1b1a17;font-weight:700;text-decoration:none;min-height:32px}.ftCoffee:hover{transform:translateY(-1px)}
@@ -537,6 +538,7 @@ body.bfull{overflow:hidden}
 <p class="ftNew"><span class="ftBadge" data-en="News">새 소식</span> <span id="ftUpd" data-en="Dec 10 · New toys: Solcat Chop Chop, Korean Spelling Puzzle, Clock Reading and Times Table Elevator. Spend 10 Billion Won now has 67 things to buy. Every game can now be played in English!">12월 10일 · 새 장난감 '솔캣 채소 썰기', '받아쓰기 낱말 퍼즐', '시계 맞히기', '구구단 엘리베이터'가 생기고, 용돈 100억 쓰기 살 거리가 67가지로 늘었습니다</span></p>
 <p><span data-en="Toys:">장난감</span> <b id="ftCnt"></b><span data-en="">개</span><span data-en=" · No login · We never ask for personal information ·"> · 로그인 없음 · 개인정보를 받지 않습니다 ·</span> <a href="/privacy.html" data-en="Privacy policy">개인정보처리방침</a></p>
 <p><span data-en="Records are saved only in this browser ·">기록은 이 브라우저에만 저장됩니다 ·</span> <button class="ftClr" id="ftClr" type="button" data-en="Clear records">기록 지우기</button></p>
+<p class="ftGuide"><span data-en="How to play:">놀이 설명서:</span> <a href="/chop/" data-en="Solcat Chop Chop">솔캣 채소 썰기</a> · <a href="/word/" data-en="Korean Spelling Puzzle">받아쓰기 낱말 퍼즐</a> · <a href="/clock/" data-en="Clock Reading">시계 맞히기</a> · <a href="/gugu/" data-en="Times Table Elevator">구구단 엘리베이터</a> · <a href="/ramen/" data-en="Ramen Water Pour">라면 물 맞추기</a> · <a href="/acorn/" data-en="Acorn Factory">도토리 공장</a> · <a href="/kitchen/" data-en="Kitchen Alchemy">부엌 연금술</a> · <a href="/battle/" data-en="Notebook Battle">공책 대전</a> · <a href="/grill/" data-en="Meat Grill">고기 굽기</a> · <a href="/bungeo/" data-en="Fish Bread Bakery">붕어빵 굽기</a> · <a href="/tako/" data-en="Takoyaki Roll">타코야끼 굴리기</a> · <a href="/money/" data-en="Spend 10 Billion Won">용돈 100억 쓰기</a> · <a href="/rope/" data-en="World’s Longest Jump Rope">세상에서 제일 긴 줄넘기</a> · <a href="/lunch/" data-en="School Lunch Rules">급식 규칙 지키기</a> · <a href="/pizza/" data-en="Perfect Circle Pizza">완벽한 동그라미 피자</a> · <a href="/time/" data-en="Class Time Travel">우리 반 시간여행</a> · <a href="/fart/" data-en="Fart Station">방구 정거장</a></p>
 <p class="ftDad" data-en="Have fun playing, Sol! – Dad">솔이야 게임 재밌게 하렴 - 아빠가</p>
 <p><a class="ftCoffee" href="https://buymeacoffee.com/hogenius" target="_blank" rel="noopener" data-en="☕ Enjoyed it? Buy us a coffee (for grown-ups)">☕ 재미있으셨다면 커피 한 잔 후원해 주세요(어른용)</a></p>
 <p data-en="© 2026 Solcat Playground · solcat.my">© 2026 솔캣 놀이터 · solcat.my</p>
@@ -2537,7 +2539,7 @@ function start(data){
     fart:()=>S.fart.found.length&&LT(`방구 ${S.fart.found.length}가지 모았어!`,`I collected ${S.fart.found.length} farts!`),
     clock:()=>{const b=S.clock.best[S.clock.lv];return b&&LT(`${ckLvName(S.clock.lv)} ⭐${b.ok}개!`,`${ckLvName(S.clock.lv)}: ⭐${b.ok}!`);},
     word:()=>{const b=S.word.best[S.word.lv];return b&&LT(`${WDLV[S.word.lv].split(' ')[0]} ⭐${b.ok}개!`,`⭐${b.ok} on ${WDLV_EN[S.word.lv].split(' ')[0]}!`);}};
-  const shareGame=async v=>{const name=$('#v-'+v+' h2').textContent.trim(),url='https://solcat.my/#'+v;let brag=null;
+  const shareGame=async v=>{const name=$('#v-'+v+' h2').textContent.trim(),url='https://solcat.my/'+v+'/';let brag=null;
     try{brag=BRAG[v]?.()||null;}catch(e){}
     const text=brag?LT(`솔캣 놀이터 '${name}' ${brag} 이겨 봐!`,`Solcat Playground '${name}': ${brag} Can you beat me?`)
                    :LT(`솔캣 놀이터 '${name}' 같이 해 보자!`,`Let's play '${name}' on Solcat Playground!`);

@@ -1,0 +1,322 @@
+# -*- coding: utf-8 -*-
+"""게임별 소개 페이지 생성기.
+
+index.html의 홈 카드(제목·그림·소개)와 아래 PAGES 글을 합쳐
+/<게임>/index.html 과 tools/og_src/<게임>.html(미리보기 그림 원본)을 만든다.
+새 게임을 넣으면 PAGES에 글을 추가하고 다시 실행한다:
+    python tools/gen_pages.py
+og/*.png 는 bash tools/render_og.sh 로 크롬 헤드리스로 찍는다.
+"""
+import html
+import json
+import os
+import re
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SRC = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
+LASTMOD = '2026-12-11'
+
+# 게임별 글: how(놀이 방법), good(이런 점이 좋아요), tip(꿀팁)
+PAGES = {
+ 'ramen': dict(
+  desc='버튼을 꾹 누르고 있다가 눈금에 딱 맞춰 떼는 라면 물 붓기 게임. 손을 뗀 뒤에도 물이 조금 더 흘러요.',
+  how=['버튼(컴퓨터는 스페이스바)을 누르고 있는 동안 냄비에 물이 나와요.',
+       '냄비에 그려진 눈금에 물이 딱 닿을 때 손을 떼요.',
+       '라면마다 물 나오는 세기가 달라서 매번 감을 새로 잡아야 해요.',
+       '손을 뗀 뒤에도 물이 조금 더 흐르니 살짝 일찍 떼는 게 비결이에요. 5번 부어서 합계 점수로 등급이 나와요.'],
+  good=['"조금 더", "조금 덜" 같은 양 감각과 타이밍을 몸으로 익혀요.',
+        '한 판이 몇 초라서 잠깐 쉬는 시간에 하기 좋아요.'],
+  tip='처음 한두 판은 물이 얼마나 더 흐르는지 관찰하는 판이라고 생각하세요.'),
+ 'acorn': dict(
+  desc='도토리를 하나씩 줍다가 다람쥐를 고용하고, 결국 로켓까지 쏘는 방치형 클릭 게임.',
+  how=['큰 도토리를 눌러 하나씩 주워요.',
+       '모은 도토리로 다람쥐, 도토리나무, 컨베이어 벨트 같은 일꾼과 설비를 사요. 산 것들은 가만히 있어도 도토리를 모아 줘요.',
+       '물건을 살수록 값이 조금씩 비싸지니 무엇을 먼저 살지 골라요.',
+       '도토리를 충분히 모으면 "환생"으로 처음부터 다시 시작하는 대신 생산량이 두 배, 세 배로 늘어나요.'],
+  good=['천, 만, 억처럼 숫자가 커지는 걸 눈으로 보며 큰 수에 익숙해져요.',
+        '"지금 살까, 모았다가 더 좋은 걸 살까" 같은 계획 세우기를 해 봐요.'],
+  tip='기록은 자동으로 저장돼요. 창을 닫았다가 다시 와도 이어서 할 수 있어요.'),
+ 'kitchen': dict(
+  desc='재료 두 개를 섞어 한식을 하나씩 발견하는 조합 게임. 김치볶음밥까지 갈 수 있을까요?',
+  how=['물, 불, 쌀, 밀가루, 계란, 배추, 고춧가루, 소금 같은 기본 재료로 시작해요.',
+       '재료 두 개를 고르면 섞여서 새 재료나 요리가 나와요. 예를 들어 물과 불을 섞으면 끓는 물이 돼요.',
+       '새로 만든 요리는 다시 재료가 되니, 발견할수록 만들 수 있는 게 늘어나요.',
+       '지금까지 발견한 개수가 "10 / 35"처럼 표시돼요. 모두 35가지예요.'],
+  good=['"이거랑 이거를 합치면 뭐가 될까?" 하고 추리하는 힘을 길러요.',
+        '김치, 떡, 국수처럼 우리 음식이 무엇으로 만들어지는지 알게 돼요.'],
+  tip='막히면 최근에 발견한 노란 칩을 다른 재료와 하나씩 섞어 보세요.'),
+ 'battle': dict(
+  desc='문구 병사를 공책 위에 그어서 소환하면 알아서 싸우는 전략 게임. 파랑 볼펜 대 빨강 볼펜!',
+  how=['아래 목록에서 지우개 방패병, 연필 창병, 30cm 자 기사 같은 문구 병사를 골라요.',
+       '공책 위를 드래그하면 그은 자리에 병사들이 줄지어 나타나요.',
+       '파랑 팀과 빨강 팀을 모두 놓은 뒤 전투를 시작하면 병사들이 알아서 싸워요.',
+       '병사마다 체력, 공격력, 사거리, 특수 능력(밀치기, 둘레 공격, 치료 등)이 달라요.'],
+  good=['어떤 병사를 어디에 얼마나 둘지 생각하며 전략을 세워 봐요.',
+        '같은 조건에서 배치만 바꿔 다시 싸우면 결과가 어떻게 달라지는지 실험할 수 있어요.'],
+  tip='같은 병사만 잔뜩 놓기보다 앞에는 튼튼한 병사, 뒤에는 멀리 쏘는 병사를 두면 잘 버텨요.'),
+ 'grill': dict(
+  desc='불 위 고기와 채소는 아래쪽만 익어요. 언제 뒤집을지가 전부인 굽기 게임.',
+  how=['빈 자리를 누르면 재료가 올라가고, 재료를 누르면 뒤집혀요.',
+       '불에 닿은 아래쪽만 익어요. 재료 아래 막대는 윗면과 아랫면이 익은 정도예요.',
+       '아랫면 막대가 초록 칸에 들어오면 뒤집고, 두 막대가 다 초록 칸이면 반짝이는 "꺼내요"를 눌러요.',
+       '연기가 나면 이미 타기 시작한 거예요. 제한 시간 안에 얼마나 잘 구웠는지 점수가 나와요.'],
+  good=['여러 개를 동시에 지켜보며 순서를 정하는 연습이 돼요.',
+        '"아직", "지금", "늦었다"를 눈으로 판단하는 타이밍 감각을 길러요.'],
+  tip='한꺼번에 많이 올리기보다 서너 개만 돌려 가며 구우면 덜 태워요.'),
+ 'bungeo': dict(
+  desc='반죽, 팥, 뒤집기, 꺼내기. 손님 주문대로 붕어빵을 구워 파는 게임.',
+  how=['틀을 누를 때마다 반죽 붓기 → 속 넣기 → 뒤집기 → 꺼내기 순서로 진행돼요.',
+       '틀 아래 막대는 앞면과 뒷면이 익은 정도예요. 막대가 초록 칸에 들어오고 안내 글자가 초록으로 반짝이면 뒤집거나 꺼낼 때예요.',
+       '손님마다 팥이나 슈크림처럼 원하는 맛이 달라요.',
+       '손님이 주문한 맛을 다 채우면 보너스 점수!'],
+  good=['정해진 순서를 지키며 여러 틀을 번갈아 돌보는 연습이 돼요.',
+        '주문을 기억하고 맞추는 집중력을 길러요.'],
+  tip='슈크림 손님에게 팥을 주면 곤란해요. 속을 넣기 전에 주문을 한 번 더 보세요.'),
+ 'tako': dict(
+  desc='열두 구멍을 동시에 돌보며 타코야끼를 굴리고, 소스를 뿌려 포장하는 게임.',
+  how=['구멍을 누르면 반죽과 문어가 들어가요.',
+       '테두리가 노릇해지면 눌러서 굴리고, 한 번 더 굴린 뒤 꺼내요.',
+       '꺼낸 타코야끼가 배 모양 그릇에 6개 모이면 토핑을 올려 포장해요.',
+       '너무 오래 두면 타 버리니 열두 구멍을 골고루 살펴요.'],
+  good=['여러 일을 한꺼번에 챙기는 멀티태스킹을 놀이로 연습해요.',
+        '색이 변하는 걸 보고 때를 아는 관찰력을 길러요.'],
+  tip='한 줄씩 차례로 반죽을 넣으면 익는 순서도 줄 맞춰져서 돌보기 쉬워요.'),
+ 'money': dict(
+  desc='어느 날 생긴 100억 원. 떡볶이부터 전용 비행기까지 마음껏 써 보는 게임.',
+  how=['용돈으로 100억 원을 받았다고 상상해요.',
+       '먹을 것, 탈 것, 집, 무인도, 착한 일까지 67가지 물건 중에서 사고 싶은 걸 골라 담아요.',
+       '위쪽 버튼으로 종류를 골라 볼 수 있고, 남은 돈이 바로바로 줄어들어요.',
+       '100억 원을 다 쓰려면 생각보다 오래 걸려요. 가격은 대략이에요.'],
+  good=['만, 억 같은 큰 돈의 단위와 물건값의 차이를 실감해요.',
+        '"이 돈이면 떡볶이를 몇 그릇 살까?" 같은 셈을 자연스럽게 해 봐요.'],
+  tip='착한 일 칸에는 나무 한 그루 심기, 먼 나라에 학교 짓기처럼 남을 돕는 데 쓰는 항목도 있어요.'),
+ 'rope': dict(
+  desc='줄넘기 줄을 계속 늘리면 기린, 남산타워, 에베레스트를 지나 달까지 닿을까요?',
+  how=['화면을 아래로 내리면 줄넘기 줄이 점점 길어져요.',
+       '줄이 개미 키, 연필 길이, 고양이 몸길이처럼 익숙한 것들과 차례로 같아져요.',
+       '더 내려가면 기린, 건물, 산, 그리고 우주까지 이어져요.',
+       '각 단계마다 그 길이에 대한 짧은 설명이 나와요.'],
+  good=['센티미터, 미터, 킬로미터 같은 길이 단위를 비교하며 크기 감각을 키워요.',
+        '세상에서 높고 긴 것들이 얼마나 큰지 한눈에 비교해 봐요.'],
+  tip='끝까지 가면 정말 멀리 가요. 천천히 내리면서 설명을 읽어 보세요.'),
+ 'lunch': dict(
+  desc='식판이 찰수록 규칙이 늘어나는 급식 퍼즐. 김치는 꼭, 고기는 하나만!',
+  how=['음식을 눌러 식판에 담고, 식판의 칸을 누르면 다시 빠져요.',
+       '화면에 나온 규칙을 모두 지키면 새 규칙이 하나 더 생겨요.',
+       '규칙 열 가지를 한꺼번에 지키는 게 목표예요.',
+       '식단표가 스무 가지라 고를 때마다 규칙이 달라요.'],
+  good=['여러 조건을 동시에 만족시키는 논리 퍼즐이라 생각하는 힘을 길러요.',
+        '"이걸 넣으면 저 규칙이 깨지네" 하고 고쳐 가는 과정이 재밌어요.'],
+  tip='새 규칙이 생기면 이미 담은 음식부터 하나씩 다시 확인해 보세요.'),
+ 'pizza': dict(
+  desc='손가락으로 피자 도우를 한 바퀴! 얼마나 동그란지 손님이 점수를 매겨요.',
+  how=['도마 위에 손가락(또는 마우스)으로 원을 한 바퀴 그리고 손을 떼요.',
+       '얼마나 완벽한 동그라미인지 점수가 바로 나와요.',
+       '손님이 점수에 따라 다른 반응을 보여요.',
+       '최고 기록이 저장되니 기록 깨기에 도전해 보세요.'],
+  good=['손을 천천히, 고르게 움직이는 손 조절력을 길러요.',
+        '원이 어떤 모양인지, 찌그러지면 어디가 문제인지 눈으로 확인해요.'],
+  tip='크게 그릴수록 작은 흔들림이 덜 티 나서 점수가 잘 나와요.'),
+ 'time': dict(
+  desc='빅뱅에서 출발해 공룡, 한글, 거북선을 지나 지금 우리 교실까지 가는 시간 여행.',
+  how=['연표를 옆으로 밀면서 지나가요.',
+       '사건 사이의 줄이 길수록 그 사이에 오랜 시간이 걸렸다는 뜻이에요.',
+       '아래 시대 버튼을 누르면 그 시대로 바로 가요.',
+       '76가지 사건에 짧은 설명이 붙어 있어요.'],
+  good=['우주, 지구, 사람의 역사가 얼마나 긴지 비교하며 시간의 크기를 느껴요.',
+        '한글 창제, 거북선처럼 교과서에 나오는 사건을 순서대로 이어 볼 수 있어요.'],
+  tip='처음엔 빅뱅부터 천천히 밀어 보세요. 공룡이 나오기까지 얼마나 먼지 놀라워요.'),
+ 'fart': dict(
+  desc='누를 때마다 다른 방구! 숨은 방구 13가지를 모두 찾아보는 소리 장난감.',
+  how=['큰 버튼을 누르면 방구 소리가 나요. 누를 때마다 소리가 달라요.',
+       '꾹 오래 누르거나 빠르게 여러 번 누르면 숨은 방구가 나오기도 해요.',
+       '찾은 방구는 도감에 모여요. 모두 13가지예요.',
+       '소리를 켜고 해야 더 재밌어요.'],
+  good=['누르는 방법을 바꿔 가며 숨은 규칙을 찾아내는 탐험 놀이예요.',
+        '친구나 가족과 같이 웃기 좋은 장난감이에요.'],
+  tip='도감에 물음표로 남은 방구는 누르는 길이나 빠르기를 바꿔 보세요.'),
+ 'gugu': dict(
+  desc='손님이 외친 구구단 층으로 엘리베이터를 운전하는 구구단 연습 게임.',
+  how=['손님이 "6×7층!" 하고 외쳐요.',
+       '숫자 버튼으로 답을 누르고 확인을 누르면 그 층으로 손님을 데려다줘요.',
+       '늦거나 틀리면 하트가 하나 줄고, 하트 3개가 다 없어지면 영업 끝이에요.',
+       '연습할 단을 골라 원하는 단만 집중해서 할 수 있어요.'],
+  good=['구구단을 시간 안에 떠올리는 연습으로 외운 걸 빨리 꺼내 쓰게 돼요.',
+        '자주 틀린 문제가 기록돼서 약한 단을 알 수 있어요.'],
+  tip='처음에는 2단, 5단처럼 쉬운 단만 골라 손님을 많이 태워 보세요.'),
+ 'clock': dict(
+  desc='바늘을 보고 몇 시인지 맞히고, 말한 시각으로 바늘을 돌리는 시계 보기 연습.',
+  how=['문제는 10개예요. 시계를 보고 몇 시인지 고르거나, 말한 시각이 되도록 바늘을 돌려요.',
+       '긴바늘을 손가락으로 돌리면 짧은바늘도 진짜 시계처럼 같이 움직여요.',
+       '쉬움(정각·30분), 보통(15분), 어려움(5분) 단계가 있어요.',
+       '모르겠으면 포기를 눌러 정답을 보고 넘어가요.'],
+  good=['아날로그 시계 읽기를 직접 바늘을 돌리며 익혀요.',
+        '긴바늘과 짧은바늘이 어떻게 같이 움직이는지 눈으로 이해해요.'],
+  tip='짧은바늘이 숫자 사이에 있으면 "몇 시 반쯤"인지 먼저 생각해 보세요.'),
+ 'word': dict(
+  desc='그림을 보고 글자 조각을 골라 낱말을 완성하는 받아쓰기 퍼즐. 헷갈리는 받침을 조심!',
+  how=['문제는 10개예요. 그림과 설명을 보고 글자 조각을 차례대로 눌러 낱말을 만들어요.',
+       '스피커 버튼을 누르면 낱말을 소리 내어 읽어 줘요.',
+       '쉬움(그림 낱말), 보통(헷갈리는 받침), 어려움(소리와 다른 글자) 단계가 있어요.',
+       '모르겠으면 포기를 눌러 정답을 보고 넘어가요.'],
+  good=['소리 나는 대로가 아니라 바르게 쓰는 맞춤법을 놀이로 익혀요.',
+        '비슷한 글자 조각이 섞여 있어서 받침을 꼼꼼히 보는 습관이 생겨요.'],
+  tip='읽어 주기를 듣고, 받침이 무엇인지 소리 내어 한 번 더 말해 보세요. (한국어 낱말 퍼즐이에요.)'),
+ 'chop': dict(
+  desc='솔캣이 던져 올린 채소와 과일을 손가락으로 쓱 써는 게임. 축구공은 자르면 안 돼요!',
+  how=['시작을 누르면 솔캣이 냄비에서 당근, 오이, 수박, 파인애플 같은 재료를 던져 올려요.',
+       '손가락이나 마우스로 쓱 그으면 닿은 재료가 반으로 썰려요.',
+       '한 번 그어서 3개 이상 썰면 콤보 보너스, 반짝이는 황금 고구마는 10점이에요.',
+       '재료를 떨어뜨리거나 ⚽ 축구공을 자르면 하트가 줄어요. 10초마다 더 빨라져요.'],
+  good=['날아오는 것을 보고 바로 반응하는 순발력과 눈-손 협응을 길러요.',
+        '"자를 것"과 "피할 것"을 순간적으로 구분하는 집중력이 필요해요.'],
+  tip='여러 개가 한 줄로 날아올 때 길게 한 번에 그으면 콤보 점수를 노릴 수 있어요.'),
+}
+
+ORDER = ['chop', 'word', 'clock', 'gugu', 'ramen', 'acorn', 'kitchen', 'battle', 'grill',
+         'bungeo', 'tako', 'money', 'rope', 'lunch', 'pizza', 'time', 'fart']
+
+
+def card(v):
+    m = re.search(r'<a class="card" href="#' + v + r'"[^>]*>\s*<span class="art" style="background:([^"]+)">(.*?)</span>\s*'
+                  r'<span class="cap"><h2><span data-en="([^"]*)">(.*?)</span></h2><p data-en="([^"]*)">(.*?)</p>', SRC, re.S)
+    assert m, v
+    return dict(bg=m.group(1), svg=m.group(2), en=html.unescape(m.group(3)), ko=m.group(4),
+                blurb_en=html.unescape(m.group(5)), blurb=m.group(6))
+
+
+LOGO = re.search(r'<symbol id="logo".*?</symbol>', SRC, re.S).group(0)
+HEAD_COMMON = '''<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/icon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<script>(window.adsbygoogle=window.adsbygoogle||[]).requestNonPersonalizedAds=1;</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2525134721400281" crossorigin="anonymous"></script>
+<script>if(location.hostname==='solcat.my'){var s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.dataset.goatcounter='https://hogenius.goatcounter.com/count';document.head.appendChild(s);}</script>'''
+
+CSS = '''
+:root{color-scheme:light dark;--bg:light-dark(#fff6e0,#16140f);--ink:light-dark(#1b1a17,#f4f0e6);--mute:light-dark(#6b665c,#b3ac9c);--panel:light-dark(#fff,#22201a);--line:light-dark(#1b1a17,#f4f0e6)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "Gowun Dodum",system-ui,sans-serif}
+a{color:inherit}main{max-width:860px;margin:0 auto;padding:20px 18px 56px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.home{display:flex;align-items:center;gap:.15em;font-family:Jua,sans-serif;font-size:24px;text-decoration:none}.home svg{width:.9em;height:.9em}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);border:3px solid #1b1a17;border-radius:20px;overflow:hidden;box-shadow:5px 5px 0 #1b1a17;background:var(--panel)}
+.hero .art svg{display:block;width:100%;height:100%;min-height:220px}
+.hero .txt{padding:22px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+h1{font-family:Jua,sans-serif;font-size:clamp(30px,6vw,44px);line-height:1.2;margin:0}
+.lede{margin:0;word-break:keep-all}
+.play{display:inline-flex;align-items:center;justify-content:center;gap:8px;align-self:flex-start;min-height:56px;padding:0 28px;border:3px solid #1b1a17;border-radius:16px;background:#ffd23f;color:#1b1a17;font-family:Jua,sans-serif;font-size:24px;text-decoration:none;box-shadow:4px 4px 0 #1b1a17}
+.play:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #1b1a17}
+h2{font-family:Jua,sans-serif;font-size:26px;margin:34px 0 8px}
+ol,ul{padding-left:1.4em}li{margin:4px 0;word-break:keep-all}
+.tip{background:var(--panel);border:2px dashed var(--line);border-radius:14px;padding:12px 16px;word-break:keep-all}
+.en{color:var(--mute);font-size:15px;border-top:2px solid var(--line);margin-top:34px;padding-top:12px}
+.more{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;padding:0;list-style:none}
+.more a{display:block;padding:10px 14px;border:2px solid var(--line);border-radius:12px;text-decoration:none;background:var(--panel);font-family:Jua,sans-serif}
+footer{text-align:center;color:var(--mute);font-size:14px;margin-top:40px}
+@media(max-width:640px){.hero{grid-template-columns:1fr}.hero .art{order:-1}.hero .art svg{min-height:180px;max-height:220px}}
+'''
+
+
+def page(v):
+    c, p = card(v), PAGES[v]
+    title = f'{c["ko"]} - 솔캣 놀이터'
+    url = f'https://solcat.my/{v}/'
+    more = ''.join(f'<li><a href="/{o}/">{card(o)["ko"]}</a></li>' for o in ORDER if o != v)
+    how = ''.join(f'<li>{x}</li>' for x in p['how'])
+    good = ''.join(f'<li>{x}</li>' for x in p['good'])
+    esc = html.escape
+    ld = json.dumps({"@context": "https://schema.org", "@type": "VideoGame", "name": c['ko'], "alternateName": c['en'],
+                     "url": url, "description": p['desc'], "genre": "Casual", "gamePlatform": "Web browser",
+                     "applicationCategory": "Game", "operatingSystem": "Any", "inLanguage": ["ko", "en"],
+                     "isAccessibleForFree": True, "isPartOf": {"@type": "WebSite", "name": "솔캣 놀이터", "url": "https://solcat.my/"}},
+                    ensure_ascii=False)
+    return f'''<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(p['desc'])}">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="솔캣 놀이터">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(p['desc'])}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="https://solcat.my/og/{v}.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+{HEAD_COMMON}
+<script type="application/ld+json">{ld}</script>
+<style>{CSS}</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">{LOGO}</svg>
+<main>
+<div class="top"><a class="home" href="/">솔캣<svg aria-hidden="true"><use href="#logo"/></svg>놀이터</a><a href="/">모든 놀이 보기 →</a></div>
+<section class="hero">
+<div class="txt">
+<h1>{c['ko']}</h1>
+<p class="lede">{esc(p['desc'])}</p>
+<a class="play" href="/#{v}">▶ 지금 놀기</a>
+</div>
+<div class="art" style="background:{c['bg']}">{c['svg']}</div>
+</section>
+<h2>어떻게 놀아요?</h2>
+<ol>{how}</ol>
+<h2>이런 점이 좋아요</h2>
+<ul>{good}</ul>
+<h2>꿀팁</h2>
+<p class="tip">💡 {esc(p['tip'])}</p>
+<p><a class="play" href="/#{v}">▶ {c['ko']} 하러 가기</a></p>
+<section class="en" lang="en"><b>{esc(c['en'])}</b> — {esc(c['blurb_en'])} Free to play in your browser, no login needed. <a href="/#{v}">Play now →</a></section>
+<h2>다른 놀이</h2>
+<ul class="more">{more}</ul>
+<footer>로그인 없이 바로 노는 웹 장난감 · <a href="/privacy.html">개인정보처리방침</a><br>© 2026 솔캣 놀이터 · solcat.my</footer>
+</main>
+</body>
+</html>
+'''
+
+
+def og(v):
+    c = card(v)
+    return f'''<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>html,body{{margin:0;width:1200px;height:630px;overflow:hidden;background:#ffd23f}}
+.c{{position:absolute;inset:32px;display:grid;grid-template-columns:1fr 1fr;background:#fff6e0;border:6px solid #1b1a17;border-radius:34px;box-shadow:12px 12px 0 #1b1a17;overflow:hidden}}
+.t{{padding:40px 36px;display:flex;flex-direction:column;justify-content:center;gap:18px;font-family:'Gowun Dodum',sans-serif;color:#1b1a17}}
+.brand{{display:flex;align-items:center;gap:6px;font-family:Jua,sans-serif;font-size:34px}}.brand svg{{width:38px;height:38px}}
+h1{{font-family:Jua,sans-serif;font-size:{64 if len(c["ko"])<=8 else 52}px;line-height:1.15;margin:0;word-break:keep-all}}
+p{{margin:0;font-size:28px;font-weight:700;line-height:1.45;word-break:keep-all}}
+.go{{align-self:flex-start;font-family:Jua,sans-serif;font-size:30px;background:#ffd23f;border:4px solid #1b1a17;border-radius:16px;padding:6px 22px;box-shadow:4px 4px 0 #1b1a17}}
+.a{{border-left:6px solid #1b1a17}}.a svg{{display:block;width:100%;height:100%}}</style></head>
+<body><svg width="0" height="0" style="position:absolute">{LOGO}</svg>
+<div class="c"><div class="t"><div class="brand">솔캣<svg><use href="#logo"/></svg>놀이터</div><h1>{c['ko']}</h1><p>{c['blurb']}</p><div class="go">▶ solcat.my</div></div>
+<div class="a" style="background:{c['bg']}">{c['svg']}</div></div></body></html>'''
+
+
+def main():
+    assert sorted(PAGES) == sorted(ORDER), set(PAGES) ^ set(ORDER)
+    os.makedirs(os.path.join(ROOT, 'og'), exist_ok=True)
+    os.makedirs(os.path.join(ROOT, 'tools', 'og_src'), exist_ok=True)
+    for v in ORDER:
+        d = os.path.join(ROOT, v)
+        os.makedirs(d, exist_ok=True)
+        open(os.path.join(d, 'index.html'), 'w', encoding='utf-8', newline='\n').write(page(v))
+        open(os.path.join(ROOT, 'tools', 'og_src', v + '.html'), 'w', encoding='utf-8', newline='\n').write(og(v))
+    urls = [('https://solcat.my/', 'weekly', '1.0')] + [(f'https://solcat.my/{v}/', 'monthly', '0.8') for v in ORDER] \
+        + [('https://solcat.my/privacy.html', 'yearly', '0.2')]
+    sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
+        f'  <url>\n    <loc>{u}</loc>\n    <lastmod>{LASTMOD}</lastmod>\n    <changefreq>{f}</changefreq>\n    <priority>{pr}</priority>\n  </url>\n'
+        for u, f, pr in urls) + '</urlset>\n'
+    open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8', newline='\n').write(sm)
+    print('pages', len(ORDER))
+
+
+if __name__ == '__main__':
+    main()
