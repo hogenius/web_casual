@@ -2722,19 +2722,22 @@ function start(data){
       x.fillText(rn.over?LT('쿵! 점프를 누르면 다시 달려요','Bonk! Press Jump to run again'):LT('점프를 누르면 달려요','Press Jump to run'),RW/2,RH/2);}};
   let rnPrev=0;
   /* ?debug 를 주소에 붙이면 게임판 왼쪽 위에 프레임 측정값을 띄운다(떨림 원인 찾기용, 평소엔 안 보임).
-     fps, 프레임 간격 최소~최대(ms), 밀린 프레임 수(평소 간격의 1.5배 넘음), 그리기 시간 평균/최대(ms), 건너뛴 프레임, 1/60초 0·1·2칸 횟수, 한 프레임 이동 칸 */
-  const RNDBG=/[?&]debug/.test(location.search);let rnDbg={n:0,min:1e9,max:0,late:0,dsum:0,dmax:0,t0:0,ivs:[],txt:'',skip:0,st:[0,0,0]};
-  /* 120Hz 휴대폰(갤럭시 크롬)은 프레임 간격이 8ms·16ms로 섞여 나온다. 1초에 60번까지만 그리고(12.5ms보다 빨리 온 프레임은 건너뜀),
-     시간은 1/60초 단위로 센다. 실제 흐른 시간은 rnAcc 에 모아 두었다가 몇 칸인지 반올림해 쓴다 */
-  const RNSTEP=1000/60;let rnAcc=0;
-  const rnLoop=ts=>{requestAnimationFrame(rnLoop);if($('#v-run').hidden){rnPrev=0;rnAcc=0;return;}
-    if(rnPrev&&ts-rnPrev<RNSTEP*.75){if(RNDBG)rnDbg.skip++;return;}
+     fps, 프레임 간격 최소~최대(ms), 밀린 프레임 수(평소 간격의 1.5배 넘음), 그리기 시간 평균/최대(ms), 주사율 1·2·3·4칸 지난 프레임 수, 기준 주사율, 한 프레임 이동 픽셀 */
+  const RNDBG=/[?&]debug/.test(location.search);let rnDbg={n:0,min:1e9,max:0,late:0,dsum:0,dmax:0,t0:0,ivs:[],txt:'',st:[0,0,0,0,0]};
+  /* 화면이 그릴 때마다(120Hz 휴대폰이면 1초에 120번) 매번 그린다. 60번으로 묶어 프레임을 건너뛰면
+     어떤 그림은 화면에 1번, 어떤 그림은 3번 머물러 오히려 떨린다(chromedino.com 도 매번 그린다).
+     한 번 그릴 때의 시간은 실제 간격 대신 '화면 주사율 한 칸'(최근 간격의 중앙값 → 60·90·120·144Hz)으로 고정하고,
+     프레임이 밀려 두 칸이 지났으면 두 칸만큼 움직인다 */
+  let rnPer=1000/60;const rnIvs=[];
+  const rnLoop=ts=>{requestAnimationFrame(rnLoop);if($('#v-run').hidden){rnPrev=0;return;}
     if(!rnCv.width||Math.abs(rnCv.getBoundingClientRect().width*RNDPR()-rnCv.width)>2)rnFit();
     const raw=rnPrev?(ts-rnPrev)/1000:0;rnPrev=ts;
-    rnAcc=Math.min(rnAcc+raw*1000,RNSTEP*3);const steps=Math.min(2,Math.round(rnAcc/RNSTEP));rnAcc-=steps*RNSTEP;const dt=steps*RNSTEP/1000;
+    if(raw>0&&raw<.1){rnIvs.push(raw*1000);if(rnIvs.length>15)rnIvs.shift();
+      const s=[...rnIvs].sort((a,b)=>a-b),med=s[s.length>>1];rnPer=1000/[144,120,90,60].reduce((a,b)=>Math.abs(1000/b-med)<Math.abs(1000/a-med)?b:a);}
+    const steps=raw>0?Math.max(1,Math.min(4,Math.round(raw*1000/rnPer))):0,dt=steps*rnPer/1000;
     /* 한 프레임 이동 = 캔버스 정수 칸. 소수점을 남기면 칸이 7·8·8·7…처럼 섞이거나 테두리가 매번 다르게 흐려져 덜덜 떨려 보인다.
        속도가 조금씩 오르는 동안 칸 수는 몇 초에 한 번씩만 1칸 늘어난다. 비둘기(1.12배)와 뒤 건물(0.3배)도 각자 정수 칸 */
-    const K=rnK(),cell=n=>Math.round(rn.sp/60*K*n)*steps/K;let dx=0;
+    const K=rnK(),cell=n=>Math.round(rn.sp*rnPer/1000*K*n)*steps/K;let dx=0;
     if(rn.dead>0){rn.dead=Math.max(0,rn.dead-dt*1.6);}
     if(rn.on){rn.t+=dt;rn.sp=Math.min(900,420+rn.t*8);dx=cell(1);rn.dist+=dx;rn.bg=(rn.bg||0)+cell(.3);
       if(rn.y>0||rn.vy>0){rn.vy-=2900*dt;rn.y+=rn.vy*dt;if(rn.y<=0){rn.y=0;rn.vy=0;}}
@@ -2750,11 +2753,11 @@ function start(data){
     for(const p of rn.pops){p.y-=40*dt;p.l-=dt;}rn.pops=rn.pops.filter(p=>p.l>0);
     const d0=RNDBG?performance.now():0;rnDraw();
     if(RNDBG){const g=rnDbg,iv=raw*1000,dd=performance.now()-d0;if(!g.t0)g.t0=ts;
-      if(iv>0){g.n++;g.min=Math.min(g.min,iv);g.max=Math.max(g.max,iv);g.ivs.push(iv);g.st[steps]++;}g.px=Math.round(dx*K);g.dsum+=dd;g.dmax=Math.max(g.dmax,dd);
+      if(iv>0){g.n++;g.min=Math.min(g.min,iv);g.max=Math.max(g.max,iv);g.ivs.push(iv);g.st[steps]=(g.st[steps]||0)+1;}g.px=Math.round(dx*K);g.dsum+=dd;g.dmax=Math.max(g.dmax,dd);
       if(ts-g.t0>=1000&&g.n){const s=[...g.ivs].sort((a,b)=>a-b),med=s[s.length>>1];g.late=g.ivs.filter(v=>v>med*1.5).length;
-        g.txt=`${Math.round(g.n*1000/(ts-g.t0))}fps 간격 ${g.min.toFixed(1)}~${g.max.toFixed(1)}ms 밀림 ${g.late} 그리기 ${(g.dsum/g.n).toFixed(1)}/${g.dmax.toFixed(1)}ms 건너뜀 ${g.skip} 칸 ${g.st.join('/')}`;
-        g.txt2=`이동 ${g.px}px/프레임 · 캔버스 ${rnCv.width}px · 배율 ${(window.devicePixelRatio||1).toFixed(2)}`;
-        Object.assign(g,{n:0,min:1e9,max:0,dsum:0,dmax:0,t0:ts,ivs:[],skip:0,st:[0,0,0]});}
+        g.txt=`${Math.round(g.n*1000/(ts-g.t0))}fps 간격 ${g.min.toFixed(1)}~${g.max.toFixed(1)}ms 밀림 ${g.late} 그리기 ${(g.dsum/g.n).toFixed(1)}/${g.dmax.toFixed(1)}ms 칸 ${g.st.slice(1).join('/')}`;
+        g.txt2=`${Math.round(1000/rnPer)}Hz 기준 · 이동 ${g.px}px/프레임 · 캔버스 ${rnCv.width}px · 배율 ${(window.devicePixelRatio||1).toFixed(2)}`;
+        Object.assign(g,{n:0,min:1e9,max:0,dsum:0,dmax:0,t0:ts,ivs:[],st:[0,0,0,0,0]});}
       if(g.txt){const x=rnX;x.font='bold 22px sans-serif';x.textAlign='left';x.textBaseline='top';x.fillStyle='rgba(0,0,0,.65)';x.fillRect(0,0,RW,62);x.fillStyle='#0f0';x.fillText(g.txt,8,6);x.fillText(g.txt2,8,34);}}};
   requestAnimationFrame(rnLoop);
   $('#rnGo').onclick=rnStart;
