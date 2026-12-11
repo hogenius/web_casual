@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>떨림 실험</title>
+<style>
+  body{margin:0;padding:12px;font-family:sans-serif;background:#fffaf0;color:#1b1a17}
+  h1{font-size:18px;margin:0 0 6px}
+  p{font-size:13px;margin:0 0 10px;line-height:1.5}
+  h2{font-size:15px;margin:14px 0 4px}
+  .box{border:3px solid #1b1a17;border-radius:12px;overflow:hidden;background:#dff1ff}
+  canvas{display:block}
+  #c2{width:100%;aspect-ratio:4/3}
+  #info{font-size:12px;color:#555;margin-top:8px}
+  .dom{position:relative;height:54px;border:3px solid #1b1a17;border-radius:12px;overflow:hidden;background:#dff1ff}
+  .dom i{position:absolute;left:0;top:8px;width:10px;height:38px;background:#1b1a17;font-style:normal}
+  .dom b{position:absolute;left:0;top:10px;font-size:28px;line-height:1}
+</style>
+</head>
+<body>
+<h1>떨림 실험</h1>
+<p>같은 속도로 왼쪽으로 가는 줄이 여러 개 있어요. 휴대폰에서 보고 <b>가장 매끄러운 번호</b>와 <b>떨리는 번호</b>를 알려 주세요.</p>
+
+<h2>A판: 다이노처럼 (화면 픽셀 1:1, 배율 정수)</h2>
+<div class="box" id="b1"><canvas id="c1"></canvas></div>
+
+<h2>B판: 솔캣 달리기처럼 (폭 800짜리 세계를 화면에 맞춰 줄임)</h2>
+<div class="box"><canvas id="c2"></canvas></div>
+
+<h2>C판: 그림판 없이 글자·막대를 CSS로 옮김</h2>
+<div class="dom" id="d1"><i></i><b>🪴</b></div>
+
+<div id="info"></div>
+
+<script>
+const LANES=[
+  ['1','매번, 소수점 그대로'],
+  ['2','매번, 정수 픽셀(남는 건 모음)'],
+  ['3','1초 60번, 정수 픽셀'],
+  ['4','매번, 다이노 방식(정수로 버림)'],
+];
+const SPEED=0.32; // 화면 폭의 32%/초
+const dpr=window.devicePixelRatio||1;
+/* A판: CSS 폭 그대로, 배율 floor(dpr) */
+const c1=document.getElementById('c1'),b1=document.getElementById('b1'),x1=c1.getContext('2d');
+let W1=0,H1=200,R1=1;
+const fit1=()=>{W1=b1.clientWidth;R1=Math.max(1,Math.floor(dpr));c1.width=W1*R1;c1.height=H1*R1;c1.style.width=W1+'px';c1.style.height=H1+'px';x1.setTransform(R1,0,0,R1,0,0);};
+/* B판: 세계 폭 800, 캔버스는 CSS 크기×min(3,dpr), 확대 변환 */
+const c2=document.getElementById('c2'),x2=c2.getContext('2d');const RW=800;let RH=600,K2=1;
+const fit2=()=>{const r=c2.getBoundingClientRect();const d=Math.min(3,dpr);RH=Math.round(RW*r.height/r.width);c2.width=Math.round(r.width*d);c2.height=Math.round(r.height*d);K2=c2.width/RW;x2.setTransform(c2.width/RW,0,0,c2.height/RH,0,0);};
+fit1();fit2();addEventListener('resize',()=>{fit1();fit2();});
+/* 줄마다 상태: x(그 판 좌표), 남은 소수, 60번 묶음용 */
+const mk=()=>LANES.map(()=>({x:0,carry:0,last:0,acc:0}));
+const S1=mk(),S2=mk();
+let prev=0,fr=0,ivs=[];
+const step=(s,i,dt,ts,W,unit)=>{ // unit: 판 좌표 1당 캔버스 픽셀 수
+  const v=W*SPEED; // 판 좌표/초
+  if(i===0){s.x-=v*dt;}
+  else if(i===1){const d=v*dt*unit+s.carry,n=Math.floor(d);s.carry=d-n;s.x-=n/unit;}
+  else if(i===2){ if(s.last&&ts-s.last<12.5)return false; const iv=s.last?ts-s.last:0;s.last=ts;s.acc+=iv;const k=Math.min(2,Math.round(s.acc/16.667));s.acc-=k*16.667;
+    const n=Math.round(v/60*unit)*k;s.x-=n/unit;}
+  else if(i===3){const n=Math.floor(v*dt*unit);s.x-=n/unit;}
+  if(s.x<-60)s.x+=W+60;return true;};
+const draw=(x,W,H,S,unit)=>{
+  x.fillStyle='#dff1ff';x.fillRect(0,0,W,H);
+  const lh=H/LANES.length;
+  x.font=`bold ${Math.round(lh*.22)}px sans-serif`;x.textBaseline='top';x.textAlign='left';
+  LANES.forEach((L,i)=>{const y=i*lh;x.fillStyle=i%2?'#eef7ff':'#dff1ff';x.fillRect(0,y,W,lh);
+    x.fillStyle='#555';x.fillText(L[0]+'. '+L[1],6,y+4);
+    const px=S[i].x;x.fillStyle='#1b1a17';x.fillRect(px,y+lh*.35,W*.012,lh*.55);
+    x.font=`${Math.round(lh*.5)}px serif`;x.fillText('🪴',px+W*.03,y+lh*.38);
+    x.font=`bold ${Math.round(lh*.22)}px sans-serif`;});
+};
+const d1=document.getElementById('d1'),di=d1.querySelector('i'),db=d1.querySelector('b');let dx=0;
+S1.forEach((s,i)=>s.x=W1*(.5+i*.1));S2.forEach((s,i)=>s.x=RW*(.5+i*.1));
+const loop=ts=>{requestAnimationFrame(loop);const dt=prev?Math.min(.05,(ts-prev)/1000):0;if(prev){ivs.push(ts-prev);if(ivs.length>120)ivs.shift();}prev=ts;
+  let any1=false,any2=false;
+  S1.forEach((s,i)=>{if(step(s,i,dt,ts,W1,R1))any1=true;});
+  S2.forEach((s,i)=>{if(step(s,i,dt,ts,RW,K2))any2=true;});
+  draw(x1,W1,H1,S1,R1);draw(x2,RW,RH,S2,K2);
+  const DW=d1.clientWidth;dx-=DW*SPEED*dt;if(dx<-60)dx+=DW+60;di.style.transform=`translateX(${dx}px)`;db.style.transform=`translateX(${dx+20}px)`;
+  if(++fr%30===0){const s=[...ivs].sort((a,b)=>a-b);document.getElementById('info').textContent=
+    `화면 간격 중앙값 ${s[s.length>>1].toFixed(1)}ms (최소 ${s[0].toFixed(1)}, 최대 ${s[s.length-1].toFixed(1)}) · 배율 ${dpr} · A판 ${c1.width}px · B판 ${c2.width}px`;}};
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
