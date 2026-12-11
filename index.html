@@ -3671,7 +3671,8 @@ function start(data){
      주문에 없거나 순서가 아닌 재료는 튕겨 나가고 -5점. 양말·뼈다귀·돌멩이는 -3초. 바닥에 떨어진 건 괜찮다.
      떨어지는 재료의 38%는 지금 필요한 재료로 뽑아서 기다림이 길지 않게 한다. 주문은 완성할수록 길어지고(2→6층) 떨어지는 속도가 빨라진다. 60초. */
   S.burger=S.burger||{best:0};
-  const buCv=$('#buCv'),buX=buCv.getContext('2d'),BUW=480,BUPW=150;let BUH=640;
+  /* 바닥(나무 마루)을 넉넉히 둬서 손가락을 거기에 대고 문지르면 햄버거를 가리지 않는다 */
+  const buCv=$('#buCv'),buX=buCv.getContext('2d'),BUW=480,BUPW=150,BUFLOOR=140;let BUH=640;
   /* 재료: 이름, 두께, 그리기(가운데 x, 아래쪽 y, 폭) */
   const buRect=(x,l,t,w,h,r,col)=>{x.fillStyle=col;x.beginPath();if(x.roundRect)x.roundRect(l,t,w,h,r);else x.rect(l,t,w,h);x.fill();x.stroke();};
   const BUING={
@@ -3737,9 +3738,10 @@ function start(data){
     BUH=Math.round(BUW*r.height/r.width);buCv.width=Math.round(r.width*d);buCv.height=Math.round(r.height*d);buX.setTransform(buCv.width/BUW,0,0,buCv.height/BUH,0,0);};
   window.addEventListener('resize',buFit);
   const buDrawIng=(x,k,c,b,w)=>{x.save();x.strokeStyle='#1b1a17';x.lineWidth=3;x.lineJoin='round';BUING[k].d(x,c,b,w);x.restore();};
-  const buDraw=()=>{const x=buX,G=BUH-70;
+  const buDraw=()=>{const x=buX,G=BUH-BUFLOOR;
     const g=x.createLinearGradient(0,0,0,BUH);g.addColorStop(0,'#bfe6ff');g.addColorStop(.7,'#ffe9c7');x.fillStyle=g;x.fillRect(0,0,BUW,BUH);
     x.fillStyle='#c97b3c';x.fillRect(0,G+8,BUW,BUH-G);x.fillStyle='#a8612b';for(let i=0;i<BUW;i+=40)x.fillRect(i,G+8,3,BUH-G);x.fillStyle='#1b1a17';x.fillRect(0,G+8,BUW,4);
+    if(bur.on){x.fillStyle='rgba(255,255,255,.75)';x.font='22px Jua,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(LT('👆 여기를 좌우로 문질러요','👆 Swipe here to move'),BUW/2,G+8+(BUH-G-8)/2);}
     /* 떨어지는 재료 */
     x.textAlign='center';x.textBaseline='middle';
     for(const it of bur.items){if(BUBAD.includes(it.k)){x.save();x.translate(it.x,it.y);x.rotate(it.rot);x.fillStyle='#000';x.font='42px serif';x.fillText(it.k,0,0);x.restore();}
@@ -3766,7 +3768,7 @@ function start(data){
   let buPrev=0;
   const buLoop=ts=>{requestAnimationFrame(buLoop);if($('#v-burger').hidden){buPrev=0;return;}
     if(!buCv.width||Math.abs(buCv.getBoundingClientRect().width*Math.min(3,window.devicePixelRatio||1)-buCv.width)>2)buFit();
-    const dt=Math.max(0,Math.min(.04,buPrev?(ts-buPrev)/1000:0));buPrev=ts;const G=BUH-70;
+    const dt=Math.max(0,Math.min(.04,buPrev?(ts-buPrev)/1000:0));buPrev=ts;const G=BUH-BUFLOOR;
     if(bur.on){if(bur.key)bur.tx+=bur.key*480*dt;bur.tx=Math.max(BUPW/2,Math.min(BUW-BUPW/2,bur.tx));bur.x+=(bur.tx-bur.x)*Math.min(1,dt*14);
       bur.left-=dt;if(Math.ceil(bur.left)!==bur.shown)buPaint();if(bur.left<=0){buEnd();}
       else{if(bur.ph==='serve'){bur.serve+=dt;if(bur.serve>.7){bur.ph='play';buOrder();buSay();}}
