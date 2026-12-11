@@ -2715,13 +2715,14 @@ function start(data){
       x.strokeText(p.txt,p.x,p.y);x.fillStyle='#ffd23f';x.fillText(p.txt,p.x,p.y);}x.globalAlpha=1;
     if(!rn.on){x.fillStyle='rgba(27,26,23,.45)';x.fillRect(0,RH/2-46,RW,92);x.fillStyle='#fff';x.font='38px Jua,sans-serif';x.textBaseline='middle';
       x.fillText(rn.over?LT('쿵! 점프를 누르면 다시 달려요','Bonk! Press Jump to run again'):LT('점프를 누르면 달려요','Press Jump to run'),RW/2,RH/2);}};
-  let rnPrev=0,rnAvg=0;
-  const rnLoop=ts=>{requestAnimationFrame(rnLoop);if($('#v-run').hidden){rnPrev=0;rnAvg=0;return;}
+  let rnPrev=0;
+  /* ?debug 를 주소에 붙이면 게임판 왼쪽 위에 프레임 측정값을 띄운다(떨림 원인 찾기용, 평소엔 안 보임).
+     fps, 프레임 간격 최소~최대(ms), 밀린 프레임 수(평소 간격의 1.5배 넘음), 그리기 시간 평균/최대(ms), 화면 배율 */
+  const RNDBG=/[?&]debug/.test(location.search);let rnDbg={n:0,min:1e9,max:0,late:0,dsum:0,dmax:0,t0:0,ivs:[],txt:''};
+  const rnLoop=ts=>{requestAnimationFrame(rnLoop);if($('#v-run').hidden){rnPrev=0;return;}
     if(!rnCv.width||Math.abs(rnCv.getBoundingClientRect().width*Math.min(2,window.devicePixelRatio||1)-rnCv.width)>2)rnFit();
-    /* 프레임 간격은 매번 조금씩 흔들린다(16.4ms, 17.1ms…). 그대로 쓰면 속도가 들쭉날쭉해 떨려 보여서, 평균 간격으로 다듬어 쓴다. 진짜로 프레임이 밀렸을 때만 실제 간격을 쓴다 */
-    const raw=rnPrev?Math.min(.04,(ts-rnPrev)/1000):0;rnPrev=ts;
-    if(raw>0)rnAvg=rnAvg?rnAvg+(raw-rnAvg)*.1:raw;
-    const dt=raw>0&&Math.abs(raw-rnAvg)<rnAvg*.4?rnAvg:raw;
+    /* 실제 프레임 간격을 그대로 쓴다. 평균으로 다듬으면 휴대폰이 터치 중 60↔120Hz로 바꿀 때 속도가 순간 1.6배까지 튄다 */
+    const raw=rnPrev?(ts-rnPrev)/1000:0,dt=Math.min(.04,raw);rnPrev=ts;
     if(rn.dead>0){rn.dead=Math.max(0,rn.dead-dt*1.6);}
     if(rn.on){rn.t+=dt;rn.sp=Math.min(900,420+rn.t*8);const dx=rn.sp*dt;rn.dist+=dx;
       if(rn.y>0||rn.vy>0){rn.vy-=2900*dt;rn.y+=rn.vy*dt;if(rn.y<=0){rn.y=0;rn.vy=0;}}
@@ -2735,7 +2736,13 @@ function start(data){
       if(rn.on&&Math.floor(rn.t*4)!==Math.floor((rn.t-dt)*4))rnPaint();}
     else if(rn.over&&rn.y>0){rn.vy-=2900*dt;rn.y=Math.max(0,rn.y+rn.vy*dt);}
     for(const p of rn.pops){p.y-=40*dt;p.l-=dt;}rn.pops=rn.pops.filter(p=>p.l>0);
-    rnDraw();};
+    const d0=RNDBG?performance.now():0;rnDraw();
+    if(RNDBG){const g=rnDbg,iv=raw*1000,dd=performance.now()-d0;if(!g.t0)g.t0=ts;
+      if(iv>0){g.n++;g.min=Math.min(g.min,iv);g.max=Math.max(g.max,iv);g.ivs.push(iv);}g.dsum+=dd;g.dmax=Math.max(g.dmax,dd);
+      if(ts-g.t0>=1000&&g.n){const s=[...g.ivs].sort((a,b)=>a-b),med=s[s.length>>1];g.late=g.ivs.filter(v=>v>med*1.5).length;
+        g.txt=`${Math.round(g.n*1000/(ts-g.t0))}fps 간격 ${g.min.toFixed(1)}~${g.max.toFixed(1)}ms 밀림 ${g.late} 그리기 ${(g.dsum/g.n).toFixed(1)}/${g.dmax.toFixed(1)}ms ×${(rnCv.width/rnCv.getBoundingClientRect().width).toFixed(2)}`;
+        Object.assign(g,{n:0,min:1e9,max:0,dsum:0,dmax:0,t0:ts,ivs:[]});}
+      if(g.txt){const x=rnX;x.font='bold 22px sans-serif';x.textAlign='left';x.textBaseline='top';x.fillStyle='rgba(0,0,0,.65)';x.fillRect(0,0,RW,34);x.fillStyle='#0f0';x.fillText(g.txt,8,6);}}};
   requestAnimationFrame(rnLoop);
   $('#rnGo').onclick=rnStart;
   /* 큰 버튼: 누르는 순간 점프(안 달리고 있으면 시작), 떼면 짧은 점프 처리 */
