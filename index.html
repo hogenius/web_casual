@@ -2726,17 +2726,14 @@ function start(data){
   /* ?debug 를 주소에 붙이면 게임판 왼쪽 위에 프레임 측정값을 띄운다(떨림 원인 찾기용, 평소엔 안 보임).
      fps, 프레임 간격 최소~최대(ms), 밀린 프레임 수(평소 간격의 1.5배 넘음), 그리기 시간 평균/최대(ms), 건너뛴 프레임, 1/60초 0·1·2칸 횟수, 한 프레임 이동 칸 */
   const RNDBG=/[?&]debug/.test(location.search);let rnDbg={n:0,min:1e9,max:0,late:0,dsum:0,dmax:0,t0:0,ivs:[],txt:'',skip:0,st:[0,0,0]};
-  /* 120Hz 휴대폰(갤럭시 크롬)은 프레임 간격이 8ms·16ms로 섞여 나온다. 1초에 60번까지만 그리고(12.5ms보다 빨리 온 프레임은 건너뜀),
-     시간은 1/60초 단위로 센다. 실제 흐른 시간은 rnAcc 에 모아 두었다가 몇 칸인지 반올림해 쓴다 */
-  const RNSTEP=1000/60;let rnAcc=0;
-  const rnLoop=ts=>{requestAnimationFrame(rnLoop);if($('#v-run').hidden){rnPrev=0;rnAcc=0;return;}
-    if(rnPrev&&ts-rnPrev<RNSTEP*.75){if(RNDBG)rnDbg.skip++;return;}
+  /* 크롬 다이노와 같은 방식: 화면이 그릴 때마다 매번 그리고, 실제 흐른 시간만큼의 이동을 캔버스 정수 픽셀로 '버림'한다.
+     갤럭시에서 실험(lab/jitter.html)해 보니 이 방식이 가장 매끄러웠다. 60번으로 묶기·남는 소수 모으기는 오히려 떨렸다 */
+  const rnLoop=ts=>{requestAnimationFrame(rnLoop);if($('#v-run').hidden){rnPrev=0;return;}
     if(!rnCv.width||Math.abs(rnCv.getBoundingClientRect().width*RNDPR()-rnCv.width)>2)rnFit();
     const raw=rnPrev?(ts-rnPrev)/1000:0;rnPrev=ts;
-    rnAcc=Math.min(rnAcc+raw*1000,RNSTEP*3);const steps=Math.min(2,Math.round(rnAcc/RNSTEP));rnAcc-=steps*RNSTEP;const dt=steps*RNSTEP/1000;
-    /* 한 프레임 이동 = 캔버스 정수 칸. 소수점을 남기면 칸이 7·8·8·7…처럼 섞이거나 테두리가 매번 다르게 흐려져 덜덜 떨려 보인다.
-       속도가 조금씩 오르는 동안 칸 수는 몇 초에 한 번씩만 1칸 늘어난다. 비둘기(1.12배)와 뒤 건물(0.3배)도 각자 정수 칸 */
-    const K=rnK(),cell=n=>Math.round(rn.sp/60*K*n)*steps/K;let dx=0;
+    const dt=Math.min(.04,raw),steps=raw>0?1:0;
+    /* 한 프레임 이동 = 캔버스 정수 칸(버림). 비둘기(1.12배)와 뒤 건물(0.3배)도 각자 정수 칸 */
+    const K=rnK(),cell=n=>Math.floor(rn.sp*dt*K*n)/K;let dx=0;
     if(rn.dead>0){rn.dead=Math.max(0,rn.dead-dt*1.6);}
     if(rn.on){rn.t+=dt;rn.sp=Math.min(900,420+rn.t*8);dx=cell(1);rn.dist+=dx;rn.bg=(rn.bg||0)+cell(.3);
       if(rn.y>0||rn.vy>0){rn.vy-=2900*dt;rn.y+=rn.vy*dt;if(rn.y<=0){rn.y=0;rn.vy=0;}}
