@@ -419,15 +419,22 @@ body.bfull{overflow:hidden}
 .pkLvBtn{min-width:42px;min-height:42px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font-family:Jua,sans-serif;font-size:18px}
 .pkLvBtn:disabled{opacity:.3}
 .pkRoad,.pkTray{user-select:none;-webkit-user-select:none}
-.pkRoad{overflow:hidden;padding:14px 4px 30px;margin:10px 0 0;border-radius:16px;background:linear-gradient(transparent calc(100% - 22px),#8b8f96 0)}
+.pkRoad{position:relative;overflow:hidden;padding:14px 4px 30px;margin:10px 0 0;border-radius:16px;background:linear-gradient(transparent calc(100% - 22px),#8b8f96 0)}
 .pkTruck{position:relative;display:flex;align-items:flex-end;width:max-content;margin:0 auto}
-.pkTruck.go{transition:transform 1.4s cubic-bezier(.5,0,.9,.5);transform:translateX(130vw)}
+/* 출발: 시동(0.6초 부르르) → 2.2초 동안 점점 빨라지며 오른쪽으로. 바퀴는 살이 보이게 그려 돌린다 */
+.pkTruck.go{animation:pkShake .6s linear,pkGo 2.2s cubic-bezier(.4,0,.7,.55) .6s forwards}
+@keyframes pkShake{0%,100%{transform:none}20%,60%{transform:translateY(-3px) rotate(-.6deg)}40%,80%{transform:translateY(1px) rotate(.4deg)}}
+@keyframes pkGo{0%{transform:none}8%{transform:translateX(-6px)}100%{transform:translateX(calc(100vw + 100%))}}
+.pkTruck.go .pkWh{animation:pkSpin .3s linear .5s infinite}
+@keyframes pkSpin{to{transform:rotate(360deg)}}
+.pkPuff{position:absolute;z-index:3;font-size:28px;pointer-events:none;animation:pkPuff 1s ease-out forwards}
+@keyframes pkPuff{from{opacity:.95;transform:scale(.5)}to{opacity:0;transform:translate(-60px,-26px) scale(1.5)}}
 .pkTruck.come{animation:pkCome .7s ease-out}
 @keyframes pkCome{from{transform:translateX(-130vw)}}
 .pkBed{position:relative;box-sizing:content-box;border:4px solid #1b1a17;border-radius:8px 0 0 8px;background-color:#fff6e0;background-image:linear-gradient(90deg,rgba(27,26,23,.13) 1px,transparent 1px),linear-gradient(rgba(27,26,23,.13) 1px,transparent 1px);background-size:var(--c) var(--c)}
 .pkCab{position:relative;width:calc(var(--c)*1.7);height:calc(var(--c)*2);min-height:60px;min-width:56px;background:#ff7a1a;border:4px solid #1b1a17;border-left:0;border-radius:0 32px 8px 0}
 .pkCab b{position:absolute;left:8%;right:16%;top:10%;height:44%;background:#bfe3ff;border:3px solid #1b1a17;border-radius:4px 18px 4px 4px;display:grid;place-items:center;font-size:calc(var(--c)*.6);font-weight:400}
-.pkWh{position:absolute;bottom:calc(var(--c)*-.42);width:calc(var(--c)*.84);height:calc(var(--c)*.84);border-radius:50%;background:#c7ccd3;border:calc(var(--c)*.22) solid #1b1a17;box-sizing:border-box}
+.pkWh{position:absolute;bottom:calc(var(--c)*-.42);width:calc(var(--c)*.84);height:calc(var(--c)*.84);border-radius:50%;background:repeating-conic-gradient(#c7ccd3 0 50deg,#6b6f76 50deg 70deg);border:calc(var(--c)*.22) solid #1b1a17;box-sizing:border-box}
 .pkPc{position:absolute;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
 .pkPc i{position:absolute;box-sizing:border-box;border:0 solid #1b1a17;display:grid;place-items:center;font-style:normal}
 .pkPc i b{line-height:1;font-weight:400}
@@ -440,7 +447,7 @@ body.bfull{overflow:hidden}
 .pkTray .pkPc{position:relative}
 .pkAct{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;align-items:center}
 @media(max-width:720px){#v-pack .lead{display:none}#v-pack .pkTop{font-size:17px;gap:6px 8px}#pkBest{flex-basis:100%;margin-left:0!important}#v-pack .cmsg{min-height:1.5em;margin:6px 0}.pkTray{gap:10px;padding:10px}}
-@media(prefers-reduced-motion:reduce){.pkTruck.go,.pkTruck.come{transition:none;animation:none}}
+@media(prefers-reduced-motion:reduce){.pkTruck.go,.pkTruck.come,.pkTruck.go .pkWh{animation:none}.pkTruck.go{visibility:hidden}.pkPuff{display:none}}
 @media(max-width:720px){.chStat .big{font-size:32px}#chCv{aspect-ratio:3/4}#v-chop .stage{gap:12px}#v-chop .stage>.panel{padding:12px 14px}#v-chop .lead{margin-bottom:10px}#v-chop .cmsg{min-height:1.5em;margin:6px 0}}
 /* 모바일: 엘리베이터를 가로 한 줄로 줄여 문제·숫자 패드가 한 화면에 들어오게 */
 @media(max-width:720px){
@@ -2875,11 +2882,18 @@ function start(data){
   const pkNew=(lv,come)=>{const g=pkGen(lv);Object.assign(pk,{lv,W:g.W,H:g.H,pieces:g.pieces,order:pkShuffle(g.pieces.slice()),done:false,hints:0});
     const tr=$('#pkTruck');tr.classList.remove('go');if(come){tr.classList.remove('come');void tr.offsetWidth;tr.classList.add('come');}
     pkFit();pkRender();pkHello();};
+  /* 출발 연출: 화면에 트럭이 보이게 스크롤 → 0.4초 뒤 시동(부르릉 소리, 배기 연기 💨) → 달려 나감 */
+  const pkDepart=()=>{const tr=$('#pkTruck'),road=$('#pkRoad'),lv=pk.lv;road.scrollIntoView({block:'nearest',behavior:'smooth'});
+    setTimeout(()=>{if(pk.lv!==lv||!pk.done)return;tr.classList.remove('come');tr.classList.add('go');
+      if(cAudio()){const a=cAC.currentTime;tone(70,a,.6,'sawtooth',.05,90);tone(90,a+.6,1.6,'sawtooth',.045,240);}
+      for(let i=0;i<7;i++)setTimeout(()=>{if(pk.lv!==lv||!pk.done)return;const rr=road.getBoundingClientRect(),br=tr.getBoundingClientRect();
+        if(br.left>rr.right)return;const s=document.createElement('span');s.className='pkPuff';s.textContent='💨';s.setAttribute('aria-hidden','true');
+        s.style.left=(br.left-rr.left-30)+'px';s.style.top=(br.bottom-rr.top-pk.c*.9)+'px';road.appendChild(s);setTimeout(()=>s.remove(),1000);},i*230);},400);};
   const pkCheck=()=>{if(pk.done||pk.pieces.some(p=>p.x==null))return;/* 넓이 합 = 짐칸 넓이, 겹침 없음 → 다 실으면 꽉 찬 것 */
     pk.done=true;const lv=pk.lv,nb=lv>(S.pack.best||0);S.pack.best=Math.max(S.pack.best||0,lv);S.pack.lv=lv+1;save();sfx('perfect');
     $('#pkMsg').textContent=LT(`🚚 부릉! 트럭 ${lv}번 꽉 채워서 출발!`,`🚚 Vroom! Truck ${lv} is full and on its way!`)+(pk.hints?LT(` (힌트 ${pk.hints}번)`,` (${pk.hints} hint${pk.hints>1?'s':''})`):'');
     if(nb&&lv>=5)toast(LT(`🚚 트럭 ${lv}번까지 출발! 택배 달인이에요`,`🚚 Up to truck ${lv}! Packing pro!`));
-    pkRender();setTimeout(()=>$('#pkTruck').classList.add('go'),350);};
+    pkRender();pkDepart();};
   const pkTap=p=>{if(pk.done)return;sfx('flip');
     if(p.x==null){p.r=(p.r+1)%4;pkRender();return;}
     p.r=(p.r+1)%4;if(!pkFits(p,p.x,p.y,pkOcc(p))){p.x=p.y=null;$('#pkMsg').textContent=LT('돌릴 자리가 없어서 아래로 뺐어요.','No room to turn it, so it went back down.');}
