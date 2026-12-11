@@ -3724,14 +3724,14 @@ function start(data){
   const buSay=()=>{const m=$('#buMsg');
     if(bur.over){m.textContent=LT(`영업 끝! 햄버거 ${bur.done}개, ${bur.score}점.`,`Closing time! ${bur.done} burgers, ${bur.score} pts.`)+(bur.nb?LT(' 새 최고 기록!',' New best!'):'');return;}
     if(!bur.on){m.textContent=LT('시작을 누르면 가게 문을 열어요. 주문서를 잘 봐요!','Press Start to open the shop. Watch the ticket!');return;}
-    const k=buNeed();m.textContent=LT(`다음 재료: ${BUING[k].n[0]}`,`Next: ${BUING[k].n[1]}`);};
+    const k=buNeed();m.textContent=k?LT(`다음 재료: ${BUING[k].n[0]}`,`Next: ${BUING[k].n[1]}`):LT('완성! 다음 주문을 받는 중…','Done! Taking the next order…');};
   LANGCB.push(()=>{buPaint();buSay();});
   const buPop=(txt,col,x,y)=>bur.pops.push({txt,col,x,y,l:1});
   const buStart=()=>{if(bur.on)return;Object.assign(bur,{on:true,over:false,ph:'play',score:0,done:0,left:60,items:[],pops:[],spawnT:.3,serve:0,nb:false});buOrder();sfx('start');buSay();buPaint();
     if(innerWidth<=720)buCv.parentNode.scrollIntoView({block:'center',behavior:'smooth'});};
   const buEnd=()=>{bur.on=false;bur.over=true;bur.ph='idle';bur.endT=performance.now();bur.left=0;bur.nb=bur.score>(S.burger.best||0);if(bur.nb){S.burger.best=bur.score;save();}
     sfx('end');if(bur.nb&&bur.score>0)toast(LT(`🍔 새 최고 기록! ${bur.score}점`,`🍔 New best! ${bur.score} pts`));buSay();buPaint();};
-  const buSpawn=()=>{const r=Math.random(),need=buNeed();let k;
+  const buSpawn=()=>{const r=Math.random(),need=buNeed()||buRnd(BUMID);let k;
     if(r<.38)k=need;else if(r<.5)k=buRnd(BUBAD);else k=Math.random()<.12?'bunT':buRnd(BUMID);
     bur.items.push({k,x:50+Math.random()*(BUW-100),y:-40,vy:Math.min(330,140+bur.done*14),vx:0,bounce:false,rot:0});};
   const buTop=G=>{let y=G;for(const k of bur.stack)y-=BUING[k].h;return y;};
