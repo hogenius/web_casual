@@ -2763,6 +2763,13 @@ function start(data){
   S.poop=S.poop||{best:0};
   const pdCv=$('#pdCv'),pdX=pdCv.getContext('2d'),PW=800;let PH=600;
   const pd={on:false,over:false,score:0,hearts:3,t:0,lv:0,cat:400,tx:null,keys:{},birds:[],obj:[],splats:[],pops:[],inv:0,shield:0,flash:0,face:1,fish:0,next:0,down:false};
+  /* 단계가 오를 때 뜨는 한마디(2단계부터 13단계=최고 단계까지 차례로) */
+  const PDLVMSG=[['비둘기들 배가 슬슬 아파요','Pigeons are getting tummy aches'],['똥소나기가 내리기 시작해요','A poop shower begins'],
+    ['비둘기 친구들이 몰려와요','Pigeon pals are flocking in'],['오늘 날씨: 흐리고 곳곳에 똥','Forecast: cloudy with a chance of poop'],
+    ['똥바람이 솔솔 불어와요','A poopy breeze is blowing'],['똥 장마가 시작됐어요','Poop monsoon season is here'],
+    ['하늘에 구멍이 났나 봐요','The sky must have a leak'],['오늘은 비둘기 단체 회식 날','It is pigeon party night'],
+    ['똥 태풍 경보 발령!','Poop typhoon warning!'],['우산이 시급해요!','Umbrella needed, ASAP!'],
+    ['똥 폭풍 한가운데예요','Right in the eye of the poop storm'],['똥 대재앙이 왔어요','The great poopocalypse!']];
   const PDOFF=6,PDMAX=12,pdLv=()=>Math.min(PDMAX,Math.floor(pd.t/10)),PDG=()=>PH-64,PDSPD=720;
   const pdFit=()=>{const r=pdCv.getBoundingClientRect();if(!r.width)return;const d=Math.min(2,window.devicePixelRatio||1);
     PH=Math.round(PW*r.height/r.width);pdCv.width=Math.round(r.width*d);pdCv.height=Math.round(r.height*d);pdX.setTransform(pdCv.width/PW,0,0,pdCv.height/PH,0,0);};
@@ -2831,7 +2838,8 @@ function start(data){
     if(mv)pd.cat+=mv*PDSPD*dt;else if(pd.tx!=null){const d=pd.tx-pd.cat;mv=Math.sign(d);pd.cat+=Math.sign(d)*Math.min(Math.abs(d),PDSPD*1.2*dt);if(Math.abs(d)<2)mv=0;}
     if(mv)pd.face=mv;pd.cat=Math.max(34,Math.min(PW-34,pd.cat));
     if(pd.on){pd.t+=dt;const L=pdLv();
-      if(L>pd.lv){pd.lv=L;sfx('pop');pd.pops.push({x:PW/2,y:PH*.32,txt:L>=PDMAX?LT('최고 단계!','Max level!'):LT(`${L+1}단계! 똥이 많아져요`,`Level ${L+1}! More poop!`),l:1.4});}
+      if(L>pd.lv){pd.lv=L;sfx('pop');const m=PDLVMSG[L-1]||PDLVMSG[PDLVMSG.length-1];
+        pd.pops.push({x:PW/2,y:PH*.32,txt:L>=PDMAX?LT(`최고 단계! ${m[0]}`,`Max level! ${m[1]}`):LT(`${L+1}단계! ${m[0]}`,`Level ${L+1}! ${m[1]}`),l:2});}
       pdNeedBirds();
       for(const b of pd.birds){b.x+=b.dir*b.sp*dt;b.flap+=dt*10;if(b.x<-50&&b.dir<0||b.x>PW+50&&b.dir>0){b.dir*=-1;b.sp=110+Math.random()*(90+(L+PDOFF)*12);}
         if(pd.t>=b.next&&b.x>20&&b.x<PW-20)pdDrop(b);}
