@@ -897,7 +897,7 @@ body.bfull{overflow:hidden}
 <section id="v-run" hidden>
 <div class="band wrap">
 <div class="top"><a class="back" href="#" data-en="← Playground">← 놀이터</a><h2 data-en="Solcat Dash">솔캣 달리기</h2></div>
-<p class="lead" data-en="Press the big ⬆ Jump button (or tap the board) to jump. On a computer, use Space or ↑. Hold it longer to jump higher. Jump over pots, bikes and pigeons. 🐟 is +10!">⬆ 점프 버튼(또는 판을 톡)을 누르면 점프해요. 컴퓨터는 스페이스·↑ 키예요. 꾹 누르면 더 높이 뛰어요. 화분·자전거·비둘기를 뛰어넘어요. 🐟는 +10점!</p>
+<p class="lead" data-en="Press the big ⬆ Jump button (or tap the board) to jump. On a computer, use Space or ↑. Hold it longer to jump higher, which you need for the tall box stacks. Jump over pots, bikes and pigeons. 🐟 is +10!">⬆ 점프 버튼(또는 판을 톡)을 누르면 점프해요. 컴퓨터는 스페이스·↑ 키예요. 꾹 누르면 더 높이 뛰어요. 높은 상자 더미는 꾹 눌러야 넘어요. 화분·자전거·비둘기를 뛰어넘어요. 🐟는 +10점!</p>
 <div class="stage">
 <div class="chBox"><canvas id="rnCv"></canvas><div class="rnPad"><button class="rnJump" id="rnJumpBtn" type="button" data-en="⬆ Jump">⬆ 점프</button></div></div>
 <div class="panel">
@@ -2627,13 +2627,13 @@ function start(data){
   /* ===== 솔캣 달리기 =====
      캔버스 논리 크기 800×RH(4:3). 솔캣은 왼쪽 RX에 서 있고 세상이 왼쪽으로 흐른다(속도 sp px/초).
      점프: 누르는 순간 위로, 일찍 떼면 낮게(짧은 점프). 숙이기는 없음(사용자 요청으로 뺌).
-     장애물: 땅(화분·공사 표지판·자전거·물웅덩이, 뛰어넘기), 비둘기(머리 높이, 뛰어넘기). 한 번 부딪히면 끝.
+     장애물: 땅(화분·공사 표지판·자전거·물웅덩이, 뛰어넘기), 상자 더미(2배 높이, 꾹 눌러 높이 뛰어야 넘음, 5초부터 20%), 비둘기(머리 높이, 뛰어넘기). 한 번 부딪히면 끝.
      점수 = 달린 거리(40px = 1m) + 🐟×10. 속도 420 → 초당 +8 → 최대 900. 500m마다 낮 → 저녁 → 밤 */
   S.run=S.run||{best:0};
   const rnCv=$('#rnCv'),rnX=rnCv.getContext('2d'),RW=800,RX=150;let RH=600;
   const rn={on:false,over:false,t:0,dist:0,sp:420,fish:0,y:0,vy:0,obs:[],items:[],pops:[],nextAt:300,down:null,dead:0};
   const RGY=()=>RH-110;
-  const RNOB={pot:{e:'🪴',w:42,h:56,fs:58},sign:{e:'🚧',w:54,h:46,fs:56},bike:{e:'🚲',w:74,h:48,fs:76},puddle:{w:92,h:10},bird:{e:'🐦',w:44,h:34,fs:46,fly:true}};
+  const RNOB={pot:{e:'🪴',w:42,h:56,fs:58},sign:{e:'🚧',w:54,h:46,fs:56},bike:{e:'🚲',w:74,h:48,fs:76},boxes:{e:'📦',w:52,h:104,fs:54,stack:2},puddle:{w:92,h:10},bird:{e:'🐦',w:44,h:34,fs:46,fly:true}};
   const rnScore=()=>Math.floor(rn.dist/40)+rn.fish*10;
   const rnFit=()=>{const r=rnCv.getBoundingClientRect();if(!r.width)return;const d=Math.min(2,window.devicePixelRatio||1);
     RH=Math.round(RW*r.height/r.width);rnCv.width=Math.round(r.width*d);rnCv.height=Math.round(r.height*d);rnX.setTransform(rnCv.width/RW,0,0,rnCv.height/RH,0,0);};
@@ -2654,7 +2654,8 @@ function start(data){
   const rnCut=()=>{if(rn.vy>380)rn.vy=380;};
   /* 다음 장애물: 떨어진 거리 = 속도 × (0.75~1.65초). 20초부터 화분 두 개 붙여 나오기, 8초부터 비둘기 */
   const rnSpawn=()=>{const tm=rn.t,r=Math.random(),x=RW+40;let k;
-    if(tm>8&&r<(tm>40?.34:.24))k='bird';else{const g=['pot','pot','sign','bike','puddle'];k=g[Math.floor(Math.random()*g.length)];}
+    if(tm>8&&r<(tm>40?.34:.24))k='bird';else if(tm>5&&Math.random()<.2){k='boxes';if(!rn.tallSeen){rn.tallSeen=true;rn.pops.push({x:RW/2,y:RH*.3,txt:LT('높은 상자! 꾹 눌러 높이 뛰어요','Tall boxes! Hold to jump high'),l:1.6});}}
+    else{const g=['pot','pot','sign','bike','puddle'];k=g[Math.floor(Math.random()*g.length)];}
     rn.obs.push({k,x});if(k==='pot'&&tm>20&&Math.random()<.25)rn.obs.push({k:'pot',x:x+44});
     const gap=rn.sp*(.75+Math.random()*.9);rn.nextAt=rn.dist+gap;
     if(Math.random()<.4)rn.items.push({x:x+gap*.5,h:Math.random()<.5?40:170});};
@@ -2662,11 +2663,11 @@ function start(data){
   const rnObBox=o=>{const d=RNOB[o.k],G=RGY();if(o.k==='bird')return {l:o.x+6,r:o.x+d.w-6,t:G-80,b:G-46};
     if(o.k==='puddle')return {l:o.x+14,r:o.x+d.w-14,t:G-6,b:G+4};return {l:o.x+6,r:o.x+d.w-6,t:G-d.h+6,b:G};};
   const rnHitT=(a,b)=>a.l<b.r&&a.r>b.l&&a.t<b.b&&a.b>b.t;
-  const RNWHO={pot:['화분에','a flowerpot'],sign:['공사 표지판에','a work sign'],bike:['자전거에','a bike'],puddle:['물웅덩이에','a puddle'],bird:['비둘기에','a pigeon']};
+  const RNWHO={pot:['화분에','a flowerpot'],sign:['공사 표지판에','a work sign'],bike:['자전거에','a bike'],boxes:['상자 더미에','a stack of boxes'],puddle:['물웅덩이에','a puddle'],bird:['비둘기에','a pigeon']};
   const rnDie=o=>{rn.on=false;rn.over=true;rn.dead=1;rn.vy=600;const sc=rnScore(),nb=sc>(S.run.best||0);if(nb){S.run.best=sc;save();}
     rnEndInfo={nb,by:LT(RNWHO[o.k][0],RNWHO[o.k][1])};rnEndSay();sfx('bad');setTimeout(()=>sfx(nb?'perfect':'end'),350);
     if(nb&&sc>0)toast(LT(`🐈 새 최고 기록! ${sc.toLocaleString('ko-KR')}점`,`🐈 New best! ${sc.toLocaleString('en-US')}`));rnPaint();};
-  const rnStart=()=>{if(rn.on)return;Object.assign(rn,{on:true,over:false,t:0,dist:0,sp:420,fish:0,y:0,vy:0,obs:[],items:[],pops:[],nextAt:500,dead:0});rnEndInfo=null;
+  const rnStart=()=>{if(rn.on)return;Object.assign(rn,{on:true,over:false,t:0,dist:0,sp:420,fish:0,y:0,vy:0,obs:[],items:[],pops:[],nextAt:500,dead:0,tallSeen:false});rnEndInfo=null;
     $('#rnMsg').textContent=rnPlayMsg();sfx('start');rnPaint();if(innerWidth<=720)rnCv.parentNode.scrollIntoView({block:'center',behavior:'smooth'});};
   rnCv.addEventListener('pointerdown',e=>{e.preventDefault();try{rnCv.setPointerCapture(e.pointerId);}catch(_){}
     rn.down={id:e.pointerId};if(!rn.on){if(!rn.over||rn.dead<=0)rnStart();return;}rnJump();});
@@ -2694,7 +2695,7 @@ function start(data){
     for(const o of rn.obs){const d=RNOB[o.k];
       if(o.k==='puddle'){x.fillStyle='#6fb6ff';x.strokeStyle='#1b1a17';x.lineWidth=3;x.beginPath();x.ellipse(o.x+d.w/2,G+2,d.w/2,8,0,0,7);x.fill();x.stroke();continue;}
       x.font=`${d.fs}px serif`;if(o.k==='bird'){x.save();x.translate(o.x+d.w/2,G-46+Math.sin(rn.t*14+o.x)*3);x.fillText(d.e,0,0);x.restore();}
-      else x.fillText(d.e,o.x+d.w/2,G+4);}
+      else for(let s=0;s<(d.stack||1);s++)x.fillText(d.e,o.x+d.w/2,G+4-s*d.h/(d.stack||1));}
     x.font='40px serif';for(const it of rn.items)x.fillText('🐟',it.x,G-it.h+14);
     /* 솔캣: 🐈를 오른쪽 보게 뒤집어 그린다. 달릴 때 통통, 부딪히면 뒤집힘 */
     x.save();x.translate(RX,G-rn.y);if(rn.dead>0)x.rotate(Math.PI*(1-rn.dead)*.8);
