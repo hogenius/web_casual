@@ -2539,7 +2539,7 @@ function start(data){
     const text=brag?LT(`솔캣 놀이터 '${name}' ${brag} 이겨 봐!`,`Solcat Playground '${name}': ${brag} Can you beat me?`)
                    :LT(`솔캣 놀이터 '${name}' 같이 해 보자!`,`Let's play '${name}' on Solcat Playground!`);
     if(location.hostname==='solcat.my')gcSend({path:'share-'+v,title:'share '+v,event:true});
-    if(navigator.share){try{await navigator.share({title:name,text,url});}catch(e){}return;}
+    if(navigator.share){try{await navigator.share({text,url});/* title을 넣으면 카톡이 '제목 - 문구'로 붙여 보낸다 */}catch(e){}return;}
     try{await navigator.clipboard.writeText(text+'\n'+url);toast(LT('📋 링크를 복사했어요. 친구에게 붙여 넣어 보내요!','📋 Link copied. Paste it to a friend!'));}
     catch(e){toast(url);}};
   const shareLbl=()=>document.querySelectorAll('.shareBtn').forEach(b=>b.textContent=LT('📤 친구에게 보내기','📤 Send to a friend'));
