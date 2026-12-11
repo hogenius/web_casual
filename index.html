@@ -413,6 +413,12 @@ body.bfull{overflow:hidden}
 .chHearts{font-size:26px;letter-spacing:2px}
 #rnCv{width:100%;aspect-ratio:4/3;display:block;border:3px solid #1b1a17;border-radius:18px;touch-action:none;box-shadow:5px 5px 0 #1b1a17;background:#9ad0ff;user-select:none;-webkit-user-select:none}
 @media(max-width:720px){#v-run .stage{gap:12px}#v-run .stage>.panel{padding:10px 14px;order:-1}#v-run .chStat .big{font-size:30px}#v-run .lead{margin-bottom:10px;font-size:15px}#v-run .cmsg{min-height:1.5em;margin:6px 0}}
+/* 달리기 버튼: 휴대폰·터치 화면에서만 게임판 바로 아래에 크게 */
+.rnPad{display:none;grid-template-columns:2fr 1fr;gap:10px;margin-top:12px}
+.rnPad button{min-height:76px;border:3px solid #1b1a17;border-radius:18px;font-family:Jua,sans-serif;font-size:28px;color:#1b1a17;box-shadow:4px 4px 0 #1b1a17;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.rnJump{background:var(--ye)}.rnDuck{background:#9ad0ff;font-size:22px!important}
+.rnPad button.on{transform:translate(3px,3px);box-shadow:1px 1px 0 #1b1a17}
+@media(max-width:720px),(pointer:coarse){.rnPad{display:grid}}
 #pdCv{width:100%;aspect-ratio:4/3;display:block;border:3px solid #1b1a17;border-radius:18px;touch-action:none;box-shadow:5px 5px 0 #1b1a17;background:#bfe3ff;user-select:none;-webkit-user-select:none}
 @media(max-width:720px){#pdCv{aspect-ratio:3/4}#v-poop .stage{gap:12px}#v-poop .stage>.panel{padding:12px 14px}#v-poop .lead{margin-bottom:10px;font-size:15px}#v-poop .cmsg{min-height:1.5em;margin:6px 0}}
 #v-pack .pkTop{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-family:Jua,sans-serif;font-size:20px}
@@ -891,9 +897,9 @@ body.bfull{overflow:hidden}
 <section id="v-run" hidden>
 <div class="band wrap">
 <div class="top"><a class="back" href="#" data-en="← Playground">← 놀이터</a><h2 data-en="Solcat Dash">솔캣 달리기</h2></div>
-<p class="lead" data-en="Tap the board to jump, swipe down to duck (computer: Space or ↑ to jump, ↓ to duck). Jump over pots and bikes, duck under pigeons. 🐟 is +10!">판을 톡 누르면 점프, 아래로 쓸면 숙여요(컴퓨터는 스페이스·↑ 점프, ↓ 숙이기). 화분·자전거는 뛰어넘고, 비둘기는 숙여서 피해요. 🐟는 +10점!</p>
+<p class="lead" data-en="Press the big ⬆ Jump button (or tap the board) to jump, hold ⬇ Duck to duck (computer: Space or ↑ to jump, ↓ to duck). Jump over pots and bikes, duck under pigeons. 🐟 is +10!">⬆ 점프 버튼(또는 판을 톡)을 누르면 점프, ⬇ 숙이기 버튼을 누르고 있으면 숙여요(컴퓨터는 스페이스·↑ 점프, ↓ 숙이기). 화분·자전거는 뛰어넘고, 비둘기는 숙여서 피해요. 🐟는 +10점!</p>
 <div class="stage">
-<div class="chBox"><canvas id="rnCv"></canvas></div>
+<div class="chBox"><canvas id="rnCv"></canvas><div class="rnPad"><button class="rnJump" id="rnJumpBtn" type="button" data-en="⬆ Jump">⬆ 점프</button><button class="rnDuck" id="rnDuckBtn" type="button" data-en="⬇ Duck">⬇ 숙이기</button></div></div>
 <div class="panel">
 <div class="chStat"><span data-en="Score">점수</span><span class="big" id="rnScore">0</span></div>
 <div class="chStat"><span id="rnDist" style="font-size:18px">0m</span><span id="rnBestLine" style="font-size:16px;color:var(--mute)"></span></div>
@@ -2641,8 +2647,8 @@ function start(data){
   const rnEndSay=()=>{if(!rnEndInfo)return;const {nb,by}=rnEndInfo;
     $('#rnMsg').textContent=LT(`${by} 부딪혔어요! ${Math.floor(rn.dist/40).toLocaleString('ko-KR')}m 달리고 🐟 ${rn.fish}마리, ${rnScore().toLocaleString('ko-KR')}점.`,`Bumped into ${by}! You ran ${Math.floor(rn.dist/40).toLocaleString('en-US')}m with 🐟 ×${rn.fish}: ${rnScore().toLocaleString('en-US')} points.`)
       +(nb?LT(' 새 최고 기록!',' New best!'):'');};
-  const rnPlayMsg=()=>LT('톡! 점프, 아래로 쓸면 숙이기. 비둘기 조심!','Tap to jump, swipe down to duck. Watch the pigeons!');
-  const rnIntro=()=>{if(!rn.on&&!rn.over)$('#rnMsg').textContent=LT('시작을 누르거나 판을 톡 누르면 달려요.','Press Start or tap the board to run.');};
+  const rnPlayMsg=()=>LT('점프로 넘고, 비둘기는 숙여서 피해요!','Jump over things, duck under pigeons!');
+  const rnIntro=()=>{if(!rn.on&&!rn.over)$('#rnMsg').textContent=LT('시작이나 ⬆ 점프를 누르면 달려요.','Press Start or ⬆ Jump to run.');};
   LANGCB.push(()=>{rnPaint();if(rn.over)rnEndSay();else if(rn.on)$('#rnMsg').textContent=rnPlayMsg();else rnIntro();});
   const rnJump=()=>{if(!rn.on||rn.y>0.5)return;rn.vy=1020;rn.y=1;sfx('flip');};
   const rnCut=()=>{if(rn.vy>380)rn.vy=380;};
@@ -2661,8 +2667,8 @@ function start(data){
     rnEndInfo={nb,by:LT(RNWHO[o.k][0],RNWHO[o.k][1])};rnEndSay();sfx('bad');setTimeout(()=>sfx(nb?'perfect':'end'),350);
     if(nb&&sc>0)toast(LT(`🐈 새 최고 기록! ${sc.toLocaleString('ko-KR')}점`,`🐈 New best! ${sc.toLocaleString('en-US')}`));rnPaint();};
   const rnStart=()=>{if(rn.on)return;Object.assign(rn,{on:true,over:false,t:0,dist:0,sp:420,fish:0,y:0,vy:0,obs:[],items:[],pops:[],nextAt:500,dead:0});rnEndInfo=null;
-    $('#rnMsg').textContent=rnPlayMsg();sfx('start');rnPaint();if(innerWidth<=720)rnCv.scrollIntoView({block:'center',behavior:'smooth'});};
-  const rnSetDuck=()=>{const d=rn.kduck||rn.pduck;if(d&&!rn.duck&&rn.y>0&&rn.vy>-900)rn.vy=Math.min(rn.vy,-900);rn.duck=d;};
+    $('#rnMsg').textContent=rnPlayMsg();sfx('start');rnPaint();if(innerWidth<=720)rnCv.parentNode.scrollIntoView({block:'center',behavior:'smooth'});};
+  const rnSetDuck=()=>{const d=rn.kduck||rn.pduck||rn.bduck;if(d&&!rn.duck&&rn.y>0&&rn.vy>-900)rn.vy=Math.min(rn.vy,-900);rn.duck=d;};
   rnCv.addEventListener('pointerdown',e=>{e.preventDefault();try{rnCv.setPointerCapture(e.pointerId);}catch(_){}
     rn.down={y:e.clientY,id:e.pointerId};if(!rn.on){if(!rn.over||rn.dead<=0)rnStart();return;}rnJump();});
   rnCv.addEventListener('pointermove',e=>{if(!rn.down||e.pointerId!==rn.down.id)return;const r=rnCv.getBoundingClientRect();
@@ -2699,7 +2705,7 @@ function start(data){
     for(const p of rn.pops){x.globalAlpha=Math.min(1,p.l*2);x.font='bold 30px Jua,sans-serif';x.lineWidth=6;x.strokeStyle='#1b1a17';
       x.strokeText(p.txt,p.x,p.y);x.fillStyle='#ffd23f';x.fillText(p.txt,p.x,p.y);}x.globalAlpha=1;
     if(!rn.on){x.fillStyle='rgba(27,26,23,.45)';x.fillRect(0,RH/2-46,RW,92);x.fillStyle='#fff';x.font='38px Jua,sans-serif';x.textBaseline='middle';
-      x.fillText(rn.over?LT('쿵! 톡 눌러서 다시 달려요','Bonk! Tap to run again'):LT('톡 눌러서 달려요','Tap to run'),RW/2,RH/2);}};
+      x.fillText(rn.over?LT('쿵! 점프를 누르면 다시 달려요','Bonk! Press Jump to run again'):LT('점프를 누르면 달려요','Press Jump to run'),RW/2,RH/2);}};
   let rnPrev=0;
   const rnLoop=ts=>{requestAnimationFrame(rnLoop);if($('#v-run').hidden){rnPrev=0;return;}
     if(!rnCv.width||Math.abs(rnCv.getBoundingClientRect().width*Math.min(2,window.devicePixelRatio||1)-rnCv.width)>2)rnFit();
@@ -2720,6 +2726,12 @@ function start(data){
     rnDraw();};
   requestAnimationFrame(rnLoop);
   $('#rnGo').onclick=rnStart;
+  /* 큰 버튼: 누르는 순간 점프(안 달리고 있으면 시작), 떼면 짧은 점프 처리. 숙이기는 누르고 있는 동안 */
+  const rnBtn=(id,down,up)=>{const b=$(id);b.addEventListener('pointerdown',e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId);}catch(_){}b.classList.add('on');down();});
+    for(const k of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(k,()=>{if(!b.classList.contains('on'))return;b.classList.remove('on');up();});
+    b.addEventListener('contextmenu',e=>e.preventDefault());};
+  rnBtn('#rnJumpBtn',()=>{if(!rn.on){if(rn.dead<=0)rnStart();}else rnJump();},rnCut);
+  rnBtn('#rnDuckBtn',()=>{rn.bduck=true;rnSetDuck();},()=>{rn.bduck=false;rnSetDuck();});
   ENTER.run=()=>{rnFit();rnPaint();};
   rnPaint();rnIntro();
 
