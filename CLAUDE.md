@@ -14,7 +14,7 @@
 ## 코드 지도 (`index.html`)
 | 위치 | 내용 |
 |---|---|
-| `<svg>` 안 `<symbol id=…>` | 아이콘. `#logo` = 미끄럼틀+라면냄비 로고 |
+| `<svg>` 안 `<symbol id=…>` | 아이콘. `#logo` = 미끄럼틀+고양이 얼굴 로고 (og.png 미리보기 그림에도 들어감) |
 | `<section id="v-home">` 등 | 화면. `v-home`, `v-ramen`, `v-acorn`, `v-kitchen`, `v-battle`, `v-grill`, `v-bungeo`, `v-tako`, `v-money`, `v-rope`, `v-lunch`, `v-pizza`, `v-time`, `v-fart` |
 | `MI` / `RP` / `LF`·`LR` / `PZSAY` / `TL` / `FR` | 용돈 100억 품목(`S.money`) / 줄넘기 단계(m) / 급식 음식 `LF`, 규칙 모음 `RL`(키→[문구, 검사]), 식단표 20가지 `LP`(이름, 규칙 키 10개). 현재 식단표 `S.lunchP`, 식단표별 최고 기록 `S.lunchBestP`(옛 `S.lunchBest`는 1번으로 옮김). 식단표를 바꾸면 반드시 모든 조합을 돌려 답이 있는지 확인할 것(`/*LUNCH-RULES*/` 블록을 떼어 node로 전수 검사) / 피자 손님 반응(`S.pizzaBest`) / 연표 `TL`(연도, 그림, 표시, 제목, 설명, 시대 키) 76개, 시대 바로가기 `TLERA` 7개 / 방구 13종(`S.fart`) |
 | `won(n)` | 돈·거리용 한글 숫자 `12억 3,456만 7,890`. 도토리용 `fmt`(1억4천7백만)와 별개 |
