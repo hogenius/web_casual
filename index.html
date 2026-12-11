@@ -2636,7 +2636,9 @@ function start(data){
   const RNOB={pot:{e:'🪴',w:42,h:56,fs:58},sign:{e:'🚧',w:54,h:46,fs:56},bike:{e:'🚲',w:74,h:48,fs:76},boxes:{e:'📦',w:52,h:104,fs:54,stack:2},puddle:{w:92,h:10},bird:{e:'🐦',w:44,h:34,fs:46,fly:true}};
   const rnScore=()=>Math.floor(rn.dist/40)+rn.fish*10;
   /* 캔버스 픽셀을 화면 실제 픽셀과 거의 1:1로 맞춘다(갤럭시 배율 2.6~3). 2로 묶어 두면 브라우저가 캔버스를 한 번 더 확대해 테두리가 흔들린다 */
-  const RNDPR=()=>Math.min(3,window.devicePixelRatio||1);
+  /* ?lite: 떨림이 그리기 부담 때문인지 보려는 비교용. 하늘 단색, 건물·별 생략, 캔버스 배율은 다이노처럼 정수(최대 2) */
+  const RNLITE=/[?&]lite/.test(location.search);
+  const RNDPR=()=>RNLITE?Math.max(1,Math.min(2,Math.floor(window.devicePixelRatio||1))):Math.min(3,window.devicePixelRatio||1);
   const rnFit=()=>{const r=rnCv.getBoundingClientRect();if(!r.width)return;const d=RNDPR();
     RH=Math.round(RW*r.height/r.width);rnCv.width=Math.round(r.width*d);rnCv.height=Math.round(r.height*d);rnX.setTransform(rnCv.width/RW,0,0,rnCv.height/RH,0,0);
     for(const o of rn.obs)o.x=rnPx(o.x);for(const it of rn.items)it.x=rnPx(it.x);};
@@ -2697,11 +2699,11 @@ function start(data){
   const rnEmo=(x,e,fs,cx,by,up)=>{const s=rnSpr(e,fs,up),snap=up?v=>v:rnPx;x.drawImage(s.c,snap(cx-s.W/2),snap(by-s.H*.78),s.c.width/s.k,s.c.height/s.k);};
   const rnDraw=()=>{const x=rnX,G=RGY(),m=rn.dist/40,ph=Math.floor(m/500)%3,f=Math.max(0,(m%500-460)/40),nx=(ph+1)%3;
     const sky=x.createLinearGradient(0,0,0,G);sky.addColorStop(0,rnMix(RNSKY[ph][0],RNSKY[nx][0],f));sky.addColorStop(1,rnMix(RNSKY[ph][1],RNSKY[nx][1],f));
-    x.fillStyle=sky;x.fillRect(0,0,RW,G);const night=(ph===2?1-f:0)+(nx===2?f:0);
-    if(night>0){x.fillStyle=`rgba(255,255,255,${night*.9})`;for(let i=0;i<40;i++){const sx=(i*197+rn.dist*.02)%RW,sy=(i*83)%(G*.6);x.fillRect(rnPx(RW-sx),sy,2,2);}
+    x.fillStyle=RNLITE?rnMix(RNSKY[ph][1],RNSKY[nx][1],f):sky;x.fillRect(0,0,RW,G);const night=(ph===2?1-f:0)+(nx===2?f:0);
+    if(night>0&&!RNLITE){x.fillStyle=`rgba(255,255,255,${night*.9})`;for(let i=0;i<40;i++){const sx=(i*197+rn.dist*.02)%RW,sy=(i*83)%(G*.6);x.fillRect(rnPx(RW-sx),sy,2,2);}
       x.font='40px serif';x.textAlign='center';x.textBaseline='middle';x.globalAlpha=night;x.fillText('🌙',RW-90,70);x.globalAlpha=1;}
     x.fillStyle=night>.5?'#2a3157':'#c9d8ea';x.strokeStyle='#1b1a17';x.lineWidth=3;
-    for(const b of RNBLD){const bx=rnPx(((b.x-(rn.bg||0))%1350+1350)%1350-150);x.fillRect(bx,G-b.h,b.w,b.h);x.strokeRect(bx,G-b.h,b.w,b.h);
+    if(!RNLITE)for(const b of RNBLD){const bx=rnPx(((b.x-(rn.bg||0))%1350+1350)%1350-150);x.fillRect(bx,G-b.h,b.w,b.h);x.strokeRect(bx,G-b.h,b.w,b.h);
       x.fillStyle=night>.5?'#ffe066':'rgba(255,255,255,.8)';for(let wy=G-b.h+16;wy<G-24;wy+=30)for(let wx=bx+12;wx<bx+b.w-16;wx+=24)x.fillRect(wx,wy,10,14);
       x.fillStyle=night>.5?'#2a3157':'#c9d8ea';}
     x.fillStyle='#b9b2a5';x.fillRect(0,G,RW,RH-G);x.fillStyle='#1b1a17';x.fillRect(0,G-2,RW,4);
@@ -2722,22 +2724,19 @@ function start(data){
       x.fillText(rn.over?LT('쿵! 점프를 누르면 다시 달려요','Bonk! Press Jump to run again'):LT('점프를 누르면 달려요','Press Jump to run'),RW/2,RH/2);}};
   let rnPrev=0;
   /* ?debug 를 주소에 붙이면 게임판 왼쪽 위에 프레임 측정값을 띄운다(떨림 원인 찾기용, 평소엔 안 보임).
-     fps, 프레임 간격 최소~최대(ms), 밀린 프레임 수(평소 간격의 1.5배 넘음), 그리기 시간 평균/최대(ms), 주사율 1·2·3·4칸 지난 프레임 수, 기준 주사율, 한 프레임 이동 픽셀 */
-  const RNDBG=/[?&]debug/.test(location.search);let rnDbg={n:0,min:1e9,max:0,late:0,dsum:0,dmax:0,t0:0,ivs:[],txt:'',st:[0,0,0,0,0]};
-  /* 화면이 그릴 때마다(120Hz 휴대폰이면 1초에 120번) 매번 그린다. 60번으로 묶어 프레임을 건너뛰면
-     어떤 그림은 화면에 1번, 어떤 그림은 3번 머물러 오히려 떨린다(chromedino.com 도 매번 그린다).
-     한 번 그릴 때의 시간은 실제 간격 대신 '화면 주사율 한 칸'(최근 간격의 중앙값 → 60·90·120·144Hz)으로 고정하고,
-     프레임이 밀려 두 칸이 지났으면 두 칸만큼 움직인다 */
-  let rnPer=1000/60;const rnIvs=[];
-  const rnLoop=ts=>{requestAnimationFrame(rnLoop);if($('#v-run').hidden){rnPrev=0;return;}
+     fps, 프레임 간격 최소~최대(ms), 밀린 프레임 수(평소 간격의 1.5배 넘음), 그리기 시간 평균/최대(ms), 건너뛴 프레임, 1/60초 0·1·2칸 횟수, 한 프레임 이동 칸 */
+  const RNDBG=/[?&]debug/.test(location.search);let rnDbg={n:0,min:1e9,max:0,late:0,dsum:0,dmax:0,t0:0,ivs:[],txt:'',skip:0,st:[0,0,0]};
+  /* 120Hz 휴대폰(갤럭시 크롬)은 프레임 간격이 8ms·16ms로 섞여 나온다. 1초에 60번까지만 그리고(12.5ms보다 빨리 온 프레임은 건너뜀),
+     시간은 1/60초 단위로 센다. 실제 흐른 시간은 rnAcc 에 모아 두었다가 몇 칸인지 반올림해 쓴다 */
+  const RNSTEP=1000/60;let rnAcc=0;
+  const rnLoop=ts=>{requestAnimationFrame(rnLoop);if($('#v-run').hidden){rnPrev=0;rnAcc=0;return;}
+    if(rnPrev&&ts-rnPrev<RNSTEP*.75){if(RNDBG)rnDbg.skip++;return;}
     if(!rnCv.width||Math.abs(rnCv.getBoundingClientRect().width*RNDPR()-rnCv.width)>2)rnFit();
     const raw=rnPrev?(ts-rnPrev)/1000:0;rnPrev=ts;
-    if(raw>0&&raw<.1){rnIvs.push(raw*1000);if(rnIvs.length>15)rnIvs.shift();
-      const s=[...rnIvs].sort((a,b)=>a-b),med=s[s.length>>1];rnPer=1000/[144,120,90,60].reduce((a,b)=>Math.abs(1000/b-med)<Math.abs(1000/a-med)?b:a);}
-    const steps=raw>0?Math.max(1,Math.min(4,Math.round(raw*1000/rnPer))):0,dt=steps*rnPer/1000;
+    rnAcc=Math.min(rnAcc+raw*1000,RNSTEP*3);const steps=Math.min(2,Math.round(rnAcc/RNSTEP));rnAcc-=steps*RNSTEP;const dt=steps*RNSTEP/1000;
     /* 한 프레임 이동 = 캔버스 정수 칸. 소수점을 남기면 칸이 7·8·8·7…처럼 섞이거나 테두리가 매번 다르게 흐려져 덜덜 떨려 보인다.
        속도가 조금씩 오르는 동안 칸 수는 몇 초에 한 번씩만 1칸 늘어난다. 비둘기(1.12배)와 뒤 건물(0.3배)도 각자 정수 칸 */
-    const K=rnK(),cell=n=>Math.round(rn.sp*rnPer/1000*K*n)*steps/K;let dx=0;
+    const K=rnK(),cell=n=>Math.round(rn.sp/60*K*n)*steps/K;let dx=0;
     if(rn.dead>0){rn.dead=Math.max(0,rn.dead-dt*1.6);}
     if(rn.on){rn.t+=dt;rn.sp=Math.min(900,420+rn.t*8);dx=cell(1);rn.dist+=dx;rn.bg=(rn.bg||0)+cell(.3);
       if(rn.y>0||rn.vy>0){rn.vy-=2900*dt;rn.y+=rn.vy*dt;if(rn.y<=0){rn.y=0;rn.vy=0;}}
@@ -2753,11 +2752,11 @@ function start(data){
     for(const p of rn.pops){p.y-=40*dt;p.l-=dt;}rn.pops=rn.pops.filter(p=>p.l>0);
     const d0=RNDBG?performance.now():0;rnDraw();
     if(RNDBG){const g=rnDbg,iv=raw*1000,dd=performance.now()-d0;if(!g.t0)g.t0=ts;
-      if(iv>0){g.n++;g.min=Math.min(g.min,iv);g.max=Math.max(g.max,iv);g.ivs.push(iv);g.st[steps]=(g.st[steps]||0)+1;}g.px=Math.round(dx*K);g.dsum+=dd;g.dmax=Math.max(g.dmax,dd);
+      if(iv>0){g.n++;g.min=Math.min(g.min,iv);g.max=Math.max(g.max,iv);g.ivs.push(iv);g.st[steps]++;}g.px=Math.round(dx*K);g.dsum+=dd;g.dmax=Math.max(g.dmax,dd);
       if(ts-g.t0>=1000&&g.n){const s=[...g.ivs].sort((a,b)=>a-b),med=s[s.length>>1];g.late=g.ivs.filter(v=>v>med*1.5).length;
-        g.txt=`${Math.round(g.n*1000/(ts-g.t0))}fps 간격 ${g.min.toFixed(1)}~${g.max.toFixed(1)}ms 밀림 ${g.late} 그리기 ${(g.dsum/g.n).toFixed(1)}/${g.dmax.toFixed(1)}ms 칸 ${g.st.slice(1).join('/')}`;
-        g.txt2=`${Math.round(1000/rnPer)}Hz 기준 · 이동 ${g.px}px/프레임 · 캔버스 ${rnCv.width}px · 배율 ${(window.devicePixelRatio||1).toFixed(2)}`;
-        Object.assign(g,{n:0,min:1e9,max:0,dsum:0,dmax:0,t0:ts,ivs:[],st:[0,0,0,0,0]});}
+        g.txt=`${Math.round(g.n*1000/(ts-g.t0))}fps 간격 ${g.min.toFixed(1)}~${g.max.toFixed(1)}ms 밀림 ${g.late} 그리기 ${(g.dsum/g.n).toFixed(1)}/${g.dmax.toFixed(1)}ms 건너뜀 ${g.skip} 칸 ${g.st.join('/')}`;
+        g.txt2=`이동 ${g.px}px/프레임 · 캔버스 ${rnCv.width}px · 배율 ${(window.devicePixelRatio||1).toFixed(2)}`;
+        Object.assign(g,{n:0,min:1e9,max:0,dsum:0,dmax:0,t0:ts,ivs:[],skip:0,st:[0,0,0]});}
       if(g.txt){const x=rnX;x.font='bold 22px sans-serif';x.textAlign='left';x.textBaseline='top';x.fillStyle='rgba(0,0,0,.65)';x.fillRect(0,0,RW,62);x.fillStyle='#0f0';x.fillText(g.txt,8,6);x.fillText(g.txt2,8,34);}}};
   requestAnimationFrame(rnLoop);
   $('#rnGo').onclick=rnStart;
