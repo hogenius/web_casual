@@ -25,6 +25,7 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="/icon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>(()=>{const d=new Date(),m=d.getMonth(),t=d.getDate();if(m===11||(m===0&&t===1))document.documentElement.classList.add('xmas');})();</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"솔캣 놀이터","alternateName":"Solcat Playground","url":"https://solcat.my/","inLanguage":["ko","en"],"description":"맥락 없이 재밌는 웹 장난감 모음. 로그인 없이 휴대폰에서 바로 놀아요."}</script>
 <title>솔캣 놀이터</title>
 <meta name="claude:search" content="솔캣 놀이터는 맥락 없이 재밌는 웹 장난감을 모아 둔 미니게임 포털이다. 라면 물을 눈금에 맞춰 붓는 타이밍 게임, 다람쥐를 고용해 도토리를 모으는 클리커, 재료 두 개를 섞어 한식 요리를 발견하는 조합 게임, 공책 위에 문구 병사를 그어 소환하면 자동으로 싸우는 전투 샌드박스, 아래 면만 익는 고기를 때맞춰 뒤집는 고기 굽기, 손님 주문에 맞춰 팥·슈크림 붕어빵을 굽는 게임, 100억 원으로 물건을 사 보는 큰 숫자 체험, 줄넘기 줄을 개미 키부터 태양까지 늘려 보는 크기 비교, 늘어나는 규칙에 맞춰 급식 식판을 채우는 퍼즐, 손으로 그린 피자 도우가 얼마나 동그란지 재는 게임, 공룡부터 지금까지 한국사 연표를 옆으로 넘겨 보는 시간여행, 누를 때마다 다른 방구 소리가 나는 도감 수집 장난감이 있다. 컬러풀한 일러스트 카드 그리드에서 게임을 골라 바로 플레이한다.">
@@ -48,6 +49,20 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--bl);outline-offset:
 .band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 [hidden]{display:none!important}
+/* 크리스마스 시즌(12/1~1/1) 홈 꾸미기: 눈, 전구 줄, 산타 모자, 카드 위 눈 */
+.xmLights,.xmMsg,#xmSnow{display:none}
+.xmas{--xmhat:inline}
+.xmas .xmLights{display:block;width:min(560px,92%);height:auto;margin:4px auto 0;overflow:visible}
+.xmLights path{fill:none;stroke:var(--ink);stroke-width:2.5}
+.xmLights .b{stroke:#1b1a17;stroke-width:2;animation:xmBlink 1.6s ease-in-out infinite}
+.xmLights .b:nth-of-type(2n){animation-delay:-.8s}.xmLights .b:nth-of-type(3n){animation-delay:-.4s}
+@keyframes xmBlink{0%,100%{opacity:1}50%{opacity:.35}}
+.xmas .xmMsg{display:block;margin:2px 0 0;font-family:Jua,sans-serif;font-size:clamp(17px,2.4vw,21px);color:light-dark(#c0392b,#ff8a8a);text-align:center}
+.xmas #xmSnow{display:block;position:fixed;inset:0;z-index:40;pointer-events:none;overflow:hidden}
+#xmSnow i{position:absolute;top:-24px;font-style:normal;line-height:1;color:light-dark(#8fc3f2,#fff);text-shadow:0 0 2px light-dark(rgba(60,110,170,.35),rgba(255,255,255,.4));animation:xmFall linear infinite}
+@keyframes xmFall{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(var(--sw),52vh) rotate(180deg)}100%{transform:translate(0,106vh) rotate(360deg)}}
+.xmas .card::before{content:'';position:absolute;z-index:2;left:0;right:0;top:-1px;height:12px;pointer-events:none;background:radial-gradient(circle at 9px 0,#fff 8px,transparent 8.5px) 0 0/18px 12px repeat-x;filter:drop-shadow(0 1.5px 0 rgba(27,26,23,.3))}
+@media(prefers-reduced-motion:reduce){.xmas #xmSnow{display:none}.xmLights .b{animation:none}}
 .logo{display:flex;flex-direction:column;align-items:center;gap:6px;padding-top:8px}
 .logo h1{font-size:clamp(40px,7vw,64px);margin:0;display:flex;align-items:center;gap:.15em}
 .logo h1 svg{width:.9em;height:.9em}
@@ -532,7 +547,7 @@ body.bfull{overflow:hidden}
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <defs>
-<symbol id="logo" viewBox="0 0 100 100"><path d="M22 92V40M22 52h-10M22 66h-10M22 80h-10M12 92V40" stroke="#1b1a17" stroke-width="5" stroke-linecap="round"/><path d="M22 40 H36 Q56 40 66 66 Q74 88 94 88" fill="none" stroke="#1b1a17" stroke-width="16" stroke-linecap="round"/><path d="M22 40 H36 Q56 40 66 66 Q74 88 94 88" fill="none" stroke="#ffd23f" stroke-width="9" stroke-linecap="round"/><path d="M17 20 L18 3 L30 12z M47 20 L46 3 L34 12z" fill="#ffb347" stroke="#1b1a17" stroke-width="4" stroke-linejoin="round"/><path d="M20.5 13 L21 7.5 L25.5 11z M43.5 13 L43 7.5 L38.5 11z" fill="#ff9eb5"/><ellipse cx="32" cy="25" rx="18" ry="14" fill="#ffb347" stroke="#1b1a17" stroke-width="4"/><path d="M26 12.5 q2 4 0 7 M32 11.5 v6 M38 12.5 q-2 4 0 7" stroke="#e07b1a" stroke-width="2.5" stroke-linecap="round" fill="none"/><circle cx="25" cy="24" r="2.8" fill="#1b1a17"/><circle cx="39" cy="24" r="2.8" fill="#1b1a17"/><circle cx="25.9" cy="23" r=".9" fill="#fff"/><circle cx="39.9" cy="23" r=".9" fill="#fff"/><ellipse cx="20" cy="30" rx="3.2" ry="2" fill="#ff7a9a" opacity=".7"/><ellipse cx="44" cy="30" rx="3.2" ry="2" fill="#ff7a9a" opacity=".7"/><path d="M30.3 28 h3.4 l-1.7 2z" fill="#ff5a7a" stroke="#1b1a17" stroke-width="1.2" stroke-linejoin="round"/><path d="M28.5 32 q1.75 2 3.5 0 q1.75 2 3.5 0" fill="none" stroke="#1b1a17" stroke-width="1.8" stroke-linecap="round"/><path d="M11 27 h-7 M11 31 l-6 2 M53 27 h7 M53 31 l6 2" stroke="#1b1a17" stroke-width="1.8" stroke-linecap="round"/></symbol>
+<symbol id="logo" viewBox="0 0 100 100"><path d="M22 92V40M22 52h-10M22 66h-10M22 80h-10M12 92V40" stroke="#1b1a17" stroke-width="5" stroke-linecap="round"/><path d="M22 40 H36 Q56 40 66 66 Q74 88 94 88" fill="none" stroke="#1b1a17" stroke-width="16" stroke-linecap="round"/><path d="M22 40 H36 Q56 40 66 66 Q74 88 94 88" fill="none" stroke="#ffd23f" stroke-width="9" stroke-linecap="round"/><path d="M17 20 L18 3 L30 12z M47 20 L46 3 L34 12z" fill="#ffb347" stroke="#1b1a17" stroke-width="4" stroke-linejoin="round"/><path d="M20.5 13 L21 7.5 L25.5 11z M43.5 13 L43 7.5 L38.5 11z" fill="#ff9eb5"/><ellipse cx="32" cy="25" rx="18" ry="14" fill="#ffb347" stroke="#1b1a17" stroke-width="4"/><path d="M26 12.5 q2 4 0 7 M32 11.5 v6 M38 12.5 q-2 4 0 7" stroke="#e07b1a" stroke-width="2.5" stroke-linecap="round" fill="none"/><circle cx="25" cy="24" r="2.8" fill="#1b1a17"/><circle cx="39" cy="24" r="2.8" fill="#1b1a17"/><circle cx="25.9" cy="23" r=".9" fill="#fff"/><circle cx="39.9" cy="23" r=".9" fill="#fff"/><ellipse cx="20" cy="30" rx="3.2" ry="2" fill="#ff7a9a" opacity=".7"/><ellipse cx="44" cy="30" rx="3.2" ry="2" fill="#ff7a9a" opacity=".7"/><path d="M30.3 28 h3.4 l-1.7 2z" fill="#ff5a7a" stroke="#1b1a17" stroke-width="1.2" stroke-linejoin="round"/><path d="M28.5 32 q1.75 2 3.5 0 q1.75 2 3.5 0" fill="none" stroke="#1b1a17" stroke-width="1.8" stroke-linecap="round"/><path d="M11 27 h-7 M11 31 l-6 2 M53 27 h7 M53 31 l6 2" stroke="#1b1a17" stroke-width="1.8" stroke-linecap="round"/><g style="display:var(--xmhat,none)"><path d="M16 15 Q22 0 38 1 Q52 2 59 9 L53 12 Q47 7 41 7 Q47 10 48 15z" fill="#e63946" stroke="#1b1a17" stroke-width="3" stroke-linejoin="round"/><rect x="12" y="12" width="40" height="8" rx="4" fill="#fff" stroke="#1b1a17" stroke-width="3"/><circle cx="58" cy="9.5" r="5" fill="#fff" stroke="#1b1a17" stroke-width="3"/></g></symbol>
 <symbol id="acorn" viewBox="0 0 100 100"><path d="M24 46 Q50 102 76 46 Z" fill="#c9792e" stroke="#1b1a17" stroke-width="4"/><path d="M34 52 Q42 80 50 88" fill="none" stroke="#e9a35a" stroke-width="5" stroke-linecap="round"/><path d="M18 46 Q20 22 50 20 Q80 22 82 46 Z" fill="#7a4a22" stroke="#1b1a17" stroke-width="4"/><path d="M30 34h40M26 41h48" stroke="#5a3416" stroke-width="3"/><path d="M50 20 Q52 8 60 6" fill="none" stroke="#1b1a17" stroke-width="5" stroke-linecap="round"/></symbol>
 <symbol id="squirrel" viewBox="0 0 100 100"><path d="M62 80 Q96 74 88 40 Q82 14 62 24 Q78 34 70 56 Z" fill="#d9822b" stroke="#1b1a17" stroke-width="4"/><ellipse cx="42" cy="66" rx="22" ry="20" fill="#e89a46" stroke="#1b1a17" stroke-width="4"/><circle cx="32" cy="40" r="15" fill="#e89a46" stroke="#1b1a17" stroke-width="4"/><path d="M24 28 L22 16 L32 26" fill="#e89a46" stroke="#1b1a17" stroke-width="4" stroke-linejoin="round"/><circle cx="27" cy="38" r="3" fill="#1b1a17"/><ellipse cx="44" cy="72" rx="9" ry="7" fill="#fbe3c2"/></symbol>
 <symbol id="tree" viewBox="0 0 100 100"><rect x="42" y="56" width="16" height="36" fill="#7a4a22" stroke="#1b1a17" stroke-width="4"/><circle cx="50" cy="40" r="30" fill="#2f9e5b" stroke="#1b1a17" stroke-width="4"/><circle cx="40" cy="30" r="9" fill="#5cc483"/><circle cx="62" cy="46" r="4" fill="#c9792e"/><circle cx="38" cy="52" r="4" fill="#c9792e"/></symbol>
@@ -555,7 +570,7 @@ body.bfull{overflow:hidden}
 <div class="band wrap">
 <div class="hbar" id="hbar" inert><div class="hbarIn"><a class="hlogo" href="#" data-en="Solcat&lt;svg aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#logo&quot;/&gt;&lt;/svg&gt;Playground">솔캣<svg aria-hidden="true"><use href="#logo"/></svg>놀이터</a><button class="langBtn" type="button" aria-label="Change language / 언어 바꾸기">EN</button></div></div>
 <button class="langBtn" id="langBtn" type="button" aria-label="Change language / 언어 바꾸기">EN</button>
-<div class="logo"><h1 data-en="Solcat&lt;svg aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#logo&quot;/&gt;&lt;/svg&gt;Playground">솔캣<svg aria-hidden="true"><use href="#logo"/></svg>놀이터</h1><p data-en="Silly little web toys, no context needed">맥락 없이 재밌는 웹 장난감</p></div>
+<div class="logo"><h1 data-en="Solcat&lt;svg aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#logo&quot;/&gt;&lt;/svg&gt;Playground">솔캣<svg aria-hidden="true"><use href="#logo"/></svg>놀이터</h1><p data-en="Silly little web toys, no context needed">맥락 없이 재밌는 웹 장난감</p><p class="xmMsg" data-en="🎄 Merry Christmas and Happy New Year! 🎁">🎄 메리 크리스마스, 즐거운 연말 보내요! 🎁</p><svg class="xmLights" id="xmLights" viewBox="0 0 560 44" aria-hidden="true"></svg></div><div id="xmSnow" aria-hidden="true"></div>
 <div class="grid">
 <a class="card" href="#ramen" data-date="2026-12-09">
 <span class="art" style="background:#ff7a1a"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="270" cy="34" r="60" fill="#ff9a4d"/><path d="M160 0 Q166 60 160 104" stroke="#9fd4ff" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M78 92 h164 v62 q0 30 -30 30 h-104 q-30 0 -30 -30z" fill="#d4d8de" stroke="#1b1a17" stroke-width="5"/><rect x="83" y="112" width="154" height="44" fill="#7cc4ff"/><path d="M83 128 h154" stroke="#ffd23f" stroke-width="4" stroke-dasharray="10 6"/><path d="M78 92 h164" stroke="#1b1a17" stroke-width="8" stroke-linecap="round"/><rect x="40" y="104" width="38" height="12" rx="6" fill="#1b1a17"/><rect x="242" y="104" width="38" height="12" rx="6" fill="#1b1a17"/><path d="M98 100 q8 -12 16 0 q8 12 16 0 q8 -12 16 0" stroke="#fff" stroke-width="4" fill="none" opacity=".7"/></svg></span>
@@ -1242,6 +1257,18 @@ function start(data){
   window.claude?.hot?.snapshot?.(()=>S);
 
   /* routing */
+
+  /* 크리스마스 시즌: 전구 줄과 눈송이를 만든다(시즌이 아니면 CSS가 숨김) */
+  if(document.documentElement.classList.contains('xmas')){
+    const C=['#ff3b5c','#2f9e5b','#ffd23f','#3f7cf2'],seg=70;let d='M0 6',b='';
+    for(let x=0;x<560;x+=seg)d+=` Q${x+seg/2} 34 ${x+seg} 6`;
+    let k=0;for(let x=0;x<560;x+=seg)for(const t of [.25,.5,.75]){const px=x+seg*t,py=6+2*t*(1-t)*28;
+      b+=`<rect x="${px-3}" y="${py-1}" width="6" height="5" rx="1" fill="#6b665c"/><ellipse class="b" cx="${px}" cy="${py+10}" rx="5" ry="7.5" fill="${C[k++%4]}"/>`;}
+    $('#xmLights').innerHTML=`<path d="${d}"/>${b}`;
+    const sn=$('#xmSnow'),n=innerWidth<600?18:30;let h='';
+    for(let i=0;i<n;i++){const z=10+Math.random()*16,dur=9+Math.random()*10;
+      h+=`<i style="left:${(Math.random()*100).toFixed(1)}%;font-size:${z.toFixed(0)}px;opacity:${(.5+Math.random()*.45).toFixed(2)};--sw:${(Math.random()*60-30).toFixed(0)}px;animation-duration:${dur.toFixed(1)}s;animation-delay:-${(Math.random()*dur).toFixed(1)}s">${Math.random()<.6?'❄':'•'}</i>`;}
+    sn.innerHTML=h;}
   const views=['ramen','acorn','kitchen','battle','grill','bungeo','money','rope','lunch','pizza','time','fart','gugu','clock','word','chop','pack','poop','run','stack','block','find','kick','plane','gate','burger','paint','road','juice','idiom'];
   const ENTER={};/* 화면에 들어올 때 할 일 (아래 각 게임에서 등록) */
   /* ===== 언어 (한국어/영어) =====
