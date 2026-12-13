@@ -4367,10 +4367,11 @@ function start(data){
   $('#sjSlots').addEventListener('click',e=>{const s=e.target.closest('[data-k]');if(!s||!sj.on||sj.busy)return;const k=+s.dataset.k;
     if(sj.pick[k]==null||sj.lock[k])return;sj.pick[k]=null;sfx('pop');sjSlots();});
   $('#sjClr').onclick=()=>{if(!sj.on||sj.busy)return;sj.pick=sj.pick.map((p,k)=>sj.lock[k]?p:null);sfx('pop');sjSlots();};
-  /* 힌트: 아직 고정·힌트가 안 된 첫 칸에 그 글자의 첫 자음(초성)을 띄운다. 그 칸에 카드가 있었으면 돌려보내 자음이 보이게 */
+  /* 힌트: 비어 있고 아직 힌트가 안 나간 첫 칸에 그 글자의 첫 자음(초성)을 띄운다. 빈 칸이 없으면 카드를 빼 달라고만 안내(점수 그대로) */
   $('#sjHint').onclick=()=>{if(!sj.on||sj.busy)return;const w=[...sj.w[0]];
-    const k=w.findIndex((c,k)=>!sj.lock[k]&&!sj.hint[k]);if(k<0)return;
-    sj.hint[k]=true;sj.pick[k]=null;sj.tries++;sfx('bonus');const c=sjCho(w[k]);
+    const k=w.findIndex((c,k)=>sj.pick[k]==null&&!sj.lock[k]&&!sj.hint[k]);
+    if(k<0){sfx('pop');$('#sjMsg').textContent=LT('힌트는 빈 칸에 떠요. 카드를 하나 빼고 다시 눌러 봐요.','Hints appear in empty squares. Take a card out and tap Hint again.');return;}
+    sj.hint[k]=true;sj.tries++;sfx('bonus');const c=sjCho(w[k]);
     $('#sjMsg').textContent=LT(`💡 ${k+1}번째 글자 힌트: 첫 자음 ${c}`,`💡 Letter ${k+1} starts with ${c}.`);sjSlots();};
   $('#sjGive').onclick=()=>{if(!sj.on||sj.busy)return;const w=sj.w[0];sj.busy=true;sfx('pop');sjShow('ok');
     $('#sjMsg').textContent=LT(`정답은 '${w}'${sjYe(w).slice(w.length)}. 다음 문제로 가요.`,`The answer is '${w}'. On to the next one!`);sjPaint();setTimeout(sjNext,2600);};
