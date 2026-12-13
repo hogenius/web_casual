@@ -14,7 +14,7 @@ import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
-LASTMOD = '2026-12-11'
+LASTMOD = '2026-12-13'
 
 # 게임별 글: how(놀이 방법), good(이런 점이 좋아요), tip(꿀팁)
 PAGES = {
@@ -153,6 +153,15 @@ PAGES = {
   good=['소리 나는 대로가 아니라 바르게 쓰는 맞춤법을 놀이로 익혀요.',
         '비슷한 글자 조각이 섞여 있어서 받침을 꼼꼼히 보는 습관이 생겨요.'],
   tip='읽어 주기를 듣고, 받침이 무엇인지 소리 내어 한 번 더 말해 보세요. (한국어 낱말 퍼즐이에요.)'),
+ 'idiom': dict(
+  desc='뜻을 읽고 글자 카드 4장을 골라 사자성어를 완성하는 낱말 퍼즐.',
+  how=['시작을 누르면 ? 네모 칸 4개와 그 아래 사자성어의 뜻, 글자 카드 12장이 나와요.',
+       '뜻을 잘 읽고 글자 카드를 차례로 누르면 왼쪽 칸부터 채워져요. 채운 칸을 누르면 그 카드가 다시 돌아가요.',
+       '4칸을 다 채우면 채점해요. 틀리면 자리가 맞은 글자는 초록색으로 남고 나머지 카드는 돌아가니 다시 골라요.',
+       '맞히면 한자도 함께 보여 줘요. 한 번에 맞히면 ⭐3개, 틀리거나 💡 힌트를 쓸 때마다 하나씩 줄어요(최소 1개). 10문제, 30점 만점이에요.'],
+  good=['일석이조, 작심삼일처럼 교과서와 책에 자주 나오는 사자성어 70여 개를 뜻과 함께 익혀요.',
+        '뜻풀이 속 낱말(돌, 새, 사흘…)에서 글자를 떠올리며 한자어의 짜임을 자연스럽게 알게 돼요.'],
+  tip='뜻풀이에 숫자나 동물이 나오면 그 글자부터 찾아보세요. \'새 두 마리\'면 이(二)와 조(鳥)처럼요. 모르겠으면 💡 힌트로 첫 글자를 받아 보세요.'),
  'juice': dict(
   desc='층층이 섞인 과일 주스를 이 컵 저 컵에 따라서 컵마다 한 가지 맛만 남기는 정리 퍼즐.',
   how=['시작을 누르면 여러 맛 주스가 층층이 섞인 컵들과 빈 컵 2개가 나와요.',
@@ -281,7 +290,7 @@ PAGES = {
   tip='여러 개가 한 줄로 날아올 때 길게 한 번에 그으면 콤보 점수를 노릴 수 있어요.'),
 }
 
-ORDER = ['juice', 'road', 'paint', 'burger', 'gate', 'plane', 'kick', 'find', 'block', 'stack', 'run', 'poop', 'pack', 'chop', 'word', 'clock', 'gugu', 'ramen', 'acorn', 'kitchen', 'battle', 'grill',
+ORDER = ['idiom', 'juice', 'road', 'paint', 'burger', 'gate', 'plane', 'kick', 'find', 'block', 'stack', 'run', 'poop', 'pack', 'chop', 'word', 'clock', 'gugu', 'ramen', 'acorn', 'kitchen', 'battle', 'grill',
          'bungeo', 'money', 'rope', 'lunch', 'pizza', 'time', 'fart']
 
 
