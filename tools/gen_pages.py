@@ -153,6 +153,15 @@ PAGES = {
   good=['소리 나는 대로가 아니라 바르게 쓰는 맞춤법을 놀이로 익혀요.',
         '비슷한 글자 조각이 섞여 있어서 받침을 꼼꼼히 보는 습관이 생겨요.'],
   tip='읽어 주기를 듣고, 받침이 무엇인지 소리 내어 한 번 더 말해 보세요. (한국어 낱말 퍼즐이에요.)'),
+ 'riddle': dict(
+  desc='솔캣이 내는 말장난 수수께끼를 보기 4개 중에서 골라 맞히는 퀴즈 게임.',
+  how=['시작을 누르면 솔캣이 수수께끼를 하나 내요. 아래 보기 4개 중에서 답을 골라요.',
+       '틀린 보기는 줄이 그어지고 솔캣이 고개를 저어요. 남은 보기 중에서 다시 골라요.',
+       '모르겠으면 💡 힌트를 눌러요. 답의 첫 자음이 나와요(예: ㅎㄷㄷ).',
+       '맞히면 왜 그게 답인지 풀이가 나와요. 한 번에 맞히면 ⭐3개, 틀리거나 힌트를 쓸 때마다 하나씩 줄어요. 10문제, 30점 만점이에요.'],
+  good=['\'오리가 얼면 언덕\'처럼 소리가 같은 말로 노는 말장난을 즐기면서 낱말 감각을 키워요.',
+        '문제를 곧이곧대로만 읽지 않고 다르게 생각해 보는 힘을 길러요.'],
+  tip='수수께끼 대부분은 말장난이에요. 문제에 나온 낱말(닭, 개, 코…)이 숨어 있는 보기를 찾아보세요. 풀이를 읽고 친구나 가족에게 내 보면 더 재밌어요!'),
  'proverb': dict(
   desc='속담의 앞부분과 뒷부분을 줄로 이어 완성하는 줄긋기 게임.',
   how=['시작을 누르면 왼쪽에 속담 앞부분 5개, 오른쪽에 뒷부분 5개가 섞여서 나와요.',
@@ -299,7 +308,7 @@ PAGES = {
   tip='여러 개가 한 줄로 날아올 때 길게 한 번에 그으면 콤보 점수를 노릴 수 있어요.'),
 }
 
-ORDER = ['proverb', 'idiom', 'juice', 'road', 'paint', 'burger', 'gate', 'plane', 'kick', 'find', 'block', 'stack', 'run', 'poop', 'pack', 'chop', 'word', 'clock', 'gugu', 'ramen', 'acorn', 'kitchen', 'battle', 'grill',
+ORDER = ['riddle', 'proverb', 'idiom', 'juice', 'road', 'paint', 'burger', 'gate', 'plane', 'kick', 'find', 'block', 'stack', 'run', 'poop', 'pack', 'chop', 'word', 'clock', 'gugu', 'ramen', 'acorn', 'kitchen', 'battle', 'grill',
          'bungeo', 'money', 'rope', 'lunch', 'pizza', 'time', 'fart']
 
 
