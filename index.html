@@ -460,6 +460,7 @@ body.bfull{overflow:hidden}
 .sjSlots{display:flex;gap:10px;justify-content:center;margin:4px 0 2px}
 .sjSlot{width:72px;height:78px;border:3px dashed #1b1a17;border-radius:14px;background:#fff;color:#1b1a17;font-family:Jua,sans-serif;font-size:42px;display:grid;place-items:center;padding:0;touch-action:manipulation}
 .sjSlot.q{color:#c9c2b4}
+.sjSlot.q.hn{color:#e07b1a}
 .sjSlot.on{border-style:solid;background:#fff6cf}
 .sjSlot.lock{border-style:solid;background:#8fd18a}
 .sjSlots.ok .sjSlot{background:#8fd18a;border-style:solid}
@@ -1175,7 +1176,7 @@ body.bfull{overflow:hidden}
 <section id="v-idiom" hidden>
 <div class="band wrap">
 <div class="top"><a class="back" href="#" data-en="← Playground">← 놀이터</a><h2 data-en="Four-Character Idiom Puzzle">사자성어 퍼즐</h2></div>
-<p class="lead" data-en="10 questions. Read the meaning in the box, then tap 4 letter cards in order to fill the ? squares and complete the Korean four-character idiom. Tap a filled square to take its card back. If you're wrong, the letters in the right place stay green and you can try again. 💡 Hint fills in one letter. Right on the first try is ⭐3; each miss or hint costs ⭐1.">문제는 10개예요. 네모 칸 아래 뜻을 읽고, 글자 카드 4장을 차례로 눌러 ? 칸을 채워 사자성어를 완성해요. 채운 칸을 누르면 그 카드가 돌아가요. 틀리면 자리가 맞은 글자는 초록색으로 남으니 다시 도전해요. 💡 힌트는 한 글자를 채워 줘요. 한 번에 맞히면 ⭐3개, 틀리거나 힌트를 쓸 때마다 ⭐ 하나씩 줄어요.</p>
+<p class="lead" data-en="10 questions. Read the meaning in the box, then tap 4 letter cards in order to fill the ? squares and complete the Korean four-character idiom. Tap a filled square to take its card back. If you're wrong, the letters in the right place stay green and you can try again. 💡 Hint shows the first consonant of a letter in its square. Right on the first try is ⭐3; each miss or hint costs ⭐1.">문제는 10개예요. 네모 칸 아래 뜻을 읽고, 글자 카드 4장을 차례로 눌러 ? 칸을 채워 사자성어를 완성해요. 채운 칸을 누르면 그 카드가 돌아가요. 틀리면 자리가 맞은 글자는 초록색으로 남으니 다시 도전해요. 💡 힌트를 누르면 칸에 그 글자의 첫 자음이 떠요. 한 번에 맞히면 ⭐3개, 틀리거나 힌트를 쓸 때마다 ⭐ 하나씩 줄어요.</p>
 <div class="stage">
 <div class="panel sjBox">
 <div class="sjSlots" id="sjSlots" aria-live="polite"></div>
@@ -4291,23 +4292,24 @@ function start(data){
     ['독불장군','獨不將軍','남의 말을 듣지 않고 무슨 일이든 혼자 제멋대로 해요.','Someone who ignores everyone and does everything their own way.'],
     ['안하무인','眼下無人','눈 아래 아무도 없는 듯 남을 업신여겨요.','Acting as if no one else matters.']
   ];
-  const sj={on:false,n:0,pts:0,w:null,tiles:[],pick:[null,null,null,null],lock:[],tries:0,busy:false,list:[],res:null};
+  const sj={on:false,n:0,pts:0,w:null,tiles:[],pick:[null,null,null,null],lock:[],hint:[],tries:0,busy:false,list:[],res:null};
   const sjShuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
   const sjMean=w=>LT(w[2],w[3]);
+  const sjCho=c=>{const n=c.charCodeAt(0)-0xAC00;return n>=0&&n<11172?'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ'[Math.floor(n/588)]:c;};
   const sjYe=t=>{const c=t.charCodeAt(t.length-1)-0xAC00;return t+(c>=0&&c<11172&&c%28?'이에요':'예요');};
   const sjGot=()=>sj.pick.map(i=>i==null?'':sj.tiles[i]).join('');
   const sjEarn=()=>Math.max(1,3-sj.tries);
   const sjPaint=()=>{$('#sjNo').textContent=LT(`문제 ${Math.min(sj.n,10)} / 10`,`Question ${Math.min(sj.n,10)} / 10`);$('#sjScore').textContent=`⭐ ${sj.pts}`;
     $('#sjBest').textContent=S.idiom.best?LT(`최고 기록: ⭐ ${S.idiom.best} / 30`,`Best: ⭐ ${S.idiom.best} / 30`):'';
-    const off=!sj.on||sj.busy;$('#sjHint').disabled=off;$('#sjGive').disabled=off;$('#sjClr').disabled=off||sj.pick.every((p,k)=>p==null||sj.lock[k]);};
+    const off=!sj.on||sj.busy;$('#sjHint').disabled=off||!sj.w||[...sj.w[0]].every((c,k)=>sj.lock[k]||sj.hint[k]);$('#sjGive').disabled=off;$('#sjClr').disabled=off||sj.pick.every((p,k)=>p==null||sj.lock[k]);};
   const sjSlots=(cls='')=>{const el=$('#sjSlots');el.className='sjSlots'+(cls?' '+cls:'');
-    el.innerHTML=sj.pick.map((p,k)=>{const lk=sj.lock[k];return `<button type="button" class="sjSlot${p==null?' q':lk?' lock':' on'}" data-k="${k}" aria-label="${LT(`${k+1}번째 칸`,`Square ${k+1}`)}">${p==null?'?':sj.tiles[p]}</button>`;}).join('');
+    el.innerHTML=sj.pick.map((p,k)=>{const lk=sj.lock[k];return `<button type="button" class="sjSlot${p==null?' q'+(sj.hint[k]?' hn':''):lk?' lock':' on'}" data-k="${k}" aria-label="${LT(`${k+1}번째 칸`,`Square ${k+1}`)}">${p==null?(sj.hint[k]?sjCho(sj.w[0][k]):'?'):sj.tiles[p]}</button>`;}).join('');
     $('#sjTiles').querySelectorAll('button').forEach((b,i)=>b.disabled=sj.pick.includes(i)||sj.busy);sjPaint();};
   const sjShow=(cls)=>{const w=sj.w[0];$('#sjSlots').className='sjSlots '+cls;
     $('#sjSlots').innerHTML=[...w].map(c=>`<span class="sjSlot">${c}</span>`).join('');$('#sjHanja').textContent=sj.w[1];
     $('#sjTiles').querySelectorAll('button').forEach(b=>b.disabled=true);};
   const sjNext=()=>{sj.busy=false;sj.n++;if(sj.n>10){sjEnd();return;}
-    const w=sj.list[sj.n-1];sj.w=w;sj.pick=[null,null,null,null];sj.lock=[false,false,false,false];sj.tries=0;
+    const w=sj.list[sj.n-1];sj.w=w;sj.pick=[null,null,null,null];sj.lock=[false,false,false,false];sj.hint=[false,false,false,false];sj.tries=0;
     const ans=[...w[0]],tiles=[...ans];
     const more=sjShuffle(SJ.filter(x=>x!==w).flatMap(x=>[...x[0]]));
     for(const c of more){if(tiles.length>=12)break;if(!tiles.includes(c))tiles.push(c);}
@@ -4328,14 +4330,11 @@ function start(data){
   $('#sjSlots').addEventListener('click',e=>{const s=e.target.closest('[data-k]');if(!s||!sj.on||sj.busy)return;const k=+s.dataset.k;
     if(sj.pick[k]==null||sj.lock[k])return;sj.pick[k]=null;sfx('pop');sjSlots();});
   $('#sjClr').onclick=()=>{if(!sj.on||sj.busy)return;sj.pick=sj.pick.map((p,k)=>sj.lock[k]?p:null);sfx('pop');sjSlots();};
-  /* 힌트: 아직 맞지 않은 첫 칸에 정답 글자 카드를 넣고 고정(그 칸에 있던 카드는 돌아감). 한 칸만 남으면 그대로 정답 */
+  /* 힌트: 아직 고정·힌트가 안 된 첫 칸에 그 글자의 첫 자음(초성)을 띄운다. 그 칸에 카드가 있었으면 돌려보내 자음이 보이게 */
   $('#sjHint').onclick=()=>{if(!sj.on||sj.busy)return;const w=[...sj.w[0]];
-    const k=w.findIndex((c,k)=>!sj.lock[k]);if(k<0)return;
-    let i=sj.tiles.findIndex((c,i)=>c===w[k]&&!sj.pick.some((p,q)=>p===i&&sj.lock[q]));
-    const q=sj.pick.indexOf(i);if(q>=0)sj.pick[q]=null;
-    sj.pick[k]=i;sj.lock[k]=true;sj.tries++;sfx('bonus');
-    $('#sjMsg').textContent=LT(`💡 ${k+1}번째 글자는 '${w[k]}'${sjYe(w[k]).slice(1)}.`,`💡 Letter ${k+1} is '${w[k]}'.`);
-    if(sj.lock.every(Boolean)){sjSlots();sjWin();return;}sjSlots();if(!sj.pick.includes(null))sjJudge();};
+    const k=w.findIndex((c,k)=>!sj.lock[k]&&!sj.hint[k]);if(k<0)return;
+    sj.hint[k]=true;sj.pick[k]=null;sj.tries++;sfx('bonus');const c=sjCho(w[k]);
+    $('#sjMsg').textContent=LT(`💡 ${k+1}번째 글자 힌트: 첫 자음 ${c}`,`💡 Letter ${k+1} starts with ${c}.`);sjSlots();};
   $('#sjGive').onclick=()=>{if(!sj.on||sj.busy)return;const w=sj.w[0];sj.busy=true;sfx('pop');sjShow('ok');
     $('#sjMsg').textContent=LT(`정답은 '${w}'${sjYe(w).slice(w.length)}. 다음 문제로 가요.`,`The answer is '${w}'. On to the next one!`);sjPaint();setTimeout(sjNext,2600);};
   const sjEndSay=()=>{const p=sj.pts,nb=sj.res.nb;
