@@ -14,7 +14,7 @@ import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
-LASTMOD = '2026-12-13'
+LASTMOD = '2026-12-14'
 
 # 게임별 글: how(놀이 방법), good(이런 점이 좋아요), tip(꿀팁)
 PAGES = {
@@ -153,6 +153,15 @@ PAGES = {
   good=['소리 나는 대로가 아니라 바르게 쓰는 맞춤법을 놀이로 익혀요.',
         '비슷한 글자 조각이 섞여 있어서 받침을 꼼꼼히 보는 습관이 생겨요.'],
   tip='읽어 주기를 듣고, 받침이 무엇인지 소리 내어 한 번 더 말해 보세요. (한국어 낱말 퍼즐이에요.)'),
+ 'elevator': dict(
+  desc='엘리베이터를 운전하며 동물 손님은 태우고, 주민으로 변장한 장난꾸러기 너구리는 문을 닫아 막는 관찰력 게임.',
+  how=['출발을 누르면 엘리베이터가 30층에 서고 문이 열려요. 1층 놀이터까지 한 층씩 내려가요.',
+       '문 앞의 손님을 잘 살펴봐요. 동물 주민은 기다리면 알아서 타요. 주민으로 변장한 너구리는 타기 전에 닫힘 버튼(PC는 스페이스바)을 눌러 막아요.',
+       '너구리는 줄무늬 꼬리, 가짜 수염, 너구리 귀, 눈가 무늬, 꼬리 달린 그림자 중 하나가 티가 나요. 아래층으로 갈수록 티가 작아지고 손님도 빨리 타요.',
+       '꿀벌에 쫓기는 손님은 타자마자 얼른 닫아요. 너구리가 타거나 꿀벌이 들어오면 ❤️가 하나 줄고, 3개를 다 잃으면 끝나요. 손님은 최대 15명까지 태울 수 있어요.'],
+  good=['그림 속 작은 차이를 찾아내는 관찰력과 집중력을 길러요.',
+        '기다릴지 바로 닫을지 짧은 시간 안에 판단하는 연습이 돼요.'],
+  tip='모자, 리본, 안경은 멋을 낸 진짜 주민일 수도 있어요. 얼굴만 보지 말고 꼬리 쪽과 발밑 그림자까지 살펴보세요. 급한 손님은 타는 순간을 기다렸다가 바로 닫으면 돼요.'),
  'riddle': dict(
   desc='솔캣이 내는 말장난 수수께끼를 보기 4개 중에서 골라 맞히는 퀴즈 게임.',
   how=['시작을 누르면 솔캣이 수수께끼를 하나 내요. 아래 보기 4개 중에서 답을 골라요.',
@@ -308,7 +317,7 @@ PAGES = {
   tip='여러 개가 한 줄로 날아올 때 길게 한 번에 그으면 콤보 점수를 노릴 수 있어요.'),
 }
 
-ORDER = ['riddle', 'proverb', 'idiom', 'juice', 'road', 'paint', 'burger', 'gate', 'plane', 'kick', 'find', 'block', 'stack', 'run', 'poop', 'pack', 'chop', 'word', 'clock', 'gugu', 'ramen', 'acorn', 'kitchen', 'battle', 'grill',
+ORDER = ['elevator', 'riddle', 'proverb', 'idiom', 'juice', 'road', 'paint', 'burger', 'gate', 'plane', 'kick', 'find', 'block', 'stack', 'run', 'poop', 'pack', 'chop', 'word', 'clock', 'gugu', 'ramen', 'acorn', 'kitchen', 'battle', 'grill',
          'bungeo', 'money', 'rope', 'lunch', 'pizza', 'time', 'fart']
 
 
