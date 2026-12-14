@@ -4969,7 +4969,7 @@ function start(data){
      탑승·꿀벌 도착은 setTimeout으로 판정(rAF가 느려져도 정확), rAF는 꿀벌 그림 위치만 옮긴다.
      손님은 복도 끝에서 ap 동안 일정한 속도로 뒤뚱뒤뚱 걸어와, 문 앞에 닿는 순간 탄다(⏱ 표시가 0이 되는 순간). 말풍선은 걸어오는 도중에.
      너구리 티: 줄무늬 꼬리 / 가짜 수염 / 너구리 귀 / 눈가 무늬 / 그림자 꼬리. 아래층일수록 작고 흐리고 시간도 짧다.
-     29개 층 = 주민 5 + 급한 주민 4 + 둘(주민+주민) 2 + 둘(주민+너구리) 2 + 너구리 9 + 빈 층 7. 최대 15명. ❤️ 3개. */
+     29개 층 = 주민 6 + 급한 주민 4 + 둘(주민+주민) 3 + 둘(주민+너구리) 2 + 너구리 11 + 빈 층 3. 최대 18명. ❤️ 3개. */
   S.elev=S.elev||{best:0};
   const LV_ANI=['🐶','🐰','🐧','🐻','🐼','🐨','🐷','🐸','🐯','🦊','🐹','🐮','🐵','🐔'];
   const LV_ACC=[['🎀','top'],['🎩','top'],['🌼','top'],['🧢','top'],['👓','eye'],['🎈','side'],['👜','side']];
@@ -4994,7 +4994,7 @@ function start(data){
   const lvPaint=()=>{const h=Math.max(0,lv.hearts);
     $('#lvFl').textContent=LT(`${lv.floor}층`,`Floor ${lv.floor}`);$('#lvSv').textContent=LT(`🐾 ${lv.saved}명`,`🐾 ${lv.saved}`);
     $('#lvHt').textContent='❤️'.repeat(h)+'🤍'.repeat(3-h);
-    $('#lvBest').textContent=S.elev.best?LT(`최고 기록: 손님 ${S.elev.best}명 / 15명`,`Best: ${S.elev.best} / 15 riders`):'';
+    $('#lvBest').textContent=S.elev.best?LT(`최고 기록: 손님 ${S.elev.best}명 / 18명`,`Best: ${S.elev.best} / 18 riders`):'';
     $('#lvClose').disabled=!(lv.on&&lv.ph==='open');
     $('#lvGo').textContent=lv.on?LT('운행 중…','Running…'):lv.res?LT('다시 타기','Ride again'):LT('출발','Start');$('#lvGo').disabled=lv.on;};
   const lvMk=(kind,p,ap)=>{let emo;do emo=lvRand(LV_ANI);while(emo===lv.last);lv.last=emo;
@@ -5085,12 +5085,12 @@ function start(data){
   const lvArrive=()=>{$('#lvG').innerHTML=lv.ride.length?lvKids():'';lvParty();$('#lvBees').hidden=true;
     lvSign(1);lvDoors(true);sfx('flip');lv.ride=[];lvRide();lvLater(()=>lvEnd(true),600);};
   const lvEnd=ok=>{lvClr();lv.on=false;lv.ph='idle';const nb=lv.saved>(S.elev.best||0);if(nb){S.elev.best=lv.saved;save();}
-    lv.res={ok,nb};if(!ok)lvDoors(false);const s=lv.saved,b=lv.blocked,perfect=ok&&s===15;
+    lv.res={ok,nb};if(!ok)lvDoors(false);const s=lv.saved,b=lv.blocked,perfect=ok&&s===18;
     if(ok)lvSay(`1층 놀이터 도착! 손님 ${s}명을 태워다 줬고, 너구리 ${b}마리를 막았어요.${nb?' 새 최고 기록!':''}`,`Arrived at the playground! You carried ${s} riders and blocked ${b} raccoons.${nb?' New best record!':''}`);
     else lvSay(`장난에 지친 엘리베이터가 쉬어 가요. 그래도 손님 ${s}명을 태웠어요. 다시 해 봐요!${nb?' 새 최고 기록!':''}`,`The elevator needs a rest after all those pranks. You still carried ${s} riders. Try again!${nb?' New best record!':''}`);
-    sfx(nb||perfect?'perfect':'end');if(perfect)toast(LT('🎉 완벽한 운전사! 손님 15명을 모두 태웠어요','🎉 Perfect driver! All 15 riders made it'));lvPaint();};
+    sfx(nb||perfect?'perfect':'end');if(perfect)toast(LT('🎉 완벽한 운전사! 손님 18명을 모두 태웠어요','🎉 Perfect driver! All 18 riders made it'));lvPaint();};
   $('#lvGo').onclick=()=>{if(lv.on)return;lvClr();lvPartyStop();
-    const rest=rqShuffle([...Array(3).fill('res'),...Array(4).fill('run'),...Array(2).fill('prr'),...Array(2).fill('prx'),...Array(8).fill('rac'),...Array(7).fill('none')]);
+    const rest=rqShuffle([...Array(4).fill('res'),...Array(4).fill('run'),...Array(3).fill('prr'),...Array(2).fill('prx'),...Array(10).fill('rac'),...Array(3).fill('none')]);
     Object.assign(lv,{on:true,stop:0,floor:30,hearts:3,saved:0,blocked:0,ph:'move',plan:['res','res','rac',...rest],ride:[],res:null,last:null});
     lvRide();$('#lvG').innerHTML='';$('#lvFx').innerHTML='';$('#lvBees').hidden=true;lvDoors(false);$('#lvNum').textContent='▼ 30';
     sfx('start');lvSay('출발 준비! 30층이에요.','Ready! This is floor 30.');lvPaint();lvLater(lvOpen,500);
