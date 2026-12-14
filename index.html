@@ -5043,11 +5043,13 @@ function start(data){
     if(rk.ph==='idle')m.textContent=LT('시작을 누르면 카운트다운! ⛽ 연료를 마구 눌러요.','Press Start for the countdown, then tap ⛽ Fuel like crazy!');
     else if(rk.ph==='fuel')m.textContent=LT('⛽ 연료를 마구 눌러요! 다 됐으면 🚀 발사!','Tap ⛽ Fuel like crazy! Then 🚀 Launch!');
     else if(rk.ph==='fly')m.textContent=LT('왼쪽·오른쪽으로 줄을 옮겨 운석을 피해요.','Switch lanes left and right to dodge the asteroids.');
-    else if(rk.ph==='over')m.textContent=LT(`❤️를 다 썼어요! ${rkM()}m까지 날았어요.`,`Out of hearts! You flew ${rkM()} m.`)+(rk.nb?LT(' 새 최고 기록!',' New best!'):'');};
+    else if(rk.ph==='over')m.textContent=LT(`❤️를 다 썼어요! ${rkM()}m까지 날았어요. 최고 시속 ${rkKmh(rk.top)}km!`,`Out of hearts! You flew ${rkM()} m. Top speed ${rkKmh(rk.top)} km/h!`)+(rk.nb?LT(' 새 최고 기록!',' New best!'):'');};
   LANGCB.push(()=>{rkPaint();rkSay();});
+  /* 시속: 화면 8px = 1m(높이와 같은 기준) → km/h = 속도/8×3.6. 출발 300 = 135km, 최고 1400 = 630km */
+  const rkKmh=v=>Math.round(v*.45);
   const rkPop=(x,y,txt,c)=>rk.pops.push({x,y,txt,c:c||'#ffe066',l:1});
   const rkStart=()=>{if(rk.ph==='fuel'||rk.ph==='fly')return;
-    Object.assign(rk,{ph:'fuel',hp:3,inv:0,t:0,m:0,fish:0,lane:1,lx:1,fuel:0,cd:3,boost:0,sp:300,obs:[],pops:[],gap:0,lastFree:null,dead:0,nb:false,why:''});
+    Object.assign(rk,{ph:'fuel',hp:3,inv:0,t:0,m:0,fish:0,lane:1,lx:1,fuel:0,cd:3,boost:0,sp:300,top:0,obs:[],pops:[],gap:0,lastFree:null,dead:0,nb:false,why:''});
     sfx('start');rkPaint();rkSay();if(innerWidth<=720)rkCv.parentNode.scrollIntoView({block:'end',behavior:'smooth'});};
   const rkFuel=()=>{if(rk.ph!=='fuel')return;rk.fuel=Math.min(100,rk.fuel+5);sfx(rk.fuel>=100?'bonus':'plop');};
   const rkLaunch=()=>{if(rk.ph!=='fuel')return;rk.ph='fly';rk.t=rk.fuel/100*30;rk.boost=.8;rk.gap=140;sfx('perfect');
@@ -5095,7 +5097,8 @@ function start(data){
     x.textAlign='center';x.textBaseline='alphabetic';
     if(rk.ph==='fly'||rk.ph==='over')for(let i=0;i<3;i++)rkEmo(x,i<rk.hp?'❤️':'🖤',26,24+i*32,40);
     x.font='bold 30px Jua,sans-serif';x.lineWidth=6;x.strokeStyle='#1b1a17';const mt=rkM()+'m';x.textAlign='right';x.strokeText(mt,QW-14,38);x.fillStyle='#7ee8ff';x.fillText(mt,QW-14,38);
-    x.textAlign='left';x.font='18px Jua,sans-serif';x.lineWidth=4;const zn=LT(z[1][0],z[1][1]);x.strokeText(zn,12,QH-14);x.fillStyle='#fff';x.fillText(zn,12,QH-14);x.textAlign='center';
+    if(rk.ph==='fly'){const kt=LT(`시속 ${rkKmh(rk.sp)}km`,`${rkKmh(rk.sp)} km/h`);x.font='bold 18px Jua,sans-serif';x.lineWidth=4;x.strokeText(kt,QW-14,62);x.fillStyle='#fff';x.fillText(kt,QW-14,62);}
+    x.textAlign='center';
     if(rk.ph==='fuel'){x.fillStyle='rgba(27,26,23,.55)';x.fillRect(QW-58,QH*.25,34,QH*.4);x.fillStyle=rk.fuel>=100?'#7CFC9A':'#ffb02e';const fh=QH*.4*rk.fuel/100;x.fillRect(QW-58,QH*.25+QH*.4-fh,34,fh);
       x.strokeStyle='#1b1a17';x.lineWidth=3;x.strokeRect(QW-58,QH*.25,34,QH*.4);rkEmo(x,'⛽',30,QW-41,QH*.25-6);
       x.font='bold 120px Jua,sans-serif';x.lineWidth=10;const c=String(Math.max(1,Math.ceil(rk.cd)));x.strokeText(c,QW/2,QH*.36);x.fillStyle='#fff';x.fillText(c,QW/2,QH*.36);
@@ -5111,7 +5114,7 @@ function start(data){
     if(rk.dead>0&&rk.ph==='over')rk.dead=Math.max(0,rk.dead-dt*1.5);
     if(rk.ph==='fuel'){rk.cd-=dt;if(rk.cd<=0)rkLaunch();}
     else if(rk.ph==='fly'){const boosting=rk.boost>0;if(boosting)rk.boost-=dt;
-      rk.sp=Math.min(1400,300+rk.t*8);const v=rk.sp*dt,mOld=rk.m;rk.m+=v/8;
+      rk.sp=Math.min(1400,300+rk.t*8);rk.top=Math.max(rk.top||0,rk.sp);const v=rk.sp*dt,mOld=rk.m;rk.m+=v/8;
       if(!boosting){rk.gap-=v;if(rk.gap<=0){rkRow();rk.gap=Math.max(440-rk.t*4,Math.min(560,QSC*110+110+rk.sp*.3));}}
       if(rk.metDue!=null){rk.metDue-=dt;if(rk.metDue<=0){rk.metDue=null;rkMet();}}
       for(const o of rk.obs){if(o.k==='met'){if(o.warn>0){o.warn-=dt;continue;}o.y+=v*2.3+dt*120;}else{o.y+=v;if(o.rot!=null)o.rot+=o.vr*dt;}}
