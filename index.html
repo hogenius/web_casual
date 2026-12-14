@@ -510,8 +510,11 @@ body.bfull{overflow:hidden}
 .lvScene.bad{animation:ggshake .4s}
 .lvHall{position:absolute;inset:0;width:100%;height:100%}
 .lvG{position:absolute;inset:0;z-index:2}
-.lvGuest{position:absolute;left:50%;bottom:7%;font-size:clamp(64px,21vw,106px);width:1.2em;height:1.2em;margin-left:-.6em;transition:transform .35s,opacity .35s}
+.lvGuest{position:absolute;left:50%;bottom:7%;font-size:clamp(64px,21vw,106px);width:1.2em;height:1.2em;margin-left:-.6em;transform-origin:50% 100%;transition:transform .35s,opacity .35s}
 .lvGuest.in{transform:translateY(16%) scale(1.6);opacity:0}
+.lvGuest.far{translate:0 -76%;scale:.4}
+.lvGuest.walk{animation:lvWalk .28s ease-in-out infinite alternate}
+@keyframes lvWalk{from{rotate:-7deg}to{rotate:7deg}}
 .lvEmo{position:absolute;inset:0;line-height:1.2em;text-align:center;z-index:2}
 .lvT{position:absolute;pointer-events:none}
 .lvTail{left:.84em;top:.5em;width:.62em;height:.46em;z-index:1;transform-origin:0 80%}
@@ -4737,6 +4740,7 @@ function start(data){
      res 주민: 기다리면 스스로 탄다(태우면 +1). rac 변장 너구리: 타기 전에 닫아야 한다(타면 ❤️-1).
      run 꿀벌에 쫓기는 주민: 0.8초 뒤 타고, 꿀벌이 문에 닿기 전에 닫아야 한다(닿으면 ❤️-1). none 빈 층.
      탑승·꿀벌 도착은 setTimeout으로 판정(rAF가 느려져도 정확), rAF는 꿀벌 그림 위치만 옮긴다.
+     손님은 복도 끝에서 뒤뚱뒤뚱 걸어와(ap) 문 앞에 서고, wait 뒤에 탄다.
      너구리 티: 줄무늬 꼬리 / 가짜 수염 / 너구리 귀 / 눈가 무늬 / 그림자 꼬리. 아래층일수록 작고 흐리고 시간도 짧다.
      29개 층 = 주민 11 + 급한 주민 4 + 너구리 9 + 빈 층 5. 최대 15명. ❤️ 3개. */
   S.elev=S.elev||{best:0};
@@ -4765,7 +4769,7 @@ function start(data){
     $('#lvGo').textContent=lv.on?LT('운행 중…','Running…'):lv.res?LT('다시 타기','Ride again'):LT('출발','Start');$('#lvGo').disabled=lv.on;};
   const lvGuest=i=>{const kind=lv.plan[i],p=i/28;if(kind==='none')return {kind,done:true};
     let emo;do emo=lvRand(LV_ANI);while(emo===lv.last);lv.last=emo;
-    const g={kind,emo,done:false,wait:3000-1200*p,bee:3400-1000*p,k:(1-.35*p).toFixed(2),o:(1-.4*p).toFixed(2)};
+    const g={kind,emo,done:false,ap:kind==='run'?600:900-300*p,wait:2400-1000*p,bee:3400-1000*p,k:(1-.35*p).toFixed(2),o:(1-.4*p).toFixed(2)};
     if(Math.random()<(kind==='rac'?.15+.4*p:.25+.45*p))g.acc=lvRand(LV_ACC);
     if(kind==='rac')g.tell=lvRand(p<.25?['tail','stache']:p<.55?['tail','stache','ears','mask']:['tail','stache','ears','mask','shadow']);
     if(g.acc&&(g.tell==='mask'&&g.acc[1]==='eye'||g.tell==='ears'&&g.acc[1]==='top'))g.acc=null;
@@ -4780,14 +4784,16 @@ function start(data){
   const lvBeePos=b=>{const e=$('#lvBees');e.style.top=(33+30*b)+'%';e.style.transform=`translate(-50%,-50%) scale(${(.25+1.6*b).toFixed(3)})`;};
   const lvSign=f=>{$('#lvSign').textContent=f+'F';$('#lvLobby').style.display=f===1?'':'none';};
   const lvOpen=()=>{const g=lv.g=lvGuest(lv.stop),box=$('#lvG'),bees=$('#lvBees');box.innerHTML='';bees.hidden=true;bees.className='lvBees';
-    if(g.kind!=='none'){const d=document.createElement('div');d.className='lvGuest';d.innerHTML=lvGHtml(g);box.append(d);}
+    if(g.kind!=='none'){const d=document.createElement('div');d.className='lvGuest far walk';d.innerHTML=lvGHtml(g);box.append(d);
+      d.style.transition=`translate ${g.ap}ms ease-out,scale ${g.ap}ms ease-out,transform .35s,opacity .35s`;
+      lvLater(()=>d.classList.remove('far'),450);lvLater(()=>d.classList.remove('walk'),450+g.ap);}
     if(g.kind==='run'){bees.hidden=false;lvBeePos(0);}
     lvSign(lv.floor);lvDoors(true);sfx('flip');lv.ph='open';lv.t0=performance.now()+450;
     if(g.kind==='none')lvSay('아무도 없어요. 닫힘을 눌러 출발해요.','Nobody here. Press Close to go on.');
     else if(g.kind==='run')lvSay('꿀벌이 쫓아와요! 손님이 타면 얼른 닫아요!','Bees are coming! Close the doors once the rider is in!');
     else lvSay('손님을 잘 살펴봐요. 변장한 너구리는 아닐까요?','Look closely. Could it be a raccoon in disguise?');
     if(g.kind!=='none'){const ok=()=>lv.on&&lv.ph==='open'&&lv.g===g;
-      lvLater(()=>{if(ok()&&!g.done)lvBoard();},450+(g.kind==='run'?800:g.wait));
+      lvLater(()=>{if(ok()&&!g.done)lvBoard();},450+(g.kind==='run'?800:g.ap+g.wait));
       if(g.kind==='run'){lvLater(()=>{if(ok()&&!g.hit){lvBeePos(1);lvBeeHit();}},450+g.bee);lv.raf=requestAnimationFrame(lvTick);}}
     lvPaint();};
   const lvTick=now=>{const g=lv.g;if(!lv.on||lv.ph!=='open'||g.hit)return;lvBeePos(Math.max(0,Math.min(1,(now-lv.t0)/g.bee)));lv.raf=requestAnimationFrame(lvTick);};
