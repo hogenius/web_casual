@@ -512,7 +512,9 @@ body.bfull{overflow:hidden}
 .lvG{position:absolute;inset:0;z-index:2}
 .lvGuest{position:absolute;left:50%;bottom:7%;font-size:clamp(64px,21vw,106px);width:1.2em;height:1.2em;margin-left:-.6em;transform-origin:50% 100%;transition:transform .35s,opacity .35s}
 .lvGuest.in{transform:translateY(16%) scale(1.6);opacity:0}
-.lvGuest.far{translate:0 -150%;scale:.4}
+.lvGuest.lane1{left:30%;--fx:42%}.lvGuest.lane2{left:70%;--fx:-42%}
+.lvGuest.far{translate:var(--fx,0) -150%;scale:.4}
+.lvGuest.lane1 .lvSay{left:0;transform:none}.lvGuest.lane2 .lvSay{left:auto;right:0;transform:none}.lvGuest.lane1 .lvSay,.lvGuest.lane2 .lvSay{white-space:normal;width:max-content;max-width:5.5em;text-align:center;line-height:1.15;word-break:keep-all}
 .lvGuest.walk{animation:lvWalk .28s ease-in-out infinite alternate}
 @keyframes lvWalk{from{rotate:-7deg}to{rotate:7deg}}
 .lvEmo{position:absolute;inset:0;line-height:1.2em;text-align:center;z-index:2}
@@ -1274,7 +1276,7 @@ body.bfull{overflow:hidden}
 <section id="v-elevator" hidden>
 <div class="band wrap">
 <div class="top"><a class="back" href="#" data-en="← Playground">← 놀이터</a><h2 data-en="Solcat Elevator">솔캣 엘리베이터</h2></div>
-<p class="lead" data-en="Drive the elevator with Solcat from floor 30 down to the playground on floor 1. At each floor the doors open: look closely at who is waiting. Animal neighbors step in by themselves if you wait. But raccoons dressed up as neighbors must be stopped with the Close button (Space on PC) before they get in. Watch for a striped tail, a fake mustache, raccoon ears, a dark eye mask or a tail in the shadow! If a rider is being chased by bees, close the doors right after they step in. When nobody is there or the rider is in, press Close to go on. A raccoon or bees getting in costs a ❤️, and losing all 3 ends the ride.">솔캣과 함께 엘리베이터를 운전해서 30층에서 1층 놀이터까지 내려가요. 층마다 문이 열리면 앞에 선 손님을 잘 살펴봐요. 동물 주민은 기다리면 알아서 타요. 하지만 주민으로 변장한 장난꾸러기 너구리는 타기 전에 닫힘 버튼(PC는 스페이스바)으로 막아야 해요. 줄무늬 꼬리, 가짜 수염, 너구리 귀, 눈가 무늬, 꼬리 달린 그림자를 잘 봐요! 꿀벌에 쫓기는 손님은 타자마자 얼른 닫아요. 아무도 없거나 손님이 타면 닫힘을 눌러 출발해요. 너구리가 타거나 꿀벌이 들어오면 ❤️가 줄고, 3개를 다 잃으면 끝나요.</p>
+<p class="lead" data-en="Drive the elevator with Solcat from floor 30 down to the playground on floor 1. At each floor the doors open: look closely at who is waiting. Animal neighbors step in by themselves if you wait. But raccoons dressed up as neighbors must be stopped with the Close button (Space on PC) before they get in. Watch for a striped tail, a fake mustache, raccoon ears, a dark eye mask or a tail in the shadow! If a rider is being chased by bees, close the doors right after they step in. When two guests come, check the one behind too: if it's a raccoon, close right after the first one gets in. When nobody is there or the rider is in, press Close to go on. A raccoon or bees getting in costs a ❤️, and losing all 3 ends the ride.">솔캣과 함께 엘리베이터를 운전해서 30층에서 1층 놀이터까지 내려가요. 층마다 문이 열리면 앞에 선 손님을 잘 살펴봐요. 동물 주민은 기다리면 알아서 타요. 하지만 주민으로 변장한 장난꾸러기 너구리는 타기 전에 닫힘 버튼(PC는 스페이스바)으로 막아야 해요. 줄무늬 꼬리, 가짜 수염, 너구리 귀, 눈가 무늬, 꼬리 달린 그림자를 잘 봐요! 꿀벌에 쫓기는 손님은 타자마자 얼른 닫아요. 손님 둘이 오면 뒤따라오는 손님도 잘 봐요. 너구리라면 앞 손님이 탄 뒤 얼른 닫아요. 아무도 없거나 손님이 타면 닫힘을 눌러 출발해요. 너구리가 타거나 꿀벌이 들어오면 ❤️가 줄고, 3개를 다 잃으면 끝나요.</p>
 <div class="stage">
 <div class="panel lvBox">
 <div class="lvCab"><div class="lvTop"><span class="lvNum" id="lvNum">▼ 30</span></div>
@@ -4750,7 +4752,7 @@ function start(data){
      탑승·꿀벌 도착은 setTimeout으로 판정(rAF가 느려져도 정확), rAF는 꿀벌 그림 위치만 옮긴다.
      손님은 복도 끝에서 ap 동안 일정한 속도로 뒤뚱뒤뚱 걸어와, 문 앞에 닿는 순간 탄다(⏱ 표시가 0이 되는 순간). 말풍선은 걸어오는 도중에.
      너구리 티: 줄무늬 꼬리 / 가짜 수염 / 너구리 귀 / 눈가 무늬 / 그림자 꼬리. 아래층일수록 작고 흐리고 시간도 짧다.
-     29개 층 = 주민 11 + 급한 주민 4 + 너구리 9 + 빈 층 5. 최대 15명. ❤️ 3개. */
+     29개 층 = 주민 5 + 급한 주민 4 + 둘(주민+주민) 2 + 둘(주민+너구리) 2 + 너구리 9 + 빈 층 7. 최대 15명. ❤️ 3개. */
   S.elev=S.elev||{best:0};
   const LV_ANI=['🐶','🐰','🐧','🐻','🐼','🐨','🐷','🐸','🐯','🦊','🐹','🐮','🐵','🐔'];
   const LV_ACC=[['🎀','top'],['🎩','top'],['🌼','top'],['🧢','top'],['👓','eye'],['🎈','side'],['👜','side']];
@@ -4778,14 +4780,19 @@ function start(data){
     $('#lvBest').textContent=S.elev.best?LT(`최고 기록: 손님 ${S.elev.best}명 / 15명`,`Best: ${S.elev.best} / 15 riders`):'';
     $('#lvClose').disabled=!(lv.on&&lv.ph==='open');
     $('#lvGo').textContent=lv.on?LT('운행 중…','Running…'):lv.res?LT('다시 타기','Ride again'):LT('출발','Start');$('#lvGo').disabled=lv.on;};
-  const lvGuest=i=>{const kind=lv.plan[i],p=i/28;if(kind==='none')return {kind,done:true};
-    let emo;do emo=lvRand(LV_ANI);while(emo===lv.last);lv.last=emo;
-    const g={kind,emo,done:false,ap:kind==='run'?600:3300-1300*p,wait:0,bee:3400-1000*p,k:(1-.35*p).toFixed(2),o:(1-.4*p).toFixed(2)};
+  const lvMk=(kind,p,ap)=>{let emo;do emo=lvRand(LV_ANI);while(emo===lv.last);lv.last=emo;
+    const g={kind,emo,done:false,ap,bee:3400-1000*p,k:(1-.35*p).toFixed(2),o:(1-.4*p).toFixed(2)};
     if(Math.random()<(kind==='rac'?.15+.4*p:.25+.45*p))g.acc=lvRand(LV_ACC);
     g.line=kind==='rac'&&Math.random()<.3?lvRand(LV_SUS):lvRand(LV_HI);
     if(kind==='rac')g.tell=lvRand(p<.25?['tail','stache']:p<.55?['tail','stache','ears','mask']:['tail','stache','ears','mask','shadow']);
     if(g.acc&&(g.tell==='mask'&&g.acc[1]==='eye'||g.tell==='ears'&&g.acc[1]==='top'))g.acc=null;
     return g;};
+  /* 층 하나의 손님. 둘이 오는 층(prr 주민+주민, prx 주민+너구리)은 앞 손님(왼쪽 줄)이 g, 뒤 손님(오른쪽 줄)이 g.pair.
+     뒤 손님은 앞 손님보다 늦게 도착한다. ⏱ 표시는 뒤 손님 기준. */
+  const lvGuest=i=>{const kind=lv.plan[i],p=i/28,T=3300-1300*p;if(kind==='none')return {kind,done:true,gs:[]};
+    if(kind==='prr'||kind==='prx'){const f=lvMk('res',p,T*.7),bk=lvMk(kind==='prx'?'rac':'res',p,T*.7+1300-400*p);f.lane=1;bk.lane=2;f.pair=bk;f.gs=[f,bk];return f;}
+    const g=lvMk(kind,p,kind==='run'?600:T);g.gs=[g];return g;};
+  const lvBubble=gg=>{if(lv.ph==='open'&&!gg.done&&gg.node&&!gg.node.querySelector('.lvSay'))gg.node.insertAdjacentHTML('beforeend',`<span class="lvSay">${LT(gg.line[0],gg.line[1])}</span>`);};
   const lvGHtml=g=>{let h='<div class="lvShadow">'+(g.tell==='shadow'?`<svg class="lvShT" viewBox="0 0 70 52" preserveAspectRatio="none" style="opacity:${(.45*g.o).toFixed(2)}">${LV_TAIL}</svg>`:'')+'</div>';
     const T=LV_SVG[g.tell];
     if(T)h+=`<svg class="lvT ${T[1]}" viewBox="${T[0]}" style="opacity:${g.o};transform:${g.tell==='stache'?'rotate(-8deg) ':''}scale(${g.k})" aria-hidden="true">${T[2]}</svg>`;
@@ -4796,45 +4803,51 @@ function start(data){
   const lvBeePos=b=>{const e=$('#lvBees');e.style.top=(36+28*b)+'%';e.style.transform=`translate(-50%,-50%) scale(${(.25+1.6*b).toFixed(3)})`;};
   const lvSign=f=>{$('#lvSign').textContent=f+'F';$('#lvLobby').style.display=f===1?'':'none';};
   const lvOpen=()=>{const g=lv.g=lvGuest(lv.stop),box=$('#lvG'),bees=$('#lvBees');box.innerHTML='';bees.hidden=true;bees.className='lvBees';
-    if(g.kind!=='none'){const d=document.createElement('div');d.className='lvGuest far walk';d.innerHTML=lvGHtml(g);box.append(d);
-      const ez=g.kind==='run'?'ease-out':'linear';d.style.transition=`translate ${g.ap}ms ${ez},scale ${g.ap}ms ${ez},transform .35s,opacity .35s`;
-      lvLater(()=>d.classList.remove('far'),450);lvLater(()=>d.classList.remove('walk'),450+g.ap);
-      if(g.kind!=='run')lvLater(()=>{if(lv.g===g&&!g.done&&lv.ph==='open')d.insertAdjacentHTML('beforeend',`<span class="lvSay">${LT(g.line[0],g.line[1])}</span>`);},450+g.ap*.3);}
-    if(g.kind==='run'){bees.hidden=false;lvBeePos(0);}
+    const ok=()=>lv.on&&lv.ph==='open'&&lv.g===g;
+    g.gs.forEach(gg=>{const d=gg.node=document.createElement('div');d.className='lvGuest far walk'+(gg.lane?' lane'+gg.lane:'');d.innerHTML=lvGHtml(gg);box.append(d);
+      const ez=gg.kind==='run'?'ease-out':'linear';d.style.transition=`translate ${gg.ap}ms ${ez},scale ${gg.ap}ms ${ez},transform .35s,opacity .35s`;
+      lvLater(()=>d.classList.remove('far'),450);lvLater(()=>d.classList.remove('walk'),450+gg.ap);
+      lvLater(()=>{if(ok()&&!gg.done)lvBoard(gg);},450+(gg.kind==='run'?800:gg.ap));});
+    if(g.kind!=='none'&&g.kind!=='run')lvLater(()=>{if(ok())lvBubble(g);},450+g.ap*.3);
+    if(g.kind==='run'){bees.hidden=false;lvBeePos(0);lvLater(()=>{if(ok()&&!g.hit){lvBeePos(1);lvBeeHit();}},450+g.bee);}
     lvSign(lv.floor);lvDoors(true);sfx('flip');lv.ph='open';lv.t0=performance.now()+450;
     if(g.kind==='none')lvSay('아무도 없어요. 닫힘을 눌러 출발해요.','Nobody here. Press Close to go on.');
     else if(g.kind==='run')lvSay('꿀벌이 쫓아와요! 손님이 타면 얼른 닫아요!','Bees are coming! Close the doors once the rider is in!');
+    else if(g.pair)lvSay('손님 둘이 와요! 뒤따라오는 손님도 잘 살펴봐요.','Two guests are coming! Check the one behind, too.');
     else lvSay('손님을 잘 살펴봐요. 변장한 너구리는 아닐까요?','Look closely. Could it be a raccoon in disguise?');
-    if(g.kind!=='none'){const ok=()=>lv.on&&lv.ph==='open'&&lv.g===g;
-      lvLater(()=>{if(ok()&&!g.done)lvBoard();},450+(g.kind==='run'?800:g.ap+g.wait));
-      if(g.kind==='run')lvLater(()=>{if(ok()&&!g.hit){lvBeePos(1);lvBeeHit();}},450+g.bee);lv.raf=requestAnimationFrame(lvTick);}
+    if(g.kind!=='none')lv.raf=requestAnimationFrame(lvTick);
     lvPaint();};
-  /* 남은 시간 표시: 보통 손님은 '⏱ 타기까지', 급한 손님은 '🐝 꿀벌 도착까지'. 꿀벌 그림 위치도 여기서 옮긴다. */
+  /* 남은 시간 표시: 보통 손님은 '⏱ 타기까지'(둘이면 뒤 손님 기준), 급한 손님은 '🐝 꿀벌 도착까지'. 꿀벌 그림 위치도 여기서 옮긴다. */
   const lvTimeOff=()=>{$('#lvTime').hidden=true;};
-  const lvTick=now=>{const g=lv.g,el=now-lv.t0,t=$('#lvTime');
-    if(!lv.on||lv.ph!=='open'||!g||g.kind==='none'||(g.kind==='run'?g.hit:g.done)){lvTimeOff();return;}
-    let left;if(g.kind==='run'){lvBeePos(Math.max(0,Math.min(1,el/g.bee)));left=g.bee-Math.max(0,el);}else left=g.ap+g.wait-Math.max(0,el);
+  const lvTick=now=>{const g=lv.g,el=now-lv.t0,t=$('#lvTime'),tg=g&&(g.pair||g);
+    if(!lv.on||lv.ph!=='open'||!g||g.kind==='none'||(g.kind==='run'?g.hit:tg.done)){lvTimeOff();return;}
+    let left;if(g.kind==='run'){lvBeePos(Math.max(0,Math.min(1,el/g.bee)));left=g.bee-Math.max(0,el);}else left=tg.ap-Math.max(0,el);
     const sec=(Math.max(0,left)/1000).toFixed(1),bee=g.kind==='run';t.hidden=false;t.classList.toggle('bee',bee);
     t.textContent=bee?LT(`🐝 ${sec}초`,`🐝 ${sec}s`):LT(`⏱ ${sec}초`,`⏱ ${sec}s`);lv.raf=requestAnimationFrame(lvTick);};
   const lvHurt=()=>{lv.hearts--;const sc=$('#lvScene');sc.classList.remove('bad');void sc.offsetWidth;sc.classList.add('bad');sfx('bad');
     if(lv.hearts<=0){lv.ph='over';lvLater(()=>lvEnd(false),1700);}lvPaint();};
-  const lvBoard=()=>{const g=lv.g,n=$('#lvG .lvGuest');g.done=true;if(n){n.classList.add('in');lvLater(()=>n.remove(),400);}
-    if(g.kind==='rac'){const fx=$('#lvFx');
+  const lvBoard=(gg=lv.g)=>{const n=gg.node;gg.done=true;if(n){n.classList.add('in');lvLater(()=>n.remove(),400);}
+    if(gg.kind==='rac'){const fx=$('#lvFx');
       fx.innerHTML=`<span class="lvPop">🦝<b>${LT('히히, 장난 성공!','Hee hee, gotcha!')}</b></span>`+Array.from({length:12},(_,i)=>`<i style="left:${(Math.random()*88).toFixed(1)}%;animation-delay:${(i*.07).toFixed(2)}s;font-size:${22+Math.random()*22|0}px">🫧</i>`).join('');
       lvLater(()=>{fx.innerHTML='';},1900);
-      lvSay('앗, 변장한 너구리였어요! 비눗방울 장난을 치고 쏙 도망갔어요. 🫧','Oops, a raccoon in disguise! It blew bubbles everywhere and ran off. 🫧');lvHurt();return;}
-    lv.saved++;lv.ride.push(g.emo);lvRide();sfx('pop');
-    if(g.kind==='run')lvSay(`${g.emo} 손님이 탔어요! 이제 얼른 닫아요!`,`${g.emo} is in! Close the doors now!`);
-    else lvSay(`어서 오세요! ${g.emo} 손님이 탔어요. 닫힘을 눌러 출발해요.`,`Welcome! ${g.emo} is on board. Press Close to go.`);
+      lvSay(gg.lane?'앗, 뒤따라온 손님은 변장한 너구리였어요! 비눗방울 장난을 치고 쏙 도망갔어요. 🫧':'앗, 변장한 너구리였어요! 비눗방울 장난을 치고 쏙 도망갔어요. 🫧',
+        gg.lane?'Oops, the one behind was a raccoon in disguise! It blew bubbles everywhere and ran off. 🫧':'Oops, a raccoon in disguise! It blew bubbles everywhere and ran off. 🫧');lvHurt();return;}
+    lv.saved++;lv.ride.push(gg.emo);lvRide();sfx('pop');
+    if(gg.kind==='run')lvSay(`${gg.emo} 손님이 탔어요! 이제 얼른 닫아요!`,`${gg.emo} is in! Close the doors now!`);
+    else if(gg.lane===1){lvSay(`${gg.emo} 손님이 탔어요. 뒤따라오는 손님은 태울까요, 막을까요?`,`${gg.emo} is in. Let the next one in, or close the doors?`);
+      const bk=lv.g.pair;lvLater(()=>{if(lv.g.pair===bk)lvBubble(bk);},150);}
+    else lvSay(`어서 오세요! ${gg.emo} 손님이 탔어요. 닫힘을 눌러 출발해요.`,`Welcome! ${gg.emo} is on board. Press Close to go.`);
     lvPaint();};
   const lvBeeHit=()=>{lv.g.hit=true;const b=$('#lvBees');b.classList.add('hit');lvLater(()=>{b.hidden=true;},600);
     lvSay('윙윙~ 꿀벌이 들어왔다 나갔어요! 다음엔 더 빨리 닫아요.','Bzzz! The bees flew in and out. Close faster next time!');lvHurt();};
-  const lvClose=()=>{if(!lv.on||lv.ph!=='open')return;const g=lv.g,n=$('#lvG .lvGuest');lv.ph='closing';cancelAnimationFrame(lv.raf);lvTimeOff();
-    if(g.kind==='rac'&&!g.done){lv.blocked++;sfx('bonus');
-      if(n)n.innerHTML=`<div class="lvShadow"></div><span class="lvEmo">🦝</span><span class="lvSay">${LT('들켰다!','Busted!')}</span>`;
-      lvSay('잘 막았어요! 변장한 너구리였어요. 🦝','Nice block! That was a raccoon in disguise. 🦝');}
-    else if(g.kind!=='none'&&!g.done){sfx('bad');if(n){n.querySelector('.lvSay')?.remove();n.insertAdjacentHTML('beforeend',`<span class="lvSay">${LT('다음 거 탈게요…','I\'ll wait…')}</span>`);}
-      lvSay(`${g.emo} 손님은 진짜 주민이었어요. 😢 다음 엘리베이터를 탈게요.`,`${g.emo} was a real neighbor. 😢 They'll wait for the next one.`);}
+  const lvClose=()=>{if(!lv.on||lv.ph!=='open')return;const g=lv.g;lv.ph='closing';cancelAnimationFrame(lv.raf);lvTimeOff();
+    const ko=[],en=[];let blk=0,miss=0;
+    g.gs.forEach(gg=>{if(gg.done)return;const n=gg.node;
+      if(gg.kind==='rac'){blk++;lv.blocked++;if(n)n.innerHTML=`<div class="lvShadow"></div><span class="lvEmo">🦝</span><span class="lvSay">${LT('들켰다!','Busted!')}</span>`;
+        ko.push(gg.lane?'잘 막았어요! 뒤따라오던 손님은 변장한 너구리였어요. 🦝':'잘 막았어요! 변장한 너구리였어요. 🦝');en.push(gg.lane?'Nice block! The one behind was a raccoon in disguise. 🦝':'Nice block! That was a raccoon in disguise. 🦝');}
+      else{miss++;if(n){n.querySelector('.lvSay')?.remove();n.insertAdjacentHTML('beforeend',`<span class="lvSay">${LT('다음 거 탈게요…','I\'ll wait…')}</span>`);}
+        ko.push(`${gg.emo} 손님은 진짜 주민이었어요. 😢`);en.push(`${gg.emo} was a real neighbor. 😢`);}});
+    if(blk||miss){sfx(blk&&!miss?'bonus':'bad');if(miss)ko.push('다음 엘리베이터를 탈게요.'),en.push('They\'ll wait for the next one.');lvSay(ko.join(' '),en.join(' '));}
     else if(g.kind==='run'&&!g.hit){sfx('good');lvSay('휴~ 꿀벌을 따돌렸어요!','Phew! You lost the bees!');}
     else lvSay('출발!','Going down!');
     lvDoors(false);lvPaint();lvLater(lvMove,500);};
@@ -4860,7 +4873,7 @@ function start(data){
     else lvSay(`장난에 지친 엘리베이터가 쉬어 가요. 그래도 손님 ${s}명을 태웠어요. 다시 해 봐요!${nb?' 새 최고 기록!':''}`,`The elevator needs a rest after all those pranks. You still carried ${s} riders. Try again!${nb?' New best record!':''}`);
     sfx(nb||perfect?'perfect':'end');if(perfect)toast(LT('🎉 완벽한 운전사! 손님 15명을 모두 태웠어요','🎉 Perfect driver! All 15 riders made it'));lvPaint();};
   $('#lvGo').onclick=()=>{if(lv.on)return;lvClr();lvPartyStop();
-    const rest=rqShuffle([...Array(9).fill('res'),...Array(4).fill('run'),...Array(8).fill('rac'),...Array(5).fill('none')]);
+    const rest=rqShuffle([...Array(3).fill('res'),...Array(4).fill('run'),...Array(2).fill('prr'),...Array(2).fill('prx'),...Array(8).fill('rac'),...Array(7).fill('none')]);
     Object.assign(lv,{on:true,stop:0,floor:30,hearts:3,saved:0,blocked:0,ph:'move',plan:['res','res','rac',...rest],ride:[],res:null,last:null});
     lvRide();$('#lvG').innerHTML='';$('#lvFx').innerHTML='';$('#lvBees').hidden=true;lvDoors(false);$('#lvNum').textContent='▼ 30';
     sfx('start');lvSay('출발 준비! 30층이에요.','Ready! This is floor 30.');lvPaint();lvLater(lvOpen,500);
