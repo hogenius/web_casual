@@ -5010,7 +5010,7 @@ function start(data){
   $('#bsNext').onclick=()=>{if(bs.lv<=(S.bus.max||0))bsStart(bs.lv+1);};
   /* ===== 솔캣 로켓 =====
      캔버스 논리 크기 480×RKH(PC 3:4, 휴대폰 4:5). 세 줄(왼쪽·가운데·오른쪽) 중 한 줄에 로켓이 있고, 위에서 운석이 내려온다.
-     흐름: 대기 → 연료(3초 카운트다운 동안 연타, 한 번에 +5, 최대 100) → 발사(버튼 또는 카운트 끝) → 이륙 0.8초(장애물 없음). 연료 = 시작 난이도: 발사 때 rk.t = 연료%×0.3초로 시작해 속도·두 줄 운석이 그만큼 진행된 상태(연료 100% = 30초 지점, 속도 540) → 비행 → 끝.
+     흐름: 대기 → 연료(3초 카운트다운 동안 연타, 한 번에 +5, 최대 100) → 발사(버튼 또는 카운트 끝) → 이륙 0.8초(장애물 없음). 연료 = 시작 난이도: ⛽ 한 번(10%)마다 출발 시속 +50km: 속도 +111(=50/0.45)만큼 진행된 시점(rk.t)에서 시작. 연료 100% = 시속 635km → 최고 1400(630km)에서 출발 → 비행 → 끝.
      ❤️ 3개, 부딪히면 1.4초 무적. 줄 사이 간격 = max(440 - 4×초, 로켓 길이+운석 지름+속도×0.3초, 최대 560 = 빠를 때도 다음 줄이 화면에 보이게). 1.3배 → 1.15배 → 1.0배로 사용자 요청에 따라 좁힘. 줄마다 운석: 항상 2개(세 줄 중 한 줄만 빈다, 사용자 요청). 별똥별(⚠️ 예고 뒤 떨어짐)은 사용자 요청으로 뺌(rkMet 코드는 남아 있지만 부르지 않음). 🐟(+20m)는 사용자 요청으로 뺌.
      속도(px/초) 300 → 초당 +8 → 최대 1400(약 137초에 도달) (화면은 가로 560으로 넓혀 다음 운석 줄까지 보이게). 높이 m = 지나온 px / 8. 높이에 따라 구역 이름과 하늘색이 바뀐다.
      입력: 터치는 판의 왼쪽/오른쪽 반, 마우스는 왼쪽/오른쪽 버튼, 키보드 ← →(연료 단계: ←·스페이스 = 연료, →·엔터 = 발사) */
@@ -5052,7 +5052,7 @@ function start(data){
     Object.assign(rk,{ph:'fuel',hp:3,inv:0,t:0,m:0,fish:0,lane:1,lx:1,fuel:0,cd:3,boost:0,sp:300,top:0,obs:[],pops:[],gap:0,lastFree:null,dead:0,nb:false,why:''});
     sfx('start');rkPaint();rkSay();if(innerWidth<=720)rkCv.parentNode.scrollIntoView({block:'end',behavior:'smooth'});};
   const rkFuel=()=>{if(rk.ph!=='fuel')return;rk.fuel=Math.min(100,rk.fuel+10);sfx(rk.fuel>=100?'bonus':'plop');};
-  const rkLaunch=()=>{if(rk.ph!=='fuel')return;rk.ph='fly';rk.t=rk.fuel/100*30;rk.boost=.8;rk.gap=140;sfx('perfect');
+  const rkLaunch=()=>{if(rk.ph!=='fuel')return;rk.ph='fly';rk.t=rk.fuel/10*(50/.45)/8;rk.boost=.8;rk.gap=140;sfx('perfect');
     rkPop(QW/2,QH*.42,rk.fuel>=100?LT('연료 가득! 최고 속도로 출발!','Full tank! Top-speed start!'):LT(`연료 ${rk.fuel}%! 그만큼 빠르게 출발!`,`Fuel ${rk.fuel}%! Starting that much faster!`));rkPaint();rkSay();};
   const rkMove=d=>{if(rk.ph!=='fly')return;const n=Math.max(0,Math.min(2,rk.lane+d));if(n!==rk.lane){rk.lane=n;sfx('flip');}};
   const rkDie=why=>{rk.ph='over';rk.why=why;rk.dead=1;const sc=Math.floor(rk.m);rk.nb=sc>(S.rocket.best||0);if(rk.nb){S.rocket.best=sc;save();}
