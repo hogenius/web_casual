@@ -1350,7 +1350,7 @@ body.bfull{overflow:hidden}
 <div class="chBox"><canvas id="rkCv"></canvas><div class="rkPad"><button id="rkL" type="button"></button><button id="rkR" type="button"></button></div></div>
 <div class="panel">
 <div class="chStat"><span data-en="Height">높이</span><span class="big" id="rkScore">0m</span></div>
-<div class="chStat"><span id="rkZone" style="font-size:18px"></span><span id="rkBestLine" style="font-size:16px;color:var(--mute)"></span></div>
+<div class="chStat"><span id="rkBestLine" style="font-size:16px;color:var(--mute)"></span></div>
 <p class="cmsg" id="rkMsg" aria-live="polite"></p>
 <div class="row"><button class="btn" id="rkGo" type="button"></button><button class="btn ghost" type="button" data-snd></button></div>
 </div>
@@ -5033,7 +5033,7 @@ function start(data){
     [1500,['반짝 별밭','Twinkle Star Field'],'#0d1440','#25306e'],[2500,['달 근처','Near the Moon'],'#0b0f2e','#1c2150'],[4000,['은하수 길','Milky Way Road'],'#12082e','#2c1650'],[6000,['먼 먼 우주','Far Far Space'],'#05040f','#150d2a']];
   const rkZi=()=>{let k=0;QZONE.forEach((z,i)=>{if(rk.m>=z[0])k=i;});return k;};
   const rkM=()=>Math.floor(rk.m).toLocaleString(LT('ko-KR','en-US'));
-  const rkPaint=()=>{$('#rkScore').textContent=rkM()+'m';const z=QZONE[rkZi()];$('#rkZone').textContent='🌌 '+LT(z[1][0],z[1][1]);
+  const rkPaint=()=>{$('#rkScore').textContent=rkM()+'m';
     $('#rkBestLine').textContent=S.rocket.best?LT(`최고 ${S.rocket.best.toLocaleString('ko-KR')}m`,`Best ${S.rocket.best.toLocaleString('en-US')} m`):'';
     const busy=rk.ph==='fuel'||rk.ph==='fly';
     $('#rkGo').textContent=busy?LT('날아가는 중…','Flying…'):rk.ph==='over'?LT('다시 시작','Play again'):LT('시작','Start');$('#rkGo').disabled=busy;
