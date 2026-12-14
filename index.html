@@ -1315,7 +1315,7 @@ body.bfull{overflow:hidden}
 <section id="v-bus" hidden>
 <div class="band wrap">
 <div class="top"><a class="back" href="#" data-en="← Playground">← 놀이터</a><h2 data-en="Solcat Bus Stop">솔캣 버스 정류장</h2></div>
-<p class="lead" data-en="Tap a car in the parking lot whose way out is clear (no car in front of its arrow). It drives up to the bus stop. The passenger at the front of the line hops into a car of the same color, and a full car leaves. If all stop spaces fill up and none matches the front passenger, the level is over. Open the VIP space or sort the line when you're stuck!">주차장에서 화살표 앞이 비어 있는 차를 누르면 정류장으로 나가요. 줄 맨 앞 손님은 같은 색 차에 알아서 타고, 자리가 꽉 찬 차는 출발해요. 정류장 칸이 다 찼는데 맨 앞 손님과 같은 색 차가 없으면 실패예요. 막히면 VIP 칸을 열거나 ✨ 줄 정렬을 써 봐요.</p>
+<p class="lead" data-en="Tap a car in the parking lot whose way out is clear (no car in front of its arrow). It drives up to the bus stop. The passenger at the front of the line hops into a car of the same color, and a full car leaves. If all stop spaces fill up and none matches the front passenger, the level is over. Open the VIP space or tap 📣 Call riders when you're stuck: passengers matching the buses at the stop move to the front of the line!">주차장에서 화살표 앞이 비어 있는 차를 누르면 정류장으로 나가요. 줄 맨 앞 손님은 같은 색 차에 알아서 타고, 자리가 꽉 찬 차는 출발해요. 정류장 칸이 다 찼는데 맨 앞 손님과 같은 색 차가 없으면 실패예요. 막히면 VIP 칸을 열거나 📣 탈 손님 부르기를 눌러 봐요. 정류장 버스와 같은 색 손님이 줄 앞으로 와요.</p>
 <div class="stage">
 <div class="panel bsBox">
 <div class="bsQRow"><div class="bsGate" data-en="Line ▶">줄 ▶</div><div class="bsQ" id="bsQ"></div><span class="bsMore" id="bsMore"></span></div>
@@ -1326,7 +1326,7 @@ body.bfull{overflow:hidden}
 <div class="bsLv"><button type="button" id="bsPrev" aria-label="이전 레벨">◀</button><span id="bsLvT">레벨 1</span><button type="button" id="bsNext" aria-label="다음 레벨">▶</button></div>
 <div class="ckStat"><span id="bsLeft">🧍 0명</span><span id="bsCars">🚗 0대</span></div>
 <p class="cmsg" id="bsMsg" aria-live="polite"></p>
-<div class="row"><button class="btn ghost" id="bsSort" type="button">✨ 줄 정렬</button><button class="btn ghost" id="bsRe" type="button" data-en="🔄 Restart">🔄 다시</button><button class="btn ghost" type="button" data-snd></button></div>
+<div class="row"><button class="btn ghost" id="bsSort" type="button">📣 탈 손님 부르기</button><button class="btn ghost" id="bsRe" type="button" data-en="🔄 Restart">🔄 다시</button><button class="btn ghost" type="button" data-snd></button></div>
 <div class="bsAct" id="bsAct"></div>
 <p id="bsBest" style="color:var(--mute);font-size:14px;margin:10px 0 0"></p>
 </div>
@@ -4809,7 +4809,7 @@ function start(data){
      (사용자 제공 bus.html '컬러 픽업'을 놀이터 형식으로 옮김. 판 생성·탑승 규칙은 원본과 같다.)
      주차장 차를 누르면 화살표 방향이 끝까지 비어 있을 때만 정류장(4칸 + VIP 1칸)으로 나간다.
      줄 맨 앞 손님은 같은 색 차(이미 많이 탄 차 우선)에 자동으로 타고, 꽉 찬 차는 출발한다.
-     정류장이 꽉 찼는데 맨 앞 손님 색 차가 없으면 실패. ✨ 줄 정렬(2번): 정류장 차 색 손님을 앞으로.
+     정류장이 꽉 찼는데 맨 앞 손님 색 차가 없으면 실패. 📣 탈 손님 부르기(2번): 정류장 차 색 손님을 앞으로.
      판은 레벨 번호로 시드를 정해 늘 같다. 나중에 탈출할 차부터 거꾸로 놓아 꼭 풀리게 만든다. */
   S.bus=S.bus||{lv:1,max:0};
   const BS_COL={red:['#ef4444','#b91c1c','♥','#fff'],blue:['#3b82f6','#1d4ed8','◆','#fff'],green:['#22c55e','#15803d','♣','#fff'],yellow:['#eab308','#a16207','★','#422006'],
@@ -4847,7 +4847,7 @@ function start(data){
   const bsFit=()=>{const w=$('#bsWrap').clientWidth-22;bs.cell=Math.max(18,Math.min(40,Math.floor(w/bs.cols)));bsLot();};
   const bsPaint=()=>{$('#bsLvT').textContent=LT(`레벨 ${bs.lv}`,`Level ${bs.lv}`);$('#bsPrev').disabled=bs.lv<=1;$('#bsNext').disabled=bs.lv>(S.bus.max||0);
     $('#bsLeft').textContent=LT(`🧍 ${bs.queue.length}명`,`🧍 ${bs.queue.length}`);$('#bsCars').textContent=LT(`🚗 ${bs.cars.length}대`,`🚗 ${bs.cars.length}`);
-    $('#bsSort').textContent=LT(`✨ 줄 정렬 ${bs.sort}`,`✨ Sort line ${bs.sort}`);$('#bsSort').disabled=bs.sort<=0||!bs.queue.length||bs.busy;
+    $('#bsSort').textContent=LT(`📣 탈 손님 부르기 ${bs.sort}`,`📣 Call riders ${bs.sort}`);$('#bsSort').disabled=bs.sort<=0||!bs.queue.length||bs.busy;
     $('#bsBest').textContent=S.bus.max?LT(`깬 레벨: ${S.bus.max}까지`,`Cleared up to level ${S.bus.max}`):'';};
   const bsQ=()=>{const n=innerWidth<480?8:12,v=bs.queue.slice(0,n);
     $('#bsQ').innerHTML=v.map((k,i)=>{const c=BS_COL[k];return `<span class="bsP${i?'':' first'}" style="--c:${c[0]};--t:${c[3]}"><s></s><i>${c[2]}</i></span>`;}).join('');
@@ -4896,7 +4896,7 @@ function start(data){
     if(sl.every(Boolean)&&!sl.some(c=>c.color===bs.queue[0])){bs.ended=true;sfx('end');
       bsSay(bs.vip?'정류장이 꽉 찼어요! 맨 앞 손님과 같은 색 차가 없어요.':'정류장이 꽉 찼어요! 🔒 VIP 칸을 열어 볼까요?',bs.vip?'The stop is full and no car matches the front passenger.':'The stop is full! Try opening the 🔒 VIP space.');
       if(!bs.vip){bs.ended=false;return;}
-      bsBtns([...(bs.sort>0?[['sort','✨ 줄 정렬하고 계속','✨ Sort and keep going']]:[]),['retry','🔄 다시 하기','🔄 Try again',1]]);bsPaint();}};
+      bsBtns([...(bs.sort>0?[['sort','📣 탈 손님 부르고 계속','📣 Call riders and keep going']]:[]),['retry','🔄 다시 하기','🔄 Try again',1]]);bsPaint();}};
   const bsBoard=()=>{if(bs.busy||bs.ended)return;bs.busy=true;bs.combo=0;const tok=bs.tok;
     const step=()=>{if(tok!==bs.tok)return;if(bs.ended){bs.busy=false;return;}
       if(!bs.queue.length){bs.busy=false;bsCheck();return;}
@@ -4918,7 +4918,7 @@ function start(data){
   const bsSortUse=()=>{if(bs.sort<=0||!bs.queue.length)return;const act=bs.slots.filter(Boolean).map(c=>c.color);
     if(!act.length){bsSay('정류장에 차가 있을 때 써야 효과가 있어요!','Use it when there are cars at the stop!');return;}
     bs.sort--;bs.ended=false;bsBtns([]);sfx('bonus');const pr=bs.queue.filter(k=>act.includes(k)).sort((a,b)=>act.indexOf(a)-act.indexOf(b)),ot=bs.queue.filter(k=>!act.includes(k));
-    bs.queue=[...pr,...ot];bsQ();bsPaint();bsSay('✨ 정류장 차 색깔 손님이 앞으로 왔어요!','✨ Passengers matching the cars at the stop moved to the front!');bsBoard();};
+    bs.queue=[...pr,...ot];bsQ();bsPaint();bsSay('📣 정류장 버스에 탈 손님이 앞으로 왔어요!','📣 Passengers matching the cars at the stop moved to the front!');bsBoard();};
   $('#bsSort').onclick=bsSortUse;
   $('#bsAct').addEventListener('click',e=>{const b=e.target.closest('[data-bs]');if(!b)return;const k=b.dataset.bs;
     if(k==='next')bsStart(bs.lv+1);else if(k==='retry')bsStart(bs.lv);else if(k==='sort')bsSortUse();});
