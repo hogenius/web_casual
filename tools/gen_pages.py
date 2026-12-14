@@ -153,6 +153,15 @@ PAGES = {
   good=['소리 나는 대로가 아니라 바르게 쓰는 맞춤법을 놀이로 익혀요.',
         '비슷한 글자 조각이 섞여 있어서 받침을 꼼꼼히 보는 습관이 생겨요.'],
   tip='읽어 주기를 듣고, 받침이 무엇인지 소리 내어 한 번 더 말해 보세요. (한국어 낱말 퍼즐이에요.)'),
+ 'bus': dict(
+  desc='꽉 막힌 주차장에서 차를 빼내 정류장으로 보내고, 줄 선 손님을 같은 색 차에 태워 보내는 퍼즐 게임.',
+  how=['주차장의 차에는 나가는 방향 화살표가 있어요. 화살표 앞이 끝까지 비어 있는 차를 누르면 정류장으로 나가요.',
+       '줄 맨 앞 손님은 정류장에 있는 같은 색 차에 알아서 타요. 자리가 꽉 찬 차(4·6·10명)는 출발해요.',
+       '정류장은 4칸이고, 🔒 VIP 칸을 열면 5칸이 돼요. 칸이 다 찼는데 맨 앞 손님과 같은 색 차가 없으면 실패예요.',
+       '막히면 ✨ 줄 정렬(2번)로 정류장 차 색깔 손님을 앞으로 불러올 수 있어요. 레벨을 깨면 다음 레벨이 열려요.'],
+  good=['어떤 차를 먼저 빼야 길이 열리는지 순서를 생각하는 힘을 길러요.',
+        '줄 선 손님 색깔을 미리 보고 계획을 세우는 연습이 돼요.'],
+  tip='줄 앞쪽 손님 몇 명의 색깔을 먼저 보고, 그 색 차를 빼기 쉬운 순서로 꺼내 보세요. 정류장을 한 색으로 가득 채우지 않는 게 요령이에요.'),
  'elevator': dict(
   desc='엘리베이터를 운전하며 동물 손님은 태우고, 주민으로 변장한 장난꾸러기 너구리는 문을 닫아 막는 관찰력 게임.',
   how=['출발을 누르면 엘리베이터가 30층에 서고 문이 열려요. 1층 놀이터까지 한 층씩 내려가요.',
@@ -318,7 +327,7 @@ PAGES = {
   tip='여러 개가 한 줄로 날아올 때 길게 한 번에 그으면 콤보 점수를 노릴 수 있어요.'),
 }
 
-ORDER = ['elevator', 'riddle', 'proverb', 'idiom', 'juice', 'road', 'paint', 'burger', 'gate', 'plane', 'kick', 'find', 'block', 'stack', 'run', 'poop', 'pack', 'chop', 'word', 'clock', 'gugu', 'ramen', 'acorn', 'kitchen', 'battle', 'grill',
+ORDER = ['bus', 'elevator', 'riddle', 'proverb', 'idiom', 'juice', 'road', 'paint', 'burger', 'gate', 'plane', 'kick', 'find', 'block', 'stack', 'run', 'poop', 'pack', 'chop', 'word', 'clock', 'gugu', 'ramen', 'acorn', 'kitchen', 'battle', 'grill',
          'bungeo', 'money', 'rope', 'lunch', 'pizza', 'time', 'fart']
 
 

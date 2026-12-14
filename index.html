@@ -561,6 +561,37 @@ body.bfull{overflow:hidden}
 .lvClose:active:not(:disabled){transform:translate(3px,3px);box-shadow:1px 1px 0 #1b1a17}
 .lvClose:disabled{opacity:.45;cursor:default}
 @media(max-width:720px){#v-elevator .stage{gap:12px}#v-elevator .stage>.panel:not(.lvBox){padding:10px 14px;order:-1}#v-elevator .lead{margin-bottom:10px;font-size:15px}#v-elevator .cmsg{min-height:2.6em;margin:6px 0}.lvBox{gap:8px}.lvNum{font-size:22px}.lvClose{width:80px;height:80px;font-size:17px}.lvClose b{font-size:22px}.lvRide{font-size:19px;min-height:46px}}
+.bsBox{display:flex;flex-direction:column;gap:10px}
+.bsQRow{display:flex;align-items:center;gap:8px;padding:8px;border:3px solid #1b1a17;border-radius:14px;background:#fff8e6;color:#1b1a17;min-height:58px}
+.bsGate{flex:none;padding:4px 8px;border-radius:10px;background:#2f9e5b;color:#fff;font-family:Jua,sans-serif;font-size:14px;line-height:1.1;text-align:center}
+.bsQ{display:flex;gap:4px;overflow:hidden;flex:1;align-items:center;min-width:0}
+.bsP{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid #fff;box-shadow:0 2px 0 rgba(0,0,0,.25);display:grid;place-items:center;font-size:11px;font-weight:900;line-height:1}
+.bsP.first{width:32px;height:32px;font-size:15px;box-shadow:0 0 0 3px #1b1a17}
+.bsMore{flex:none;font-family:Jua,sans-serif;font-size:14px;color:#6b6457}
+.bsRoad{padding:8px;border:3px solid #1b1a17;border-radius:14px;background:#3f4654}
+.bsSlots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.bsSlot{height:84px;border-radius:10px;border:2px dashed #7a8394;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#c9d0db;font-size:12px;position:relative}
+.bsSlot.vip{border-color:#f5b82e;color:#f5b82e;background:#4a3a1a;cursor:pointer;font-family:Jua,sans-serif;font-size:13px;line-height:1.2;text-align:center}
+.bsBus{position:absolute;inset:3px;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:4px 2px;font-weight:900;font-size:11px;line-height:1}
+.bsBus.pop{animation:bsPop .18s}
+@keyframes bsPop{50%{transform:scale(1.08)}}
+.bsBus.go{animation:bsGo .45s ease-in forwards}
+@keyframes bsGo{20%{transform:translateY(4px)}to{transform:translateY(-130%);opacity:0}}
+.bsSeats{display:grid;gap:3px}
+.bsSeats i{width:8px;height:8px;border-radius:50%;background:rgba(0,0,0,.3)}
+.bsSeats i.on{background:#fff}
+.bsLotWrap{display:flex;justify-content:center;padding:8px;border:3px solid #1b1a17;border-radius:14px;background:#cbd5e1}
+.bsLot{position:relative;background-color:#e2e8f0;background-image:linear-gradient(#bcc6d3 1px,transparent 1px),linear-gradient(90deg,#bcc6d3 1px,transparent 1px);border-radius:6px}
+.bsCar{position:absolute;border-radius:8px;display:flex;align-items:center;justify-content:center;gap:2px;font-weight:900;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.28);touch-action:manipulation;line-height:1;transition:transform .12s}
+.bsCar.v{flex-direction:column}
+.bsCar:active{transform:scale(.94)}
+.bsCar b{background:rgba(0,0,0,.25);color:#fff;border-radius:4px;padding:1px 3px;font-size:.85em}
+.bsCar.shake{animation:ggshake .35s}
+.bsLv{display:flex;align-items:center;justify-content:center;gap:10px;font-family:Jua,sans-serif;font-size:22px;margin-bottom:8px}
+.bsLv button{width:40px;height:40px;border-radius:50%;border:3px solid #1b1a17;background:#fff;color:#1b1a17;font-size:16px;cursor:pointer}
+.bsLv button:disabled{opacity:.35;cursor:default}
+.bsAct{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+@media(max-width:720px){#v-bus .stage{gap:12px}#v-bus .stage>.panel:not(.bsBox){padding:10px 14px;order:-1}#v-bus .lead{margin-bottom:10px;font-size:15px}#v-bus .cmsg{min-height:1.5em;margin:6px 0}.bsSlot{height:70px}.bsBox{gap:8px}.bsLv{font-size:19px;margin-bottom:4px}}
 #buCv{width:100%;max-width:480px;margin:0 auto;aspect-ratio:3/4;display:block;border:3px solid #1b1a17;border-radius:18px;touch-action:none;box-shadow:5px 5px 0 #1b1a17;background:#ffe9c7;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 @media(max-width:720px){#v-burger .stage{gap:12px}#v-burger .stage>.panel{padding:10px 14px;order:-1}#v-burger .chStat .big{font-size:30px}#v-burger .lead{margin-bottom:10px;font-size:15px}#v-burger .cmsg{min-height:1.5em;margin:6px 0}}
 #gtCv{width:100%;max-width:480px;margin:0 auto;aspect-ratio:3/4;display:block;border:3px solid #1b1a17;border-radius:18px;touch-action:none;box-shadow:5px 5px 0 #1b1a17;background:#9fd479;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
@@ -630,7 +661,7 @@ body.bfull{overflow:hidden}
 @media(max-width:720px){.stage{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.mix{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}.mix .op.eq{display:none}.mix .res{grid-column:1/-1}}
-@media(prefers-reduced-motion:reduce){.card,#tap svg,.tlEv,#fBtn{transition:none}.fPuff{display:none}.ggDoor{transition:none}.ggShaft.up,.ggShaft.dn,.ggQ.shake,.wdSlots.bad,.sjSlots.bad,.pvItem.bad,.rqOpts button.no,.rqCat.bounce,.lvScene.bad,.toast{animation:none}#ckSvg .hand{transition:none}#lRules li.new{animation:none}.pop{animation:none;display:none}.food.flip,.food.flipx,.take.ready,.hint.ready{animation:none}}
+@media(prefers-reduced-motion:reduce){.card,#tap svg,.tlEv,#fBtn{transition:none}.fPuff{display:none}.ggDoor{transition:none}.ggShaft.up,.ggShaft.dn,.ggQ.shake,.wdSlots.bad,.sjSlots.bad,.pvItem.bad,.rqOpts button.no,.rqCat.bounce,.lvScene.bad,.bsCar.shake,.toast{animation:none}#ckSvg .hand{transition:none}#lRules li.new{animation:none}.pop{animation:none;display:none}.food.flip,.food.flipx,.take.ready,.hint.ready{animation:none}}
 </style>
 </head>
 <body>
@@ -775,6 +806,10 @@ body.bfull{overflow:hidden}
 <path d="M214 52h44l-4 112q0 8-8 8h-20q-8 0-8-8z" fill="#fff"/><path d="M216 60h40l-3 104q0 6-7 6h-22q-7 0-7-6z" fill="#ff9f1c" stroke="none"/><path d="M214 52h44l-4 112q0 8-8 8h-20q-8 0-8-8z" fill="none"/><path d="M244 66l14-46" stroke-width="7"/></g><path d="M244 66l14-46" stroke="#ff4d6d" stroke-width="3" stroke-dasharray="5 5"/><path d="M118 60q12-22 26-6" fill="none" stroke="#1b1a17" stroke-width="3"/><path d="M140 50l5 6-8 2" fill="none" stroke="#1b1a17" stroke-width="3"/><text x="290" y="182" font-size="38" text-anchor="middle">🐱</text></svg></span>
 <span class="cap"><h2><span data-en="Solcat Juice Shop">솔캣 주스 가게</span></h2><p data-en="Pour the layered juices from cup to cup until every cup holds just one flavor!">층층이 섞인 주스를 이 컵 저 컵에 따라서, 컵마다 한 가지 맛만 남게 정리해요!</p></span>
 </a>
+<a class="card" href="#bus" data-date="2026-12-14">
+<span class="art" style="background:#dbe7f5"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="0" y="0" width="320" height="58" fill="#3f4654"/><path d="M0 29h320" stroke="#fff" stroke-width="3" stroke-dasharray="16 14" opacity=".5"/><rect x="18" y="12" width="64" height="36" rx="7" fill="#ef4444"/><rect x="96" y="12" width="64" height="36" rx="7" fill="#3b82f6"/><circle cx="34" cy="30" r="5" fill="#fff"/><circle cx="50" cy="30" r="5" fill="#fff"/><circle cx="66" cy="30" r="5" fill="rgba(0,0,0,.3)"/><circle cx="112" cy="30" r="5" fill="#fff"/><circle cx="128" cy="30" r="5" fill="rgba(0,0,0,.3)"/><rect x="0" y="58" width="320" height="142" fill="#e2e8f0"/><rect x="30" y="78" width="88" height="34" rx="7" fill="#22c55e"/><text x="74" y="101" font-family="Jua,sans-serif" font-size="18" text-anchor="middle" fill="#fff">▶ 6</text><rect x="140" y="70" width="34" height="88" rx="7" fill="#eab308"/><text x="157" y="120" font-family="Jua,sans-serif" font-size="18" text-anchor="middle" fill="#422006">▲</text><rect x="190" y="120" width="112" height="34" rx="7" fill="#a855f7"/><text x="246" y="143" font-family="Jua,sans-serif" font-size="18" text-anchor="middle" fill="#fff">◀ 10</text><rect x="40" y="130" width="70" height="34" rx="7" fill="#f97316"/><text x="75" y="153" font-family="Jua,sans-serif" font-size="18" text-anchor="middle" fill="#fff">◀ 4</text><text x="214" y="100" font-size="40">🐱</text><text x="260" y="44" font-size="30">🚏</text></svg></span>
+<span class="cap"><h2><span data-en="Solcat Bus Stop">솔캣 버스 정류장</span></h2><p data-en="Get the cars out of the jammed parking lot to the stop, and match each waiting passenger to a car of the same color!">꽉 막힌 주차장에서 차를 빼내 정류장으로! 줄 선 손님과 같은 색 차에 태워 보내요.</p></span>
+</a>
 <a class="card" href="#elevator" data-date="2026-12-14">
 <span class="art" style="background:#ffe7c2"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="92" y="40" width="136" height="172" rx="6" fill="#3a3631"/><rect x="104" y="52" width="112" height="160" fill="#f1e4c8"/><path d="M104 170h112v42H104z" fill="#cfb38a"/><rect x="124" y="10" width="72" height="26" rx="6" fill="#3a3631"/><text x="160" y="30" font-family="Jua,sans-serif" font-size="19" text-anchor="middle" fill="#ffb02e">▼ 30</text><text x="160" y="186" font-size="56" text-anchor="middle">🐰</text><path d="M184 168q18 6 26-10t16-20" fill="none" stroke="#8d8a85" stroke-width="10" stroke-linecap="round"/><path d="M184 168q18 6 26-10t16-20" fill="none" stroke="#3b3835" stroke-width="10" stroke-dasharray="5 6"/><rect x="104" y="52" width="26" height="160" fill="#d3d7db" stroke="#7d838a" stroke-width="2"/><rect x="190" y="52" width="26" height="160" fill="#d3d7db" stroke="#7d838a" stroke-width="2"/><text x="150" y="92" font-size="20">🐝</text><text x="30" y="192" font-size="48">🐱</text><text x="246" y="192" font-size="42">🐶</text><text x="250" y="120" font-family="Jua,sans-serif" font-size="40" fill="#e07b1a">?</text></svg></span>
 <span class="cap"><h2><span data-en="Solcat Elevator">솔캣 엘리베이터</span></h2><p data-en="Drive the elevator from floor 30 down to the playground. Let animal neighbors in, but spot the prankster raccoons in disguise!">30층에서 1층 놀이터까지! 동물 주민은 태우고, 변장한 장난꾸러기 너구리는 문을 닫아 막아요.</p></span>
@@ -800,10 +835,10 @@ body.bfull{overflow:hidden}
 <div class="fbar" id="fbar" inert><p><a class="ftCoffee" href="https://buymeacoffee.com/hogenius" target="_blank" rel="noopener" data-en="☕ Enjoyed it? Buy us a coffee (for grown-ups)">☕ 재미있으셨다면 커피 한 잔 후원해 주세요(어른용)</a></p>
 <p data-en="© 2026 Solcat Playground · solcat.my">© 2026 솔캣 놀이터 · solcat.my</p></div>
 <footer class="foot">
-<p class="ftNew"><span class="ftBadge" data-en="News">새 소식</span> <span id="ftUpd" data-en="Dec 14 · New toy: Solcat Elevator! (Dec 13 brought Solcat Riddles, Proverb Line Match and Four-Character Idiom Puzzle, Dec 12 brought Solcat Juice Shop, and Dec 11 brought Solcat Road Link, Paint Mixing, Solcat Burger Shop, Number Gates, Paper Plane Landing, Solcat Penalty Kicks, Find Hidden Solcat, Block Fill, Box Tower, Solcat Dash, Solcat Poop Dodge and Parcel Packing, and every game got its own how-to-play page.)">12월 14일 · 새 장난감 '솔캣 엘리베이터'가 생겼습니다. (12월 13일에는 '솔캣 수수께끼', '속담 줄긋기', '사자성어 퍼즐', 12월 12일에는 '솔캣 주스 가게', 12월 11일에는 '솔캣 길 잇기', '색깔 섞기 물감', '솔캣 버거 가게', '숫자 문 통과', '종이비행기 착지', '솔캣 승부차기', '숨은 솔캣 찾기', '블록 채우기', '상자 탑 쌓기', '솔캣 달리기', '솔캣 똥 피하기', '택배 차곡차곡'이 생기고, 놀이마다 설명서 페이지가 생겼습니다.)</span></p>
+<p class="ftNew"><span class="ftBadge" data-en="News">새 소식</span> <span id="ftUpd" data-en="Dec 14 · New toys: Solcat Bus Stop and Solcat Elevator! (Dec 13 brought Solcat Riddles, Proverb Line Match and Four-Character Idiom Puzzle, Dec 12 brought Solcat Juice Shop, and Dec 11 brought Solcat Road Link, Paint Mixing, Solcat Burger Shop, Number Gates, Paper Plane Landing, Solcat Penalty Kicks, Find Hidden Solcat, Block Fill, Box Tower, Solcat Dash, Solcat Poop Dodge and Parcel Packing, and every game got its own how-to-play page.)">12월 14일 · 새 장난감 '솔캣 버스 정류장', '솔캣 엘리베이터'가 생겼습니다. (12월 13일에는 '솔캣 수수께끼', '속담 줄긋기', '사자성어 퍼즐', 12월 12일에는 '솔캣 주스 가게', 12월 11일에는 '솔캣 길 잇기', '색깔 섞기 물감', '솔캣 버거 가게', '숫자 문 통과', '종이비행기 착지', '솔캣 승부차기', '숨은 솔캣 찾기', '블록 채우기', '상자 탑 쌓기', '솔캣 달리기', '솔캣 똥 피하기', '택배 차곡차곡'이 생기고, 놀이마다 설명서 페이지가 생겼습니다.)</span></p>
 <p><span data-en="Toys:">장난감</span> <b id="ftCnt"></b><span data-en="">개</span><span data-en=" · No login · We never ask for personal information ·"> · 로그인 없음 · 개인정보를 받지 않습니다 ·</span> <a href="/privacy.html" data-en="Privacy policy">개인정보처리방침</a></p>
 <p><span data-en="Records are saved only in this browser ·">기록은 이 브라우저에만 저장됩니다 ·</span> <button class="ftClr" id="ftClr" type="button" data-en="Clear records">기록 지우기</button></p>
-<p class="ftGuide"><span data-en="How to play:">놀이 설명서:</span> <a href="/elevator/" data-en="Solcat Elevator">솔캣 엘리베이터</a> · <a href="/riddle/" data-en="Solcat Riddles">솔캣 수수께끼</a> · <a href="/proverb/" data-en="Proverb Line Match">속담 줄긋기</a> · <a href="/idiom/" data-en="Four-Character Idiom Puzzle">사자성어 퍼즐</a> · <a href="/juice/" data-en="Solcat Juice Shop">솔캣 주스 가게</a> · <a href="/road/" data-en="Solcat Road Link">솔캣 길 잇기</a> · <a href="/paint/" data-en="Paint Mixing">색깔 섞기 물감</a> · <a href="/burger/" data-en="Solcat Burger Shop">솔캣 버거 가게</a> · <a href="/gate/" data-en="Number Gates">숫자 문 통과</a> · <a href="/plane/" data-en="Paper Plane Landing">종이비행기 착지</a> · <a href="/kick/" data-en="Solcat Penalty Kicks">솔캣 승부차기</a> · <a href="/find/" data-en="Find Hidden Solcat">숨은 솔캣 찾기</a> · <a href="/block/" data-en="Block Fill">블록 채우기</a> · <a href="/stack/" data-en="Box Tower">상자 탑 쌓기</a> · <a href="/run/" data-en="Solcat Dash">솔캣 달리기</a> · <a href="/poop/" data-en="Solcat Poop Dodge">솔캣 똥 피하기</a> · <a href="/pack/" data-en="Parcel Packing">택배 차곡차곡</a> · <a href="/chop/" data-en="Solcat Chop Chop">솔캣 채소 썰기</a> · <a href="/word/" data-en="Korean Spelling Puzzle">받아쓰기 낱말 퍼즐</a> · <a href="/clock/" data-en="Clock Reading">시계 맞히기</a> · <a href="/gugu/" data-en="Times Table Elevator">구구단 엘리베이터</a> · <a href="/ramen/" data-en="Ramen Water Pour">라면 물 맞추기</a> · <a href="/acorn/" data-en="Acorn Factory">도토리 공장</a> · <a href="/kitchen/" data-en="Kitchen Alchemy">부엌 연금술</a> · <a href="/battle/" data-en="Notebook Battle">공책 대전</a> · <a href="/grill/" data-en="Meat Grill">고기 굽기</a> · <a href="/bungeo/" data-en="Fish Bread Bakery">붕어빵 굽기</a> · <a href="/money/" data-en="Spend 10 Billion Won">용돈 100억 쓰기</a> · <a href="/rope/" data-en="World’s Longest Jump Rope">세상에서 제일 긴 줄넘기</a> · <a href="/lunch/" data-en="School Lunch Rules">급식 규칙 지키기</a> · <a href="/pizza/" data-en="Perfect Circle Pizza">완벽한 동그라미 피자</a> · <a href="/time/" data-en="Class Time Travel">우리 반 시간여행</a> · <a href="/fart/" data-en="Fart Station">방구 정거장</a></p>
+<p class="ftGuide"><span data-en="How to play:">놀이 설명서:</span> <a href="/bus/" data-en="Solcat Bus Stop">솔캣 버스 정류장</a> · <a href="/elevator/" data-en="Solcat Elevator">솔캣 엘리베이터</a> · <a href="/riddle/" data-en="Solcat Riddles">솔캣 수수께끼</a> · <a href="/proverb/" data-en="Proverb Line Match">속담 줄긋기</a> · <a href="/idiom/" data-en="Four-Character Idiom Puzzle">사자성어 퍼즐</a> · <a href="/juice/" data-en="Solcat Juice Shop">솔캣 주스 가게</a> · <a href="/road/" data-en="Solcat Road Link">솔캣 길 잇기</a> · <a href="/paint/" data-en="Paint Mixing">색깔 섞기 물감</a> · <a href="/burger/" data-en="Solcat Burger Shop">솔캣 버거 가게</a> · <a href="/gate/" data-en="Number Gates">숫자 문 통과</a> · <a href="/plane/" data-en="Paper Plane Landing">종이비행기 착지</a> · <a href="/kick/" data-en="Solcat Penalty Kicks">솔캣 승부차기</a> · <a href="/find/" data-en="Find Hidden Solcat">숨은 솔캣 찾기</a> · <a href="/block/" data-en="Block Fill">블록 채우기</a> · <a href="/stack/" data-en="Box Tower">상자 탑 쌓기</a> · <a href="/run/" data-en="Solcat Dash">솔캣 달리기</a> · <a href="/poop/" data-en="Solcat Poop Dodge">솔캣 똥 피하기</a> · <a href="/pack/" data-en="Parcel Packing">택배 차곡차곡</a> · <a href="/chop/" data-en="Solcat Chop Chop">솔캣 채소 썰기</a> · <a href="/word/" data-en="Korean Spelling Puzzle">받아쓰기 낱말 퍼즐</a> · <a href="/clock/" data-en="Clock Reading">시계 맞히기</a> · <a href="/gugu/" data-en="Times Table Elevator">구구단 엘리베이터</a> · <a href="/ramen/" data-en="Ramen Water Pour">라면 물 맞추기</a> · <a href="/acorn/" data-en="Acorn Factory">도토리 공장</a> · <a href="/kitchen/" data-en="Kitchen Alchemy">부엌 연금술</a> · <a href="/battle/" data-en="Notebook Battle">공책 대전</a> · <a href="/grill/" data-en="Meat Grill">고기 굽기</a> · <a href="/bungeo/" data-en="Fish Bread Bakery">붕어빵 굽기</a> · <a href="/money/" data-en="Spend 10 Billion Won">용돈 100억 쓰기</a> · <a href="/rope/" data-en="World’s Longest Jump Rope">세상에서 제일 긴 줄넘기</a> · <a href="/lunch/" data-en="School Lunch Rules">급식 규칙 지키기</a> · <a href="/pizza/" data-en="Perfect Circle Pizza">완벽한 동그라미 피자</a> · <a href="/time/" data-en="Class Time Travel">우리 반 시간여행</a> · <a href="/fart/" data-en="Fart Station">방구 정거장</a></p>
 <p class="ftDad" data-en="Have fun playing, Sol! – Dad">솔이야 게임 재밌게 하렴 - 아빠가</p>
 <p><a class="ftCoffee" href="https://buymeacoffee.com/hogenius" target="_blank" rel="noopener" data-en="☕ Enjoyed it? Buy us a coffee (for grown-ups)">☕ 재미있으셨다면 커피 한 잔 후원해 주세요(어른용)</a></p>
 <p data-en="© 2026 Solcat Playground · solcat.my">© 2026 솔캣 놀이터 · solcat.my</p>
@@ -1273,6 +1308,27 @@ body.bfull{overflow:hidden}
 </div>
 </div>
 </section>
+<section id="v-bus" hidden>
+<div class="band wrap">
+<div class="top"><a class="back" href="#" data-en="← Playground">← 놀이터</a><h2 data-en="Solcat Bus Stop">솔캣 버스 정류장</h2></div>
+<p class="lead" data-en="Tap a car in the parking lot whose way out is clear (no car in front of its arrow). It drives up to the bus stop. The passenger at the front of the line hops into a car of the same color, and a full car leaves. If all stop spaces fill up and none matches the front passenger, the level is over. Open the VIP space or sort the line when you're stuck!">주차장에서 화살표 앞이 비어 있는 차를 누르면 정류장으로 나가요. 줄 맨 앞 손님은 같은 색 차에 알아서 타고, 자리가 꽉 찬 차는 출발해요. 정류장 칸이 다 찼는데 맨 앞 손님과 같은 색 차가 없으면 실패예요. 막히면 VIP 칸을 열거나 ✨ 줄 정렬을 써 봐요.</p>
+<div class="stage">
+<div class="panel bsBox">
+<div class="bsQRow"><div class="bsGate" data-en="Line ▶">줄 ▶</div><div class="bsQ" id="bsQ"></div><span class="bsMore" id="bsMore"></span></div>
+<div class="bsRoad"><div class="bsSlots" id="bsSlots"></div></div>
+<div class="bsLotWrap" id="bsWrap"><div class="bsLot" id="bsLot"></div></div>
+</div>
+<div class="panel">
+<div class="bsLv"><button type="button" id="bsPrev" aria-label="이전 레벨">◀</button><span id="bsLvT">레벨 1</span><button type="button" id="bsNext" aria-label="다음 레벨">▶</button></div>
+<div class="ckStat"><span id="bsLeft">🧍 0명</span><span id="bsCars">🚗 0대</span></div>
+<p class="cmsg" id="bsMsg" aria-live="polite"></p>
+<div class="row"><button class="btn ghost" id="bsSort" type="button">✨ 줄 정렬</button><button class="btn ghost" id="bsRe" type="button" data-en="🔄 Restart">🔄 다시</button><button class="btn ghost" type="button" data-snd></button></div>
+<div class="bsAct" id="bsAct"></div>
+<p id="bsBest" style="color:var(--mute);font-size:14px;margin:10px 0 0"></p>
+</div>
+</div>
+</div>
+</section>
 <section id="v-elevator" hidden>
 <div class="band wrap">
 <div class="top"><a class="back" href="#" data-en="← Playground">← 놀이터</a><h2 data-en="Solcat Elevator">솔캣 엘리베이터</h2></div>
@@ -1429,7 +1485,7 @@ function start(data){
     for(let i=0;i<n;i++){const z=10+Math.random()*16,dur=9+Math.random()*10;
       h+=`<i style="left:${(Math.random()*100).toFixed(1)}%;font-size:${z.toFixed(0)}px;opacity:${(.5+Math.random()*.45).toFixed(2)};--sw:${(Math.random()*60-30).toFixed(0)}px;animation-duration:${dur.toFixed(1)}s;animation-delay:-${(Math.random()*dur).toFixed(1)}s">${Math.random()<.6?'❄':'•'}</i>`;}
     sn.innerHTML=h;}
-  const views=['ramen','acorn','kitchen','battle','grill','bungeo','money','rope','lunch','pizza','time','fart','gugu','clock','word','chop','pack','poop','run','stack','block','find','kick','plane','gate','burger','paint','road','juice','idiom','proverb','riddle','elevator'];
+  const views=['ramen','acorn','kitchen','battle','grill','bungeo','money','rope','lunch','pizza','time','fart','gugu','clock','word','chop','pack','poop','run','stack','block','find','kick','plane','gate','burger','paint','road','juice','idiom','proverb','riddle','elevator','bus'];
   const ENTER={};/* 화면에 들어올 때 할 일 (아래 각 게임에서 등록) */
   /* ===== 언어 (한국어/영어) =====
      data-en 이 붙은 요소는 영어일 때 그 값(HTML)으로, 한국어일 때 원래 내용으로 바꾼다.
@@ -4745,6 +4801,109 @@ function start(data){
   const rqLang=()=>{if(rq.on&&rq.done)rqAnsSay();if(!rq.on){if(rq.res)rqEndSay();else $('#rqQ').textContent=LT('시작을 누르세요','Press Start');}rqPaint();};
   LANGCB.push(rqLang);rqLang();
 
+  /* ===== 솔캣 버스 정류장 =====
+     (사용자 제공 bus.html '컬러 픽업'을 놀이터 형식으로 옮김. 판 생성·탑승 규칙은 원본과 같다.)
+     주차장 차를 누르면 화살표 방향이 끝까지 비어 있을 때만 정류장(4칸 + VIP 1칸)으로 나간다.
+     줄 맨 앞 손님은 같은 색 차(이미 많이 탄 차 우선)에 자동으로 타고, 꽉 찬 차는 출발한다.
+     정류장이 꽉 찼는데 맨 앞 손님 색 차가 없으면 실패. ✨ 줄 정렬(2번): 정류장 차 색 손님을 앞으로.
+     판은 레벨 번호로 시드를 정해 늘 같다. 나중에 탈출할 차부터 거꾸로 놓아 꼭 풀리게 만든다. */
+  S.bus=S.bus||{lv:1,max:0};
+  const BS_COL={red:['#ef4444','#b91c1c','♥','#fff'],blue:['#3b82f6','#1d4ed8','◆','#fff'],green:['#22c55e','#15803d','♣','#fff'],yellow:['#eab308','#a16207','★','#422006'],
+    purple:['#a855f7','#7e22ce','●','#fff'],orange:['#f97316','#c2410c','▲','#fff'],cyan:['#06b6d4','#0e7490','✦','#fff']};
+  const BS_CAR={small:{cap:4,len:2},medium:{cap:6,len:3},large:{cap:10,len:4}};
+  const BS_DIR={up:[0,-1,'▲',0],down:[0,1,'▼',0],left:[-1,0,'◀',1],right:[1,0,'▶',1]};
+  const bsRng=seed=>{let a=(seed*2654435761)>>>0;return()=>{a|=0;a=(a+0x6D2B79F5)|0;let t=Math.imul(a^(a>>>15),1|a);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296;};};
+  const bsSpecs=(n,cc,lr,mr,rng)=>{const ks=Object.keys(BS_COL).slice(0,cc);return Array.from({length:n},(_,i)=>{const r=rng();return {type:r<lr?'large':r<lr+mr?'medium':'small',color:ks[i%ks.length]};});};
+  /* 레벨 설정: 초등학생 눈높이로 작은 주차장에서 시작해 점점 넓고 차가 많아진다. */
+  const bsConfig=(lv,rng)=>{const T=[[8,8,3,8],[10,8,4,12],[10,10,4,16],[12,10,5,20],[12,12,5,24]];
+    if(lv<=5){const [c,r,cc,n]=T[lv-1];return {cols:c,rows:r,cc,specs:bsSpecs(n,cc,.2,.35,rng)};}
+    const cols=lv>=12?14:12,rows=lv>=20?14:12,cc=Math.min(7,5+Math.floor((lv-5)/5)),n=Math.min(44,24+(lv-5)*2),lr=Math.min(.38,.22+(lv-5)*.006);
+    return {cols,rows,cc,specs:bsSpecs(n,cc,lr,.36,rng)};};
+  const bsCells=c=>{const L=BS_CAR[c.type].len,h=BS_DIR[c.dir][3];return Array.from({length:L},(_,i)=>({x:c.x+(h?i:0),y:c.y+(h?0:i)}));};
+  const bsClear=(car,cars,cols,rows)=>{const occ=new Set();cars.forEach(o=>{if(o!==car&&o.id!==car.id)bsCells(o).forEach(p=>occ.add(p.x+','+p.y));});
+    const L=BS_CAR[car.type].len,[dx,dy]=BS_DIR[car.dir];let x=car.dir==='right'?car.x+L:car.dir==='left'?car.x-1:car.x,y=car.dir==='down'?car.y+L:car.dir==='up'?car.y-1:car.y;
+    while(x>=0&&x<cols&&y>=0&&y<rows){if(occ.has(x+','+y))return false;x+=dx;y+=dy;}return true;};
+  const bsLayout=(cfg,rng)=>{const {cols,rows,specs}=cfg,D=['up','down','left','right'];let best=null;
+    for(let at=0;at<25;at++){const ord=specs.map(sp=>({...sp,k:BS_CAR[sp.type].len*.6+rng()*2.5})).sort((a,b)=>b.k-a.k);const placed=[],occ=new Set();
+      const fits=c=>bsCells(c).every(p=>!occ.has(p.x+','+p.y))&&bsClear(c,placed,cols,rows);
+      ord.forEach((sp,i)=>{const L=BS_CAR[sp.type].len;let f=null;
+        for(let t=0;t<80&&!f;t++){const dir=D[Math.floor(rng()*4)],h=BS_DIR[dir][3],mx=h?cols-L:cols-1,my=h?rows-1:rows-L;if(mx<0||my<0)continue;
+          const c={id:'c'+i,type:sp.type,color:sp.color,dir,x:Math.floor(rng()*(mx+1)),y:Math.floor(rng()*(my+1)),n:0};if(fits(c))f=c;}
+        if(!f)out:for(const dir of [...D].sort(()=>rng()-.5)){const h=BS_DIR[dir][3],mx=h?cols-L:cols-1,my=h?rows-1:rows-L;if(mx<0||my<0)continue;
+          const ox=Math.floor(rng()*(mx+1)),oy=Math.floor(rng()*(my+1));
+          for(let yi=0;yi<=my;yi++)for(let xi=0;xi<=mx;xi++){const c={id:'c'+i,type:sp.type,color:sp.color,dir,x:(xi+ox)%(mx+1),y:(yi+oy)%(my+1),n:0};if(fits(c)){f=c;break out;}}}
+        if(f){bsCells(f).forEach(p=>occ.add(p.x+','+p.y));placed.push(f);}});
+      if(!best||placed.length>best.length)best=placed;if(placed.length===ord.length)break;}
+    return best;};
+  const bsQueue=(esc,rng)=>{const q=[];for(let i=0;i<esc.length;i+=2){const ps=[];esc.slice(i,i+2).forEach(c=>{for(let k=0;k<BS_CAR[c.type].cap;k++)ps.push(c.color);});
+      const ch=[];let j=0;while(j<ps.length){const L=Math.min(ps.length-j,2+Math.floor(rng()*2));ch.push(ps.slice(j,j+L));j+=L;}
+      for(let a=ch.length-1;a>0;a--){const b=Math.floor(rng()*(a+1));[ch[a],ch[b]]=[ch[b],ch[a]];}ch.forEach(c=>q.push(...c));}return q;};
+  const bs={lv:1,cols:8,rows:8,cell:30,cars:[],slots:[null,null,null,null,null],vip:false,queue:[],sort:2,busy:false,ended:false,tok:0,combo:0,msg:['',''],act:''};
+  const bsSay=(ko,en)=>{bs.msg=[ko,en];$('#bsMsg').textContent=LT(ko,en);};
+  const bsFit=()=>{const w=$('#bsWrap').clientWidth-22;bs.cell=Math.max(18,Math.min(40,Math.floor(w/bs.cols)));bsLot();};
+  const bsPaint=()=>{$('#bsLvT').textContent=LT(`레벨 ${bs.lv}`,`Level ${bs.lv}`);$('#bsPrev').disabled=bs.lv<=1;$('#bsNext').disabled=bs.lv>(S.bus.max||0);
+    $('#bsLeft').textContent=LT(`🧍 ${bs.queue.length}명`,`🧍 ${bs.queue.length}`);$('#bsCars').textContent=LT(`🚗 ${bs.cars.length}대`,`🚗 ${bs.cars.length}`);
+    $('#bsSort').textContent=LT(`✨ 줄 정렬 ${bs.sort}`,`✨ Sort line ${bs.sort}`);$('#bsSort').disabled=bs.sort<=0||!bs.queue.length||bs.busy;
+    $('#bsBest').textContent=S.bus.max?LT(`깬 레벨: ${S.bus.max}까지`,`Cleared up to level ${S.bus.max}`):'';};
+  const bsQ=()=>{const n=innerWidth<480?8:12,v=bs.queue.slice(0,n);
+    $('#bsQ').innerHTML=v.map((k,i)=>{const c=BS_COL[k];return `<span class="bsP${i?'':' first'}" style="background:${c[0]};color:${c[3]}">${c[2]}</span>`;}).join('');
+    const r=bs.queue.length-v.length;$('#bsMore').textContent=r>0?'+'+r:'';};
+  const bsSlots=()=>{$('#bsSlots').innerHTML=bs.slots.map((car,i)=>{
+      if(i===4&&!bs.vip)return `<div class="bsSlot vip" data-vip="1">🔒<br>${LT('VIP 칸<br>열기','Open<br>VIP')}</div>`;
+      if(!car)return `<div class="bsSlot">${i===4?'VIP':LT('빈칸','empty')}</div>`;
+      const c=BS_COL[car.color],cap=BS_CAR[car.type].cap,cols=cap===10?5:cap===6?3:2;
+      return `<div class="bsSlot"><div class="bsBus" id="bsBus${i}" style="background:${c[0]};color:${c[3]};border-bottom:4px solid ${c[1]}"><span>${c[2]} ${car.n}/${cap}</span><span class="bsSeats" style="grid-template-columns:repeat(${cols},8px)">${'<i class="on"></i>'.repeat(car.n)+'<i></i>'.repeat(cap-car.n)}</span><span>🐱</span></div></div>`;}).join('');};
+  const bsLot=()=>{const C=bs.cell,lot=$('#bsLot');lot.style.width=bs.cols*C+'px';lot.style.height=bs.rows*C+'px';lot.style.backgroundSize=`${C}px ${C}px`;
+    const pad=C<=22?1.5:C<=30?2:3,fs=Math.max(9,Math.round(C*.36));
+    lot.innerHTML=bs.cars.map(car=>{const c=BS_COL[car.color],L=BS_CAR[car.type].len,d=BS_DIR[car.dir],h=d[3];
+      return `<div class="bsCar${h?'':' v'}" data-id="${car.id}" style="left:${car.x*C+pad}px;top:${car.y*C+pad}px;width:${(h?L:1)*C-pad*2}px;height:${(h?1:L)*C-pad*2}px;background:${c[0]};color:${c[3]};border-bottom:${C<28?2:4}px solid ${c[1]};font-size:${fs}px">${d[2]}<b>${BS_CAR[car.type].cap}</b></div>`;}).join('');};
+  const bsAll=()=>{bsQ();bsSlots();bsLot();bsPaint();};
+  const bsBtns=list=>{$('#bsAct').innerHTML=list.map(([id,ko,en,ghost])=>`<button class="btn${ghost?' ghost':''}" type="button" data-bs="${id}">${LT(ko,en)}</button>`).join('');bs.act=list;};
+  const bsStart=lv=>{lv=Math.max(1,Math.min(999,lv|0));const rng=bsRng(lv*7919+17),cfg=bsConfig(lv,rng),cars=bsLayout(cfg,rng);
+    Object.assign(bs,{lv,cols:cfg.cols,rows:cfg.rows,cars,queue:bsQueue([...cars].reverse(),rng),slots:[null,null,null,null,null],vip:false,sort:2,busy:false,ended:false,combo:0});bs.tok++;
+    S.bus.lv=lv;save();bsBtns([]);bsSay(`레벨 ${lv}: 차 ${cars.length}대, ${cfg.cc}색이에요. 화살표 앞이 빈 차부터 눌러요!`,`Level ${lv}: ${cars.length} cars in ${cfg.cc} colors. Tap a car with a clear way out!`);
+    bsFit();bsAll();};
+  const bsCheck=()=>{if(bs.ended)return;
+    if(!bs.queue.length){bs.ended=true;const nb=bs.lv>(S.bus.max||0);if(nb){S.bus.max=bs.lv;save();}sfx('perfect');
+      bsSay(`🎉 레벨 ${bs.lv} 클리어! 손님이 모두 버스를 타고 떠났어요.`,`🎉 Level ${bs.lv} cleared! Every passenger is on their way.`);
+      bsBtns([['next','다음 레벨 ▶','Next level ▶']]);bsPaint();return;}
+    const mx=bs.vip?5:4,sl=bs.slots.slice(0,mx);
+    if(sl.every(Boolean)&&!sl.some(c=>c.color===bs.queue[0])){bs.ended=true;sfx('end');
+      bsSay(bs.vip?'정류장이 꽉 찼어요! 맨 앞 손님과 같은 색 차가 없어요.':'정류장이 꽉 찼어요! 🔒 VIP 칸을 열어 볼까요?',bs.vip?'The stop is full and no car matches the front passenger.':'The stop is full! Try opening the 🔒 VIP space.');
+      if(!bs.vip){bs.ended=false;return;}
+      bsBtns([...(bs.sort>0?[['sort','✨ 줄 정렬하고 계속','✨ Sort and keep going']]:[]),['retry','🔄 다시 하기','🔄 Try again',1]]);bsPaint();}};
+  const bsBoard=()=>{if(bs.busy||bs.ended)return;bs.busy=true;bs.combo=0;const tok=bs.tok;
+    const step=()=>{if(tok!==bs.tok)return;if(bs.ended){bs.busy=false;return;}
+      if(!bs.queue.length){bs.busy=false;bsCheck();return;}
+      const f=bs.queue[0];let ti=-1,bn=-1;bs.slots.forEach((c,i)=>{if(c&&c.color===f&&c.n<BS_CAR[c.type].cap&&c.n>bn){bn=c.n;ti=i;}});
+      if(ti<0){bs.busy=false;bsPaint();bsCheck();return;}
+      const car=bs.slots[ti];bs.queue.shift();car.n++;bs.combo++;if(bs.combo%3===1)sfx('pop');bsQ();bsSlots();bsPaint();$('#bsBus'+ti)?.classList.add('pop');
+      if(car.n>=BS_CAR[car.type].cap)setTimeout(()=>{if(tok!==bs.tok)return;sfx('good');$('#bsBus'+ti)?.classList.add('go');
+        setTimeout(()=>{if(tok!==bs.tok)return;bs.slots[ti]=null;bsSlots();step();},430);},140);
+      else setTimeout(step,110);};
+    step();};
+  $('#bsLot').addEventListener('click',e=>{const el=e.target.closest('.bsCar');if(!el||bs.ended)return;const car=bs.cars.find(c=>c.id===el.dataset.id);if(!car)return;
+    if(!bsClear(car,bs.cars,bs.cols,bs.rows)){sfx('bad');el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake');
+      bsSay('앞에 다른 차가 막고 있어요! 화살표 쪽을 먼저 비워요.','Another car is in the way! Clear the arrow side first.');return;}
+    const mx=bs.vip?5:4,ei=bs.slots.findIndex((c,i)=>i<mx&&!c);
+    if(ei<0){sfx('bad');bsSay(bs.vip?'정류장이 꽉 찼어요! 버스가 떠날 때까지 기다려요.':'정류장이 꽉 찼어요! 🔒 VIP 칸을 열 수도 있어요.',bs.vip?'The stop is full! Wait for a car to leave.':'The stop is full! You can open the 🔒 VIP space.');return;}
+    sfx('place');bs.cars=bs.cars.filter(c=>c!==car);bs.slots[ei]=car;bsLot();bsSlots();bsPaint();bsSay('','');bsBoard();});
+  $('#bsSlots').addEventListener('click',e=>{if(!e.target.closest('[data-vip]')||bs.vip)return;bs.vip=true;sfx('bonus');bsSlots();
+    bsSay('🔓 VIP 칸이 열렸어요! 정류장이 5칸이 됐어요.','🔓 The VIP space is open! The stop now has 5 spaces.');if(!bs.busy)bsCheck();});
+  const bsSortUse=()=>{if(bs.sort<=0||!bs.queue.length)return;const act=bs.slots.filter(Boolean).map(c=>c.color);
+    if(!act.length){bsSay('정류장에 차가 있을 때 써야 효과가 있어요!','Use it when there are cars at the stop!');return;}
+    bs.sort--;bs.ended=false;bsBtns([]);sfx('bonus');const pr=bs.queue.filter(k=>act.includes(k)).sort((a,b)=>act.indexOf(a)-act.indexOf(b)),ot=bs.queue.filter(k=>!act.includes(k));
+    bs.queue=[...pr,...ot];bsQ();bsPaint();bsSay('✨ 정류장 차 색깔 손님이 앞으로 왔어요!','✨ Passengers matching the cars at the stop moved to the front!');bsBoard();};
+  $('#bsSort').onclick=bsSortUse;
+  $('#bsAct').addEventListener('click',e=>{const b=e.target.closest('[data-bs]');if(!b)return;const k=b.dataset.bs;
+    if(k==='next')bsStart(bs.lv+1);else if(k==='retry')bsStart(bs.lv);else if(k==='sort')bsSortUse();});
+  $('#bsRe').onclick=()=>bsStart(bs.lv);
+  $('#bsPrev').onclick=()=>{if(bs.lv>1)bsStart(bs.lv-1);};
+  $('#bsNext').onclick=()=>{if(bs.lv<=(S.bus.max||0))bsStart(bs.lv+1);};
+  ENTER.bus=()=>{if(!bs.cars.length&&!bs.queue.length)bsStart(S.bus.lv||1);else bsFit();};
+  window.addEventListener('resize',()=>{if(!$('#v-bus').hidden)bsFit();});
+  LANGCB.push(()=>{if($('#bsMsg'))$('#bsMsg').textContent=LT(...bs.msg);if(bs.act.length)bsBtns(bs.act);bsSlots();bsPaint();});
+
   /* ===== 솔캣 엘리베이터 =====
      30층에서 1층 놀이터까지 한 층씩 내려간다. 층마다 문이 열리면 손님이 서 있다.
      res 주민: 기다리면 스스로 탄다(태우면 +1). rac 변장 너구리: 타기 전에 닫아야 한다(타면 ❤️-1).
@@ -5000,6 +5159,7 @@ function start(data){
   /* 친구에게 보내기: 게임마다 제목 줄 오른쪽에 버튼. solcat.my/#게임 링크와 (기록이 있으면) 자랑 문구를 보낸다.
      휴대폰은 기본 공유 창(카톡 등), 공유 창이 없으면 클립보드에 복사. 보낸 횟수는 GoatCounter 이벤트 share-게임 */
   const BRAG={
+    bus:()=>S.bus.max&&LT(`솔캣 버스 정류장 레벨 ${S.bus.max} 클리어!`,`I cleared level ${S.bus.max} of Solcat Bus Stop!`),
     elevator:()=>S.elev.best&&LT(`솔캣 엘리베이터 손님 ${S.elev.best}명 태우기!`,`I carried ${S.elev.best} riders in Solcat Elevator!`),
     riddle:()=>S.riddle.best&&LT(`솔캣 수수께끼 ⭐${S.riddle.best}점!`,`I scored ⭐${S.riddle.best} in Solcat Riddles!`),
     proverb:()=>S.proverb.best&&LT(`속담 줄긋기 ⭐${S.proverb.best}점!`,`I scored ⭐${S.proverb.best} in Proverb Line Match!`),
