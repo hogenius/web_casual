@@ -528,7 +528,7 @@ body.bfull{overflow:hidden}
 .lvAcc.eye{left:.6em;top:.75em;font-size:.6em}
 .lvAcc.side{left:2.45em;top:1.5em}
 .lvSweat{position:absolute;left:-.05em;top:.05em;font-size:.3em;z-index:3}
-.lvSay{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);white-space:nowrap;font-family:Jua,sans-serif;font-size:max(15px,.17em);padding:.15em .6em;background:#fff;color:#1b1a17;border:2px solid #1b1a17;border-radius:10px;z-index:4}
+.lvSay{position:absolute;bottom:86%;left:50%;transform:translateX(-50%);white-space:nowrap;font-family:Jua,sans-serif;font-size:max(15px,.17em);padding:.15em .6em;background:#fff;color:#1b1a17;border:2px solid #1b1a17;border-radius:10px;z-index:4}
 .lvBees{position:absolute;left:50%;top:33%;font-size:26px;line-height:1;white-space:nowrap;z-index:3;transform:translate(-50%,-50%) scale(.25);transition:opacity .5s}
 .lvBees.hit{opacity:0}
 .lvDoor{position:absolute;top:0;bottom:0;width:50%;z-index:5;background:linear-gradient(90deg,#b7bcc2,#e8ebee 45%,#c6cad0);transition:transform .45s ease-in-out}
@@ -4758,6 +4758,9 @@ function start(data){
     ears:['0 0 110 40','lvEars','<path d="M8 40 22 2l20 34z" fill="#8d8a85" stroke="#3b3835" stroke-width="3" stroke-linejoin="round"/><path d="m18 34 5-18 9 16z" fill="#3b3835"/><path d="M102 40 88 2 68 36z" fill="#8d8a85" stroke="#3b3835" stroke-width="3" stroke-linejoin="round"/><path d="m92 34-5-18-9 16z" fill="#3b3835"/>'],
     mask:['0 0 92 30','lvMask','<path fill-rule="evenodd" fill="#2b2826" fill-opacity=".8" d="M3 15Q3 3 22 3h48q19 0 19 12T70 27H22Q3 27 3 15zM17 15a7 7 0 1 0 14 0a7 7 0 1 0-14 0zM61 15a7 7 0 1 0 14 0a7 7 0 1 0-14 0z"/>']
   };
+  /* 문 앞에 서면 하는 말. 너구리도 같은 말을 하지만, 가끔(30%) 수상한 말이 새어 나온다. */
+  const LV_HI=[['안녕하세요!','Hello!'],['1층 가요~','Going down, please!'],['놀이터 가요!','To the playground!'],['좋은 아침이에요!','Good morning!'],['같이 타도 돼요?','Room for one more?'],['오늘 날씨 좋네요!','Lovely day, isn\'t it?'],['오래 기다렸어요!','I\'ve been waiting!'],['솔캣 기사님 안녕!','Hi, Driver Solcat!'],['저 진짜 주민이에요!','I really live here!'],['엘리베이터 최고!','Elevators are the best!'],['간식 사러 가요~','Off to buy snacks!']];
+  const LV_SUS=[['히히… 아니, 안녕하세요!','Hee hee… I mean, hello!'],['저 하나도 안 수상해요~','Nothing suspicious here~'],['크흠, 평범한 주민입니다.','Ahem. Just a normal neighbor.'],['장난 안 칠게요… 아마도?','No pranks… probably?'],['비눗방울 없어요! 진짜로!','No bubbles! Really!']];
   const LV_START=['출발을 누르면 엘리베이터가 30층에서 출발해요.','Press Start and the elevator leaves from floor 30.'];
   const lv={party:0,on:false,stop:0,floor:30,hearts:3,saved:0,blocked:0,ph:'idle',t0:0,g:null,raf:0,tm:[],plan:[],ride:[],res:null,last:null,msg:LV_START};
   const lvRand=a=>a[Math.floor(Math.random()*a.length)];
@@ -4776,6 +4779,7 @@ function start(data){
     let emo;do emo=lvRand(LV_ANI);while(emo===lv.last);lv.last=emo;
     const g={kind,emo,done:false,ap:kind==='run'?600:900-300*p,wait:2400-1000*p,bee:3400-1000*p,k:(1-.35*p).toFixed(2),o:(1-.4*p).toFixed(2)};
     if(Math.random()<(kind==='rac'?.15+.4*p:.25+.45*p))g.acc=lvRand(LV_ACC);
+    g.line=kind==='rac'&&Math.random()<.3?lvRand(LV_SUS):lvRand(LV_HI);
     if(kind==='rac')g.tell=lvRand(p<.25?['tail','stache']:p<.55?['tail','stache','ears','mask']:['tail','stache','ears','mask','shadow']);
     if(g.acc&&(g.tell==='mask'&&g.acc[1]==='eye'||g.tell==='ears'&&g.acc[1]==='top'))g.acc=null;
     return g;};
@@ -4791,7 +4795,8 @@ function start(data){
   const lvOpen=()=>{const g=lv.g=lvGuest(lv.stop),box=$('#lvG'),bees=$('#lvBees');box.innerHTML='';bees.hidden=true;bees.className='lvBees';
     if(g.kind!=='none'){const d=document.createElement('div');d.className='lvGuest far walk';d.innerHTML=lvGHtml(g);box.append(d);
       d.style.transition=`translate ${g.ap}ms ease-out,scale ${g.ap}ms ease-out,transform .35s,opacity .35s`;
-      lvLater(()=>d.classList.remove('far'),450);lvLater(()=>d.classList.remove('walk'),450+g.ap);}
+      lvLater(()=>d.classList.remove('far'),450);lvLater(()=>{d.classList.remove('walk');
+        if(g.kind!=='run'&&lv.g===g&&!g.done&&lv.ph==='open')d.insertAdjacentHTML('beforeend',`<span class="lvSay">${LT(g.line[0],g.line[1])}</span>`);},450+g.ap);}
     if(g.kind==='run'){bees.hidden=false;lvBeePos(0);}
     lvSign(lv.floor);lvDoors(true);sfx('flip');lv.ph='open';lv.t0=performance.now()+450;
     if(g.kind==='none')lvSay('아무도 없어요. 닫힘을 눌러 출발해요.','Nobody here. Press Close to go on.');
