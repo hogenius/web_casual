@@ -572,10 +572,11 @@ body.bfull{overflow:hidden}
 .bsSlots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
 .bsSlot{height:84px;border-radius:10px;border:2px dashed #7a8394;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#c9d0db;font-size:12px;position:relative}
 .bsSlot.vip{border-color:#f5b82e;color:#f5b82e;background:#4a3a1a;cursor:pointer;font-family:Jua,sans-serif;font-size:13px;line-height:1.2;text-align:center}
-.bsBus{position:absolute;inset:3px;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:4px 2px;font-weight:900;font-size:11px;line-height:1}
-.bsBus.pop{animation:bsPop .18s}
+.bsSlot.has{border-style:solid;border-color:#5b6475;padding:3px}
+.bsBus{position:relative;width:100%;height:100%;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:4px 2px;font-weight:900;font-size:11px;line-height:1}
+.bsBus.bsHit{animation:bsPop .18s}
 @keyframes bsPop{50%{transform:scale(1.08)}}
-.bsBus.go{animation:bsGo .45s ease-in forwards}
+.bsBus.bsGo{animation:bsGo .45s ease-in forwards}
 @keyframes bsGo{20%{transform:translateY(4px)}to{transform:translateY(-130%);opacity:0}}
 .bsSeats{display:grid;gap:3px}
 .bsSeats i{width:8px;height:8px;border-radius:50%;background:rgba(0,0,0,.3)}
@@ -4852,7 +4853,7 @@ function start(data){
       if(i===4&&!bs.vip)return `<div class="bsSlot vip" data-vip="1">🔒<br>${LT('VIP 칸<br>열기','Open<br>VIP')}</div>`;
       if(!car)return `<div class="bsSlot">${i===4?'VIP':LT('빈칸','empty')}</div>`;
       const c=BS_COL[car.color],cap=BS_CAR[car.type].cap,cols=cap===10?5:cap===6?3:2;
-      return `<div class="bsSlot"><div class="bsBus" id="bsBus${i}" style="background:${c[0]};color:${c[3]};border-bottom:4px solid ${c[1]}"><span>${c[2]} ${car.n}/${cap}</span><span class="bsSeats" style="grid-template-columns:repeat(${cols},8px)">${'<i class="on"></i>'.repeat(car.n)+'<i></i>'.repeat(cap-car.n)}</span><span>🐱</span></div></div>`;}).join('');};
+      return `<div class="bsSlot has"><div class="bsBus" id="bsBus${i}" style="background:${c[0]};color:${c[3]};border-bottom:4px solid ${c[1]}"><span>${c[2]} ${car.n}/${cap}</span><span class="bsSeats" style="grid-template-columns:repeat(${cols},8px)">${'<i class="on"></i>'.repeat(car.n)+'<i></i>'.repeat(cap-car.n)}</span><span>🐱</span></div></div>`;}).join('');};
   const bsLot=()=>{const C=bs.cell,lot=$('#bsLot');lot.style.width=bs.cols*C+'px';lot.style.height=bs.rows*C+'px';lot.style.backgroundSize=`${C}px ${C}px`;
     const pad=C<=22?1.5:C<=30?2:3,fs=Math.max(9,Math.round(C*.36));
     lot.innerHTML=bs.cars.map(car=>{const c=BS_COL[car.color],L=BS_CAR[car.type].len,d=BS_DIR[car.dir],h=d[3];
@@ -4877,8 +4878,8 @@ function start(data){
       if(!bs.queue.length){bs.busy=false;bsCheck();return;}
       const f=bs.queue[0];let ti=-1,bn=-1;bs.slots.forEach((c,i)=>{if(c&&c.color===f&&c.n<BS_CAR[c.type].cap&&c.n>bn){bn=c.n;ti=i;}});
       if(ti<0){bs.busy=false;bsPaint();bsCheck();return;}
-      const car=bs.slots[ti];bs.queue.shift();car.n++;bs.combo++;if(bs.combo%3===1)sfx('pop');bsQ();bsSlots();bsPaint();$('#bsBus'+ti)?.classList.add('pop');
-      if(car.n>=BS_CAR[car.type].cap)setTimeout(()=>{if(tok!==bs.tok)return;sfx('good');$('#bsBus'+ti)?.classList.add('go');
+      const car=bs.slots[ti];bs.queue.shift();car.n++;bs.combo++;if(bs.combo%3===1)sfx('pop');bsQ();bsSlots();bsPaint();$('#bsBus'+ti)?.classList.add('bsHit');
+      if(car.n>=BS_CAR[car.type].cap)setTimeout(()=>{if(tok!==bs.tok)return;sfx('good');$('#bsBus'+ti)?.classList.add('bsGo');
         setTimeout(()=>{if(tok!==bs.tok)return;bs.slots[ti]=null;bsSlots();step();},430);},140);
       else setTimeout(step,110);};
     step();};
