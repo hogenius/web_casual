@@ -541,7 +541,12 @@ body.bfull{overflow:hidden}
 .lvPop{position:absolute;left:50%;top:46%;font-size:76px;line-height:1;text-align:center;animation:lvPop 1.5s ease-in-out forwards}
 .lvPop b{display:block;white-space:nowrap;font-family:Jua,sans-serif;font-weight:400;font-size:22px;color:#1b1a17;background:#fff;border:2px solid #1b1a17;border-radius:10px;padding:2px 10px}
 @keyframes lvPop{0%{transform:translate(-50%,-50%) scale(.3);opacity:0}20%{transform:translate(-50%,-50%) scale(1.1);opacity:1}75%{transform:translate(-50%,-50%) scale(1);opacity:1}100%{transform:translate(120%,-50%) scale(.9);opacity:0}}
-.lvOut{position:absolute;left:4%;right:4%;bottom:6%;text-align:center;font-size:clamp(26px,7vw,38px);line-height:1.15;animation:lvHop .6s ease-out}
+.lvKid{position:absolute;line-height:1;animation:lvHop .5s ease-out both}
+.lvKid>span{display:inline-block;animation:lvJump var(--d) ease-in-out var(--dl) infinite}
+@keyframes lvJump{0%,100%{transform:translateY(0) rotate(0)}45%{transform:translateY(-55%) rotate(var(--r))}}
+.lvTalk{position:absolute;bottom:115%;left:50%;transform:translateX(-50%);white-space:nowrap;font-family:Jua,sans-serif;font-size:14px;padding:2px 8px;background:#fff;color:#1b1a17;border:2px solid #1b1a17;border-radius:10px;z-index:9;animation:lvHop .25s ease-out}
+.lvConf{position:absolute;top:-10%;font-style:normal;animation:lvFall var(--d) linear var(--dl) infinite}
+@keyframes lvFall{to{transform:translateY(420px) rotate(360deg)}}
 @keyframes lvHop{from{transform:translateY(-30px) scale(1.3);opacity:0}}
 .lvCtl{display:flex;gap:12px;align-items:center;width:100%;max-width:520px}
 .lvRide{flex:1;min-width:0;min-height:52px;display:flex;flex-wrap:wrap;align-items:center;gap:0 2px;padding:4px 10px;border:3px solid #1b1a17;border-radius:12px;background:#fff8e6;color:#1b1a17;font-size:22px;line-height:1.2}
@@ -4754,7 +4759,7 @@ function start(data){
     mask:['0 0 92 30','lvMask','<path fill-rule="evenodd" fill="#2b2826" fill-opacity=".8" d="M3 15Q3 3 22 3h48q19 0 19 12T70 27H22Q3 27 3 15zM17 15a7 7 0 1 0 14 0a7 7 0 1 0-14 0zM61 15a7 7 0 1 0 14 0a7 7 0 1 0-14 0z"/>']
   };
   const LV_START=['출발을 누르면 엘리베이터가 30층에서 출발해요.','Press Start and the elevator leaves from floor 30.'];
-  const lv={on:false,stop:0,floor:30,hearts:3,saved:0,blocked:0,ph:'idle',t0:0,g:null,raf:0,tm:[],plan:[],ride:[],res:null,last:null,msg:LV_START};
+  const lv={party:0,on:false,stop:0,floor:30,hearts:3,saved:0,blocked:0,ph:'idle',t0:0,g:null,raf:0,tm:[],plan:[],ride:[],res:null,last:null,msg:LV_START};
   const lvRand=a=>a[Math.floor(Math.random()*a.length)];
   const lvSay=(ko,en)=>{lv.msg=[ko,en];$('#lvMsg').textContent=LT(ko,en);};
   const lvLater=(f,ms)=>lv.tm.push(setTimeout(f,ms));
@@ -4821,14 +4826,26 @@ function start(data){
     lvDoors(false);lvPaint();lvLater(lvMove,500);};
   const lvMove=()=>{lv.stop++;lv.floor--;$('#lvNum').textContent=lv.floor===1?'1':`▼ ${lv.floor}`;lvPaint();
     if(lv.floor===1)lvLater(lvArrive,700);else lvLater(lvOpen,650);};
-  const lvArrive=()=>{$('#lvG').innerHTML=lv.ride.length?`<div class="lvOut">${lv.ride.join('')}</div>`:'';$('#lvBees').hidden=true;
+  /* 1층 도착 축하: 태운 손님들이 바닥 여기저기서 방방 뛰고, 돌아가며 말풍선으로 인사한다. 위에서 색종이. 25초 뒤 멈춘다. */
+  const LV_THX=[['고마워!','Thank you!'],['고마워요, 솔캣!','Thanks, Solcat!'],['놀이터다!','Playground!'],['야호!','Yahoo!'],['신난다!','Hooray!'],['또 태워 줘!','Ride again soon!'],['최고의 운전사!','Best driver ever!'],['덕분에 왔어!','We made it thanks to you!']];
+  const lvPartyStop=()=>{clearInterval(lv.party);lv.party=0;};
+  const lvParty=()=>{const kids=[...$('#lvG').querySelectorAll('.lvKid')];if(!kids.length)return;let n=0;
+    lv.party=setInterval(()=>{if(++n>36||$('#v-elevator').hidden){lvPartyStop();return;}
+      const k=lvRand(kids);if(k.querySelector('.lvTalk'))return;const t=document.createElement('span');t.className='lvTalk';const m=lvRand(LV_THX);t.textContent=LT(m[0],m[1]);
+      k.append(t);k.style.zIndex=5;setTimeout(()=>{t.remove();k.style.zIndex='';},1500);if(n%3===1)sfx('pop');},700);};
+  const lvKids=()=>{const slots=rqShuffle([...Array(15).keys()]);
+    return lv.ride.map((e,i)=>{const sl=slots[i],row=Math.floor(sl/5),col=sl%5,size=[30,36,44][row];
+      const x=6+col*18+(Math.random()*6-3),y=[25,14,3][row]+Math.random()*3;
+      return `<span class="lvKid" style="left:${x.toFixed(1)}%;bottom:${y.toFixed(1)}%;font-size:clamp(${size*.7|0}px,${(size/4).toFixed(1)}vw,${size}px);animation-delay:${(i*.06).toFixed(2)}s"><span style="--d:${(.45+Math.random()*.4).toFixed(2)}s;--dl:${(Math.random()*.5).toFixed(2)}s;--r:${(Math.random()*24-12)|0}deg">${e}</span></span>`;}).join('')
+      +['🎉','🎊','✨','🎈','⭐','🎉','✨','🎊'].map((c,i)=>`<i class="lvConf" style="left:${(4+i*12+Math.random()*6).toFixed(1)}%;font-size:${18+Math.random()*10|0}px;--d:${(2.2+Math.random()*1.5).toFixed(2)}s;--dl:${(Math.random()*2).toFixed(2)}s">${c}</i>`).join('');};
+  const lvArrive=()=>{$('#lvG').innerHTML=lv.ride.length?lvKids():'';lvParty();$('#lvBees').hidden=true;
     lvSign(1);lvDoors(true);sfx('flip');lv.ride=[];lvRide();lvLater(()=>lvEnd(true),600);};
   const lvEnd=ok=>{lvClr();lv.on=false;lv.ph='idle';const nb=lv.saved>(S.elev.best||0);if(nb){S.elev.best=lv.saved;save();}
     lv.res={ok,nb};if(!ok)lvDoors(false);const s=lv.saved,b=lv.blocked,perfect=ok&&s===15;
     if(ok)lvSay(`1층 놀이터 도착! 손님 ${s}명을 태워다 줬고, 너구리 ${b}마리를 막았어요.${nb?' 새 최고 기록!':''}`,`Arrived at the playground! You carried ${s} riders and blocked ${b} raccoons.${nb?' New best record!':''}`);
     else lvSay(`장난에 지친 엘리베이터가 쉬어 가요. 그래도 손님 ${s}명을 태웠어요. 다시 해 봐요!${nb?' 새 최고 기록!':''}`,`The elevator needs a rest after all those pranks. You still carried ${s} riders. Try again!${nb?' New best record!':''}`);
     sfx(nb||perfect?'perfect':'end');if(perfect)toast(LT('🎉 완벽한 운전사! 손님 15명을 모두 태웠어요','🎉 Perfect driver! All 15 riders made it'));lvPaint();};
-  $('#lvGo').onclick=()=>{if(lv.on)return;lvClr();
+  $('#lvGo').onclick=()=>{if(lv.on)return;lvClr();lvPartyStop();
     const rest=rqShuffle([...Array(9).fill('res'),...Array(4).fill('run'),...Array(8).fill('rac'),...Array(5).fill('none')]);
     Object.assign(lv,{on:true,stop:0,floor:30,hearts:3,saved:0,blocked:0,ph:'move',plan:['res','res','rac',...rest],ride:[],res:null,last:null});
     lvRide();$('#lvG').innerHTML='';$('#lvFx').innerHTML='';$('#lvBees').hidden=true;lvDoors(false);$('#lvNum').textContent='▼ 30';
@@ -4836,7 +4853,7 @@ function start(data){
     if(innerWidth<=720)$('.lvBox').scrollIntoView({block:'start',behavior:'smooth'});};
   $('#lvClose').onclick=lvClose;
   window.addEventListener('keydown',e=>{if(e.code!=='Space'||$('#v-elevator').hidden||!lv.on)return;e.preventDefault();if(!e.repeat)lvClose();});
-  window.addEventListener('hashchange',()=>{if(!lv.on||location.hash==='#elevator')return;
+  window.addEventListener('hashchange',()=>{if(location.hash!=='#elevator')lvPartyStop();if(!lv.on||location.hash==='#elevator')return;
     lvClr();Object.assign(lv,{on:false,ph:'idle',floor:30,res:null});lvDoors(false);$('#lvG').innerHTML='';$('#lvFx').innerHTML='';$('#lvBees').hidden=true;
     $('#lvNum').textContent='▼ 30';lvSay(...LV_START);lvPaint();});
   LANGCB.push(()=>{$('#lvMsg').textContent=LT(...lv.msg);lvPaint();});$('#lvMsg').textContent=LT(...lv.msg);lvPaint();
