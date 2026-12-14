@@ -583,13 +583,14 @@ body.bfull{overflow:hidden}
 .bsSeats{display:grid;gap:3px}
 .bsSeats i{width:8px;height:8px;border-radius:50%;background:rgba(0,0,0,.3)}
 .bsSeats i.on{background:#fff}
-.bsLotWrap{display:flex;justify-content:center;padding:8px;border:3px solid #1b1a17;border-radius:14px;background:#cbd5e1}
+.bsTip{position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:5;max-width:92%;padding:7px 14px;border-radius:999px;background:#1b1a17;color:#fff;font-family:Jua,sans-serif;font-size:15px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none;box-shadow:0 3px 0 rgba(0,0,0,.25);opacity:0;transition:opacity .15s}
+.bsTip.on{opacity:1}
+.bsLotWrap{position:relative;display:flex;justify-content:center;padding:8px;border:3px solid #1b1a17;border-radius:14px;background:#cbd5e1}
 .bsLot{position:relative;background-color:#e2e8f0;background-image:linear-gradient(#bcc6d3 1px,transparent 1px),linear-gradient(90deg,#bcc6d3 1px,transparent 1px);border-radius:6px}
 .bsCar{position:absolute;border-radius:8px;display:flex;align-items:center;justify-content:center;gap:2px;font-weight:900;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.28);touch-action:manipulation;line-height:1;transition:transform .12s}
 .bsCar.v{flex-direction:column}
 .bsCar:active{transform:scale(.94)}
 .bsCar b{background:rgba(0,0,0,.25);color:#fff;border-radius:4px;padding:1px 3px;font-size:.85em}
-.bsCar.shake{animation:ggshake .35s}
 .bsLv{display:flex;align-items:center;justify-content:center;gap:10px;font-family:Jua,sans-serif;font-size:22px;margin-bottom:8px}
 .bsLv button{width:40px;height:40px;border-radius:50%;border:3px solid #1b1a17;background:#fff;color:#1b1a17;font-size:16px;cursor:pointer}
 .bsLv button:disabled{opacity:.35;cursor:default}
@@ -664,7 +665,7 @@ body.bfull{overflow:hidden}
 @media(max-width:720px){.stage{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.mix{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}.mix .op.eq{display:none}.mix .res{grid-column:1/-1}}
-@media(prefers-reduced-motion:reduce){.card,#tap svg,.tlEv,#fBtn{transition:none}.fPuff{display:none}.ggDoor{transition:none}.ggShaft.up,.ggShaft.dn,.ggQ.shake,.wdSlots.bad,.sjSlots.bad,.pvItem.bad,.rqOpts button.no,.rqCat.bounce,.lvScene.bad,.bsCar.shake,.toast{animation:none}#ckSvg .hand{transition:none}#lRules li.new{animation:none}.pop{animation:none;display:none}.food.flip,.food.flipx,.take.ready,.hint.ready{animation:none}}
+@media(prefers-reduced-motion:reduce){.card,#tap svg,.tlEv,#fBtn{transition:none}.fPuff{display:none}.ggDoor{transition:none}.ggShaft.up,.ggShaft.dn,.ggQ.shake,.wdSlots.bad,.sjSlots.bad,.pvItem.bad,.rqOpts button.no,.rqCat.bounce,.lvScene.bad,.toast{animation:none}#ckSvg .hand{transition:none}#lRules li.new{animation:none}.pop{animation:none;display:none}.food.flip,.food.flipx,.take.ready,.hint.ready{animation:none}}
 </style>
 </head>
 <body>
@@ -1319,7 +1320,7 @@ body.bfull{overflow:hidden}
 <div class="panel bsBox">
 <div class="bsQRow"><div class="bsGate" data-en="Line ▶">줄 ▶</div><div class="bsQ" id="bsQ"></div><span class="bsMore" id="bsMore"></span></div>
 <div class="bsRoad"><div class="bsSlots" id="bsSlots"></div></div>
-<div class="bsLotWrap" id="bsWrap"><div class="bsLot" id="bsLot"></div></div>
+<div class="bsLotWrap" id="bsWrap"><div class="bsTip" id="bsTip" aria-live="polite"></div><div class="bsLot" id="bsLot"></div></div>
 </div>
 <div class="panel">
 <div class="bsLv"><button type="button" id="bsPrev" aria-label="이전 레벨">◀</button><span id="bsLvT">레벨 1</span><button type="button" id="bsNext" aria-label="다음 레벨">▶</button></div>
@@ -4857,7 +4858,7 @@ function start(data){
       const c=BS_COL[car.color],cap=BS_CAR[car.type].cap,cols=cap===10?5:cap===6?3:2;
       return `<div class="bsSlot has"><div class="bsBus" id="bsBus${i}" style="background:${c[0]};color:${c[3]};border-bottom:4px solid ${c[1]}"><span>${c[2]} ${car.n}/${cap}</span><span class="bsSeats" style="grid-template-columns:repeat(${cols},8px)">${'<i class="on"></i>'.repeat(car.n)+'<i></i>'.repeat(cap-car.n)}</span><span>🐱</span></div></div>`;}).join('');};
   const bsLot=()=>{const C=bs.cell,lot=$('#bsLot');lot.style.width=bs.cols*C+'px';lot.style.height=bs.rows*C+'px';lot.style.backgroundSize=`${C}px ${C}px`;
-    const pad=C<=22?1.5:C<=30?2:3,fs=Math.max(9,Math.round(C*.36));
+    const pad=bsPad(C),fs=Math.max(9,Math.round(C*.36));
     lot.innerHTML=bs.cars.map(car=>{const c=BS_COL[car.color],L=BS_CAR[car.type].len,d=BS_DIR[car.dir],h=d[3];
       return `<div class="bsCar${h?'':' v'}" data-id="${car.id}" style="left:${car.x*C+pad}px;top:${car.y*C+pad}px;width:${(h?L:1)*C-pad*2}px;height:${(h?1:L)*C-pad*2}px;background:${c[0]};color:${c[3]};border-bottom:${C<28?2:4}px solid ${c[1]};font-size:${fs}px">${d[2]}<b>${BS_CAR[car.type].cap}</b></div>`;}).join('');};
   /* 화면 위에 복제본을 띄워 움직이는 연출용(로직은 setTimeout으로 진행) */
@@ -4868,6 +4869,19 @@ function start(data){
     const fx=sr.left+sr.width/2-r.left-r.width/2,fy=sr.top+sr.height/2-r.top-r.height/2,sc=h?Math.min(sr.width/r.height,sr.height/r.width):Math.min(sr.width/r.width,sr.height/r.height);
     const g=bsGhost(el,r);g.animate([{transform:'none',easing:'ease-in'},{transform:`translate(${ex}px,${ey}px)`,offset:.5,easing:'ease-out'},{transform:`translate(${fx}px,${fy}px) rotate(${h?90:0}deg) scale(${sc*.9})`}],{duration:720,fill:'forwards'});
     setTimeout(()=>{g.remove();if(tok!==bs.tok)return;car.drive=false;bsSlots();$('#bsBus'+ei)?.classList.add('bsHit');bsBoard();},740);};
+  const bsPad=C=>C<=22?1.5:C<=30?2:3;
+  /* 화살표 방향으로 가다 처음 만나는 차와, 그 앞까지 빈 칸 수. 끝까지 비었으면 null */
+  const bsBlock=car=>{const occ=new Map();bs.cars.forEach(o=>{if(o!==car)bsCells(o).forEach(p=>occ.set(p.x+','+p.y,o));});
+    const L=BS_CAR[car.type].len,[dx,dy]=BS_DIR[car.dir];let x=car.dir==='right'?car.x+L:car.dir==='left'?car.x-1:car.x,y=car.dir==='down'?car.y+L:car.dir==='up'?car.y-1:car.y,n=0;
+    while(x>=0&&x<bs.cols&&y>=0&&y<bs.rows){const o=occ.get(x+','+y);if(o)return {n,by:o};n++;x+=dx;y+=dy;}return null;};
+  let bsTipT=0;
+  const bsTipShow=(ko,en)=>{const t=$('#bsTip');t.textContent=LT(ko,en);t.classList.add('on');clearTimeout(bsTipT);bsTipT=setTimeout(()=>t.classList.remove('on'),1600);};
+  /* 콩: 막힌 차 앞까지 갔다가 부딪히고 제자리로 */
+  const bsBump=(car,el,bl)=>{if(car.bump)return;car.bump=true;const [dx,dy]=BS_DIR[car.dir],D=bl.n*bs.cell+bsPad(bs.cell)*2,dur=380+bl.n*45,hit=dur*.45;
+    el.animate([{transform:'none',easing:'ease-in'},{transform:`translate(${dx*D}px,${dy*D}px)`,offset:.45,easing:'ease-out'},{transform:`translate(${dx*(D-6)}px,${dy*(D-6)}px)`,offset:.58,easing:'ease-in-out'},{transform:'none'}],{duration:dur});
+    setTimeout(()=>{sfx('bad');bsTipShow('💥 콩! 앞에 다른 차가 막고 있어요','💥 Bonk! Another car is in the way');
+      $(`#bsLot [data-id="${bl.by.id}"]`)?.animate([{transform:'none'},{transform:`translate(${dx*4}px,${dy*4}px)`},{transform:'none'}],{duration:220});},hit);
+    setTimeout(()=>{car.bump=false;},dur);};
   const bsAll=()=>{bsQ();bsSlots();bsLot();bsPaint();};
   const bsBtns=list=>{$('#bsAct').innerHTML=list.map(([id,ko,en,ghost])=>`<button class="btn${ghost?' ghost':''}" type="button" data-bs="${id}">${LT(ko,en)}</button>`).join('');bs.act=list;};
   const bsStart=lv=>{lv=Math.max(1,Math.min(999,lv|0));const rng=bsRng(lv*7919+17),cfg=bsConfig(lv,rng),cars=bsLayout(cfg,rng);
@@ -4895,10 +4909,9 @@ function start(data){
       else setTimeout(step,150);};
     step();};
   $('#bsLot').addEventListener('click',e=>{const el=e.target.closest('.bsCar');if(!el||bs.ended)return;const car=bs.cars.find(c=>c.id===el.dataset.id);if(!car)return;
-    if(!bsClear(car,bs.cars,bs.cols,bs.rows)){sfx('bad');el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake');
-      bsSay('앞에 다른 차가 막고 있어요! 화살표 쪽을 먼저 비워요.','Another car is in the way! Clear the arrow side first.');return;}
+    const bl=bsBlock(car);if(bl){bsBump(car,el,bl);return;}
     const mx=bs.vip?5:4,ei=bs.slots.findIndex((c,i)=>i<mx&&!c);
-    if(ei<0){sfx('bad');bsSay(bs.vip?'정류장이 꽉 찼어요! 버스가 떠날 때까지 기다려요.':'정류장이 꽉 찼어요! 🔒 VIP 칸을 열 수도 있어요.',bs.vip?'The stop is full! Wait for a car to leave.':'The stop is full! You can open the 🔒 VIP space.');return;}
+    if(ei<0){sfx('bad');bsTipShow(bs.vip?'🚏 정류장이 꽉 찼어요!':'🚏 정류장이 꽉 찼어요! VIP 칸을 열어 봐요',bs.vip?'🚏 The stop is full!':'🚏 The stop is full! Try the VIP space');bsSay(bs.vip?'정류장이 꽉 찼어요! 버스가 떠날 때까지 기다려요.':'정류장이 꽉 찼어요! 🔒 VIP 칸을 열 수도 있어요.',bs.vip?'The stop is full! Wait for a car to leave.':'The stop is full! You can open the 🔒 VIP space.');return;}
     sfx('place');bs.cars=bs.cars.filter(c=>c!==car);car.drive=true;bs.slots[ei]=car;bsDrive(car,el,ei);bsLot();bsSlots();bsPaint();bsSay('','');});
   $('#bsSlots').addEventListener('click',e=>{if(!e.target.closest('[data-vip]')||bs.vip)return;bs.vip=true;sfx('bonus');bsSlots();
     bsSay('🔓 VIP 칸이 열렸어요! 정류장이 5칸이 됐어요.','🔓 The VIP space is open! The stop now has 5 spaces.');if(!bs.busy)bsCheck();});
