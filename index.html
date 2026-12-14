@@ -5128,7 +5128,7 @@ function start(data){
         if(rk.hp<=0){rkDie(o.k);break;}
         rk.inv=1.4;sfx('bad');rkPop(QLX(o.lane),top-30,LT('쿵! ❤️ -1','Bonk! ❤️ -1'),'#ff8fa3');}
       rk.obs=rk.obs.filter(o=>!o.got&&o.y<QH+120);
-      if(QZONE.some(zz=>zz[0]>0&&mOld<zz[0]&&rk.m>=zz[0])){const zz=QZONE[rkZi()];rkPop(QW/2,QH*.22,'🌌 '+LT(zz[1][0],zz[1][1]),'#7ee8ff');sfx('good');}
+      /* 구역이 바뀔 때 화면 가운데에 이름을 띄우던 것은 집중을 흐린다는 의견으로 뺌(왼쪽 위 이름표만 바뀜) */
       if(Math.floor(rk.m/10)!==Math.floor(mOld/10))rkPaint();}
     for(const p of rk.pops){p.y-=36*dt;p.l-=dt*.8;}rk.pops=rk.pops.filter(p=>p.l>0);
     rkDraw();};
