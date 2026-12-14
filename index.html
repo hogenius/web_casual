@@ -3423,7 +3423,7 @@ function start(data){
   /* ===== 상자 탑 쌓기 =====
      좌우로 오가는 상자를 누르면 그 자리에 내려놓는다. 아래 상자와 겹친 부분만 남고, 삐져나간 부분은 잘려 떨어진다.
      6 이하로 어긋나면 '딱!'(안 잘리고 아래 상자 자리에 맞춤). 딱 3번 연속마다 폭 +16(처음 폭까지).
-     하나도 안 겹치면 와르르 끝. 오가는 속도는 층마다 빨라진다(230 → 최대 560).
+     하나도 안 겹치면 와르르 끝. 오가는 속도는 층마다 빨라진다(200 → 층마다 +5 → 최대 420, 44층). 예전 230+10/층(최대 560)은 너무 어렵다는 의견으로 낮춤.
      움직임은 달리기처럼 캔버스 정수 픽셀로 버림(갤럭시 크롬 떨림 대응). 높이에 따라 하늘이 낮 → 노을 → 밤 → 우주로 바뀐다 */
   S.stack=S.stack||{best:0};
   const skCv=$('#skCv'),skX=skCv.getContext('2d'),SW=600;let SH=600;
@@ -3458,7 +3458,7 @@ function start(data){
   LANGCB.push(()=>{skPaint();if(sk.over)skEndSay();else if(sk.on)$('#skMsg').textContent=skPlayMsg();else skIntro();});
   const skBase=()=>({x:(SW-SKW0)/2,w:SKW0,col:'#c97b3c'});
   const skNew=()=>{const top=sk.boxes[sk.boxes.length-1],n=sk.boxes.length,dir=n%2?1:-1;
-    sk.mv={x:dir>0?-top.w*.3:SW-top.w*.7,w:top.w,dir,sp:Math.min(560,230+n*10),col:SKCOL[n%SKCOL.length]};};
+    sk.mv={x:dir>0?-top.w*.3:SW-top.w*.7,w:top.w,dir,sp:Math.min(420,200+n*5),col:SKCOL[n%SKCOL.length]};};
   const skStart=()=>{if(sk.on)return;Object.assign(sk,{on:true,over:false,boxes:[skBase()],bits:[],pops:[],combo:0,perf:0,catJ:0,t:0,fall:null});
     skNew();skEndInfo=null;$('#skMsg').textContent=skPlayMsg();sfx('start');skPaint();
     if(innerWidth<=720)skCv.parentNode.scrollIntoView({block:'center',behavior:'smooth'});};
