@@ -5011,7 +5011,7 @@ function start(data){
   /* ===== 솔캣 로켓 =====
      캔버스 논리 크기 480×RKH(PC 3:4, 휴대폰 4:5). 세 줄(왼쪽·가운데·오른쪽) 중 한 줄에 로켓이 있고, 위에서 운석이 내려온다.
      흐름: 대기 → 연료(3초 카운트다운 동안 연타, 한 번에 +5, 최대 100) → 발사(버튼 또는 카운트 끝) → 이륙 0.8초(장애물 없음). 연료 = 시작 난이도: 발사 때 rk.t = 연료%×0.3초로 시작해 속도·두 줄 운석·별똥별이 그만큼 진행된 상태(연료 100% = 30초 지점, 속도 470) → 비행 → 끝.
-     ❤️ 3개, 부딪히면 1.4초 무적. 줄 사이 간격 ≥ 로켓 길이+운석 지름+속도×0.3초(줄을 바꿀 틈이 늘 있게). 별똥별은 1줄만 막힌 줄 뒤에, 그 줄의 빈 두 줄 중 하나로(빈 줄이 하나는 남게). 줄마다 운석: 한 번에 1줄, 12초부터 2줄까지(항상 한 줄은 빈다). 20초부터 별똥별(⚠️ 0.8초 예고 뒤 빠르게 한 줄로 떨어짐). 🐟 = +20m.
+     ❤️ 3개, 부딪히면 1.4초 무적. 줄 사이 간격 = max(560 - 3×초, (로켓 길이+운석 지름+속도×0.3초)×1.3). 줄을 옮기자마자 다음 줄에 박는다는 의견으로 1.3배 넓힘. 별똥별은 1줄만 막힌 줄 뒤에, 그 줄의 빈 두 줄 중 하나로(빈 줄이 하나는 남게). 줄마다 운석: 한 번에 1줄, 12초부터 2줄까지(항상 한 줄은 빈다). 20초부터 별똥별(⚠️ 0.8초 예고 뒤 빠르게 한 줄로 떨어짐). 🐟 = +20m.
      속도(px/초) 260 → 초당 +7 → 최대 640. 높이 m = 지나온 px / 8. 높이에 따라 구역 이름과 하늘색이 바뀐다.
      입력: 터치는 판의 왼쪽/오른쪽 반, 마우스는 왼쪽/오른쪽 버튼, 키보드 ← →(연료 단계: ←·스페이스 = 연료, →·엔터 = 발사) */
   S.rocket=S.rocket||{best:0};
@@ -5111,7 +5111,7 @@ function start(data){
     if(rk.ph==='fuel'){rk.cd-=dt;if(rk.cd<=0)rkLaunch();}
     else if(rk.ph==='fly'){const boosting=rk.boost>0;if(boosting)rk.boost-=dt;
       rk.sp=Math.min(640,260+rk.t*7);const v=rk.sp*dt,mOld=rk.m;rk.m+=v/8;
-      if(!boosting){rk.gap-=v;if(rk.gap<=0){rkRow();rk.gap=Math.max(430-rk.t*3,QSC*110+110+rk.sp*.3);}}
+      if(!boosting){rk.gap-=v;if(rk.gap<=0){rkRow();rk.gap=Math.max(560-rk.t*3,(QSC*110+110+rk.sp*.3)*1.3);}}
       if(rk.metDue!=null){rk.metDue-=dt;if(rk.metDue<=0){rk.metDue=null;rkMet();}}
       for(const o of rk.obs){if(o.k==='met'){if(o.warn>0){o.warn-=dt;continue;}o.y+=v*2.3+dt*120;}else{o.y+=v;if(o.rot!=null)o.rot+=o.vr*dt;}}
       const Y=QRY();
