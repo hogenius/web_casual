@@ -5078,16 +5078,25 @@ function start(data){
     o.pts.forEach((p,i)=>{const a=i/o.pts.length*Math.PI*2,R=o.r*p;i?x.lineTo(Math.cos(a)*R,Math.sin(a)*R):x.moveTo(Math.cos(a)*R,Math.sin(a)*R);});x.closePath();x.fill();x.stroke();
     x.fillStyle='#868c96';for(const [a,b,c] of o.cr){x.beginPath();x.arc(a*o.r,b*o.r,c*o.r,0,7);x.fill();x.stroke();}x.restore();};
   const rkMix=(a,b,f)=>{const P=s=>[1,3,5].map(i=>parseInt(s.slice(i,i+2),16));const A=P(a),B=P(b);return `rgb(${A.map((v,i)=>Math.round(v+(B[i]-v)*f)).join(',')})`;};
-  const rkDraw=()=>{const x=rkX,zi=rkZi(),z=QZONE[zi],nz=QZONE[Math.min(zi+1,QZONE.length-1)],span=nz[0]-z[0],f=span>0?Math.max(0,(rk.m-z[0]-span*.7)/(span*.3)):0;
+  /* 원근(3D) 보기: 시속 350km부터 400km까지 위에서 보던 화면이 로켓 뒤에서 내다보는 화면으로 서서히 바뀜(부드러운 섞기).
+     그리기만 바뀌고 게임 규칙·판정·줄 간격은 위에서 보던 좌표 그대로. 앞쪽 거리 d = 로켓 y - 물체 y, 크기 s = F/(F+d), 지평선 QH×0.12 */
+  const rkPer=()=>{const k=Math.min(1,Math.max(0,(rkKmh(rk.sp)-350)/50));return k*k*(3-2*k);};
+  const rkP=(wx,wy,p)=>{if(p<=0)return [wx,wy,1];const Y=QRY(),H0=QH*.12,F=500,d=Math.max(-F*.8,Y-wy),s=F/(F+d);
+    return [wx+(QW/2+(wx-QW/2)*s-wx)*p,wy+(H0+(Y-H0)*s-wy)*p,1+(s-1)*p];};
+  const rkDraw=()=>{const x=rkX,pv=rkPer(),zi=rkZi(),z=QZONE[zi],nz=QZONE[Math.min(zi+1,QZONE.length-1)],span=nz[0]-z[0],f=span>0?Math.max(0,(rk.m-z[0]-span*.7)/(span*.3)):0;
     const sky=x.createLinearGradient(0,0,0,QH);sky.addColorStop(0,rkMix(z[2],nz[2],f));sky.addColorStop(1,rkMix(z[3],nz[3],f));x.fillStyle=sky;x.fillRect(0,0,QW,QH);
     const night=Math.min(1,Math.max(0,(rk.m-500)/1000));
     if(night>0){x.fillStyle=`rgba(255,255,255,${night})`;for(const st of rk.stars){const y=(st.y+rk.m*8*st.v*.05)%900;if(y<QH)x.fillRect(st.x,y,st.s,st.s);}}
     if(rk.m<1200){x.globalAlpha=Math.max(0,1-rk.m/1200);x.fillStyle='rgba(255,255,255,.85)';for(const [cx,cy,r] of [[90,140,30],[124,130,38],[160,146,26],[350,300,26],[382,290,34],[414,304,24],[150,470,24],[180,462,30]]){const y=(cy+rk.m*8*.5)%(QH+200)-60;x.beginPath();x.arc(cx,y,r,0,7);x.fill();}x.globalAlpha=1;}
     if(rk.ph==='idle'||rk.ph==='fuel'||rk.m<40){const gy=QRY()+56+rk.m*8;if(gy<QH+40){x.fillStyle='#9bd16f';x.fillRect(0,gy,QW,QH);x.fillStyle='#1b1a17';x.fillRect(0,gy-2,QW,4);
       x.fillStyle='#d9d2c4';x.strokeStyle='#1b1a17';x.lineWidth=3;x.fillRect(QW/2-70,gy-10,140,12);x.strokeRect(QW/2-70,gy-10,140,12);}}
-    x.strokeStyle='rgba(255,255,255,.18)';x.lineWidth=2;x.setLineDash([14,18]);x.beginPath();for(const lx of [QW/3,QW*2/3]){x.moveTo(lx,0);x.lineTo(lx,QH);}x.stroke();x.setLineDash([]);
-    for(const o of rk.obs){const cx=QLX(o.lane);
-      if(o.k==='rock')rkDrawRock(x,o,cx);
+    if(pv<=0){x.strokeStyle='rgba(255,255,255,.18)';x.lineWidth=2;x.setLineDash([14,18]);x.beginPath();for(const lx of [QW/3,QW*2/3]){x.moveTo(lx,0);x.lineTo(lx,QH);}x.stroke();x.setLineDash([]);}
+    else{/* 원근 길: 줄 경계선이 지평선 한 점으로 모임. 바깥 가장자리는 옅게 */
+      for(const [lx,a] of [[QW/3,.22],[QW*2/3,.22],[QW*.02,.12*pv],[QW*.98,.12*pv]]){x.strokeStyle=`rgba(255,255,255,${a})`;x.lineWidth=2;x.beginPath();
+        for(let i=0;i<=24;i++){const wy=QH+200-i*i*12,[px,py]=rkP(lx,wy,pv);if(i)x.lineTo(px,py);else x.moveTo(px,py);}x.stroke();}}
+    /* 먼 것부터 그려야 가까운 운석이 위에 옴 */
+    for(const o of [...rk.obs].sort((a,b)=>a.y-b.y)){const cx=QLX(o.lane);
+      if(o.k==='rock'){if(pv>0){const [px,py,sc]=rkP(cx,o.y,pv);x.save();x.globalAlpha=Math.min(1,Math.max(0,(o.y+80)/140*pv+(1-pv)));rkDrawRock(x,{...o,y:py,r:o.r*sc},px);x.restore();}else rkDrawRock(x,o,cx);}
       else if(o.k==='fish')rkEmo(x,'🐟',44,cx,o.y+16);
       else if(o.k==='met'){if(o.warn>0){if(Math.floor(o.warn*8)%2===0)rkEmo(x,'⚠️',42,cx,54);}
         else{x.strokeStyle='rgba(255,176,46,.6)';x.lineWidth=10;x.lineCap='round';x.beginPath();x.moveTo(cx,o.y-70);x.lineTo(cx,o.y);x.stroke();x.fillStyle='#ff8a00';x.strokeStyle='#1b1a17';x.lineWidth=3;x.beginPath();x.arc(cx,o.y,o.r,0,7);x.fill();x.stroke();x.fillStyle='#ffe066';x.beginPath();x.arc(cx-5,o.y-5,o.r*.45,0,7);x.fill();}}}
