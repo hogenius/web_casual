@@ -499,9 +499,11 @@ body.bfull{overflow:hidden}
 .rqOpts button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #1b1a17}
 .rqOpts button.no{background:#e4ded2;color:#8a8478;text-decoration:line-through;box-shadow:none;animation:ggshake .4s}
 .rqOpts button.yes{background:#8fd18a;box-shadow:none}
-.rqAns{width:100%;margin:0;padding:12px 14px;border:3px solid #1b1a17;border-radius:14px;background:#e6f6e4;color:#1b1a17;font-size:17px;line-height:1.5;word-break:keep-all}
+.rqStk{width:100%;display:grid}.rqStk>*{grid-area:1/1}.rqAns:not([hidden])+.rqOpts{visibility:hidden}
+.rqAns{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:center;width:100%;margin:0;padding:12px 14px;border:3px solid #1b1a17;border-radius:14px;background:#e6f6e4;color:#1b1a17;font-size:17px;line-height:1.5;word-break:keep-all}
+.rqAns[hidden]{display:none}
 .rqAns b{display:block;font-family:Jua,sans-serif;font-weight:400;font-size:26px;margin-bottom:2px}
-@media(max-width:720px){#v-riddle .stage{gap:12px}#v-riddle .stage>.panel:not(.rqBox){padding:10px 14px;order:-1}#v-riddle .lead{margin-bottom:10px;font-size:15px}.rqCat{font-size:44px;min-height:46px}.rqQ{font-size:19px}.rqOpts button{min-height:54px;font-size:18px}.rqBox{gap:8px}.rqAns{font-size:15px}.rqAns b{font-size:22px}}
+@media(max-width:720px){#v-riddle .stage{gap:12px}#v-riddle .stage>.panel:not(.rqBox){padding:10px 14px;order:-1}#v-riddle .lead{margin-bottom:10px;font-size:15px}.rqCat{font-size:44px;min-height:46px}.rqQ{font-size:19px}.rqOpts button{min-height:54px;font-size:18px}.rqBox{gap:8px}.rqAns{font-size:15px;padding:8px 12px;line-height:1.4}.rqAns b{font-size:22px}}
 .lvBox{display:flex;flex-direction:column;align-items:center;gap:10px}
 .lvCab{width:100%;max-width:440px}
 .lvTop{display:flex;justify-content:center;padding:6px 10px 4px;border:3px solid #1b1a17;border-bottom:0;border-radius:14px 14px 0 0;background:#3a3631}
@@ -1365,8 +1367,7 @@ body.bfull{overflow:hidden}
 <div class="rqCat" id="rqCat" aria-hidden="true">🐱</div>
 <p class="sjMean rqQ" id="rqQ">시작을 누르세요</p>
 <p class="rqHintL" id="rqHintL"></p>
-<div class="rqOpts" id="rqOpts"></div>
-<p class="rqAns" id="rqAns" hidden></p>
+<div class="rqStk"><p class="rqAns" id="rqAns" hidden></p><div class="rqOpts" id="rqOpts"></div></div>
 <div class="wdAct"><button class="btn ghost" id="rqHint" type="button" data-en="💡 Hint">💡 힌트</button><button class="btn" id="rqNext" type="button" hidden></button></div>
 </div>
 <div class="panel">
@@ -4770,10 +4771,36 @@ function start(data){
     ['비가 오면 피고, 비가 그치면 접는 꽃은?','우산',['해바라기','장미','나팔꽃'],'☂️',"비 오는 날 활짝 피는 꽃은 바로 우산이에요.","The 'flower' that opens in the rain: an umbrella."],
     ['낮에는 숨어 있다가 밤에만 반짝이는 것은?','별',['해','무지개','구름'],'⭐',"별은 낮에도 하늘에 있지만 햇빛 때문에 안 보이고, 밤이 되면 반짝여요.","Stars are up there by day but only twinkle for us at night."],
     ['아무리 맛있어 보여도 먹을 수 없는 떡은?','그림의 떡',['송편','인절미','가래떡'],'🖼️',"그림 속 떡은 아무리 맛있어 보여도 먹을 수 없어요.","A rice cake in a picture looks yummy, but you can't eat it."],
-    ['눈이 오면 생기는 사람은?','눈사람',['산타','요정','스키 선수'],'⛄',"눈으로 만든 사람, 눈사람!","A person made of snow: a snowman."]
+    ['눈이 오면 생기는 사람은?','눈사람',['산타','요정','스키 선수'],'⛄',"눈으로 만든 사람, 눈사람!","A person made of snow: a snowman."],
+    ['도둑이 가장 싫어하는 아이스크림은?','누가바',['딸기맛','초코맛','바닐라맛'],'🍦',"도둑은 '누가 봐!' 소리가 제일 무서워요. 누가 봐 = 누가바!","A thief fears 'Someone's watching!' ('nuga ba'), which sounds like Nugabar."],
+    ['병아리가 가장 잘 먹는 약은?','삐약',['감기약','물약','소화제'],'🐥',"병아리는 '삐약삐약' 울어요. 그러니까 삐약!","Chicks cry 'ppiyak', and 'yak' means medicine."],
+    ['세 사람만 탈 수 있는 차는?','인삼차',['택시','자전거','경차'],'🍵',"사람은 한자로 '인(人)', 셋은 '삼(三)'! 인삼 + 차 = 인삼차.","'In' means person and 'sam' means three: insam-cha, ginseng tea."],
+    ['왕이 헤어질 때 하는 인사는?','바이킹',['안녕','잘 가','또 봐'],'👑',"헤어질 때 '바이(bye)', 왕은 영어로 '킹(king)'! 바이 + 킹 = 바이킹.","Bye + king = Viking."],
+    ['불은 불인데 뜨겁지 않은 불은?','이불',['모닥불','촛불','산불'],'🛏️',"'이불'도 '불'로 끝나지만 뜨겁지 않고 포근해요.","'Ibul' (blanket) ends in 'bul' (fire), but it's cozy, not hot."],
+    ['차는 차인데 탈 수 없는 차는?','녹차',['기차','자동차','소방차'],'🍵',"'녹차'는 타는 차가 아니라 마시는 차예요.","'Cha' means car and also tea. You drink green tea, not ride it."],
+    ['말은 말인데 탈 수 없는 말은?','거짓말',['얼룩말','조랑말','흰말'],'🤥',"'거짓말'도 '말'로 끝나지만 탈 수는 없어요.","'Mal' means horse and also words. You can't ride a lie."],
+    ['발은 발인데 걷지 못하는 발은?','꽃다발',['오리발','왼발','맨발'],'💐',"'꽃다발'도 '발'로 끝나지만 걸을 수는 없어요.","'Bal' means foot, but a bouquet, 'kkotdabal', can't walk."],
+    ['문은 문인데 열 수 없는 문은?','소문',['대문','창문','현관문'],'🗣️',"'소문'은 사람들 사이에 도는 이야기라 열 수 없어요.","'Mun' means door, but a rumor, 'somun', can't be opened."],
+    ['방은 방인데 들어갈 수 없는 방은?','가방',['안방','공부방','놀이방'],'🎒',"'가방'도 '방'으로 끝나지만 사람이 들어갈 수는 없어요.","'Bang' means room, but a bag, 'gabang', is too small to enter."],
+    ['자가용의 반대말은?','커용',['버스','택시','기차'],'🚙',"'자가용'을 '작아용'으로 들으면 반대말은 '커용'!","'Jagayong' (own car) sounds like 'small-yong', so the opposite is 'big-yong'."],
+    ['물고기 중에 가장 공부를 많이 한 물고기는?','고등어',['멸치','붕어','상어'],'🐟',"고등학교를 다니는 물고기, 고등 + 어 = 고등어!","'Godeung' means high school: godeungeo, the mackerel."],
+    ['닦으면 닦을수록 더러워지는 것은?','걸레',['유리창','신발','접시'],'🧽',"걸레로 닦을수록 걸레는 점점 더러워져요.","The more you wipe with a rag, the dirtier the rag gets."],
+    ['이빨은 있는데 씹지 못하는 것은?','빗',['상어','악어','강아지'],'🪮',"빗에는 이빨처럼 생긴 살이 있지만 씹을 수는 없어요.","A comb has teeth but can't chew."],
+    ['눈은 있는데 보지 못하는 것은?','태풍',['고양이','올빼미','토끼'],'🌀',"태풍 한가운데를 '태풍의 눈'이라고 해요. 하지만 볼 수는 없어요.","A typhoon has an eye, but it can't see."],
+    ['이름만 불러도 깨지는 것은?','침묵',['유리','달걀','접시'],'🤫',"'침묵'은 아무 말도 안 하는 거예요. 말하는 순간 깨져요.","Silence breaks the moment you say its name."],
+    ['늘 앞에 있지만 절대 만날 수 없는 것은?','내일',['친구','버스','엄마'],'📅',"내일이 오면 그날은 '오늘'이 돼요. 그래서 내일은 만날 수 없어요.","When tomorrow comes, it's today. You never meet tomorrow."],
+    ['토끼가 쓰는 빗은?','래빗',['참빗','머리빗','솔빗'],'🐰',"토끼는 영어로 '래빗(rabbit)'! 래 + 빗 = 래빗.","Rabbit sounds like 'rae-bit', and 'bit' means comb."],
+    ['개 중에 가장 맛있는 개는?','찌개',['진돗개','푸들','삽살개'],'🍲',"'찌개'도 '개'로 끝나요. 보글보글 맛있는 찌개!","'Gae' means dog, but 'jjigae' is a tasty stew."],
+    ['거꾸로 뒤집으면 9가 되는 숫자는?','6',['8','3','1'],'🔢',"6을 위아래로 뒤집으면 9가 돼요.","Turn 6 upside down and it becomes 9."]
   ];
   const rq={on:false,n:0,pts:0,q:null,opts:[],wrong:0,hint:false,done:false,list:[],res:null};
   const rqShuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+  const rqFam=t=>/^세상에서/.test(t)?'w':/반대말/.test(t)?'o':/^개 중에/.test(t)?'d':/수록/.test(t)?'m':/있는데/.test(t)?'h':/^(.+)[은는] \1인데/.test(t)?'x':/웃으면|웃는/.test(t)?'l':t;
+  const rqPick=()=>{const seen=new Set(S.riddle.seen||[]),fresh=rqShuffle(RQ.filter(q=>!seen.has(q[0]))),old=rqShuffle(RQ.filter(q=>seen.has(q[0]))),out=[],cnt={};
+    for(const q of [...fresh,...old]){if(out.length>=10)break;const f=rqFam(q[0]);if((cnt[f]||0)>=2)continue;cnt[f]=(cnt[f]||0)+1;out.push(q);}
+    for(const q of [...fresh,...old])if(out.length<10&&!out.includes(q))out.push(q);
+    for(let i=1;i<out.length;i++)if(rqFam(out[i][0])===rqFam(out[i-1][0])){const j=out.findIndex((q,k)=>k>i&&rqFam(q[0])!==rqFam(out[i-1][0]));if(j>0)[out[i],out[j]]=[out[j],out[i]];}
+    const ns=[...seen,...out.map(q=>q[0])];S.riddle.seen=RQ.filter(q=>!ns.includes(q[0])).length<10?out.map(q=>q[0]):ns;save();return out;};
   const rqCho=t=>[...t].map(c=>{const n=c.charCodeAt(0)-0xAC00;return n>=0&&n<11172?'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ'[Math.floor(n/588)]:c;}).join('');
   const rqEarn=()=>Math.max(0,3-rq.wrong-(rq.hint?1:0));
   const rqPaint=()=>{$('#rqNo').textContent=LT(`문제 ${Math.min(rq.n,10)} / 10`,`Question ${Math.min(rq.n,10)} / 10`);$('#rqScore').textContent=`⭐ ${rq.pts}`;
@@ -4804,7 +4831,7 @@ function start(data){
   const rqEnd=()=>{rq.on=false;rq.n=10;const nb=rq.pts>(S.riddle.best||0);if(nb){S.riddle.best=rq.pts;save();}rq.res={nb};
     $('#rqCat').textContent=rq.pts>=25?'😻':'🐱';$('#rqOpts').innerHTML='';$('#rqHintL').textContent='';$('#rqAns').hidden=true;rqEndSay();
     if(nb||rq.pts===30)sfx('perfect');if(rq.pts===30)toast(LT('🎉 수수께끼 왕! 30점 만점이에요','🎉 Riddle king! A perfect 30'));rqPaint();};
-  $('#rqGo').onclick=()=>{if(rq.on)return;Object.assign(rq,{on:true,n:0,pts:0,list:rqShuffle([...RQ]).slice(0,10),res:null});sfx('start');rqNext();
+  $('#rqGo').onclick=()=>{if(rq.on)return;Object.assign(rq,{on:true,n:0,pts:0,list:rqPick(),res:null});sfx('start');rqNext();
     if(innerWidth<=720)$('.rqBox').scrollIntoView({block:'start',behavior:'smooth'});};
   const rqLang=()=>{if(rq.on&&rq.done)rqAnsSay();if(!rq.on){if(rq.res)rqEndSay();else $('#rqQ').textContent=LT('시작을 누르세요','Press Start');}rqPaint();};
   LANGCB.push(rqLang);rqLang();
