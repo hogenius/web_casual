@@ -4847,7 +4847,7 @@ function start(data){
   const bsFit=()=>{const w=$('#bsWrap').clientWidth-22;bs.cell=Math.max(18,Math.min(40,Math.floor(w/bs.cols)));bsLot();};
   const bsPaint=()=>{$('#bsLvT').textContent=LT(`레벨 ${bs.lv}`,`Level ${bs.lv}`);$('#bsPrev').disabled=bs.lv<=1;$('#bsNext').disabled=bs.lv>(S.bus.max||0);
     $('#bsLeft').textContent=LT(`🧍 ${bs.queue.length}명`,`🧍 ${bs.queue.length}`);$('#bsCars').textContent=LT(`🚗 ${bs.cars.length}대`,`🚗 ${bs.cars.length}`);
-    $('#bsSort').textContent=LT(`📣 탈 손님 부르기 ${bs.sort}`,`📣 Call riders ${bs.sort}`);$('#bsSort').disabled=bs.sort<=0||!bs.queue.length||bs.busy;
+    $('#bsSort').textContent=LT(`📣 탈 손님 부르기 (${bs.sort}번 남음)`,`📣 Call riders (${bs.sort} left)`);$('#bsSort').disabled=bs.sort<=0||!bs.queue.length||bs.busy;
     $('#bsBest').textContent=S.bus.max?LT(`깬 레벨: ${S.bus.max}까지`,`Cleared up to level ${S.bus.max}`):'';};
   const bsQ=()=>{const n=innerWidth<480?8:12,v=bs.queue.slice(0,n);
     $('#bsQ').innerHTML=v.map((k,i)=>{const c=BS_COL[k];return `<span class="bsP${i?'':' first'}" style="--c:${c[0]};--t:${c[3]}"><s></s><i>${c[2]}</i></span>`;}).join('');
