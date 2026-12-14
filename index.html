@@ -5047,7 +5047,7 @@ function start(data){
   LANGCB.push(()=>{rkPaint();rkSay();});
   const rkPop=(x,y,txt,c)=>rk.pops.push({x,y,txt,c:c||'#ffe066',l:1});
   const rkStart=()=>{if(rk.ph==='fuel'||rk.ph==='fly')return;
-    Object.assign(rk,{ph:'fuel',hp:3,inv:0,t:0,m:0,fish:0,lane:1,lx:1,fuel:0,cd:3,boost:0,sp:260,obs:[],pops:[],gap:0,dead:0,nb:false,why:''});
+    Object.assign(rk,{ph:'fuel',hp:3,inv:0,t:0,m:0,fish:0,lane:1,lx:1,fuel:0,cd:3,boost:0,sp:260,obs:[],pops:[],gap:0,lastFree:null,dead:0,nb:false,why:''});
     sfx('start');rkPaint();rkSay();if(innerWidth<=720)rkCv.parentNode.scrollIntoView({block:'center',behavior:'smooth'});};
   const rkFuel=()=>{if(rk.ph!=='fuel')return;rk.fuel=Math.min(100,rk.fuel+5);sfx(rk.fuel>=100?'bonus':'plop');};
   const rkLaunch=()=>{if(rk.ph!=='fuel')return;rk.ph='fly';rk.t=rk.fuel/100*30;rk.boost=.8;rk.gap=140;sfx('perfect');
@@ -5057,9 +5057,10 @@ function start(data){
     sfx('bad');setTimeout(()=>sfx(rk.nb?'perfect':'end'),350);if(rk.nb&&sc>0)toast(LT(`🚀 새 최고 기록! ${sc.toLocaleString('ko-KR')}m`,`🚀 New best! ${sc.toLocaleString('en-US')} m`));rkPaint();rkSay();};
   /* 운석 한 줄: 막을 줄 1~2개(항상 하나는 비움). 빈 줄에 가끔 🐟 */
   const rkRock=()=>{const pts=[];for(let i=0;i<9;i++)pts.push(.78+Math.random()*.22);return {pts,rot:Math.random()*6,vr:(Math.random()-.5)*1.2,cr:[[-.3,-.2,.22],[.28,.15,.16],[-.05,.38,.12]]};};
-  const rkRow=()=>{const two=true,lanes=[0,1,2].sort(()=>Math.random()-.5),block=lanes.slice(0,two?2:1);
+  /* 운석은 한 줄에 항상 2개(빈 줄 1개). 다음 빈 줄은 지난 빈 줄과 같거나 바로 옆 줄만: 버튼 한 번으로 피할 수 있게(두 칸 이동 금지, 사용자 요청) */
+  const rkRow=()=>{const p=rk.lastFree?rk.lastFree[0]:1,cand=[p-1,p,p+1].filter(l=>l>=0&&l<3),fl=cand[Math.floor(Math.random()*cand.length)],block=[0,1,2].filter(l=>l!==fl);
     for(const l of block)rk.obs.push({k:'rock',lane:l,y:-80,r:QW/6*.86,...rkRock()});
-    const free=lanes.filter(l=>!block.includes(l));rk.lastFree=free;
+    const free=[fl];rk.lastFree=free;
     };
   const rkMet=()=>{const f=rk.lastFree||[0,1,2],ln=f[Math.floor(Math.random()*f.length)];rk.obs.push({k:'met',lane:ln,y:-40,r:20,warn:.8});};
   /* 로켓: 흰 몸통 + 빨간 날개 + 둥근 창(솔캣) + 불꽃 */
