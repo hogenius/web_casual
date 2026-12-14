@@ -5057,8 +5057,8 @@ function start(data){
     sfx('bad');setTimeout(()=>sfx(rk.nb?'perfect':'end'),350);if(rk.nb&&sc>0)toast(LT(`🚀 새 최고 기록! ${sc.toLocaleString('ko-KR')}m`,`🚀 New best! ${sc.toLocaleString('en-US')} m`));rkPaint();rkSay();};
   /* 운석 한 줄: 막을 줄 1~2개(항상 하나는 비움). 빈 줄에 가끔 🐟 */
   const rkRock=()=>{const pts=[];for(let i=0;i<9;i++)pts.push(.78+Math.random()*.22);return {pts,rot:Math.random()*6,vr:(Math.random()-.5)*1.2,cr:[[-.3,-.2,.22],[.28,.15,.16],[-.05,.38,.12]]};};
-  /* 운석은 한 줄에 항상 2개(빈 줄 1개). 다음 빈 줄은 지난 빈 줄과 같거나 바로 옆 줄만: 버튼 한 번으로 피할 수 있게(두 칸 이동 금지, 사용자 요청) */
-  const rkRow=()=>{const p=rk.lastFree?rk.lastFree[0]:1,cand=[p-1,p,p+1].filter(l=>l>=0&&l<3),fl=cand[Math.floor(Math.random()*cand.length)],block=[0,1,2].filter(l=>l!==fl);
+  /* 운석은 한 줄에 항상 2개(빈 줄 1개). 다음 빈 줄은 지난 빈 줄의 바로 옆 줄만: 매 줄 버튼을 꼭 한 번 누르게(같은 줄 반복·두 칸 이동 금지, 사용자 요청). 첫 줄은 가운데 기준이라 왼쪽이나 오른쪽 */
+  const rkRow=()=>{const p=rk.lastFree?rk.lastFree[0]:1,cand=[p-1,p+1].filter(l=>l>=0&&l<3),fl=cand[Math.floor(Math.random()*cand.length)],block=[0,1,2].filter(l=>l!==fl);
     for(const l of block)rk.obs.push({k:'rock',lane:l,y:-80,r:QW/6*.86,...rkRock()});
     const free=[fl];rk.lastFree=free;
     };
