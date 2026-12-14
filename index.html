@@ -529,6 +529,7 @@ body.bfull{overflow:hidden}
 .lvAcc.side{left:2.45em;top:1.5em}
 .lvSweat{position:absolute;left:-.05em;top:.05em;font-size:.3em;z-index:3}
 .lvSay{position:absolute;bottom:86%;left:50%;transform:translateX(-50%);white-space:nowrap;font-family:Jua,sans-serif;font-size:max(15px,.17em);padding:.15em .6em;background:#fff;color:#1b1a17;border:2px solid #1b1a17;border-radius:10px;z-index:4}
+.lvGuest.walk .lvSay{font-size:24px}
 .lvBees{position:absolute;left:50%;top:36%;font-size:26px;line-height:1;white-space:nowrap;z-index:3;transform:translate(-50%,-50%) scale(.25);transition:opacity .5s}
 .lvBees.hit{opacity:0}
 .lvDoor{position:absolute;top:0;bottom:0;width:50%;z-index:5;background:linear-gradient(90deg,#b7bcc2,#e8ebee 45%,#c6cad0);transition:transform .45s ease-in-out}
@@ -4747,7 +4748,7 @@ function start(data){
      res 주민: 기다리면 스스로 탄다(태우면 +1). rac 변장 너구리: 타기 전에 닫아야 한다(타면 ❤️-1).
      run 꿀벌에 쫓기는 주민: 0.8초 뒤 타고, 꿀벌이 문에 닿기 전에 닫아야 한다(닿으면 ❤️-1). none 빈 층.
      탑승·꿀벌 도착은 setTimeout으로 판정(rAF가 느려져도 정확), rAF는 꿀벌 그림 위치만 옮긴다.
-     손님은 복도 끝에서 뒤뚱뒤뚱 걸어와(ap) 문 앞에 서고, wait 뒤에 탄다.
+     손님은 복도 끝에서 ap 동안 일정한 속도로 뒤뚱뒤뚱 걸어와, 문 앞에 닿는 순간 탄다(⏱ 표시가 0이 되는 순간). 말풍선은 걸어오는 도중에.
      너구리 티: 줄무늬 꼬리 / 가짜 수염 / 너구리 귀 / 눈가 무늬 / 그림자 꼬리. 아래층일수록 작고 흐리고 시간도 짧다.
      29개 층 = 주민 11 + 급한 주민 4 + 너구리 9 + 빈 층 5. 최대 15명. ❤️ 3개. */
   S.elev=S.elev||{best:0};
@@ -4779,7 +4780,7 @@ function start(data){
     $('#lvGo').textContent=lv.on?LT('운행 중…','Running…'):lv.res?LT('다시 타기','Ride again'):LT('출발','Start');$('#lvGo').disabled=lv.on;};
   const lvGuest=i=>{const kind=lv.plan[i],p=i/28;if(kind==='none')return {kind,done:true};
     let emo;do emo=lvRand(LV_ANI);while(emo===lv.last);lv.last=emo;
-    const g={kind,emo,done:false,ap:kind==='run'?600:900-300*p,wait:2400-1000*p,bee:3400-1000*p,k:(1-.35*p).toFixed(2),o:(1-.4*p).toFixed(2)};
+    const g={kind,emo,done:false,ap:kind==='run'?600:3300-1300*p,wait:0,bee:3400-1000*p,k:(1-.35*p).toFixed(2),o:(1-.4*p).toFixed(2)};
     if(Math.random()<(kind==='rac'?.15+.4*p:.25+.45*p))g.acc=lvRand(LV_ACC);
     g.line=kind==='rac'&&Math.random()<.3?lvRand(LV_SUS):lvRand(LV_HI);
     if(kind==='rac')g.tell=lvRand(p<.25?['tail','stache']:p<.55?['tail','stache','ears','mask']:['tail','stache','ears','mask','shadow']);
@@ -4796,9 +4797,9 @@ function start(data){
   const lvSign=f=>{$('#lvSign').textContent=f+'F';$('#lvLobby').style.display=f===1?'':'none';};
   const lvOpen=()=>{const g=lv.g=lvGuest(lv.stop),box=$('#lvG'),bees=$('#lvBees');box.innerHTML='';bees.hidden=true;bees.className='lvBees';
     if(g.kind!=='none'){const d=document.createElement('div');d.className='lvGuest far walk';d.innerHTML=lvGHtml(g);box.append(d);
-      d.style.transition=`translate ${g.ap}ms ease-out,scale ${g.ap}ms ease-out,transform .35s,opacity .35s`;
-      lvLater(()=>d.classList.remove('far'),450);lvLater(()=>{d.classList.remove('walk');
-        if(g.kind!=='run'&&lv.g===g&&!g.done&&lv.ph==='open')d.insertAdjacentHTML('beforeend',`<span class="lvSay">${LT(g.line[0],g.line[1])}</span>`);},450+g.ap);}
+      const ez=g.kind==='run'?'ease-out':'linear';d.style.transition=`translate ${g.ap}ms ${ez},scale ${g.ap}ms ${ez},transform .35s,opacity .35s`;
+      lvLater(()=>d.classList.remove('far'),450);lvLater(()=>d.classList.remove('walk'),450+g.ap);
+      if(g.kind!=='run')lvLater(()=>{if(lv.g===g&&!g.done&&lv.ph==='open')d.insertAdjacentHTML('beforeend',`<span class="lvSay">${LT(g.line[0],g.line[1])}</span>`);},450+g.ap*.3);}
     if(g.kind==='run'){bees.hidden=false;lvBeePos(0);}
     lvSign(lv.floor);lvDoors(true);sfx('flip');lv.ph='open';lv.t0=performance.now()+450;
     if(g.kind==='none')lvSay('아무도 없어요. 닫힘을 눌러 출발해요.','Nobody here. Press Close to go on.');
