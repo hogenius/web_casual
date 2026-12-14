@@ -186,7 +186,7 @@ body.bfull{overflow:hidden}
 #bEnd{inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;pointer-events:none}
 #bEnd h3{margin:0;padding:0 10px;font-family:Jua,sans-serif;font-size:clamp(40px,9vw,86px);text-align:center;-webkit-text-stroke:3px #1b1a17;paint-order:stroke fill;text-shadow:0 5px 0 #1b1a17}
 #bEnd .row{pointer-events:auto}
-#bEnd .btn.ghost{background:#fff}
+#bEnd .btn.ghost{background:#fff;color:#1b1a17;border-color:#1b1a17}
 #bStats{inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:14px;background:rgba(27,26,23,.45)}
 .bmbox{position:relative;width:min(640px,100%);max-height:100%;overflow:auto;padding:22px;border:3px solid #1b1a17;border-radius:22px;background:#fff}
 .bmbox h3{margin:0 50px 0 0;font-family:Jua,sans-serif;font-size:32px}
@@ -605,6 +605,12 @@ body.bfull{overflow:hidden}
 .bsRes p{margin:0 0 12px;font-family:Jua,sans-serif;font-size:18px;line-height:1.35}
 .bsResB{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .bsResB .btn{white-space:nowrap}
+#hmCv{width:100%;aspect-ratio:4/3;display:block;border:3px solid #1b1a17;border-radius:18px;touch-action:none;box-shadow:5px 5px 0 #1b1a17;background:#9ad0ff;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.hmPad{display:none;margin-top:12px;gap:10px}
+.hmPad button{flex:1;min-height:80px;border:3px solid #1b1a17;border-radius:18px;background:var(--ye);font-family:Jua,sans-serif;font-size:26px;color:#1b1a17;box-shadow:4px 4px 0 #1b1a17;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.hmPad button.on{transform:translate(3px,3px);box-shadow:1px 1px 0 #1b1a17}
+@media(max-width:720px),(pointer:coarse){.hmPad{display:flex}}
+@media(max-width:720px){#v-hammer .stage{gap:12px}#v-hammer .stage>.panel{padding:10px 14px;order:-1}#v-hammer .chStat .big{font-size:30px}#v-hammer .lead{margin-bottom:10px;font-size:15px}#v-hammer .cmsg{min-height:3.2em;margin:6px 0}}
 @media(max-width:720px){#v-bus .stage{gap:12px}#v-bus .stage>.panel:not(.bsBox){padding:10px 14px;order:-1}#v-bus .lead{margin-bottom:10px;font-size:15px}#v-bus .cmsg{min-height:3.2em;margin:6px 0}.bsSlot{height:70px}.bsBox{gap:8px}.bsLv{font-size:19px;margin-bottom:4px}}
 #buCv{width:100%;max-width:480px;margin:0 auto;aspect-ratio:3/4;display:block;border:3px solid #1b1a17;border-radius:18px;touch-action:none;box-shadow:5px 5px 0 #1b1a17;background:#ffe9c7;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 @media(max-width:720px){#v-burger .stage{gap:12px}#v-burger .stage>.panel{padding:10px 14px;order:-1}#v-burger .chStat .big{font-size:30px}#v-burger .lead{margin-bottom:10px;font-size:15px}#v-burger .cmsg{min-height:3.2em;margin:6px 0}}
@@ -820,6 +826,10 @@ body.bfull{overflow:hidden}
 <path d="M214 52h44l-4 112q0 8-8 8h-20q-8 0-8-8z" fill="#fff"/><path d="M216 60h40l-3 104q0 6-7 6h-22q-7 0-7-6z" fill="#ff9f1c" stroke="none"/><path d="M214 52h44l-4 112q0 8-8 8h-20q-8 0-8-8z" fill="none"/><path d="M244 66l14-46" stroke-width="7"/></g><path d="M244 66l14-46" stroke="#ff4d6d" stroke-width="3" stroke-dasharray="5 5"/><path d="M118 60q12-22 26-6" fill="none" stroke="#1b1a17" stroke-width="3"/><path d="M140 50l5 6-8 2" fill="none" stroke="#1b1a17" stroke-width="3"/><text x="290" y="182" font-size="38" text-anchor="middle">🐱</text></svg></span>
 <span class="cap"><h2><span data-en="Solcat Juice Shop">솔캣 주스 가게</span></h2><p data-en="Pour the layered juices from cup to cup until every cup holds just one flavor!">층층이 섞인 주스를 이 컵 저 컵에 따라서, 컵마다 한 가지 맛만 남게 정리해요!</p></span>
 </a>
+<a class="card" href="#hammer" data-date="2026-12-14">
+<span class="art" style="background:#cfe9ff"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="0" y="142" width="320" height="58" fill="#b7d989"/><rect x="92" y="146" width="136" height="12" rx="6" fill="#fff6c9" opacity=".8"/><path d="M0 142h320" stroke="#1b1a17" stroke-width="3"/><g stroke="#1b1a17" stroke-width="3"><path d="M178 112l38-44" stroke-width="9" stroke-linecap="round"/><path d="M178 112l38-44" stroke="#c8874a" stroke-width="4" stroke-linecap="round"/><rect x="200" y="38" width="52" height="30" rx="9" fill="#ff4d6d" transform="rotate(40 226 53)"/><path d="M214 44l-8 18M238 62l-8 18" stroke="#ffd23f" stroke-width="5" transform="rotate(40 226 53)"/></g><text x="160" y="150" font-size="70" text-anchor="middle">🐱</text><text x="100" y="150" font-size="46" text-anchor="middle">🦝</text><g transform="translate(222 0) scale(-1 1)"><text x="0" y="150" font-size="46" text-anchor="middle">🦝</text></g><text x="116" y="62" font-family="Jua,sans-serif" font-size="32" text-anchor="middle" fill="#ffd23f" stroke="#1b1a17" stroke-width="5" paint-order="stroke">뿅!</text></svg></span>
+<span class="cap"><h2><span data-en="Solcat Squeaky Hammer">솔캣 뿅망치</span></h2><p data-en="Raccoons rush in from both sides. Bonk left, bonk right at just the right moment, but never swing at empty air!">양쪽에서 달려오는 너구리를 타이밍 맞춰 왼쪽, 오른쪽 뿅! 허공에 휘두르면 끝이에요.</p></span>
+</a>
 <a class="card" href="#bus" data-date="2026-12-14">
 <span class="art" style="background:#dbe7f5"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="0" y="0" width="320" height="58" fill="#3f4654"/><path d="M0 29h320" stroke="#fff" stroke-width="3" stroke-dasharray="16 14" opacity=".5"/><rect x="18" y="12" width="64" height="36" rx="7" fill="#ef4444"/><rect x="96" y="12" width="64" height="36" rx="7" fill="#3b82f6"/><circle cx="34" cy="30" r="5" fill="#fff"/><circle cx="50" cy="30" r="5" fill="#fff"/><circle cx="66" cy="30" r="5" fill="rgba(0,0,0,.3)"/><circle cx="112" cy="30" r="5" fill="#fff"/><circle cx="128" cy="30" r="5" fill="rgba(0,0,0,.3)"/><rect x="0" y="58" width="320" height="142" fill="#e2e8f0"/><rect x="30" y="78" width="88" height="34" rx="7" fill="#22c55e"/><text x="74" y="101" font-family="Jua,sans-serif" font-size="18" text-anchor="middle" fill="#fff">▶ 6</text><rect x="140" y="70" width="34" height="88" rx="7" fill="#eab308"/><text x="157" y="120" font-family="Jua,sans-serif" font-size="18" text-anchor="middle" fill="#422006">▲</text><rect x="190" y="120" width="112" height="34" rx="7" fill="#a855f7"/><text x="246" y="143" font-family="Jua,sans-serif" font-size="18" text-anchor="middle" fill="#fff">◀ 10</text><rect x="40" y="130" width="70" height="34" rx="7" fill="#f97316"/><text x="75" y="153" font-family="Jua,sans-serif" font-size="18" text-anchor="middle" fill="#fff">◀ 4</text><text x="214" y="100" font-size="40">🐱</text><text x="260" y="44" font-size="30">🚏</text></svg></span>
 <span class="cap"><h2><span data-en="Solcat Bus Stop">솔캣 버스 정류장</span></h2><p data-en="Get the cars out of the jammed parking lot to the stop, and match each waiting passenger to a car of the same color!">꽉 막힌 주차장에서 차를 빼내 정류장으로! 줄 선 손님과 같은 색 차에 태워 보내요.</p></span>
@@ -849,10 +859,10 @@ body.bfull{overflow:hidden}
 <div class="fbar" id="fbar" inert><p><a class="ftCoffee" href="https://buymeacoffee.com/hogenius" target="_blank" rel="noopener" data-en="☕ Enjoyed it? Buy us a coffee (for grown-ups)">☕ 재미있으셨다면 커피 한 잔 후원해 주세요(어른용)</a></p>
 <p data-en="© 2026 Solcat Playground · solcat.my">© 2026 솔캣 놀이터 · solcat.my</p></div>
 <footer class="foot">
-<p class="ftNew"><span class="ftBadge" data-en="News">새 소식</span> <span id="ftUpd" data-en="Dec 14 · New toys: Solcat Bus Stop and Solcat Elevator! (Dec 13 brought Solcat Riddles, Proverb Line Match and Four-Character Idiom Puzzle, Dec 12 brought Solcat Juice Shop, and Dec 11 brought Solcat Road Link, Paint Mixing, Solcat Burger Shop, Number Gates, Paper Plane Landing, Solcat Penalty Kicks, Find Hidden Solcat, Block Fill, Box Tower, Solcat Dash, Solcat Poop Dodge and Parcel Packing, and every game got its own how-to-play page.)">12월 14일 · 새 장난감 '솔캣 버스 정류장', '솔캣 엘리베이터'가 생겼습니다. (12월 13일에는 '솔캣 수수께끼', '속담 줄긋기', '사자성어 퍼즐', 12월 12일에는 '솔캣 주스 가게', 12월 11일에는 '솔캣 길 잇기', '색깔 섞기 물감', '솔캣 버거 가게', '숫자 문 통과', '종이비행기 착지', '솔캣 승부차기', '숨은 솔캣 찾기', '블록 채우기', '상자 탑 쌓기', '솔캣 달리기', '솔캣 똥 피하기', '택배 차곡차곡'이 생기고, 놀이마다 설명서 페이지가 생겼습니다.)</span></p>
+<p class="ftNew"><span class="ftBadge" data-en="News">새 소식</span> <span id="ftUpd" data-en="Dec 14 · New toys: Solcat Squeaky Hammer, Solcat Bus Stop and Solcat Elevator! (Dec 13 brought Solcat Riddles, Proverb Line Match and Four-Character Idiom Puzzle, Dec 12 brought Solcat Juice Shop, and Dec 11 brought Solcat Road Link, Paint Mixing, Solcat Burger Shop, Number Gates, Paper Plane Landing, Solcat Penalty Kicks, Find Hidden Solcat, Block Fill, Box Tower, Solcat Dash, Solcat Poop Dodge and Parcel Packing, and every game got its own how-to-play page.)">12월 14일 · 새 장난감 '솔캣 뿅망치', '솔캣 버스 정류장', '솔캣 엘리베이터'가 생겼습니다. (12월 13일에는 '솔캣 수수께끼', '속담 줄긋기', '사자성어 퍼즐', 12월 12일에는 '솔캣 주스 가게', 12월 11일에는 '솔캣 길 잇기', '색깔 섞기 물감', '솔캣 버거 가게', '숫자 문 통과', '종이비행기 착지', '솔캣 승부차기', '숨은 솔캣 찾기', '블록 채우기', '상자 탑 쌓기', '솔캣 달리기', '솔캣 똥 피하기', '택배 차곡차곡'이 생기고, 놀이마다 설명서 페이지가 생겼습니다.)</span></p>
 <p><span data-en="Toys:">장난감</span> <b id="ftCnt"></b><span data-en="">개</span><span data-en=" · No login · We never ask for personal information ·"> · 로그인 없음 · 개인정보를 받지 않습니다 ·</span> <a href="/privacy.html" data-en="Privacy policy">개인정보처리방침</a></p>
 <p><span data-en="Records are saved only in this browser ·">기록은 이 브라우저에만 저장됩니다 ·</span> <button class="ftClr" id="ftClr" type="button" data-en="Clear records">기록 지우기</button></p>
-<p class="ftGuide"><span data-en="How to play:">놀이 설명서:</span> <a href="/bus/" data-en="Solcat Bus Stop">솔캣 버스 정류장</a> · <a href="/elevator/" data-en="Solcat Elevator">솔캣 엘리베이터</a> · <a href="/riddle/" data-en="Solcat Riddles">솔캣 수수께끼</a> · <a href="/proverb/" data-en="Proverb Line Match">속담 줄긋기</a> · <a href="/idiom/" data-en="Four-Character Idiom Puzzle">사자성어 퍼즐</a> · <a href="/juice/" data-en="Solcat Juice Shop">솔캣 주스 가게</a> · <a href="/road/" data-en="Solcat Road Link">솔캣 길 잇기</a> · <a href="/paint/" data-en="Paint Mixing">색깔 섞기 물감</a> · <a href="/burger/" data-en="Solcat Burger Shop">솔캣 버거 가게</a> · <a href="/gate/" data-en="Number Gates">숫자 문 통과</a> · <a href="/plane/" data-en="Paper Plane Landing">종이비행기 착지</a> · <a href="/kick/" data-en="Solcat Penalty Kicks">솔캣 승부차기</a> · <a href="/find/" data-en="Find Hidden Solcat">숨은 솔캣 찾기</a> · <a href="/block/" data-en="Block Fill">블록 채우기</a> · <a href="/stack/" data-en="Box Tower">상자 탑 쌓기</a> · <a href="/run/" data-en="Solcat Dash">솔캣 달리기</a> · <a href="/poop/" data-en="Solcat Poop Dodge">솔캣 똥 피하기</a> · <a href="/pack/" data-en="Parcel Packing">택배 차곡차곡</a> · <a href="/chop/" data-en="Solcat Chop Chop">솔캣 채소 썰기</a> · <a href="/word/" data-en="Korean Spelling Puzzle">받아쓰기 낱말 퍼즐</a> · <a href="/clock/" data-en="Clock Reading">시계 맞히기</a> · <a href="/gugu/" data-en="Times Table Elevator">구구단 엘리베이터</a> · <a href="/ramen/" data-en="Ramen Water Pour">라면 물 맞추기</a> · <a href="/acorn/" data-en="Acorn Factory">도토리 공장</a> · <a href="/kitchen/" data-en="Kitchen Alchemy">부엌 연금술</a> · <a href="/battle/" data-en="Notebook Battle">공책 대전</a> · <a href="/grill/" data-en="Meat Grill">고기 굽기</a> · <a href="/bungeo/" data-en="Fish Bread Bakery">붕어빵 굽기</a> · <a href="/money/" data-en="Spend 10 Billion Won">용돈 100억 쓰기</a> · <a href="/rope/" data-en="World’s Longest Jump Rope">세상에서 제일 긴 줄넘기</a> · <a href="/lunch/" data-en="School Lunch Rules">급식 규칙 지키기</a> · <a href="/pizza/" data-en="Perfect Circle Pizza">완벽한 동그라미 피자</a> · <a href="/time/" data-en="Class Time Travel">우리 반 시간여행</a> · <a href="/fart/" data-en="Fart Station">방구 정거장</a></p>
+<p class="ftGuide"><span data-en="How to play:">놀이 설명서:</span> <a href="/hammer/" data-en="Solcat Squeaky Hammer">솔캣 뿅망치</a> · <a href="/bus/" data-en="Solcat Bus Stop">솔캣 버스 정류장</a> · <a href="/elevator/" data-en="Solcat Elevator">솔캣 엘리베이터</a> · <a href="/riddle/" data-en="Solcat Riddles">솔캣 수수께끼</a> · <a href="/proverb/" data-en="Proverb Line Match">속담 줄긋기</a> · <a href="/idiom/" data-en="Four-Character Idiom Puzzle">사자성어 퍼즐</a> · <a href="/juice/" data-en="Solcat Juice Shop">솔캣 주스 가게</a> · <a href="/road/" data-en="Solcat Road Link">솔캣 길 잇기</a> · <a href="/paint/" data-en="Paint Mixing">색깔 섞기 물감</a> · <a href="/burger/" data-en="Solcat Burger Shop">솔캣 버거 가게</a> · <a href="/gate/" data-en="Number Gates">숫자 문 통과</a> · <a href="/plane/" data-en="Paper Plane Landing">종이비행기 착지</a> · <a href="/kick/" data-en="Solcat Penalty Kicks">솔캣 승부차기</a> · <a href="/find/" data-en="Find Hidden Solcat">숨은 솔캣 찾기</a> · <a href="/block/" data-en="Block Fill">블록 채우기</a> · <a href="/stack/" data-en="Box Tower">상자 탑 쌓기</a> · <a href="/run/" data-en="Solcat Dash">솔캣 달리기</a> · <a href="/poop/" data-en="Solcat Poop Dodge">솔캣 똥 피하기</a> · <a href="/pack/" data-en="Parcel Packing">택배 차곡차곡</a> · <a href="/chop/" data-en="Solcat Chop Chop">솔캣 채소 썰기</a> · <a href="/word/" data-en="Korean Spelling Puzzle">받아쓰기 낱말 퍼즐</a> · <a href="/clock/" data-en="Clock Reading">시계 맞히기</a> · <a href="/gugu/" data-en="Times Table Elevator">구구단 엘리베이터</a> · <a href="/ramen/" data-en="Ramen Water Pour">라면 물 맞추기</a> · <a href="/acorn/" data-en="Acorn Factory">도토리 공장</a> · <a href="/kitchen/" data-en="Kitchen Alchemy">부엌 연금술</a> · <a href="/battle/" data-en="Notebook Battle">공책 대전</a> · <a href="/grill/" data-en="Meat Grill">고기 굽기</a> · <a href="/bungeo/" data-en="Fish Bread Bakery">붕어빵 굽기</a> · <a href="/money/" data-en="Spend 10 Billion Won">용돈 100억 쓰기</a> · <a href="/rope/" data-en="World’s Longest Jump Rope">세상에서 제일 긴 줄넘기</a> · <a href="/lunch/" data-en="School Lunch Rules">급식 규칙 지키기</a> · <a href="/pizza/" data-en="Perfect Circle Pizza">완벽한 동그라미 피자</a> · <a href="/time/" data-en="Class Time Travel">우리 반 시간여행</a> · <a href="/fart/" data-en="Fart Station">방구 정거장</a></p>
 <p class="ftDad" data-en="Have fun playing, Sol! – Dad">솔이야 게임 재밌게 하렴 - 아빠가</p>
 <p><a class="ftCoffee" href="https://buymeacoffee.com/hogenius" target="_blank" rel="noopener" data-en="☕ Enjoyed it? Buy us a coffee (for grown-ups)">☕ 재미있으셨다면 커피 한 잔 후원해 주세요(어른용)</a></p>
 <p data-en="© 2026 Solcat Playground · solcat.my">© 2026 솔캣 놀이터 · solcat.my</p>
@@ -1322,6 +1332,21 @@ body.bfull{overflow:hidden}
 </div>
 </div>
 </section>
+<section id="v-hammer" hidden>
+<div class="band wrap">
+<div class="top"><a class="back" href="#" data-en="← Playground">← 놀이터</a><h2 data-en="Solcat Squeaky Hammer">솔캣 뿅망치</h2></div>
+<p class="lead" data-en="Prankster raccoons run at Solcat from both sides. When one comes inside the light zone, swing your squeaky hammer that way! Phones: tap the left or right side (or the big buttons). Computers: left click / right click, or the ← → keys. Raccoons bunched together all go down in one swing. Swing at empty air or let a raccoon reach Solcat and it's over. Every 25 raccoons, a boss with a pot lid comes. It takes two hits!">장난꾸러기 너구리들이 양쪽에서 솔캣에게 달려와요. 너구리가 밝은 칸 안에 들어오면 그쪽으로 뿅망치를 휘둘러요! 휴대폰은 판의 왼쪽·오른쪽을 톡(또는 아래 큰 버튼), 컴퓨터는 마우스 왼쪽·오른쪽 클릭이나 ← → 키예요. 겹쳐서 오는 너구리는 한 번에 같이 맞아요. 아무도 없는데 휘두르거나 너구리가 솔캣에게 닿으면 끝! 25마리마다 냄비 뚜껑을 든 대장 너구리가 와요. 두 번 때려야 해요.</p>
+<div class="stage">
+<div class="chBox"><canvas id="hmCv"></canvas><div class="hmPad"><button id="hmL" type="button" data-en="◀ Left">◀ 왼쪽</button><button id="hmR" type="button" data-en="Right ▶">오른쪽 ▶</button></div></div>
+<div class="panel">
+<div class="chStat"><span data-en="Raccoons">너구리</span><span class="big" id="hmScore">0</span></div>
+<div class="chStat"><span id="hmBoss" style="font-size:18px"></span><span id="hmBestLine" style="font-size:16px;color:var(--mute)"></span></div>
+<p class="cmsg" id="hmMsg" aria-live="polite"></p>
+<div class="row"><button class="btn" id="hmGo" type="button"></button><button class="btn ghost" type="button" data-snd></button></div>
+</div>
+</div>
+</div>
+</section>
 <section id="v-bus" hidden>
 <div class="band wrap">
 <div class="top"><a class="back" href="#" data-en="← Playground">← 놀이터</a><h2 data-en="Solcat Bus Stop">솔캣 버스 정류장</h2></div>
@@ -1497,7 +1522,7 @@ function start(data){
     for(let i=0;i<n;i++){const z=10+Math.random()*16,dur=9+Math.random()*10;
       h+=`<i style="left:${(Math.random()*100).toFixed(1)}%;font-size:${z.toFixed(0)}px;opacity:${(.5+Math.random()*.45).toFixed(2)};--sw:${(Math.random()*60-30).toFixed(0)}px;animation-duration:${dur.toFixed(1)}s;animation-delay:-${(Math.random()*dur).toFixed(1)}s">${Math.random()<.6?'❄':'•'}</i>`;}
     sn.innerHTML=h;}
-  const views=['ramen','acorn','kitchen','battle','grill','bungeo','money','rope','lunch','pizza','time','fart','gugu','clock','word','chop','pack','poop','run','stack','block','find','kick','plane','gate','burger','paint','road','juice','idiom','proverb','riddle','elevator','bus'];
+  const views=['ramen','acorn','kitchen','battle','grill','bungeo','money','rope','lunch','pizza','time','fart','gugu','clock','word','chop','pack','poop','run','stack','block','find','kick','plane','gate','burger','paint','road','juice','idiom','proverb','riddle','elevator','bus','hammer'];
   const ENTER={};/* 화면에 들어올 때 할 일 (아래 각 게임에서 등록) */
   /* ===== 언어 (한국어/영어) =====
      data-en 이 붙은 요소는 영어일 때 그 값(HTML)으로, 한국어일 때 원래 내용으로 바꾼다.
@@ -4958,6 +4983,127 @@ function start(data){
   $('#bsRe').onclick=()=>bsStart(bs.lv);
   $('#bsPrev').onclick=()=>{if(bs.lv>1)bsStart(bs.lv-1);};
   $('#bsNext').onclick=()=>{if(bs.lv<=(S.bus.max||0))bsStart(bs.lv+1);};
+  /* ===== 솔캣 뿅망치 =====
+     캔버스 논리 크기 800×HH(4:3). 솔캣은 가운데(HX)에 서 있고, 너구리는 양쪽 끝에서 가운데로 걸어온다.
+     왼쪽/오른쪽을 누르면 그쪽으로 뿅망치를 휘두른다. 닿는 거리(HR) 안의 그쪽 너구리는 한 번에 모두 맞는다(겹치면 같이).
+     닿는 거리 안에 아무도 없는데 휘두르면(헛방망이) 끝, 너구리가 HC까지 오면(잡힘) 끝. 처음 1초는 헛방망이를 봐준다.
+     25마리마다 냄비 뚜껑을 든 대장 너구리: 첫 번째 방망이는 뚜껑으로 막고 뒤로 밀려나며, 두 번째에 맞는다.
+     속도 150 → 한 마리마다 +2.4 → 최대 300(닿는 거리 118px를 0.39초에 지나감). 입력: 터치는 위치, 마우스는 왼쪽/오른쪽 버튼, 키보드 ← → */
+  S.hammer=S.hammer||{best:0};
+  const hmCv=$('#hmCv'),hmX=hmCv.getContext('2d'),HW=800,HX=400,HR=180,HC=62;let HH=600;
+  const hm={on:false,over:false,t:0,n:0,boss:0,foes:[],fly:[],pops:[],sw:null,face:1,next:1,dead:0,why:'',bossDue:false};
+  const HGY=()=>HH-90;
+  const HDPR=()=>Math.min(3,window.devicePixelRatio||1);
+  const hmFit=()=>{const r=hmCv.getBoundingClientRect();if(!r.width)return;const d=HDPR();
+    HH=Math.round(HW*r.height/r.width);hmCv.width=Math.round(r.width*d);hmCv.height=Math.round(r.height*d);hmX.setTransform(hmCv.width/HW,0,0,hmCv.height/HH,0,0);};
+  window.addEventListener('resize',hmFit);
+  /* 이모지는 한 번 그림으로 구워 두고 옮겨 그린다(달리기와 같은 방식) */
+  const HSPR={};
+  const hmEmo=(x,e,fs,cx,by)=>{const k=hmCv.width/HW||1,key=e+fs+'|'+k.toFixed(3);let sp=HSPR[key];
+    if(!sp){const W=Math.ceil(fs*1.6),c=document.createElement('canvas');c.width=c.height=Math.ceil(W*k);const g=c.getContext('2d');g.scale(k,k);
+      g.font=fs+'px serif';g.textAlign='center';g.textBaseline='alphabetic';g.fillText(e,W/2,W*.78);sp=HSPR[key]={c,W};}
+    x.drawImage(sp.c,cx-sp.W/2,by-sp.W*.78,sp.W,sp.W);};
+  const hmSp=()=>Math.min(300,150+hm.n*2.4);
+  const hmPaint=()=>{$('#hmScore').textContent=hm.n;
+    $('#hmBoss').textContent=LT(`👑 대장 ${hm.boss}마리`,`👑 Bosses ${hm.boss}`);
+    $('#hmBestLine').textContent=S.hammer.best?LT(`최고 ${S.hammer.best}마리`,`Best ${S.hammer.best}`):'';
+    $('#hmGo').textContent=hm.on?LT('뿅뿅 중…','Bonking…'):hm.over?LT('다시 시작','Play again'):LT('시작','Start');$('#hmGo').disabled=hm.on;
+    hmCv.setAttribute('aria-label',LT('솔캣과 너구리들이 있는 마당','A yard with Solcat and raccoons'));};
+  const hmPlayMsg=()=>LT('너구리가 밝은 칸에 들어오면 그쪽으로 뿅! 아무도 없을 때 휘두르면 끝나요.','When a raccoon steps into the light zone, bonk that way! Swinging at nobody ends the game.');
+  const hmIntro=()=>{if(!hm.on&&!hm.over)$('#hmMsg').textContent=LT('시작을 누르면 너구리들이 와요.','Press Start and the raccoons come.');};
+  const hmEndSay=()=>{if(!hm.over)return;const nb=hm.nb;
+    $('#hmMsg').textContent=(hm.why==='miss'?LT('헛방망이! ','Swung at nothing! '):LT('너구리에게 잡혔어요! ','A raccoon got you! '))
+      +LT(`너구리 ${hm.n}마리를 뿅 했어요.`,`You bonked ${hm.n} raccoons.`)+(nb?LT(' 새 최고 기록!',' New best!'):'');};
+  LANGCB.push(()=>{hmPaint();if(hm.over)hmEndSay();else if(hm.on)$('#hmMsg').textContent=hmPlayMsg();else hmIntro();});
+  const hmPop=(x,y,txt,c)=>hm.pops.push({x,y,txt,c:c||'#ffd23f',l:.9});
+  /* 새 너구리: 양쪽 중 아무 데서나. 8마리부터 가끔 바로 뒤에 한 마리 더(같이 맞히기) */
+  const hmSpawn=()=>{const sp=hmSp();
+    if(hm.bossDue&&!hm.foes.some(f=>f.boss)){hm.bossDue=false;const side=Math.random()<.5?-1:1;
+      hm.foes.push({side,x:HX+side*(HW/2+60),v:sp*.7,boss:true,lid:true,ph:Math.random()*6});sfx('bonus');
+      hmPop(HX,HH*.28,LT('👑 대장 너구리! 두 번 뿅!','👑 Boss raccoon! Bonk it twice!'),'#ffb3c7');return;}
+    const side=Math.random()<.5?-1:1,v=sp*(.8+Math.random()*.45);
+    hm.foes.push({side,x:HX+side*(HW/2+50),v,ph:Math.random()*6});
+    if(hm.n>=8&&Math.random()<.22)hm.foes.push({side,x:HX+side*(HW/2+50+44),v,ph:Math.random()*6});};
+  const hmGap=()=>Math.max(.45,1.25-hm.n*.012)*(.7+Math.random()*.6)*(hm.foes.some(f=>f.boss)?1.5:1);
+  const hmDie=why=>{hm.on=false;hm.over=true;hm.dead=1;hm.why=why;hm.nb=hm.n>(S.hammer.best||0);if(hm.nb){S.hammer.best=hm.n;save();}
+    hmEndSay();sfx('bad');setTimeout(()=>sfx(hm.nb?'perfect':'end'),350);
+    if(hm.nb&&hm.n>0)toast(LT(`🔨 새 최고 기록! 너구리 ${hm.n}마리`,`🔨 New best! ${hm.n} raccoons`));hmPaint();};
+  const hmSwing=side=>{if(!hm.on)return;hm.face=side;hm.sw={side,t:.16};
+    const hits=hm.foes.filter(f=>f.side===side&&Math.abs(f.x-HX)<=HR);
+    if(!hits.length){if(hm.t<1){sfx('flip');return;}hmDie('miss');return;}
+    let k=0;
+    for(const f of hits){
+      if(f.boss&&f.lid){f.lid=false;f.x=HX+side*(HR+90);sfx('place');hmPop(f.x,HGY()-190,LT('쨍! 뚜껑으로 막았어요','Clang! Blocked by the lid'),'#dfe6ee');
+        hm.fly.push({x:f.x,y:HGY()-60,vx:side*260,vy:-620,r:0,vr:side*9,e:'lid',l:1.4});continue;}
+      f.gone=true;k++;if(f.boss){hm.boss++;hmPop(HX,HH*.28,LT('👑 대장 너구리 뿅!','👑 Boss bonked!'),'#ffb3c7');}
+      hm.fly.push({x:f.x,y:HGY(),vx:side*(380+Math.random()*120),vy:-560-Math.random()*160,r:0,vr:side*(8+Math.random()*4),e:'🦝',fs:f.boss?120:92,l:1.4});}
+    hm.foes=hm.foes.filter(f=>!f.gone);
+    if(k){const was=hm.n;hm.n+=k;sfx(k>1||hits.some(f=>f.boss)?'perfect':'pop');
+      hmPop(HX+side*HR*.7,HGY()-170,k>1?LT(`뿅뿅! ${k}마리 한 번에!`,`Bonk! ${k} at once!`):LT('뿅!','Bonk!'));
+      if(Math.floor(hm.n/25)>Math.floor(was/25))hm.bossDue=true;hmPaint();}};
+  const hmStart=()=>{if(hm.on)return;Object.assign(hm,{on:true,over:false,t:0,n:0,boss:0,foes:[],fly:[],pops:[],sw:null,face:1,next:1,dead:0,why:'',bossDue:false,nb:false});
+    $('#hmMsg').textContent=hmPlayMsg();sfx('start');hmPaint();if(innerWidth<=720)hmCv.parentNode.scrollIntoView({block:'center',behavior:'smooth'});};
+  /* 마우스: 왼쪽 버튼=왼쪽, 오른쪽 버튼=오른쪽. 터치·펜: 누른 위치(판의 왼쪽 반/오른쪽 반) */
+  hmCv.addEventListener('pointerdown',e=>{e.preventDefault();
+    if(!hm.on){if(!hm.over||hm.dead<=0)hmStart();return;}
+    let side;if(e.pointerType==='mouse')side=e.button===2?1:-1;else{const r=hmCv.getBoundingClientRect();side=e.clientX<r.left+r.width/2?-1:1;}
+    hmSwing(side);});
+  hmCv.addEventListener('contextmenu',e=>e.preventDefault());
+  const HMKEY={ArrowLeft:-1,a:-1,A:-1,ArrowRight:1,d:1,D:1};
+  window.addEventListener('keydown',e=>{if($('#v-hammer').hidden)return;
+    if(e.key in HMKEY){e.preventDefault();if(e.repeat)return;if(!hm.on){if(hm.dead<=0)hmStart();return;}hmSwing(HMKEY[e.key]);}
+    else if(e.key===' '&&!hm.on){e.preventDefault();if(hm.dead<=0)hmStart();}});
+  for(const [id,side] of [['#hmL',-1],['#hmR',1]]){const b=$(id);
+    b.addEventListener('pointerdown',e=>{e.preventDefault();b.classList.add('on');if(!hm.on){if(!hm.over||hm.dead<=0)hmStart();return;}hmSwing(side);});
+    for(const k of ['pointerup','pointercancel','pointerleave'])b.addEventListener(k,()=>b.classList.remove('on'));
+    b.addEventListener('contextmenu',e=>e.preventDefault());}
+  /* 뿅망치: 손잡이 끝(솔캣 손)을 축으로 돌린다. 평소엔 살짝 앞으로 기울이고, 휘두르면 앞쪽 아래로 내려친다 */
+  const hmHammer=(x,face,ang)=>{const G=HGY();x.save();x.translate(HX+face*30,G-62);x.scale(face*1.35,1.35);x.rotate(ang);
+    x.lineCap='round';x.strokeStyle='#1b1a17';x.lineWidth=11;x.beginPath();x.moveTo(0,0);x.lineTo(0,-72);x.stroke();
+    x.strokeStyle='#c8874a';x.lineWidth=6;x.stroke();
+    x.fillStyle='#ff4d6d';x.strokeStyle='#1b1a17';x.lineWidth=3;x.beginPath();x.roundRect(-30,-104,60,34,10);x.fill();x.stroke();
+    x.strokeStyle='#ffd23f';x.lineWidth=6;x.beginPath();x.moveTo(-16,-102);x.lineTo(-16,-72);x.moveTo(16,-102);x.lineTo(16,-72);x.stroke();x.restore();};
+  const hmLid=(x,cx,cy,face)=>{x.save();x.translate(cx,cy);x.fillStyle='#c9d2dc';x.strokeStyle='#1b1a17';x.lineWidth=3;
+    x.beginPath();x.ellipse(0,0,18,48,0,0,7);x.fill();x.stroke();x.fillStyle='#8a96a3';x.beginPath();x.ellipse(-face*8,0,6,9,0,0,7);x.fill();x.stroke();x.restore();};
+  const hmDraw=()=>{const x=hmX,G=HGY(),boss=hm.foes.some(f=>f.boss);
+    const sky=x.createLinearGradient(0,0,0,G);sky.addColorStop(0,boss?'#7a5fc0':'#7cc4ff');sky.addColorStop(1,boss?'#e3c6ff':'#dff1ff');x.fillStyle=sky;x.fillRect(0,0,HW,G);
+    x.fillStyle='rgba(255,255,255,.85)';for(const [cx,cy,r] of [[130,80,26],[165,70,32],[200,84,24],[600,60,22],[632,52,28],[662,64,20]]){x.beginPath();x.arc(cx,cy,r,0,7);x.fill();}
+    x.fillStyle='#d9a066';x.strokeStyle='#1b1a17';x.lineWidth=3;for(let fx=20;fx<HW;fx+=56){x.fillRect(fx,G-64,24,64);x.strokeRect(fx,G-64,24,64);}
+    x.fillRect(0,G-50,HW,10);x.strokeRect(-4,G-50,HW+8,10);
+    x.fillStyle='#9bd16f';x.fillRect(0,G,HW,HH-G);x.fillStyle='#1b1a17';x.fillRect(0,G-2,HW,4);
+    /* 닿는 거리: 땅 위 밝은 칸 */
+    x.fillStyle='rgba(255,246,201,.85)';x.beginPath();x.roundRect(HX-HR,G+10,HR*2,30,15);x.fill();
+    x.strokeStyle='rgba(27,26,23,.35)';x.lineWidth=2;x.setLineDash([6,6]);x.beginPath();x.moveTo(HX-HR,G+4);x.lineTo(HX-HR,G+38);x.moveTo(HX+HR,G+4);x.lineTo(HX+HR,G+38);x.stroke();x.setLineDash([]);
+    for(const f of hm.foes){const fs=f.boss?120:92,bob=hm.on?Math.abs(Math.sin(hm.t*12+f.ph))*6:0;
+      x.save();x.translate(f.x,G+4-bob);if(f.side<0)x.scale(-1,1);hmEmo(x,'🦝',fs,0,0);x.restore();
+      if(f.boss){hmEmo(x,'👑',46,f.x,G-fs*.86-bob);if(f.lid)hmLid(x,f.x-f.side*fs*.42,G-fs*.38-bob,f.side);}}
+    /* 솔캣: 휘두르는 쪽을 본다. 🐈는 왼쪽을 보므로 오른쪽일 때 뒤집는다 */
+    x.save();x.translate(HX,G+4);if(hm.dead>0)x.rotate(-hm.face*Math.PI*.5*(1-hm.dead));if(hm.face>0)x.scale(-1,1);hmEmo(x,'🐈',110,0,0);x.restore();
+    const sw=hm.sw;hmHammer(x,sw?sw.side:hm.face,sw?.3+(1-sw.t/.16)*1.5:.3);
+    if(hm.over)hmEmo(x,'💫',50,HX,G-110);
+    for(const fl of hm.fly){x.save();x.globalAlpha=Math.min(1,fl.l);x.translate(fl.x,fl.y);x.rotate(fl.r);
+      if(fl.e==='lid')hmLid(x,0,0,1);else{hmEmo(x,fl.e,fl.fs,0,fl.fs*.3);hmEmo(x,'💫',30,0,-fl.fs*.6);}x.restore();}x.globalAlpha=1;
+    x.textAlign='center';x.textBaseline='alphabetic';
+    for(const p of hm.pops){x.globalAlpha=Math.min(1,p.l*2);x.font='bold 34px Jua,sans-serif';x.lineWidth=6;x.strokeStyle='#1b1a17';
+      x.strokeText(p.txt,p.x,p.y);x.fillStyle=p.c;x.fillText(p.txt,p.x,p.y);}x.globalAlpha=1;
+    if(!hm.on){x.fillStyle='rgba(27,26,23,.45)';x.fillRect(0,HH*.3-44,HW,88);x.fillStyle='#fff';x.font='36px Jua,sans-serif';x.textBaseline='middle';
+      x.fillText(hm.over?LT('뿅! 시작을 누르면 다시 해요','Press Start to play again'):LT('판을 누르면 시작해요','Tap the board to start'),HW/2,HH*.3);}};
+  let hmPrev=0;
+  const hmLoop=ts=>{requestAnimationFrame(hmLoop);if($('#v-hammer').hidden){hmPrev=0;return;}
+    if(!hmCv.width||Math.abs(hmCv.getBoundingClientRect().width*HDPR()-hmCv.width)>2)hmFit();
+    const dt=Math.max(0,Math.min(.04,hmPrev?(ts-hmPrev)/1000:0));hmPrev=ts;
+    if(hm.dead>0)hm.dead=Math.max(0,hm.dead-dt*1.6);
+    if(hm.sw){hm.sw.t-=dt;if(hm.sw.t<=0)hm.sw=null;}
+    if(hm.on){hm.t+=dt;hm.next-=dt;if(hm.next<=0){hmSpawn();hm.next=hmGap();}
+      for(const f of hm.foes){f.x-=f.side*f.v*dt;if(Math.abs(f.x-HX)<=HC){hmDie('catch');break;}}}
+    for(const fl of hm.fly){fl.vy+=1500*dt;fl.x+=fl.vx*dt;fl.y+=fl.vy*dt;fl.r+=fl.vr*dt;fl.l-=dt;}hm.fly=hm.fly.filter(fl=>fl.l>0);
+    for(const p of hm.pops){p.y-=40*dt;p.l-=dt;}hm.pops=hm.pops.filter(p=>p.l>0);
+    hmDraw();};
+  requestAnimationFrame(hmLoop);
+  $('#hmGo').onclick=hmStart;
+  ENTER.hammer=()=>{hmFit();hmPaint();hmIntro();};
+  hmPaint();hmIntro();
+
   ENTER.bus=()=>{if(!bs.cars.length&&!bs.queue.length)bsStart(S.bus.lv||1);else bsFit();};
   window.addEventListener('resize',()=>{if(!$('#v-bus').hidden)bsFit();});
   LANGCB.push(()=>{if($('#bsMsg'))$('#bsMsg').textContent=LT(...bs.msg);if(bs.act.length)bsBtns(bs.act);bsSlots();bsPaint();});
@@ -5217,6 +5363,7 @@ function start(data){
   /* 친구에게 보내기: 게임마다 제목 줄 오른쪽에 버튼. solcat.my/#게임 링크와 (기록이 있으면) 자랑 문구를 보낸다.
      휴대폰은 기본 공유 창(카톡 등), 공유 창이 없으면 클립보드에 복사. 보낸 횟수는 GoatCounter 이벤트 share-게임 */
   const BRAG={
+    hammer:()=>S.hammer.best&&LT(`솔캣 뿅망치에서 너구리 ${S.hammer.best}마리 뿅!`,`I bonked ${S.hammer.best} raccoons in Solcat Squeaky Hammer!`),
     bus:()=>S.bus.max&&LT(`솔캣 버스 정류장 레벨 ${S.bus.max} 클리어!`,`I cleared level ${S.bus.max} of Solcat Bus Stop!`),
     elevator:()=>S.elev.best&&LT(`솔캣 엘리베이터 손님 ${S.elev.best}명 태우기!`,`I carried ${S.elev.best} riders in Solcat Elevator!`),
     riddle:()=>S.riddle.best&&LT(`솔캣 수수께끼 ⭐${S.riddle.best}점!`,`I scored ⭐${S.riddle.best} in Solcat Riddles!`),
