@@ -5052,16 +5052,20 @@ function start(data){
     Object.assign(rk,{ph:'fuel',hp:3,inv:0,t:0,m:0,fish:0,lane:1,lx:1,fuel:0,cd:3,boost:0,sp:300,top:0,obs:[],pops:[],gap:0,lastFree:null,dead:0,nb:false,why:''});
     sfx('start');rkPaint();rkSay();if(innerWidth<=720)rkCv.parentNode.scrollIntoView({block:'end',behavior:'smooth'});};
   const rkFuel=()=>{if(rk.ph!=='fuel')return;rk.fuel=Math.min(100,rk.fuel+10);sfx(rk.fuel>=100?'bonus':'plop');};
-  const rkLaunch=()=>{if(rk.ph!=='fuel')return;rk.ph='fly';rk.t=rk.fuel/10*(50/.45)/8;rk.boost=.8;rk.gap=140;sfx('perfect');
+  const rkLaunch=()=>{if(rk.ph!=='fuel')return;rk.ph='fly';rk.t=rk.fuel/10*(50/.45)/8;rk.boost=.8;rkFill();sfx('perfect');
     rkPop(QW/2,QH*.42,rk.fuel>=100?LT('연료 가득! 최고 속도로 출발!','Full tank! Top-speed start!'):LT(`연료 ${rk.fuel}%! 그만큼 빠르게 출발!`,`Fuel ${rk.fuel}%! Starting that much faster!`));rkPaint();rkSay();};
   const rkMove=d=>{if(rk.ph!=='fly')return;const n=Math.max(0,Math.min(2,rk.lane+d));if(n!==rk.lane){rk.lane=n;sfx('flip');}};
   const rkDie=why=>{rk.ph='over';rk.why=why;rk.dead=1;const sc=Math.floor(rk.m);rk.nb=sc>(S.rocket.best||0);if(rk.nb){S.rocket.best=sc;save();}
     sfx('bad');setTimeout(()=>sfx(rk.nb?'perfect':'end'),350);if(rk.nb&&sc>0)toast(LT(`🚀 새 최고 기록! ${sc.toLocaleString('ko-KR')}m`,`🚀 New best! ${sc.toLocaleString('en-US')} m`));rkPaint();rkSay();};
   /* 운석 한 줄: 막을 줄 1~2개(항상 하나는 비움). 빈 줄에 가끔 🐟 */
   const rkRock=()=>{const pts=[];for(let i=0;i<9;i++)pts.push(.78+Math.random()*.22);return {pts,rot:Math.random()*6,vr:(Math.random()-.5)*1.2,cr:[[-.3,-.2,.22],[.28,.15,.16],[-.05,.38,.12]]};};
+  /* 운석 줄은 화면 위 아주 먼 곳(RKFAR)에서 만들어 원근 화면에서 지평선 근처부터 보이게 함. 위에서 보는 화면에선 화면 밖이라 안 보임.
+     발사 때 첫 줄(예전처럼 이륙 0.8초 + 140px 뒤 도착)부터 RKFAR까지 줄을 미리 채워 출발 타이밍·간격은 예전과 같음 */
+  const RKFAR=-5000;
+  const rkFill=()=>{rk.sp=Math.min(1400,300+rk.t*8);const g=Math.max(400,440-rk.t*4);let y=-80-140-rk.sp*.8;while(y>=RKFAR){rkRow(y);y-=g;}rk.gap=RKFAR-y;};
   /* 운석은 한 줄에 항상 2개(빈 줄 1개). 다음 빈 줄은 지난 빈 줄의 바로 옆 줄만: 매 줄 버튼을 꼭 한 번 누르게(같은 줄 반복·두 칸 이동 금지, 사용자 요청). 첫 줄은 가운데 기준이라 왼쪽이나 오른쪽 */
-  const rkRow=()=>{const p=rk.lastFree?rk.lastFree[0]:1,cand=[p-1,p+1].filter(l=>l>=0&&l<3),fl=cand[Math.floor(Math.random()*cand.length)],block=[0,1,2].filter(l=>l!==fl);
-    for(const l of block)rk.obs.push({k:'rock',lane:l,y:-80,r:69,...rkRock()});
+  const rkRow=(yy=-80)=>{const p=rk.lastFree?rk.lastFree[0]:1,cand=[p-1,p+1].filter(l=>l>=0&&l<3),fl=cand[Math.floor(Math.random()*cand.length)],block=[0,1,2].filter(l=>l!==fl);
+    for(const l of block)rk.obs.push({k:'rock',lane:l,y:yy,r:69,...rkRock()});
     const free=[fl];rk.lastFree=free;
     };
   const rkMet=()=>{const f=rk.lastFree||[0,1,2],ln=f[Math.floor(Math.random()*f.length)];rk.obs.push({k:'met',lane:ln,y:-40,r:20,warn:.8});};
@@ -5096,7 +5100,7 @@ function start(data){
         for(let i=0;i<=24;i++){const wy=QH+200-i*i*12,[px,py]=rkP(lx,wy,pv);if(i)x.lineTo(px,py);else x.moveTo(px,py);}x.stroke();}}
     /* 먼 것부터 그려야 가까운 운석이 위에 옴 */
     for(const o of [...rk.obs].sort((a,b)=>a.y-b.y)){const cx=QLX(o.lane);
-      if(o.k==='rock'){if(pv>0){const [px,py,sc]=rkP(cx,o.y,pv);x.save();x.globalAlpha=Math.min(1,Math.max(0,(o.y+80)/140*pv+(1-pv)));rkDrawRock(x,{...o,y:py,r:o.r*sc},px);x.restore();}else rkDrawRock(x,o,cx);}
+      if(o.k==='rock'){if(pv<=0&&o.y<-o.r-10)continue;if(pv>0&&o.y<RKFAR+60)continue;if(pv>0){const [px,py,sc]=rkP(cx,o.y,pv);x.save();x.globalAlpha=Math.min(1,Math.max(0,(o.y-RKFAR)/900*pv+(1-pv)));rkDrawRock(x,{...o,y:py,r:o.r*sc},px);x.restore();}else rkDrawRock(x,o,cx);}
       else if(o.k==='fish')rkEmo(x,'🐟',44,cx,o.y+16);
       else if(o.k==='met'){if(o.warn>0){if(Math.floor(o.warn*8)%2===0)rkEmo(x,'⚠️',42,cx,54);}
         else{x.strokeStyle='rgba(255,176,46,.6)';x.lineWidth=10;x.lineCap='round';x.beginPath();x.moveTo(cx,o.y-70);x.lineTo(cx,o.y);x.stroke();x.fillStyle='#ff8a00';x.strokeStyle='#1b1a17';x.lineWidth=3;x.beginPath();x.arc(cx,o.y,o.r,0,7);x.fill();x.stroke();x.fillStyle='#ffe066';x.beginPath();x.arc(cx-5,o.y-5,o.r*.45,0,7);x.fill();}}}
@@ -5124,7 +5128,7 @@ function start(data){
     if(rk.ph==='fuel'){rk.cd-=dt;if(rk.cd<=0)rkLaunch();}
     else if(rk.ph==='fly'){const boosting=rk.boost>0;if(boosting)rk.boost-=dt;
       rk.sp=Math.min(1400,300+rk.t*8);rk.top=Math.max(rk.top||0,rk.sp);const v=rk.sp*dt,mOld=rk.m;rk.m+=v/8;
-      if(!boosting){rk.gap-=v;if(rk.gap<=0){rkRow();rk.gap=Math.max(400,440-rk.t*4);}}
+      rk.gap-=v;if(rk.gap<=0){rkRow(RKFAR+rk.gap);rk.gap+=Math.max(400,440-rk.t*4);}
       if(rk.metDue!=null){rk.metDue-=dt;if(rk.metDue<=0){rk.metDue=null;rkMet();}}
       for(const o of rk.obs){if(o.k==='met'){if(o.warn>0){o.warn-=dt;continue;}o.y+=v*2.3+dt*120;}else{o.y+=v;if(o.rot!=null)o.rot+=o.vr*dt;}}
       const Y=QRY();
