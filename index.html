@@ -1345,7 +1345,7 @@ body.bfull{overflow:hidden}
 <section id="v-rocket" hidden>
 <div class="band wrap">
 <div class="top"><a class="back" href="#" data-en="← Playground">← 놀이터</a><h2 data-en="Solcat Rocket">솔캣 로켓</h2></div>
-<p class="lead" data-en="Before launch, tap ⛽ Fuel as fast as you can during the 3-2-1 countdown. More fuel means a faster start: harder, but you climb higher sooner! Press 🚀 Launch, or it launches by itself when the countdown ends. In flight, move between three lanes (left, middle, right) to dodge asteroids. The rocket is long, so move too early and you clip a passing asteroid; too late and you hit the one ahead. Timing matters! You have 3 ❤️. Grab 🐟 for +20 m. Phones: tap the left or right side (or the big buttons). Computers: left click = fuel / move left, right click = launch / move right, or the ← → keys.">발사 전 3·2·1 카운트다운 동안 ⛽ 연료를 마구 눌러요. 연료를 많이 넣을수록 처음부터 빠르게 날아요. 더 어렵지만 더 빨리 높이 올라가요! 🚀 발사를 누르거나 카운트가 끝나면 날아올라요. 하늘에서는 왼쪽·가운데·오른쪽 세 줄을 옮겨 다니며 운석을 피해요. 로켓이 길어서 너무 일찍 옮기면 옆으로 지나가는 운석에, 너무 늦으면 앞 운석에 부딪혀요. 타이밍이 중요해요! ❤️는 3개, 🐟를 먹으면 20m 더! 휴대폰은 판의 왼쪽·오른쪽을 톡(또는 아래 큰 버튼), 컴퓨터는 마우스 왼쪽 클릭이 연료·왼쪽, 오른쪽 클릭이 발사·오른쪽이에요. ← → 키도 돼요.</p>
+<p class="lead" data-en="Before launch, tap ⛽ Fuel as fast as you can during the 3-2-1 countdown. More fuel means a faster start: harder, but you climb higher sooner! Press 🚀 Launch, or it launches by itself when the countdown ends. In flight, move between three lanes (left, middle, right) to dodge asteroids. The rocket is long, so move too early and you clip a passing asteroid; too late and you hit the one ahead. Timing matters! You have 3 ❤️. Phones: tap the left or right side (or the big buttons). Computers: left click = fuel / move left, right click = launch / move right, or the ← → keys.">발사 전 3·2·1 카운트다운 동안 ⛽ 연료를 마구 눌러요. 연료를 많이 넣을수록 처음부터 빠르게 날아요. 더 어렵지만 더 빨리 높이 올라가요! 🚀 발사를 누르거나 카운트가 끝나면 날아올라요. 하늘에서는 왼쪽·가운데·오른쪽 세 줄을 옮겨 다니며 운석을 피해요. 로켓이 길어서 너무 일찍 옮기면 옆으로 지나가는 운석에, 너무 늦으면 앞 운석에 부딪혀요. 타이밍이 중요해요! ❤️는 3개예요. 휴대폰은 판의 왼쪽·오른쪽을 톡(또는 아래 큰 버튼), 컴퓨터는 마우스 왼쪽 클릭이 연료·왼쪽, 오른쪽 클릭이 발사·오른쪽이에요. ← → 키도 돼요.</p>
 <div class="stage">
 <div class="chBox"><canvas id="rkCv"></canvas><div class="rkPad"><button id="rkL" type="button"></button><button id="rkR" type="button"></button></div></div>
 <div class="panel">
@@ -5011,7 +5011,7 @@ function start(data){
   /* ===== 솔캣 로켓 =====
      캔버스 논리 크기 480×RKH(PC 3:4, 휴대폰 4:5). 세 줄(왼쪽·가운데·오른쪽) 중 한 줄에 로켓이 있고, 위에서 운석이 내려온다.
      흐름: 대기 → 연료(3초 카운트다운 동안 연타, 한 번에 +5, 최대 100) → 발사(버튼 또는 카운트 끝) → 이륙 0.8초(장애물 없음). 연료 = 시작 난이도: 발사 때 rk.t = 연료%×0.3초로 시작해 속도·두 줄 운석이 그만큼 진행된 상태(연료 100% = 30초 지점, 속도 470) → 비행 → 끝.
-     ❤️ 3개, 부딪히면 1.4초 무적. 줄 사이 간격 = max(560 - 3×초, (로켓 길이+운석 지름+속도×0.3초)×1.3). 줄을 옮기자마자 다음 줄에 박는다는 의견으로 1.3배 넓힘. 줄마다 운석: 한 번에 1줄, 12초부터 2줄까지(항상 한 줄은 빈다). 별똥별(⚠️ 예고 뒤 떨어짐)은 사용자 요청으로 뺌(rkMet 코드는 남아 있지만 부르지 않음). 🐟 = +20m.
+     ❤️ 3개, 부딪히면 1.4초 무적. 줄 사이 간격 = max(560 - 3×초, (로켓 길이+운석 지름+속도×0.3초)×1.3). 줄을 옮기자마자 다음 줄에 박는다는 의견으로 1.3배 넓힘. 줄마다 운석: 한 번에 1줄, 12초부터 2줄까지(항상 한 줄은 빈다). 별똥별(⚠️ 예고 뒤 떨어짐)은 사용자 요청으로 뺌(rkMet 코드는 남아 있지만 부르지 않음). 🐟(+20m)는 사용자 요청으로 뺌.
      속도(px/초) 260 → 초당 +7 → 최대 640. 높이 m = 지나온 px / 8. 높이에 따라 구역 이름과 하늘색이 바뀐다.
      입력: 터치는 판의 왼쪽/오른쪽 반, 마우스는 왼쪽/오른쪽 버튼, 키보드 ← →(연료 단계: ←·스페이스 = 연료, →·엔터 = 발사) */
   S.rocket=S.rocket||{best:0};
@@ -5059,7 +5059,7 @@ function start(data){
   const rkRock=()=>{const pts=[];for(let i=0;i<9;i++)pts.push(.78+Math.random()*.22);return {pts,rot:Math.random()*6,vr:(Math.random()-.5)*1.2,cr:[[-.3,-.2,.22],[.28,.15,.16],[-.05,.38,.12]]};};
   const rkRow=()=>{const two=rk.t>12&&Math.random()<Math.min(.55,.2+rk.t*.008),lanes=[0,1,2].sort(()=>Math.random()-.5),block=lanes.slice(0,two?2:1);
     for(const l of block)rk.obs.push({k:'rock',lane:l,y:-80,r:QW/6*.86,...rkRock()});
-    const free=lanes.filter(l=>!block.includes(l));rk.lastFree=free;if(Math.random()<.35)rk.obs.push({k:'fish',lane:free[Math.floor(Math.random()*free.length)],y:-60,r:24});
+    const free=lanes.filter(l=>!block.includes(l));rk.lastFree=free;
     };
   const rkMet=()=>{const f=rk.lastFree||[0,1,2],ln=f[Math.floor(Math.random()*f.length)];rk.obs.push({k:'met',lane:ln,y:-40,r:20,warn:.8});};
   /* 로켓: 흰 몸통 + 빨간 날개 + 둥근 창(솔캣) + 불꽃 */
