@@ -5117,9 +5117,12 @@ function start(data){
       const Y=QRY();
       if(rk.inv>0)rk.inv-=dt;
       /* 로켓이 길어서, 줄을 너무 일찍 옮기면 옆으로 지나가는 운석 꼬리에, 너무 늦으면 위 운석에 박는다 */
-      const top=Y-64*QSC,bot=Y+46*QSC;
-      for(const o of rk.obs){if(o.lane!==rk.lane||o.warn>0)continue;const rr=o.k==='fish'?o.r:o.r*.8;
-        if(o.y+rr<top||o.y-rr>bot)continue;
+      /* 판정은 화면에 보이는 그대로: 로켓은 몸통(코 아래 ~ 날개가 시작되는 곳, 창문 포함)만 둥근 막대(반지름 18×QSC), 날개·꼬리·불꽃은 빼고.
+         운석은 그림 반지름의 68% 동그라미. 로켓 가로 위치는 줄 번호가 아니라 지금 그려지는 위치(rk.lx). 예전(줄 번호 + 로켓 전체 길이 + 운석 80%)은
+         운석이 다 지나간 것처럼 보여도 날개 옆에 걸려 부딪힌다는 의견으로 바꿈 */
+      const top=Y-64*QSC,sx=QW*(1+2*rk.lx)/6,ca=Y-46*QSC,cb=Y+8*QSC,cr=18*QSC;
+      for(const o of rk.obs){if(o.warn>0)continue;const rr=o.k==='fish'?o.r:o.r*.68,ox=QLX(o.lane),cy=Math.max(ca,Math.min(cb,o.y));
+        if(Math.hypot(ox-sx,o.y-cy)>rr+cr)continue;
         if(o.k==='fish'){o.got=true;rk.m+=20;rk.fish++;sfx('bonus');rkPop(QLX(o.lane),top-30,'+20m 🐟');continue;}
         if(rk.inv>0)continue;o.got=true;rk.hp--;
         if(rk.hp<=0){rkDie(o.k);break;}
