@@ -564,9 +564,11 @@ body.bfull{overflow:hidden}
 .bsBox{display:flex;flex-direction:column;gap:10px}
 .bsQRow{display:flex;align-items:center;gap:8px;padding:8px;border:3px solid #1b1a17;border-radius:14px;background:#fff8e6;color:#1b1a17;min-height:58px}
 .bsGate{flex:none;padding:4px 8px;border-radius:10px;background:#2f9e5b;color:#fff;font-family:Jua,sans-serif;font-size:14px;line-height:1.1;text-align:center}
-.bsQ{display:flex;gap:4px;overflow:hidden;flex:1;align-items:center;min-width:0}
-.bsP{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid #fff;box-shadow:0 2px 0 rgba(0,0,0,.25);display:grid;place-items:center;font-size:11px;font-weight:900;line-height:1}
-.bsP.first{width:32px;height:32px;font-size:15px;box-shadow:0 0 0 3px #1b1a17}
+.bsQ{display:flex;gap:4px;overflow:hidden;flex:1;align-items:flex-end;min-width:0;padding-top:11px}
+.bsP{flex:none;width:18px;height:30px;display:flex;flex-direction:column;align-items:center}
+.bsP s{display:block;width:13px;height:13px;border-radius:50%;background:#ffd8b0;border:2px solid var(--c);box-sizing:border-box;margin-bottom:1px}
+.bsP i{display:grid;place-items:center;width:18px;height:16px;border-radius:9px 9px 4px 4px;background:var(--c);color:var(--t);font-style:normal;font-size:9px;font-weight:900;line-height:1}
+.bsP.first{transform:scale(1.35);transform-origin:50% 100%;margin:0 6px 0 3px}
 .bsMore{flex:none;font-family:Jua,sans-serif;font-size:14px;color:#6b6457}
 .bsRoad{padding:8px;border:3px solid #1b1a17;border-radius:14px;background:#3f4654}
 .bsSlots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
@@ -4847,17 +4849,25 @@ function start(data){
     $('#bsSort').textContent=LT(`✨ 줄 정렬 ${bs.sort}`,`✨ Sort line ${bs.sort}`);$('#bsSort').disabled=bs.sort<=0||!bs.queue.length||bs.busy;
     $('#bsBest').textContent=S.bus.max?LT(`깬 레벨: ${S.bus.max}까지`,`Cleared up to level ${S.bus.max}`):'';};
   const bsQ=()=>{const n=innerWidth<480?8:12,v=bs.queue.slice(0,n);
-    $('#bsQ').innerHTML=v.map((k,i)=>{const c=BS_COL[k];return `<span class="bsP${i?'':' first'}" style="background:${c[0]};color:${c[3]}">${c[2]}</span>`;}).join('');
+    $('#bsQ').innerHTML=v.map((k,i)=>{const c=BS_COL[k];return `<span class="bsP${i?'':' first'}" style="--c:${c[0]};--t:${c[3]}"><s></s><i>${c[2]}</i></span>`;}).join('');
     const r=bs.queue.length-v.length;$('#bsMore').textContent=r>0?'+'+r:'';};
   const bsSlots=()=>{$('#bsSlots').innerHTML=bs.slots.map((car,i)=>{
       if(i===4&&!bs.vip)return `<div class="bsSlot vip" data-vip="1">🔒<br>${LT('VIP 칸<br>열기','Open<br>VIP')}</div>`;
-      if(!car)return `<div class="bsSlot">${i===4?'VIP':LT('빈칸','empty')}</div>`;
+      if(!car||car.drive)return `<div class="bsSlot">${car?'':i===4?'VIP':LT('빈칸','empty')}</div>`;
       const c=BS_COL[car.color],cap=BS_CAR[car.type].cap,cols=cap===10?5:cap===6?3:2;
       return `<div class="bsSlot has"><div class="bsBus" id="bsBus${i}" style="background:${c[0]};color:${c[3]};border-bottom:4px solid ${c[1]}"><span>${c[2]} ${car.n}/${cap}</span><span class="bsSeats" style="grid-template-columns:repeat(${cols},8px)">${'<i class="on"></i>'.repeat(car.n)+'<i></i>'.repeat(cap-car.n)}</span><span>🐱</span></div></div>`;}).join('');};
   const bsLot=()=>{const C=bs.cell,lot=$('#bsLot');lot.style.width=bs.cols*C+'px';lot.style.height=bs.rows*C+'px';lot.style.backgroundSize=`${C}px ${C}px`;
     const pad=C<=22?1.5:C<=30?2:3,fs=Math.max(9,Math.round(C*.36));
     lot.innerHTML=bs.cars.map(car=>{const c=BS_COL[car.color],L=BS_CAR[car.type].len,d=BS_DIR[car.dir],h=d[3];
       return `<div class="bsCar${h?'':' v'}" data-id="${car.id}" style="left:${car.x*C+pad}px;top:${car.y*C+pad}px;width:${(h?L:1)*C-pad*2}px;height:${(h?1:L)*C-pad*2}px;background:${c[0]};color:${c[3]};border-bottom:${C<28?2:4}px solid ${c[1]};font-size:${fs}px">${d[2]}<b>${BS_CAR[car.type].cap}</b></div>`;}).join('');};
+  /* 화면 위에 복제본을 띄워 움직이는 연출용(로직은 setTimeout으로 진행) */
+  const bsGhost=(el,r)=>{const g=el.cloneNode(true);g.removeAttribute('id');Object.assign(g.style,{position:'fixed',left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',margin:'0',zIndex:60,pointerEvents:'none',transition:'none'});document.body.appendChild(g);return g;};
+  /* 부웅: 화살표 방향으로 주차장 밖까지 나간 뒤 정류장 칸으로 쇽 들어간다 */
+  const bsDrive=(car,el,ei)=>{const tok=bs.tok,r=el.getBoundingClientRect(),lr=$('#bsLot').getBoundingClientRect(),sr=$('#bsSlots').children[ei].getBoundingClientRect(),m=16,d=car.dir,h=BS_DIR[d][3];
+    const ex=d==='right'?lr.right-r.left+m:d==='left'?lr.left-r.right-m:0,ey=d==='down'?lr.bottom-r.top+m:d==='up'?lr.top-r.bottom-m:0;
+    const fx=sr.left+sr.width/2-r.left-r.width/2,fy=sr.top+sr.height/2-r.top-r.height/2,sc=h?Math.min(sr.width/r.height,sr.height/r.width):Math.min(sr.width/r.width,sr.height/r.height);
+    const g=bsGhost(el,r);g.animate([{transform:'none',easing:'ease-in'},{transform:`translate(${ex}px,${ey}px)`,offset:.5,easing:'ease-out'},{transform:`translate(${fx}px,${fy}px) rotate(${h?90:0}deg) scale(${sc*.9})`}],{duration:720,fill:'forwards'});
+    setTimeout(()=>{g.remove();if(tok!==bs.tok)return;car.drive=false;bsSlots();$('#bsBus'+ei)?.classList.add('bsHit');bsBoard();},740);};
   const bsAll=()=>{bsQ();bsSlots();bsLot();bsPaint();};
   const bsBtns=list=>{$('#bsAct').innerHTML=list.map(([id,ko,en,ghost])=>`<button class="btn${ghost?' ghost':''}" type="button" data-bs="${id}">${LT(ko,en)}</button>`).join('');bs.act=list;};
   const bsStart=lv=>{lv=Math.max(1,Math.min(999,lv|0));const rng=bsRng(lv*7919+17),cfg=bsConfig(lv,rng),cars=bsLayout(cfg,rng);
@@ -4868,7 +4878,7 @@ function start(data){
     if(!bs.queue.length){bs.ended=true;const nb=bs.lv>(S.bus.max||0);if(nb){S.bus.max=bs.lv;save();}sfx('perfect');
       bsSay(`🎉 레벨 ${bs.lv} 클리어! 손님이 모두 버스를 타고 떠났어요.`,`🎉 Level ${bs.lv} cleared! Every passenger is on their way.`);
       bsBtns([['next','다음 레벨 ▶','Next level ▶']]);bsPaint();return;}
-    const mx=bs.vip?5:4,sl=bs.slots.slice(0,mx);
+    if(bs.slots.some(c=>c&&c.drive))return;const mx=bs.vip?5:4,sl=bs.slots.slice(0,mx);
     if(sl.every(Boolean)&&!sl.some(c=>c.color===bs.queue[0])){bs.ended=true;sfx('end');
       bsSay(bs.vip?'정류장이 꽉 찼어요! 맨 앞 손님과 같은 색 차가 없어요.':'정류장이 꽉 찼어요! 🔒 VIP 칸을 열어 볼까요?',bs.vip?'The stop is full and no car matches the front passenger.':'The stop is full! Try opening the 🔒 VIP space.');
       if(!bs.vip){bs.ended=false;return;}
@@ -4876,19 +4886,20 @@ function start(data){
   const bsBoard=()=>{if(bs.busy||bs.ended)return;bs.busy=true;bs.combo=0;const tok=bs.tok;
     const step=()=>{if(tok!==bs.tok)return;if(bs.ended){bs.busy=false;return;}
       if(!bs.queue.length){bs.busy=false;bsCheck();return;}
-      const f=bs.queue[0];let ti=-1,bn=-1;bs.slots.forEach((c,i)=>{if(c&&c.color===f&&c.n<BS_CAR[c.type].cap&&c.n>bn){bn=c.n;ti=i;}});
+      const f=bs.queue[0];let ti=-1,bn=-1;bs.slots.forEach((c,i)=>{if(c&&!c.drive&&c.color===f&&c.n<BS_CAR[c.type].cap&&c.n>bn){bn=c.n;ti=i;}});
       if(ti<0){bs.busy=false;bsPaint();bsCheck();return;}
-      const car=bs.slots[ti];bs.queue.shift();car.n++;bs.combo++;if(bs.combo%3===1)sfx('pop');bsQ();bsSlots();bsPaint();$('#bsBus'+ti)?.classList.add('bsHit');
+      const car=bs.slots[ti],pe=$('#bsQ .bsP'),pr=pe&&pe.getBoundingClientRect();bs.queue.shift();car.n++;bs.combo++;if(bs.combo%3===1)sfx('pop');bsQ();bsSlots();bsPaint();const be=$('#bsBus'+ti);be?.classList.add('bsHit');
+      if(pe&&be){const g=bsGhost(pe,pr),br=be.getBoundingClientRect();g.animate([{transform:'none',opacity:1},{transform:`translate(${(br.left+br.width/2-pr.left-pr.width/2)*.5}px,${(br.top-pr.top)*.5-26}px) scale(1.2)`,opacity:1,offset:.45},{transform:`translate(${br.left+br.width/2-pr.left-pr.width/2}px,${br.top+br.height/2-pr.top-pr.height/2}px) scale(.4)`,opacity:.2}],{duration:300,easing:'ease-in',fill:'forwards'});setTimeout(()=>g.remove(),320);}
       if(car.n>=BS_CAR[car.type].cap)setTimeout(()=>{if(tok!==bs.tok)return;sfx('good');$('#bsBus'+ti)?.classList.add('bsGo');
         setTimeout(()=>{if(tok!==bs.tok)return;bs.slots[ti]=null;bsSlots();step();},430);},140);
-      else setTimeout(step,110);};
+      else setTimeout(step,150);};
     step();};
   $('#bsLot').addEventListener('click',e=>{const el=e.target.closest('.bsCar');if(!el||bs.ended)return;const car=bs.cars.find(c=>c.id===el.dataset.id);if(!car)return;
     if(!bsClear(car,bs.cars,bs.cols,bs.rows)){sfx('bad');el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake');
       bsSay('앞에 다른 차가 막고 있어요! 화살표 쪽을 먼저 비워요.','Another car is in the way! Clear the arrow side first.');return;}
     const mx=bs.vip?5:4,ei=bs.slots.findIndex((c,i)=>i<mx&&!c);
     if(ei<0){sfx('bad');bsSay(bs.vip?'정류장이 꽉 찼어요! 버스가 떠날 때까지 기다려요.':'정류장이 꽉 찼어요! 🔒 VIP 칸을 열 수도 있어요.',bs.vip?'The stop is full! Wait for a car to leave.':'The stop is full! You can open the 🔒 VIP space.');return;}
-    sfx('place');bs.cars=bs.cars.filter(c=>c!==car);bs.slots[ei]=car;bsLot();bsSlots();bsPaint();bsSay('','');bsBoard();});
+    sfx('place');bs.cars=bs.cars.filter(c=>c!==car);car.drive=true;bs.slots[ei]=car;bsDrive(car,el,ei);bsLot();bsSlots();bsPaint();bsSay('','');});
   $('#bsSlots').addEventListener('click',e=>{if(!e.target.closest('[data-vip]')||bs.vip)return;bs.vip=true;sfx('bonus');bsSlots();
     bsSay('🔓 VIP 칸이 열렸어요! 정류장이 5칸이 됐어요.','🔓 The VIP space is open! The stop now has 5 spaces.');if(!bs.busy)bsCheck();});
   const bsSortUse=()=>{if(bs.sort<=0||!bs.queue.length)return;const act=bs.slots.filter(Boolean).map(c=>c.color);
