@@ -503,16 +503,16 @@ body.bfull{overflow:hidden}
 .rqAns b{display:block;font-family:Jua,sans-serif;font-weight:400;font-size:26px;margin-bottom:2px}
 @media(max-width:720px){#v-riddle .stage{gap:12px}#v-riddle .stage>.panel:not(.rqBox){padding:10px 14px;order:-1}#v-riddle .lead{margin-bottom:10px;font-size:15px}.rqCat{font-size:44px;min-height:46px}.rqQ{font-size:19px}.rqOpts button{min-height:54px;font-size:18px}.rqBox{gap:8px}.rqAns{font-size:15px}.rqAns b{font-size:22px}}
 .lvBox{display:flex;flex-direction:column;align-items:center;gap:10px}
-.lvCab{width:100%;max-width:520px}
+.lvCab{width:100%;max-width:440px}
 .lvTop{display:flex;justify-content:center;padding:6px 10px 4px;border:3px solid #1b1a17;border-bottom:0;border-radius:14px 14px 0 0;background:#3a3631}
 .lvNum{font-family:Jua,sans-serif;font-size:28px;line-height:1.1;color:#ffb02e;text-shadow:0 0 8px #ff8a00;min-width:3.4em;text-align:center}
-.lvScene{position:relative;width:100%;aspect-ratio:4/3.3;overflow:hidden;border:3px solid #1b1a17;border-radius:0 0 14px 14px;background:#f1e4c8;color:#1b1a17}
+.lvScene{position:relative;width:100%;aspect-ratio:1/1.3;overflow:hidden;border:3px solid #1b1a17;border-radius:0 0 14px 14px;background:#f1e4c8;color:#1b1a17}
 .lvScene.bad{animation:ggshake .4s}
 .lvHall{position:absolute;inset:0;width:100%;height:100%}
 .lvG{position:absolute;inset:0;z-index:2}
 .lvGuest{position:absolute;left:50%;bottom:7%;font-size:clamp(64px,21vw,106px);width:1.2em;height:1.2em;margin-left:-.6em;transform-origin:50% 100%;transition:transform .35s,opacity .35s}
 .lvGuest.in{transform:translateY(16%) scale(1.6);opacity:0}
-.lvGuest.far{translate:0 -76%;scale:.4}
+.lvGuest.far{translate:0 -150%;scale:.4}
 .lvGuest.walk{animation:lvWalk .28s ease-in-out infinite alternate}
 @keyframes lvWalk{from{rotate:-7deg}to{rotate:7deg}}
 .lvEmo{position:absolute;inset:0;line-height:1.2em;text-align:center;z-index:2}
@@ -529,7 +529,7 @@ body.bfull{overflow:hidden}
 .lvAcc.side{left:2.45em;top:1.5em}
 .lvSweat{position:absolute;left:-.05em;top:.05em;font-size:.3em;z-index:3}
 .lvSay{position:absolute;bottom:86%;left:50%;transform:translateX(-50%);white-space:nowrap;font-family:Jua,sans-serif;font-size:max(15px,.17em);padding:.15em .6em;background:#fff;color:#1b1a17;border:2px solid #1b1a17;border-radius:10px;z-index:4}
-.lvBees{position:absolute;left:50%;top:33%;font-size:26px;line-height:1;white-space:nowrap;z-index:3;transform:translate(-50%,-50%) scale(.25);transition:opacity .5s}
+.lvBees{position:absolute;left:50%;top:36%;font-size:26px;line-height:1;white-space:nowrap;z-index:3;transform:translate(-50%,-50%) scale(.25);transition:opacity .5s}
 .lvBees.hit{opacity:0}
 .lvDoor{position:absolute;top:0;bottom:0;width:50%;z-index:5;background:linear-gradient(90deg,#b7bcc2,#e8ebee 45%,#c6cad0);transition:transform .45s ease-in-out}
 .lvDoor.l{left:0;border-right:2px solid #7d838a}.lvDoor.r{right:0;border-left:2px solid #7d838a}
@@ -548,7 +548,7 @@ body.bfull{overflow:hidden}
 .lvConf{position:absolute;top:-10%;font-style:normal;animation:lvFall var(--d) linear var(--dl) infinite}
 @keyframes lvFall{to{transform:translateY(420px) rotate(360deg)}}
 @keyframes lvHop{from{transform:translateY(-30px) scale(1.3);opacity:0}}
-.lvCtl{display:flex;gap:12px;align-items:center;width:100%;max-width:520px}
+.lvCtl{display:flex;gap:12px;align-items:center;width:100%;max-width:440px}
 .lvRide{flex:1;min-width:0;min-height:52px;display:flex;flex-wrap:wrap;align-items:center;gap:0 2px;padding:4px 10px;border:3px solid #1b1a17;border-radius:12px;background:#fff8e6;color:#1b1a17;font-size:22px;line-height:1.2}
 .lvRide small{font-family:Jua,sans-serif;font-size:15px;margin-right:6px;color:#6b6457}
 .lvClose{flex:none;width:96px;height:96px;border-radius:50%;border:4px solid #1b1a17;background:#ffd84d;color:#1b1a17;font-family:Jua,sans-serif;font-size:20px;line-height:1.1;box-shadow:4px 4px 0 #1b1a17;touch-action:manipulation;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer}
@@ -1275,7 +1275,7 @@ body.bfull{overflow:hidden}
 <div class="stage">
 <div class="panel lvBox">
 <div class="lvCab"><div class="lvTop"><span class="lvNum" id="lvNum">▼ 30</span></div>
-<div class="lvScene" id="lvScene"><svg class="lvHall" viewBox="0 0 400 330" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="330" fill="#f1e4c8"/><path d="M0 0H400L272 70H128Z" fill="#fbf5e8"/><path d="M0 0L128 70V200L0 330Z" fill="#e8d6b2"/><path d="M400 0L272 70V200L400 330Z" fill="#e8d6b2"/><path d="M0 330L128 200H272L400 330Z" fill="#cfb38a"/><path d="M64 265H336M96 233H304M116 213H284" stroke="#bf9f74" stroke-width="2"/><ellipse cx="200" cy="80" rx="24" ry="5" fill="#fff4b8"/><rect x="168" y="92" width="64" height="54" rx="4" fill="#bfe6ff" stroke="#8a6d4b" stroke-width="4"/><g id="lvLobby" style="display:none"><text x="200" y="140" font-size="36" text-anchor="middle">🌳</text><text x="352" y="300" font-size="48" text-anchor="middle">🛝</text><text x="46" y="200" font-size="34" text-anchor="middle">🎈</text></g><path d="M200 92V146M168 119H232" stroke="#8a6d4b" stroke-width="3"/><rect x="30" y="98" width="64" height="38" rx="6" fill="#fff" stroke="#1b1a17" stroke-width="3"/><text id="lvSign" x="62" y="126" font-family="Jua,sans-serif" font-size="24" text-anchor="middle" fill="#1b1a17">30F</text><text x="330" y="292" font-size="44" text-anchor="middle">🪴</text></svg><div class="lvG" id="lvG"></div><div class="lvBees" id="lvBees" hidden>🐝🐝🐝</div><div class="lvDoor l"></div><div class="lvDoor r"></div><div class="lvFx" id="lvFx"></div></div></div>
+<div class="lvScene" id="lvScene"><svg class="lvHall" viewBox="0 0 400 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="520" fill="#f1e4c8"/><path d="M0 0H400L272 100H128Z" fill="#fbf5e8"/><path d="M0 0L128 100V310L0 520Z" fill="#e8d6b2"/><path d="M400 0L272 100V310L400 520Z" fill="#e8d6b2"/><path d="M0 520L128 310H272L400 520Z" fill="#cfb38a"/><path d="M30 470H370M61 420H339M80 380H320M96 350H304" stroke="#bf9f74" stroke-width="2"/><ellipse cx="200" cy="112" rx="24" ry="5" fill="#fff4b8"/><rect x="164" y="150" width="72" height="76" rx="4" fill="#bfe6ff" stroke="#8a6d4b" stroke-width="4"/><g id="lvLobby" style="display:none"><text x="200" y="214" font-size="40" text-anchor="middle">🌳</text><text x="352" y="492" font-size="52" text-anchor="middle">🛝</text><text x="46" y="330" font-size="36" text-anchor="middle">🎈</text></g><path d="M200 150V226M164 188H236" stroke="#8a6d4b" stroke-width="3"/><rect x="30" y="170" width="64" height="38" rx="6" fill="#fff" stroke="#1b1a17" stroke-width="3"/><text id="lvSign" x="62" y="198" font-family="Jua,sans-serif" font-size="24" text-anchor="middle" fill="#1b1a17">30F</text><text x="332" y="478" font-size="46" text-anchor="middle">🪴</text></svg><div class="lvG" id="lvG"></div><div class="lvBees" id="lvBees" hidden>🐝🐝🐝</div><div class="lvDoor l"></div><div class="lvDoor r"></div><div class="lvFx" id="lvFx"></div></div></div>
 <div class="lvCtl"><div class="lvRide"><small data-en="On board">탄 손님</small><span id="lvRideL"></span></div><button class="lvClose" id="lvClose" type="button" disabled><b>▶◀</b><span data-en="Close">닫힘</span></button></div>
 </div>
 <div class="panel">
@@ -4790,7 +4790,7 @@ function start(data){
     if(g.acc)h+=`<span class="lvAcc ${g.acc[1]}">${g.acc[0]}</span>`;
     if(g.kind==='run')h+=`<span class="lvSweat">💦</span><span class="lvSay">${LT('도와줘요!','Help!')}</span>`;
     return h;};
-  const lvBeePos=b=>{const e=$('#lvBees');e.style.top=(33+30*b)+'%';e.style.transform=`translate(-50%,-50%) scale(${(.25+1.6*b).toFixed(3)})`;};
+  const lvBeePos=b=>{const e=$('#lvBees');e.style.top=(36+28*b)+'%';e.style.transform=`translate(-50%,-50%) scale(${(.25+1.6*b).toFixed(3)})`;};
   const lvSign=f=>{$('#lvSign').textContent=f+'F';$('#lvLobby').style.display=f===1?'':'none';};
   const lvOpen=()=>{const g=lv.g=lvGuest(lv.stop),box=$('#lvG'),bees=$('#lvBees');box.innerHTML='';bees.hidden=true;bees.className='lvBees';
     if(g.kind!=='none'){const d=document.createElement('div');d.className='lvGuest far walk';d.innerHTML=lvGHtml(g);box.append(d);
@@ -4840,7 +4840,7 @@ function start(data){
       k.append(t);k.style.zIndex=5;setTimeout(()=>{t.remove();k.style.zIndex='';},1500);if(n%3===1)sfx('pop');},700);};
   const lvKids=()=>{const slots=rqShuffle([...Array(15).keys()]);
     return lv.ride.map((e,i)=>{const sl=slots[i],row=Math.floor(sl/5),col=sl%5,size=[30,36,44][row];
-      const x=6+col*18+(Math.random()*6-3),y=[25,14,3][row]+Math.random()*3;
+      const x=6+col*18+(Math.random()*6-3),y=[30,17,4][row]+Math.random()*3;
       return `<span class="lvKid" style="left:${x.toFixed(1)}%;bottom:${y.toFixed(1)}%;font-size:clamp(${size*.7|0}px,${(size/4).toFixed(1)}vw,${size}px);animation-delay:${(i*.06).toFixed(2)}s"><span style="--d:${(.45+Math.random()*.4).toFixed(2)}s;--dl:${(Math.random()*.5).toFixed(2)}s;--r:${(Math.random()*24-12)|0}deg">${e}</span></span>`;}).join('')
       +['🎉','🎊','✨','🎈','⭐','🎉','✨','🎊'].map((c,i)=>`<i class="lvConf" style="left:${(4+i*12+Math.random()*6).toFixed(1)}%;font-size:${18+Math.random()*10|0}px;--d:${(2.2+Math.random()*1.5).toFixed(2)}s;--dl:${(Math.random()*2).toFixed(2)}s">${c}</i>`).join('');};
   const lvArrive=()=>{$('#lvG').innerHTML=lv.ride.length?lvKids():'';lvParty();$('#lvBees').hidden=true;
