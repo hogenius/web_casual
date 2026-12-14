@@ -573,7 +573,7 @@ body.bfull{overflow:hidden}
 .bsRoad{padding:8px;border:3px solid #1b1a17;border-radius:14px;background:#3f4654}
 .bsSlots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
 .bsSlot{height:84px;border-radius:10px;border:2px dashed #7a8394;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#c9d0db;font-size:12px;position:relative}
-.bsSlot.vip{border-color:#f5b82e;color:#f5b82e;background:#4a3a1a;cursor:pointer;font-family:Jua,sans-serif;font-size:13px;line-height:1.2;text-align:center}
+.bsSlot.vip{border-color:#f5b82e;color:#f5b82e;background:#4a3a1a;opacity:.75;font-family:Jua,sans-serif;font-size:13px;line-height:1.2;text-align:center}
 .bsSlot.has{border-style:solid;border-color:#5b6475;padding:3px}
 .bsBus{position:relative;width:100%;height:100%;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:4px 2px;font-weight:900;font-size:11px;line-height:1}
 .bsBus.bsHit{animation:bsPop .18s}
@@ -1315,7 +1315,7 @@ body.bfull{overflow:hidden}
 <section id="v-bus" hidden>
 <div class="band wrap">
 <div class="top"><a class="back" href="#" data-en="← Playground">← 놀이터</a><h2 data-en="Solcat Bus Stop">솔캣 버스 정류장</h2></div>
-<p class="lead" data-en="Tap a car in the parking lot whose way out is clear (no car in front of its arrow). It drives up to the bus stop. The passenger at the front of the line hops into a car of the same color, and a full car leaves. If all stop spaces fill up and none matches the front passenger, the level is over. Open the VIP space or tap 📣 Call riders when you're stuck: passengers matching the buses at the stop move to the front of the line!">주차장에서 화살표 앞이 비어 있는 차를 누르면 정류장으로 나가요. 줄 맨 앞 손님은 같은 색 차에 알아서 타고, 자리가 꽉 찬 차는 출발해요. 정류장 칸이 다 찼는데 맨 앞 손님과 같은 색 차가 없으면 실패예요. 막히면 VIP 칸을 열거나 📣 탈 손님 부르기를 눌러 봐요. 정류장 버스와 같은 색 손님이 줄 앞으로 와요.</p>
+<p class="lead" data-en="Tap a car in the parking lot whose way out is clear (no car in front of its arrow). It drives up to the bus stop. The passenger at the front of the line hops into a car of the same color, and a full car leaves. If all stop spaces fill up and none matches the front passenger, the level is over. If you get stuck, a 🆘 help space opens once. Tap 📣 Call riders and passengers matching the buses at the stop move to the front of the line!">주차장에서 화살표 앞이 비어 있는 차를 누르면 정류장으로 나가요. 줄 맨 앞 손님은 같은 색 차에 알아서 타고, 자리가 꽉 찬 차는 출발해요. 정류장 칸이 다 찼는데 맨 앞 손님과 같은 색 차가 없으면 실패예요. 정류장이 꽉 차서 막히면 🆘 도움 칸이 한 번 열려요. 📣 탈 손님 부르기를 누르면 정류장 버스와 같은 색 손님이 줄 앞으로 와요.</p>
 <div class="stage">
 <div class="panel bsBox">
 <div class="bsQRow"><div class="bsGate" data-en="Line ▶">줄 ▶</div><div class="bsQ" id="bsQ"></div><span class="bsMore" id="bsMore"></span></div>
@@ -4807,7 +4807,7 @@ function start(data){
 
   /* ===== 솔캣 버스 정류장 =====
      (사용자 제공 bus.html '컬러 픽업'을 놀이터 형식으로 옮김. 판 생성·탑승 규칙은 원본과 같다.)
-     주차장 차를 누르면 화살표 방향이 끝까지 비어 있을 때만 정류장(4칸 + VIP 1칸)으로 나간다.
+     주차장 차를 누르면 화살표 방향이 끝까지 비어 있을 때만 정류장(4칸 + 막혔을 때 한 번 열리는 도움 칸 1칸)으로 나간다.
      줄 맨 앞 손님은 같은 색 차(이미 많이 탄 차 우선)에 자동으로 타고, 꽉 찬 차는 출발한다.
      정류장이 꽉 찼는데 맨 앞 손님 색 차가 없으면 실패. 📣 탈 손님 부르기(2번): 정류장 차 색 손님을 앞으로.
      판은 레벨 번호로 시드를 정해 늘 같다. 나중에 탈출할 차부터 거꾸로 놓아 꼭 풀리게 만든다. */
@@ -4853,8 +4853,8 @@ function start(data){
     $('#bsQ').innerHTML=v.map((k,i)=>{const c=BS_COL[k];return `<span class="bsP${i?'':' first'}" style="--c:${c[0]};--t:${c[3]}"><s></s><i>${c[2]}</i></span>`;}).join('');
     const r=bs.queue.length-v.length;$('#bsMore').textContent=r>0?'+'+r:'';};
   const bsSlots=()=>{$('#bsSlots').innerHTML=bs.slots.map((car,i)=>{
-      if(i===4&&!bs.vip)return `<div class="bsSlot vip" data-vip="1">🔒<br>${LT('VIP 칸<br>열기','Open<br>VIP')}</div>`;
-      if(!car||car.drive)return `<div class="bsSlot">${car?'':i===4?'VIP':LT('빈칸','empty')}</div>`;
+      if(i===4&&!bs.vip)return `<div class="bsSlot vip">🔒<br>${LT('도움 칸','Help<br>space')}</div>`;
+      if(!car||car.drive)return `<div class="bsSlot">${car?'':i===4?LT('도움 칸','help'):LT('빈칸','empty')}</div>`;
       const c=BS_COL[car.color],cap=BS_CAR[car.type].cap,cols=cap===10?5:cap===6?3:2;
       return `<div class="bsSlot has"><div class="bsBus" id="bsBus${i}" style="background:${c[0]};color:${c[3]};border-bottom:4px solid ${c[1]}"><span>${c[2]} ${car.n}/${cap}</span><span class="bsSeats" style="grid-template-columns:repeat(${cols},8px)">${'<i class="on"></i>'.repeat(car.n)+'<i></i>'.repeat(cap-car.n)}</span><span>🐱</span></div></div>`;}).join('');};
   const bsLot=()=>{const C=bs.cell,lot=$('#bsLot');lot.style.width=bs.cols*C+'px';lot.style.height=bs.rows*C+'px';lot.style.backgroundSize=`${C}px ${C}px`;
@@ -4893,9 +4893,10 @@ function start(data){
       bsSay(`🎉 레벨 ${bs.lv} 클리어! 손님이 모두 버스를 타고 떠났어요.`,`🎉 Level ${bs.lv} cleared! Every passenger is on their way.`);
       bsBtns([['next','다음 레벨 ▶','Next level ▶']]);bsPaint();return;}
     if(bs.slots.some(c=>c&&c.drive))return;const mx=bs.vip?5:4,sl=bs.slots.slice(0,mx);
-    if(sl.every(Boolean)&&!sl.some(c=>c.color===bs.queue[0])){bs.ended=true;sfx('end');
-      bsSay(bs.vip?'정류장이 꽉 찼어요! 맨 앞 손님과 같은 색 차가 없어요.':'정류장이 꽉 찼어요! 🔒 VIP 칸을 열어 볼까요?',bs.vip?'The stop is full and no car matches the front passenger.':'The stop is full! Try opening the 🔒 VIP space.');
-      if(!bs.vip){bs.ended=false;return;}
+    if(sl.every(Boolean)&&!sl.some(c=>c.color===bs.queue[0])){
+      if(!bs.vip){bs.vip=true;sfx('bonus');bsSlots();bsTipShow('🆘 도움 칸이 열렸어요! 한 번만 열려요','🆘 A help space opened! Only once');
+        bsSay('🆘 정류장이 꽉 차서 도움 칸이 열렸어요. 이제 5칸이에요!','🆘 The stop was full, so a help space opened. Now there are 5 spaces!');return;}
+      bs.ended=true;sfx('end');bsSay('정류장이 꽉 찼어요! 맨 앞 손님과 같은 색 차가 없어요.','The stop is full and no car matches the front passenger.');
       bsBtns([...(bs.sort>0?[['sort','📣 탈 손님 부르고 계속','📣 Call riders and keep going']]:[]),['retry','🔄 다시 하기','🔄 Try again',1]]);bsPaint();}};
   const bsBoard=()=>{if(bs.busy||bs.ended)return;bs.busy=true;bs.combo=0;const tok=bs.tok;
     const step=()=>{if(tok!==bs.tok)return;if(bs.ended){bs.busy=false;return;}
@@ -4911,10 +4912,8 @@ function start(data){
   $('#bsLot').addEventListener('click',e=>{const el=e.target.closest('.bsCar');if(!el||bs.ended)return;const car=bs.cars.find(c=>c.id===el.dataset.id);if(!car)return;
     const bl=bsBlock(car);if(bl){bsBump(car,el,bl);return;}
     const mx=bs.vip?5:4,ei=bs.slots.findIndex((c,i)=>i<mx&&!c);
-    if(ei<0){sfx('bad');bsTipShow(bs.vip?'🚏 정류장이 꽉 찼어요!':'🚏 정류장이 꽉 찼어요! VIP 칸을 열어 봐요',bs.vip?'🚏 The stop is full!':'🚏 The stop is full! Try the VIP space');bsSay(bs.vip?'정류장이 꽉 찼어요! 버스가 떠날 때까지 기다려요.':'정류장이 꽉 찼어요! 🔒 VIP 칸을 열 수도 있어요.',bs.vip?'The stop is full! Wait for a car to leave.':'The stop is full! You can open the 🔒 VIP space.');return;}
+    if(ei<0){sfx('bad');bsTipShow('🚏 정류장이 꽉 찼어요! 버스가 떠날 때까지 기다려요','🚏 The stop is full! Wait for a bus to leave');return;}
     sfx('place');bs.cars=bs.cars.filter(c=>c!==car);car.drive=true;bs.slots[ei]=car;bsDrive(car,el,ei);bsLot();bsSlots();bsPaint();bsSay('','');});
-  $('#bsSlots').addEventListener('click',e=>{if(!e.target.closest('[data-vip]')||bs.vip)return;bs.vip=true;sfx('bonus');bsSlots();
-    bsSay('🔓 VIP 칸이 열렸어요! 정류장이 5칸이 됐어요.','🔓 The VIP space is open! The stop now has 5 spaces.');if(!bs.busy)bsCheck();});
   const bsSortUse=()=>{if(bs.sort<=0||!bs.queue.length)return;const act=bs.slots.filter(Boolean).map(c=>c.color);
     if(!act.length){bsSay('정류장에 차가 있을 때 써야 효과가 있어요!','Use it when there are cars at the stop!');return;}
     bs.sort--;bs.ended=false;bsBtns([]);sfx('bonus');const pr=bs.queue.filter(k=>act.includes(k)).sort((a,b)=>act.indexOf(a)-act.indexOf(b)),ot=bs.queue.filter(k=>!act.includes(k));
