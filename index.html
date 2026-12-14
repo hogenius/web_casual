@@ -449,7 +449,10 @@ body.bfull{overflow:hidden}
 .ptTube[hidden]{display:none}
 .ptBtns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .ptBtns .btn{font-size:16px;padding:8px 14px}
-#ptRes{text-align:center;font-size:19px;min-height:1.4em;margin-top:10px;line-height:1.4}
+.ptBtns .btn.ghost{background:#fff;color:#1b1a17;border-color:#1b1a17;box-shadow:3px 3px 0 #1b1a17}
+#ptRes{text-align:center;font-size:19px;min-height:2.8em;margin-top:10px;line-height:1.4}
+#ptRes small{font-size:15px;color:#6b665c}
+@media(max-width:720px){#ptTubes{gap:5px}.ptTube{width:52px;font-size:13px}.ptBtns{gap:6px}.ptBtns .btn{font-size:15px;padding:8px 10px;white-space:nowrap}}
 #lkCv{width:100%;max-width:480px;margin:0 auto;aspect-ratio:24/25;display:block;border:3px solid #1b1a17;border-radius:18px;touch-action:manipulation;box-shadow:5px 5px 0 #1b1a17;background:#cdeaa0;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 @media(max-width:720px){#v-paint .stage,#v-road .stage{gap:12px}#v-paint .stage>.panel,#v-road .stage>.panel{padding:10px 14px;order:-1}#v-paint .chStat .big,#v-road .chStat .big{font-size:30px}#v-paint .lead,#v-road .lead{margin-bottom:10px;font-size:15px}#v-paint .cmsg,#v-road .cmsg{min-height:3.2em;margin:6px 0}}
 #jcCv{width:100%;max-width:480px;margin:0 auto;aspect-ratio:24/28;display:block;border:3px solid #1b1a17;border-radius:18px;touch-action:manipulation;box-shadow:5px 5px 0 #1b1a17;background:#fff1dc;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
@@ -4225,7 +4228,7 @@ function start(data){
     $('#ptDrops').innerHTML=pt.drops.map(k=>`<i style="background:${ptHex(ptRGB({r:0,y:0,b:0,w:0,k:0,[k]:1}))}"></i>`).join('');
     for(const bt of ptTubes.children){const k=bt.dataset.k;bt.textContent=PTN[k][LANG==='en'?1:0];bt.hidden=(k==='w'&&pt.i<3)||(k==='k'&&pt.i<6);bt.disabled=!pt.on||pt.sub;}
     $('#ptUndo').disabled=$('#ptClear').disabled=!pt.on||pt.sub||!pt.drops.length;
-    $('#ptDone').textContent=!pt.sub?LT('완성!','Done!'):pt.i>=9?LT('결과 보기','See result'):LT('다음 색 ▶','Next color ▶');$('#ptDone').disabled=!pt.on;};
+    $('#ptDone').textContent=!pt.sub?LT('완성!','Done!'):pt.i>=9?LT('결과 보기','See result'):LT('다음 색 ▶','Next ▶');$('#ptDone').disabled=!pt.on;};
   const ptPaint=()=>{$('#ptScore').textContent=pt.total;$('#ptRound').textContent=pt.on||pt.over?LT(`🎨 ${Math.min(10,pt.i+1)} / 10번째 색`,`🎨 Color ${Math.min(10,pt.i+1)} / 10`):'';
     $('#ptBestLine').textContent=S.paint.best?LT(`최고 ${S.paint.best}점`,`Best ${S.paint.best}`):'';
     $('#ptGo').textContent=pt.on?LT('처음부터','Restart'):pt.over?LT('다시 하기','Play again'):LT('시작','Start');};
@@ -4241,7 +4244,7 @@ function start(data){
       const a=ptAcc(ptRGB(pt.goal),ptRGB(ptCount(pt.drops)));pt.total+=a;pt.sub=true;
       const st=a>=95?'⭐⭐⭐':a>=85?'⭐⭐':a>=70?'⭐':'';const w=a>=95?LT('완벽해요!','Perfect!'):a>=85?LT('거의 똑같아요!','Almost the same!'):a>=70?LT('비슷해요!','Close!'):LT('조금 달라요','A bit different');
       sfx(a>=95?'perfect':a>=70?'good':'bad');
-      $('#ptRes').textContent=`${w} ${a}${LT('점','pts')} ${st}`;$('#ptRes').append(document.createElement('br'),LT(`정답 비율: ${ptRecipe(pt.goal)}`,`Recipe: ${ptRecipe(pt.goal)}`));
+      $('#ptRes').textContent=`${w} ${a}${LT('점','pts')} ${st}`;const rc=document.createElement('small');rc.textContent=LT(`정답 비율: ${ptRecipe(pt.goal)}`,`Recipe: ${ptRecipe(pt.goal)}`);$('#ptRes').append(document.createElement('br'),rc);
       ptRender();ptPaint();return;}
     if(pt.i>=9){pt.on=false;pt.over=true;const nb=pt.total>(S.paint.best||0);if(nb){S.paint.best=pt.total;save();toast(LT(`🎨 새 최고 기록! ${pt.total}점`,`🎨 New best! ${pt.total}`));}
       sfx('end');ptRender();ptPaint();ptSay(LT(`끝! 10가지 색으로 ${pt.total}점을 받았어요.`,`Finished! ${pt.total} points for 10 colors.`)+(nb?LT(' 새 최고 기록!',' New best!'):''));return;}
