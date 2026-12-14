@@ -535,6 +535,8 @@ body.bfull{overflow:hidden}
 .lvDoor.l{left:0;border-right:2px solid #7d838a}.lvDoor.r{right:0;border-left:2px solid #7d838a}
 .lvDoor::after{content:'🐾';position:absolute;top:44%;left:50%;transform:translateX(-50%);font-size:28px;opacity:.25}
 .lvScene.open .lvDoor.l{transform:translateX(-101%)}.lvScene.open .lvDoor.r{transform:translateX(101%)}
+.lvTime{position:absolute;top:8px;right:8px;z-index:7;padding:3px 10px;border:2px solid #1b1a17;border-radius:999px;background:#3a3631;color:#ffb02e;font-family:Jua,sans-serif;font-size:18px;line-height:1.2;font-variant-numeric:tabular-nums}
+.lvTime.bee{background:#ffd84d;color:#1b1a17}
 .lvFx{position:absolute;inset:0;z-index:6;pointer-events:none;overflow:hidden}
 .lvFx i{position:absolute;bottom:-12%;font-style:normal;animation:lvBub 1.6s ease-out forwards}
 @keyframes lvBub{to{transform:translateY(-420px);opacity:0}}
@@ -1275,7 +1277,7 @@ body.bfull{overflow:hidden}
 <div class="stage">
 <div class="panel lvBox">
 <div class="lvCab"><div class="lvTop"><span class="lvNum" id="lvNum">▼ 30</span></div>
-<div class="lvScene" id="lvScene"><svg class="lvHall" viewBox="0 0 400 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="520" fill="#f1e4c8"/><path d="M0 0H400L272 100H128Z" fill="#fbf5e8"/><path d="M0 0L128 100V310L0 520Z" fill="#e8d6b2"/><path d="M400 0L272 100V310L400 520Z" fill="#e8d6b2"/><path d="M0 520L128 310H272L400 520Z" fill="#cfb38a"/><path d="M30 470H370M61 420H339M80 380H320M96 350H304" stroke="#bf9f74" stroke-width="2"/><ellipse cx="200" cy="112" rx="24" ry="5" fill="#fff4b8"/><rect x="164" y="150" width="72" height="76" rx="4" fill="#bfe6ff" stroke="#8a6d4b" stroke-width="4"/><g id="lvLobby" style="display:none"><text x="200" y="214" font-size="40" text-anchor="middle">🌳</text><text x="352" y="492" font-size="52" text-anchor="middle">🛝</text><text x="46" y="330" font-size="36" text-anchor="middle">🎈</text></g><path d="M200 150V226M164 188H236" stroke="#8a6d4b" stroke-width="3"/><rect x="30" y="170" width="64" height="38" rx="6" fill="#fff" stroke="#1b1a17" stroke-width="3"/><text id="lvSign" x="62" y="198" font-family="Jua,sans-serif" font-size="24" text-anchor="middle" fill="#1b1a17">30F</text><text x="332" y="478" font-size="46" text-anchor="middle">🪴</text></svg><div class="lvG" id="lvG"></div><div class="lvBees" id="lvBees" hidden>🐝🐝🐝</div><div class="lvDoor l"></div><div class="lvDoor r"></div><div class="lvFx" id="lvFx"></div></div></div>
+<div class="lvScene" id="lvScene"><svg class="lvHall" viewBox="0 0 400 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="520" fill="#f1e4c8"/><path d="M0 0H400L272 100H128Z" fill="#fbf5e8"/><path d="M0 0L128 100V310L0 520Z" fill="#e8d6b2"/><path d="M400 0L272 100V310L400 520Z" fill="#e8d6b2"/><path d="M0 520L128 310H272L400 520Z" fill="#cfb38a"/><path d="M30 470H370M61 420H339M80 380H320M96 350H304" stroke="#bf9f74" stroke-width="2"/><ellipse cx="200" cy="112" rx="24" ry="5" fill="#fff4b8"/><rect x="164" y="150" width="72" height="76" rx="4" fill="#bfe6ff" stroke="#8a6d4b" stroke-width="4"/><g id="lvLobby" style="display:none"><text x="200" y="214" font-size="40" text-anchor="middle">🌳</text><text x="352" y="492" font-size="52" text-anchor="middle">🛝</text><text x="46" y="330" font-size="36" text-anchor="middle">🎈</text></g><path d="M200 150V226M164 188H236" stroke="#8a6d4b" stroke-width="3"/><rect x="30" y="170" width="64" height="38" rx="6" fill="#fff" stroke="#1b1a17" stroke-width="3"/><text id="lvSign" x="62" y="198" font-family="Jua,sans-serif" font-size="24" text-anchor="middle" fill="#1b1a17">30F</text><text x="332" y="478" font-size="46" text-anchor="middle">🪴</text></svg><div class="lvG" id="lvG"></div><div class="lvBees" id="lvBees" hidden>🐝🐝🐝</div><div class="lvDoor l"></div><div class="lvDoor r"></div><div class="lvFx" id="lvFx"></div><div class="lvTime" id="lvTime" hidden></div></div></div>
 <div class="lvCtl"><div class="lvRide"><small data-en="On board">탄 손님</small><span id="lvRideL"></span></div><button class="lvClose" id="lvClose" type="button" disabled><b>▶◀</b><span data-en="Close">닫힘</span></button></div>
 </div>
 <div class="panel">
@@ -4766,7 +4768,7 @@ function start(data){
   const lvRand=a=>a[Math.floor(Math.random()*a.length)];
   const lvSay=(ko,en)=>{lv.msg=[ko,en];$('#lvMsg').textContent=LT(ko,en);};
   const lvLater=(f,ms)=>lv.tm.push(setTimeout(f,ms));
-  const lvClr=()=>{lv.tm.forEach(clearTimeout);lv.tm=[];cancelAnimationFrame(lv.raf);};
+  const lvClr=()=>{lv.tm.forEach(clearTimeout);lv.tm=[];cancelAnimationFrame(lv.raf);$('#lvTime').hidden=true;};
   const lvDoors=o=>$('#lvScene').classList.toggle('open',o);
   const lvRide=()=>{$('#lvRideL').textContent=lv.ride.join('');};
   const lvPaint=()=>{const h=Math.max(0,lv.hearts);
@@ -4804,9 +4806,15 @@ function start(data){
     else lvSay('손님을 잘 살펴봐요. 변장한 너구리는 아닐까요?','Look closely. Could it be a raccoon in disguise?');
     if(g.kind!=='none'){const ok=()=>lv.on&&lv.ph==='open'&&lv.g===g;
       lvLater(()=>{if(ok()&&!g.done)lvBoard();},450+(g.kind==='run'?800:g.ap+g.wait));
-      if(g.kind==='run'){lvLater(()=>{if(ok()&&!g.hit){lvBeePos(1);lvBeeHit();}},450+g.bee);lv.raf=requestAnimationFrame(lvTick);}}
+      if(g.kind==='run')lvLater(()=>{if(ok()&&!g.hit){lvBeePos(1);lvBeeHit();}},450+g.bee);lv.raf=requestAnimationFrame(lvTick);}
     lvPaint();};
-  const lvTick=now=>{const g=lv.g;if(!lv.on||lv.ph!=='open'||g.hit)return;lvBeePos(Math.max(0,Math.min(1,(now-lv.t0)/g.bee)));lv.raf=requestAnimationFrame(lvTick);};
+  /* 남은 시간 표시: 보통 손님은 '⏱ 타기까지', 급한 손님은 '🐝 꿀벌 도착까지'. 꿀벌 그림 위치도 여기서 옮긴다. */
+  const lvTimeOff=()=>{$('#lvTime').hidden=true;};
+  const lvTick=now=>{const g=lv.g,el=now-lv.t0,t=$('#lvTime');
+    if(!lv.on||lv.ph!=='open'||!g||g.kind==='none'||(g.kind==='run'?g.hit:g.done)){lvTimeOff();return;}
+    let left;if(g.kind==='run'){lvBeePos(Math.max(0,Math.min(1,el/g.bee)));left=g.bee-Math.max(0,el);}else left=g.ap+g.wait-Math.max(0,el);
+    const sec=(Math.max(0,left)/1000).toFixed(1),bee=g.kind==='run';t.hidden=false;t.classList.toggle('bee',bee);
+    t.textContent=bee?LT(`🐝 ${sec}초`,`🐝 ${sec}s`):LT(`⏱ ${sec}초`,`⏱ ${sec}s`);lv.raf=requestAnimationFrame(lvTick);};
   const lvHurt=()=>{lv.hearts--;const sc=$('#lvScene');sc.classList.remove('bad');void sc.offsetWidth;sc.classList.add('bad');sfx('bad');
     if(lv.hearts<=0){lv.ph='over';lvLater(()=>lvEnd(false),1700);}lvPaint();};
   const lvBoard=()=>{const g=lv.g,n=$('#lvG .lvGuest');g.done=true;if(n){n.classList.add('in');lvLater(()=>n.remove(),400);}
@@ -4820,7 +4828,7 @@ function start(data){
     lvPaint();};
   const lvBeeHit=()=>{lv.g.hit=true;const b=$('#lvBees');b.classList.add('hit');lvLater(()=>{b.hidden=true;},600);
     lvSay('윙윙~ 꿀벌이 들어왔다 나갔어요! 다음엔 더 빨리 닫아요.','Bzzz! The bees flew in and out. Close faster next time!');lvHurt();};
-  const lvClose=()=>{if(!lv.on||lv.ph!=='open')return;const g=lv.g,n=$('#lvG .lvGuest');lv.ph='closing';cancelAnimationFrame(lv.raf);
+  const lvClose=()=>{if(!lv.on||lv.ph!=='open')return;const g=lv.g,n=$('#lvG .lvGuest');lv.ph='closing';cancelAnimationFrame(lv.raf);lvTimeOff();
     if(g.kind==='rac'&&!g.done){lv.blocked++;sfx('bonus');
       if(n)n.innerHTML=`<div class="lvShadow"></div><span class="lvEmo">🦝</span><span class="lvSay">${LT('들켰다!','Busted!')}</span>`;
       lvSay('잘 막았어요! 변장한 너구리였어요. 🦝','Nice block! That was a raccoon in disguise. 🦝');}
