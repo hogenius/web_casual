@@ -594,8 +594,13 @@ body.bfull{overflow:hidden}
 .bsLv{display:flex;align-items:center;justify-content:center;gap:10px;font-family:Jua,sans-serif;font-size:22px;margin-bottom:8px}
 .bsLv button{width:40px;height:40px;border-radius:50%;border:3px solid #1b1a17;background:#fff;color:#1b1a17;font-size:16px;cursor:pointer}
 .bsLv button:disabled{opacity:.35;cursor:default}
-.bsAct{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-@media(max-width:720px){#v-bus .stage{gap:12px}#v-bus .stage>.panel:not(.bsBox){padding:10px 14px;order:-1}#v-bus .lead{margin-bottom:10px;font-size:15px}#v-bus .cmsg{min-height:1.5em;margin:6px 0}.bsSlot{height:70px}.bsBox{gap:8px}.bsLv{font-size:19px;margin-bottom:4px}}
+.bsAct{position:absolute;inset:0;z-index:6;display:none;align-items:center;justify-content:center;padding:12px;border-radius:11px;background:rgba(27,26,23,.55)}
+.bsAct.on{display:flex}
+.bsRes{max-width:300px;padding:16px 18px;border:3px solid #1b1a17;border-radius:16px;background:#fff8e6;color:#1b1a17;text-align:center;box-shadow:0 6px 0 rgba(0,0,0,.3)}
+.bsRes p{margin:0 0 12px;font-family:Jua,sans-serif;font-size:18px;line-height:1.35}
+.bsResB{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.bsResB .btn{white-space:nowrap}
+@media(max-width:720px){#v-bus .stage{gap:12px}#v-bus .stage>.panel:not(.bsBox){padding:10px 14px;order:-1}#v-bus .lead{margin-bottom:10px;font-size:15px}#v-bus .cmsg{min-height:3.2em;margin:6px 0}.bsSlot{height:70px}.bsBox{gap:8px}.bsLv{font-size:19px;margin-bottom:4px}}
 #buCv{width:100%;max-width:480px;margin:0 auto;aspect-ratio:3/4;display:block;border:3px solid #1b1a17;border-radius:18px;touch-action:none;box-shadow:5px 5px 0 #1b1a17;background:#ffe9c7;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 @media(max-width:720px){#v-burger .stage{gap:12px}#v-burger .stage>.panel{padding:10px 14px;order:-1}#v-burger .chStat .big{font-size:30px}#v-burger .lead{margin-bottom:10px;font-size:15px}#v-burger .cmsg{min-height:1.5em;margin:6px 0}}
 #gtCv{width:100%;max-width:480px;margin:0 auto;aspect-ratio:3/4;display:block;border:3px solid #1b1a17;border-radius:18px;touch-action:none;box-shadow:5px 5px 0 #1b1a17;background:#9fd479;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
@@ -1320,14 +1325,13 @@ body.bfull{overflow:hidden}
 <div class="panel bsBox">
 <div class="bsQRow"><div class="bsGate" data-en="Line ▶">줄 ▶</div><div class="bsQ" id="bsQ"></div><span class="bsMore" id="bsMore"></span></div>
 <div class="bsRoad"><div class="bsSlots" id="bsSlots"></div></div>
-<div class="bsLotWrap" id="bsWrap"><div class="bsTip" id="bsTip" aria-live="polite"></div><div class="bsLot" id="bsLot"></div></div>
+<div class="bsLotWrap" id="bsWrap"><div class="bsTip" id="bsTip" aria-live="polite"></div><div class="bsAct" id="bsAct"></div><div class="bsLot" id="bsLot"></div></div>
 </div>
 <div class="panel">
 <div class="bsLv"><button type="button" id="bsPrev" aria-label="이전 레벨">◀</button><span id="bsLvT">레벨 1</span><button type="button" id="bsNext" aria-label="다음 레벨">▶</button></div>
 <div class="ckStat"><span id="bsLeft">🧍 0명</span><span id="bsCars">🚗 0대</span></div>
 <p class="cmsg" id="bsMsg" aria-live="polite"></p>
 <div class="row"><button class="btn ghost" id="bsSort" type="button">📣 탈 손님 부르기</button><button class="btn ghost" id="bsRe" type="button" data-en="🔄 Restart">🔄 다시</button><button class="btn ghost" type="button" data-snd></button></div>
-<div class="bsAct" id="bsAct"></div>
 <p id="bsBest" style="color:var(--mute);font-size:14px;margin:10px 0 0"></p>
 </div>
 </div>
@@ -4848,7 +4852,7 @@ function start(data){
   const bsPaint=()=>{$('#bsLvT').textContent=LT(`레벨 ${bs.lv}`,`Level ${bs.lv}`);$('#bsPrev').disabled=bs.lv<=1;$('#bsNext').disabled=bs.lv>(S.bus.max||0);
     $('#bsLeft').textContent=LT(`🧍 ${bs.queue.length}명`,`🧍 ${bs.queue.length}`);$('#bsCars').textContent=LT(`🚗 ${bs.cars.length}대`,`🚗 ${bs.cars.length}`);
     $('#bsSort').textContent=LT(`📣 탈 손님 부르기 (${bs.sort}번 남음)`,`📣 Call riders (${bs.sort} left)`);$('#bsSort').disabled=bs.sort<=0||!bs.queue.length||bs.busy;
-    $('#bsBest').textContent=S.bus.max?LT(`깬 레벨: ${S.bus.max}까지`,`Cleared up to level ${S.bus.max}`):'';};
+    $('#bsBest').textContent=S.bus.max?LT(`깬 레벨: ${S.bus.max}까지`,`Cleared up to level ${S.bus.max}`):LT('깬 레벨: 아직 없어요','No level cleared yet');};
   const bsQ=()=>{const n=innerWidth<480?8:12,v=bs.queue.slice(0,n);
     $('#bsQ').innerHTML=v.map((k,i)=>{const c=BS_COL[k];return `<span class="bsP${i?'':' first'}" style="--c:${c[0]};--t:${c[3]}"><s></s><i>${c[2]}</i></span>`;}).join('');
     const r=bs.queue.length-v.length;$('#bsMore').textContent=r>0?'+'+r:'';};
@@ -4883,7 +4887,7 @@ function start(data){
       $(`#bsLot [data-id="${bl.by.id}"]`)?.animate([{transform:'none'},{transform:`translate(${dx*4}px,${dy*4}px)`},{transform:'none'}],{duration:220});},hit);
     setTimeout(()=>{car.bump=false;},dur);};
   const bsAll=()=>{bsQ();bsSlots();bsLot();bsPaint();};
-  const bsBtns=list=>{$('#bsAct').innerHTML=list.map(([id,ko,en,ghost])=>`<button class="btn${ghost?' ghost':''}" type="button" data-bs="${id}">${LT(ko,en)}</button>`).join('');bs.act=list;};
+  const bsBtns=list=>{const a=$('#bsAct');a.innerHTML=list.length?`<div class="bsRes"><p>${LT(...bs.msg)}</p><div class="bsResB">${list.map(([id,ko,en,ghost])=>`<button class="btn${ghost?' ghost':''}" type="button" data-bs="${id}">${LT(ko,en)}</button>`).join('')}</div></div>`:'';a.classList.toggle('on',!!list.length);bs.act=list;};
   const bsStart=lv=>{lv=Math.max(1,Math.min(999,lv|0));const rng=bsRng(lv*7919+17),cfg=bsConfig(lv,rng),cars=bsLayout(cfg,rng);
     Object.assign(bs,{lv,cols:cfg.cols,rows:cfg.rows,cars,queue:bsQueue([...cars].reverse(),rng),slots:[null,null,null,null,null],vip:false,sort:2,busy:false,ended:false,combo:0});bs.tok++;
     S.bus.lv=lv;save();bsBtns([]);bsSay(`레벨 ${lv}: 차 ${cars.length}대, ${cfg.cc}색이에요. 화살표 앞이 빈 차부터 눌러요!`,`Level ${lv}: ${cars.length} cars in ${cfg.cc} colors. Tap a car with a clear way out!`);
@@ -4897,7 +4901,7 @@ function start(data){
       if(!bs.vip){bs.vip=true;sfx('bonus');bsSlots();bsTipShow('🆘 도움 칸이 열렸어요! 한 번만 열려요','🆘 A help space opened! Only once');
         bsSay('🆘 정류장이 꽉 차서 도움 칸이 열렸어요. 이제 5칸이에요!','🆘 The stop was full, so a help space opened. Now there are 5 spaces!');return;}
       bs.ended=true;sfx('end');bsSay('정류장이 꽉 찼어요! 맨 앞 손님과 같은 색 차가 없어요.','The stop is full and no car matches the front passenger.');
-      bsBtns([...(bs.sort>0?[['sort','📣 탈 손님 부르고 계속','📣 Call riders and keep going']]:[]),['retry','🔄 다시 하기','🔄 Try again',1]]);bsPaint();}};
+      bsBtns([...(bs.sort>0?[['sort','📣 탈 손님 부르기','📣 Call riders']]:[]),['retry','🔄 다시 하기','🔄 Try again',1]]);bsPaint();}};
   const bsBoard=()=>{if(bs.busy||bs.ended)return;bs.busy=true;bs.combo=0;const tok=bs.tok;
     const step=()=>{if(tok!==bs.tok)return;if(bs.ended){bs.busy=false;return;}
       if(!bs.queue.length){bs.busy=false;bsCheck();return;}
