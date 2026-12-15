@@ -34,7 +34,7 @@
   const hnToot=(big,up,when)=>{if(!cAudio())return;const t=cAC.currentTime+(when||0),s=cAC.createBufferSource(),g=cAC.createGain();s.buffer=hnNote(big,up);g.gain.setValueAtTime(up?.12:.4,t);s.connect(g);g.connect(hnOut());s.start(t);
     if(up)return;if(hnNow){hnNow.gain.setValueAtTime(.4,t);hnNow.gain.linearRampToValueAtTime(0,t+.035);}hnNow=g;};
   const hnSay=()=>{$('#hnMsg').textContent=hn.over?LT(`하트를 다 썼어요! 나팔을 ${hn.n}번 불었어요.`,`Out of hearts! You played ${hn.n} ${hn.n===1?'toot':'toots'}.`)+(hn.nb?LT(' 새 최고 기록!',' New best!'):'')
-    :hn.on?LT('둥근 불빛에 들어오면! 작은 빙하는 왼쪽, 큰 빙하는 오른쪽.','When it enters the light: small = left, big = right.'):LT('시작을 누르면 빙하가 떠내려와요.','Press Start and the icebergs drift in.');};
+    :hn.on?LT('네모 안에 들어오면! 작은 빙하는 왼쪽, 큰 빙하는 오른쪽.','When it enters the box: small = left, big = right.'):LT('시작을 누르면 빙하가 떠내려와요.','Press Start and the icebergs drift in.');};
   const hnPaint=()=>{$('#hnScore').textContent=hn.n;$('#hnBestLine').textContent=S.horn.best?LT(`최고 ${S.horn.best}번`,`Best ${S.horn.best}`):'';
     $('#hnGo').textContent=hn.on?LT('연주 중…','Playing…'):hn.over?LT('다시 시작','Play again'):LT('시작','Start');$('#hnGo').disabled=hn.on;
     hnCv.setAttribute('aria-label',LT('밤바다에서 나팔을 부는 솔캣과 떠내려오는 빙하','Solcat playing a horn at night while icebergs drift by'));};
@@ -93,14 +93,15 @@
     /* 먼 눈 언덕과 등대 */
     x.fillStyle='#53669f';x.beginPath();x.moveTo(0,HNSEA);for(let i=0;i<=16;i++)x.lineTo(i*50,HNSEA-22-Math.abs(Math.sin(i*1.7))*26);x.lineTo(HNW,HNSEA);x.fill();
     hnPath(x,[[0,HNSEA],[0,330],[50,318],[104,344],[132,HNSEA]],'#eaf4ff',4);hnPath(x,[[38,328],[46,206],[78,206],[86,328]],'#fff',4);hnPath(x,[[41,290],[43,256],[81,256],[83,290]],'#e0405a',3);x.fillStyle='#ffe98a';x.fillRect(48,180,28,26);x.strokeStyle=HNINK;x.lineWidth=4;x.strokeRect(48,180,28,26);hnPath(x,[[40,180],[62,156],[84,180]],'#e0405a',4);};
-  const hnDraw=()=>{const x=hnX,TY=HNSEA-80,TR=HNR+22;hnBg(x);
-    /* 등대 불빛 → 둥근 과녁 */
-    const li=hn.lit>0?.3:0;x.fillStyle=`rgba(255,233,138,${.17+li*.4})`;x.save();x.beginPath();x.rect(0,0,HNW,HNH);x.arc(HNT,TY,TR,0,7);x.clip('evenodd');x.beginPath();x.moveTo(76,186);x.lineTo(HNT-20,TY-TR+2);x.lineTo(HNT-20,TY+TR-2);x.lineTo(76,202);x.fill();x.restore();
-    x.fillStyle=`rgba(255,233,138,${.32+li})`;x.beginPath();x.arc(HNT,TY,TR,0,7);x.fill();
+  const hnDraw=()=>{const x=hnX,TT=192;hnBg(x);
+    /* 등대 불빛 → 네모 과녁. 네모 폭 = 판정 폭이라 빙하 가운데(봉우리)가 네모 안이면 맞는다. 점선 위 = 큰 빙하(솔), 아래 = 작은 빙하(도) */
+    const li=hn.lit>0?.3:0,L=HNT-HNR,W=HNR*2,TH=HNSEA+4,TM=(TT+TH)/2;x.fillStyle=`rgba(255,233,138,${.17+li*.4})`;x.beginPath();x.moveTo(76,186);x.lineTo(L,TT);x.lineTo(L,TH);x.lineTo(76,202);x.fill();
+    x.fillStyle=`rgba(190,180,255,${.4+li})`;x.fillRect(L,TT,W,TM-TT);x.fillStyle=`rgba(150,232,250,${.4+li})`;x.fillRect(L,TM,W,TH-TM);
     for(const b of hn.ice)if(b.x<HNW+80)hnIce(x,b);
-    x.strokeStyle=hn.bad>0?'#ff5a5a':'#ffd23f';x.lineWidth=6;x.setLineDash([16,10]);x.beginPath();x.arc(HNT,TY,TR,0,7);x.stroke();x.setLineDash([]);
     const g=x.createLinearGradient(0,HNSEA,0,HNH);g.addColorStop(0,'#3b86c9');g.addColorStop(1,'#1b4480');x.fillStyle=g;x.beginPath();x.moveTo(0,HNH);for(let i=0;i<=40;i++)x.lineTo(i*20,HNSEA+4+Math.sin(i*.9+hn.clock*2.2)*4);x.lineTo(HNW,HNH);x.fill();
     x.strokeStyle='rgba(255,255,255,.3)';x.lineWidth=4;x.lineCap='round';x.beginPath();for(let i=0;i<12;i++){const wx=((i*137-hn.clock*(20+i%3*8))%860+860)%860-30,wy=HNSEA+34+(i*53)%170;x.moveTo(wx,wy);x.quadraticCurveTo(wx+16,wy-7,wx+32,wy);}x.stroke();
+    const tc=hn.bad>0?'#ff5a5a':'#ffd23f';x.lineJoin='round';x.beginPath();x.roundRect(L,TT,W,TH-TT,8);x.lineWidth=10;x.strokeStyle=HNINK;x.stroke();x.lineWidth=5;x.strokeStyle=tc;x.stroke();
+    x.lineCap='butt';x.setLineDash([13,9]);x.beginPath();x.moveTo(L+6,TM);x.lineTo(L+W-5,TM);x.lineWidth=8;x.strokeStyle='rgba(27,26,23,.55)';x.stroke();x.lineWidth=4;x.strokeStyle=tc;x.stroke();x.setLineDash([]);
     if(hn.pg){const w=470+hn.pg*54;hnPath(x,[[468,530],[480,514],[w+12,514],[w+26,530],[w+6,552],[486,552]],'#eefaff');for(let i=0;i<hn.pg;i++)hnPeng(x,i);}
     hnCat(x);
     for(const f of hn.fx){x.globalAlpha=Math.min(1,f.l*2);if(f.note){x.font='bold 54px sans-serif';x.textAlign='center';x.textBaseline='middle';x.lineWidth=7;x.lineJoin='round';x.strokeStyle=HNINK;const nx=f.x+Math.sin(f.l*7)*8;x.strokeText(f.big?'♫':'♪',nx,f.y);x.fillStyle=f.big?'#c4bfff':'#8fe3f7';x.fillText(f.big?'♫':'♪',nx,f.y);}else{x.fillStyle='#fff3a8';x.beginPath();x.arc(f.x,f.y,6,0,7);x.fill();}}x.globalAlpha=1;
