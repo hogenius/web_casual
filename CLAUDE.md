@@ -37,7 +37,7 @@
 지형: `TR`(wall/milk/crumb/tack/erase), 격자 `T.g`(셀 `TC`=10px, 1벽 2우유 3가루 4압정), 별도 캔버스 `#btr`에 `T.dirty`일 때만 다시 그림. 벽은 막힘(비행 유닛·포탄은 통과, 고무줄·테이프는 막힘). 길찾기: 0.3초마다 편별로 적 위치에서 BFS 거리 지도(`FL`, `buildFlow`), 목표까지 직선이 벽에 막히면(`los`) `flowDir`로 거리가 줄어드는 칸을 따라감. 근접·고무줄·테이프는 직선이 막히면 공격 대신 이동. 그래도 못 가면 축 미끄러짐→`u.side` 방향 옆걸음. 그리기는 `brush(k,x,y)`가 유닛/지형 공통 처리.
 창이 가려지면 rAF가 멈춰 전투가 안 움직임: 테스트는 rAF를 가로채 수동으로 프레임을 돌리는 식으로.
 
-새 게임 추가: 홈 카드 + `<section id="v-이름">` + `views` 배열 등록 + 해시 `#이름`. neal.fun 등 남의 게임을 그대로 베끼지 않는다(재미 요소만 참고, 내용·이름·그림은 새로).
+새 게임 추가: 홈 카드(`data-date`) + `<section id="v-이름">` + `views` 배열 등록 + 해시 `#이름` + 푸터 놀이 설명서 링크 + `gen_pages.py`의 PAGES·ORDER + 자랑 문구 `BRAG`. 빠뜨리면 `python tools/check.py`가 알려 준다. neal.fun 등 남의 게임을 그대로 베끼지 않는다(재미 요소만 참고, 내용·이름·그림은 새로).
 
 ## 로컬 테스트
 ```powershell
@@ -51,10 +51,12 @@ cd "G:\내 드라이브\02_workspace\web_casual"; python -m http.server 8765
 - GitHub Pages: https://solcat.my/ (도메인 가비아 구매, DNS는 가비아 DNS 관리에 A 4개 + www CNAME, 저장소 루트 `CNAME` 파일. 옛 주소 hogenius.github.io/web_casual/ 은 자동 이동. main 브랜치 루트, push하면 1~2분 뒤 반영)
 - 커밋 작성자: 저장소 로컬 설정 `hogenius` / `756226+hogenius@users.noreply.github.com` (개인 이메일 노출 방지)
 - 이 폴더는 프로젝트 규칙상 git 사용 OK (ds_trunk의 SVN 규칙과 무관).
-- 수정 후 올리기:
+- 수정 후 올리기 (직접 `git push` 하지 말고 이걸로):
   ```powershell
-  cd "G:\내 드라이브\02_workspace\web_casual"; git add -A; git commit -m "변경 내용"; git push
+  cd "G:\내 드라이브\02_workspace\web_casual"; python tools/deploy.py "변경 내용"
   ```
+  소개 페이지 생성 → 바뀐 게임의 미리보기 그림만 다시 찍기 → `tools/check.py` 검사 → 커밋·푸시 → solcat.my 내용이 커밋과 같아질 때까지 확인. 검사 오류면 아무것도 안 올림. `--dry`는 커밋 직전까지만, `--stage 폴더`는 아티팩트용 `index.html` 복사.
+  `git add -A`로 올리므로 올리기 전 `--dry`로 변경 목록 확인.
 - 새 PC 준비: `winget install Git.Git GitHub.cli` → `gh auth login --web` → `gh auth setup-git`.
   (터미널에서 `gh auth login` 실행 시 `Authenticate Git…? (Y/n)` 질문에서 Enter 필요)
 - `.git`도 Google Drive로 동기화됨 → **두 PC에서 동시에 수정 금지**. 작업 시작 전 `git status`/`git pull`로 확인.
@@ -69,7 +71,7 @@ cd "G:\내 드라이브\02_workspace\web_casual"; python -m http.server 8765
 - 푸터(`<footer class="foot">`, id는 `ft*` 접두사 — 방구 정거장이 `fCnt`·`fNew` 사용 중): 새 소식 `#ftUpd`(게임 추가·큰 업데이트 때 날짜와 문구를 손으로 갱신), 장난감 수 `#ftCnt`(홈 카드 수 자동), 기록 지우기 `#ftClr`(두 번 눌러야 삭제, localStorage 키 제거 후 새로고침)
 - 절차:
   1. `get_artifact`로 현재 version 확인 → `base_version`
-  2. G: 경로는 publish_files가 거부함 → **세션 scratchpad에 `index.html` 복사** 후 그 경로로 `publish_files` (`as: index.html`, slug, base_version)
+  2. G: 경로는 publish_files가 거부함 → **세션 scratchpad에 `index.html` 복사**(`deploy.py --stage 폴더`) 후 그 경로로 `publish_files` (`as: index.html`, slug, base_version)
   3. 작은 수정은 `edit_version`도 가능 (단, 그 경우 G: 원본에도 같은 수정 반영할 것 — 원본이 기준)
 
 ## 이름·도메인 결정 현황 (2026-12-09)
