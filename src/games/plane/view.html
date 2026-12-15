@@ -1,0 +1,16 @@
+<section id="v-plane" hidden>
+<div class="band wrap">
+<div class="top"><a class="back" href="#" data-en="← Playground">← 놀이터</a><h2 data-en="Paper Plane Landing">종이비행기 착지</h2></div>
+<p class="lead" data-en="Tap to throw the paper plane from the roof. Hold (Space or ↑ on a computer) to raise the nose, let go to glide down. Land on the striped mat by the 🚩. Lift the nose just before touching down for a feather-soft landing! Fly too slowly and the plane stalls.">톡 누르면 지붕에서 종이비행기를 던져요. 꾹 누르면(컴퓨터는 스페이스·↑) 앞머리가 들리고, 떼면 미끄러지듯 내려가요. 🚩 옆 줄무늬 착륙장에 내려앉아요. 땅에 닿기 직전에 살짝 들어 올리면 사뿐 착지! 너무 느리게 날면 비행기가 휘청 떨어져요.</p>
+<div class="stage">
+<div class="chBox"><canvas id="plCv"></canvas><div class="rnPad"><button class="rnJump" id="plBtn" type="button" data-en="⬆ Hold to lift">⬆ 꾹 누르면 위로</button></div></div>
+<div class="panel">
+<div class="chStat"><span data-en="Stage">단계</span><span class="big" id="plSt">1</span></div>
+<div class="chStat"><span id="plScore"></span><span id="plHearts"></span></div>
+<div class="chStat"><span></span><span id="plBestLine" style="font-size:16px;color:var(--mute)"></span></div>
+<p class="cmsg" id="plMsg" aria-live="polite"></p>
+<div class="row"><button class="btn" id="plGo" type="button"></button><button class="btn ghost" type="button" data-snd></button></div>
+</div>
+</div>
+</div>
+</section>

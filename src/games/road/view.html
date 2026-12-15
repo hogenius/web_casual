@@ -1,0 +1,16 @@
+<section id="v-road" hidden>
+<div class="band wrap">
+<div class="top"><a class="back" href="#" data-en="← Playground">← 놀이터</a><h2 data-en="Solcat Road Link">솔캣 길 잇기</h2></div>
+<p class="lead" data-en="Tap a tile to turn it a quarter. Link the road from Solcat on the left to the fish on the right! Connected road turns yellow. Fewer turns earn more stars.">길 조각을 누르면 한 번에 90도씩 돌아가요. 왼쪽의 솔캣부터 오른쪽 생선까지 길을 이어 주세요! 솔캣과 이어진 길은 노랗게 바뀌어요. 적게 돌릴수록 별을 많이 받아요.</p>
+<div class="stage">
+<div class="chBox"><canvas id="lkCv"></canvas></div>
+<div class="panel">
+<div class="chStat"><span data-en="Stage">단계</span><span class="big" id="lkStage">-</span></div>
+<div class="chStat"><span id="lkMoves"></span><span id="lkStars"></span></div>
+<div class="chStat"><span></span><span id="lkBestLine" style="font-size:16px;color:var(--mute)"></span></div>
+<p class="cmsg" id="lkMsg" aria-live="polite"></p>
+<div class="row"><button class="btn" id="lkGo" type="button"></button><button class="btn ghost" type="button" data-snd></button></div>
+</div>
+</div>
+</div>
+</section>

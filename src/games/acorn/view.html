@@ -1,0 +1,18 @@
+<section id="v-acorn" hidden>
+<div class="band wrap">
+<div class="top"><a class="back" href="#" data-en="← Playground">← 놀이터</a><h2 data-en="Acorn Factory">도토리 공장</h2></div>
+<p class="lead" data-en="Tap the acorn to pick it up, then spend your acorns on workers and machines. Your progress saves automatically.">도토리를 눌러 줍고, 모은 도토리로 일꾼과 설비를 사요. 기록은 자동으로 저장돼요.</p>
+<div class="stage">
+<div class="panel" id="aPanel"><canvas id="aRain" aria-hidden="true"></canvas>
+<div class="row" style="justify-content:space-between;align-items:flex-end"><span class="big" id="aN">0</span><span id="aRate" style="color:var(--mute)">초당 0</span></div>
+<div id="aNfull" style="color:var(--mute);font-size:14px;min-height:1.5em;margin-top:2px"></div>
+<button id="tap" aria-label="도토리 줍기" style="margin-top:14px"><svg aria-hidden="true"><use href="#acorn"/></svg></button>
+<p id="news">다람쥐 한 마리가 흥미롭게 쳐다봐요.</p>
+<div id="floor" aria-label="공장 현황"></div>
+</div>
+<div class="panel"><h3 style="font-size:24px;margin:0 0 12px" data-en="Market">시장</h3><div class="shop" id="shop"></div>
+<div class="gold" id="aGold"></div>
+<div class="row" style="margin-top:10px"><button class="btn ghost" id="aReset">환생</button><span id="aTotal" style="color:var(--mute);font-size:14px"></span></div></div>
+</div>
+</div>
+</section>

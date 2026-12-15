@@ -19,5 +19,6 @@ Disallow: /
 # Everyone else (search engines, AdSense)
 User-agent: *
 Allow: /
+Disallow: /src/
 
 Sitemap: https://solcat.my/sitemap.xml

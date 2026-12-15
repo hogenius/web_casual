@@ -1,0 +1,6 @@
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.grid{gap:14px}.card{aspect-ratio:auto;height:clamp(128px,34vw,170px)}.card .cap{flex-basis:50%;padding-left:14px}.card h2{font-size:21px}.card p{font-size:13px;-webkit-line-clamp:2}}
+@media(max-width:720px){.stage{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.mix{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}.mix .op.eq{display:none}.mix .res{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){.card,#tap svg,.tlEv,#fBtn{transition:none}.fPuff{display:none}.ggDoor{transition:none}.ggShaft.up,.ggShaft.dn,.ggQ.shake,.wdSlots.bad,.sjSlots.bad,.pvItem.bad,.rqOpts button.no,.rqCat.bounce,.lvScene.bad,.toast{animation:none}#ckSvg .hand{transition:none}#lRules li.new{animation:none}.pop{animation:none;display:none}.food.flip,.food.flipx,.take.ready,.hint.ready{animation:none}}

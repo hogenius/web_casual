@@ -1,0 +1,21 @@
+/* money */
+#mLeft{color:var(--gr)}
+.mProg{flex:1 1 100%;height:10px;border:2px solid var(--line);border-radius:99px;overflow:hidden;margin-top:4px}
+.mProg i{display:block;height:100%;width:0;background:var(--or);transition:width .2s}
+.mGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.mItem{border:3px solid #1b1a17;border-radius:14px;background:#fff;color:#1b1a17;padding:12px 10px;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;box-shadow:3px 3px 0 #1b1a17}
+.mItem.own{background:#fff8d6}
+.mTabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.mTabs button{min-height:40px;padding:0 14px;border:2px solid var(--line);border-radius:999px;background:var(--bg);font-family:Jua,sans-serif;font-size:16px}
+.mTabs button[aria-pressed=true]{background:var(--ye);color:#1b1a17;border-color:#1b1a17}
+.mItem .em{font-size:44px;line-height:1.15}
+.mItem b{font-family:Jua,sans-serif;font-weight:400;font-size:18px;word-break:keep-all;line-height:1.2}
+.mItem .pr{color:#1f7a45;font-size:15px}
+.mItem .ctl{display:grid;grid-template-columns:1fr 46px 1fr;gap:5px;width:100%;margin-top:8px}
+.mItem .ctl button{min-height:40px;padding:0;white-space:nowrap;border:2px solid #1b1a17;border-radius:10px;font-family:Jua,sans-serif;font-size:15px;color:#1b1a17}
+.mItem .sell{background:#f1ede4}.mItem .buy{background:var(--ye)}
+.mItem .ctl input{width:100%;text-align:center;border:2px solid #1b1a17;border-radius:10px;font:inherit;font-size:15px;background:#fff;color:#1b1a17;-moz-appearance:textfield}
+.mItem .ctl input::-webkit-inner-spin-button{-webkit-appearance:none}
+.mItem button:disabled{opacity:.35;cursor:not-allowed}
+#mList{list-style:none;padding:0;margin:8px 0;display:grid;gap:2px}
+#mList li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--mute);padding:4px 0}

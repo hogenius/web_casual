@@ -1,0 +1,21 @@
+<section id="v-riddle" hidden>
+<div class="band wrap">
+<div class="top"><a class="back" href="#" data-en="← Playground">← 놀이터</a><h2 data-en="Solcat Riddles">솔캣 수수께끼</h2></div>
+<p class="lead" data-en="10 Korean riddles, most of them wordplay. Read Solcat's riddle and pick one of 4 answers. Wrong answers get crossed out, so try again. 💡 Hint shows the first consonants of the answer. Right on the first try is ⭐3; each wrong pick or hint costs ⭐1. After each answer you'll see why it's funny.">수수께끼는 10문제예요. 솔캣이 내는 수수께끼를 읽고 보기 4개 중에서 답을 골라요. 틀린 보기는 줄이 그어지니 다시 골라 봐요. 💡 힌트를 누르면 답의 첫 자음이 나와요. 한 번에 맞히면 ⭐3개, 틀리거나 힌트를 쓸 때마다 ⭐ 하나씩 줄어요. 맞히면 왜 그게 답인지 알려 줘요.</p>
+<div class="stage">
+<div class="panel rqBox">
+<div class="rqCat" id="rqCat" aria-hidden="true">🐱</div>
+<p class="sjMean rqQ" id="rqQ">시작을 누르세요</p>
+<p class="rqHintL" id="rqHintL"></p>
+<div class="rqStk"><p class="rqAns" id="rqAns" hidden></p><div class="rqOpts" id="rqOpts"></div></div>
+<div class="wdAct"><button class="btn ghost" id="rqHint" type="button" data-en="💡 Hint">💡 힌트</button><button class="btn" id="rqNext" type="button" hidden></button></div>
+</div>
+<div class="panel">
+<div class="ckStat"><span id="rqNo">문제 0 / 10</span><span id="rqScore">⭐ 0</span></div>
+<p class="cmsg" id="rqMsg" aria-live="polite"></p>
+<div class="row"><button class="btn" id="rqGo" type="button">시작</button><button class="btn ghost" type="button" data-snd></button></div>
+<p id="rqBest" style="color:var(--mute);font-size:14px;margin:10px 0 0"></p>
+</div>
+</div>
+</div>
+</section>

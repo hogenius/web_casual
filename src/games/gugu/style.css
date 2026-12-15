@@ -1,0 +1,20 @@
+/* gugu (구구단 엘리베이터) */
+.ggDans{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;align-items:center}
+.ggDans button{min-height:40px;min-width:54px;border:2px solid var(--line);border-radius:999px;background:var(--bg);font-family:Jua,sans-serif;font-size:17px}
+.ggDans button[aria-pressed=true]{background:var(--ye);color:#1b1a17;border-color:#1b1a17}
+.ggShaft{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;min-height:440px;overflow:hidden;background:repeating-linear-gradient(180deg,transparent 0 96px,light-dark(#d8d2c4,#3a352b) 96px 100px) var(--panel)}
+.ggShaft.up{animation:ggup .22s linear infinite}.ggShaft.dn{animation:ggup .22s linear infinite reverse}
+@keyframes ggup{from{background-position:0 0}to{background-position:0 100px}}
+.ggFloor{font-family:Jua,sans-serif;font-size:24px;background:#1b1a17;color:#ff5a3c;padding:4px 18px;border-radius:10px;min-width:130px;text-align:center;border:3px solid #555}
+#ggFl{font-size:44px;font-variant-numeric:tabular-nums}
+.ggCar{position:relative;width:min(56vw,220px);aspect-ratio:3/4;border:4px solid #1b1a17;border-radius:12px;background:#ffe9a8;overflow:hidden;box-shadow:5px 5px 0 #1b1a17}
+.ggIn{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;font-size:clamp(70px,16vw,110px);line-height:1;padding-bottom:10px}
+.ggDoor{position:absolute;top:0;bottom:0;width:50%;background:linear-gradient(90deg,#c7ccd3,#eef0f3);border:2px solid #1b1a17;transition:transform .45s}
+.ggDoor.l{left:0}.ggDoor.r{right:0}
+.ggCar.open .ggDoor.l{transform:translateX(-100%)}.ggCar.open .ggDoor.r{transform:translateX(100%)}
+#ggSay{font-family:Jua,sans-serif;font-size:clamp(20px,3.4vw,26px);text-align:center;min-height:2.4em;margin:0;word-break:keep-all}
+.ggTime{height:12px;border:2px solid var(--line);border-radius:99px;overflow:hidden;margin:12px 0}
+.ggTime i{display:block;height:100%;width:100%;background:var(--gr)}
+.ggTime i.low{background:#e03131}
+.ggQ{font-family:Jua,sans-serif;font-size:clamp(40px,7vw,60px);text-align:center;margin:6px 0 12px;white-space:nowrap}
+.ggQ.shake{animation:ggshake .3s}

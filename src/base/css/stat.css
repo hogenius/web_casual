@@ -1,0 +1,3 @@
+.chStat{display:flex;justify-content:space-between;align-items:center;font-family:Jua,sans-serif;font-size:22px;min-height:1.55em}
+.chStat .big{font-size:40px;color:var(--or)}
+.chHearts{font-size:26px;letter-spacing:2px}

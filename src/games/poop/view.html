@@ -1,0 +1,15 @@
+<section id="v-poop" hidden>
+<div class="band wrap">
+<div class="top"><a class="back" href="#" data-en="← Playground">← 놀이터</a><h2 data-en="Solcat Poop Dodge">솔캣 똥 피하기</h2></div>
+<p class="lead" data-en="Touch or drag on the board to move Solcat (← → on a computer). Getting hit costs a heart. 🐟 is +5, ☂️ blocks poop for a while.">판을 누르거나 끌어서 솔캣을 옮겨요(컴퓨터는 ← →). 똥에 맞으면 하트 -1, 🐟는 +5점, ☂️는 잠깐 똥을 막아 줘요.</p>
+<div class="stage">
+<div class="chBox"><canvas id="pdCv"></canvas></div>
+<div class="panel">
+<div class="chStat"><span data-en="Score">점수</span><span class="big" id="pdScore">0</span></div>
+<div class="chStat"><span class="chHearts" id="pdHearts">❤️❤️❤️</span><span id="pdBestLine" style="font-size:16px;color:var(--mute)"></span></div>
+<p class="cmsg" id="pdMsg" aria-live="polite"></p>
+<div class="row"><button class="btn" id="pdGo" type="button"></button><button class="btn ghost" type="button" data-snd></button></div>
+</div>
+</div>
+</div>
+</section>

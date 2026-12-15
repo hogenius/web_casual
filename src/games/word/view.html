@@ -1,0 +1,23 @@
+<section id="v-word" hidden>
+<div class="band wrap">
+<div class="top"><a class="back" href="#" data-en="← Playground">← 놀이터</a><h2 data-en="Korean Spelling Puzzle">받아쓰기 낱말 퍼즐</h2></div>
+<p class="lead" data-en="A Korean spelling game with 10 puzzles. Look at the picture and the hint, then tap the Korean letter tiles in order to build the word. Tap 🔊 to hear the word read aloud. Stuck? Tap 🏳️ Give up to see the answer and move on. Some letters look alike, so check the bottom consonant (batchim) carefully!">문제는 10개예요. 그림과 설명을 보고, 글자 조각을 차례대로 눌러 낱말을 만들어요. 🔊를 누르면 낱말을 읽어 줘요. 모르겠으면 🏳️ 포기를 눌러 정답을 보고 넘어가요. 비슷한 글자가 섞여 있으니 받침을 잘 보세요.</p>
+<div class="ckLv" id="wdLv"><span style="color:var(--mute);font-size:15px" data-en="Level">난이도</span></div>
+<div class="stage">
+<div class="panel wdBox">
+<div class="wdPic" id="wdPic" aria-hidden="true">📝</div>
+<p class="wdHint" id="wdHint">시작을 누르세요</p>
+<p class="wdSnd" id="wdSnd"></p>
+<div class="wdSlots" id="wdSlots" aria-live="polite"></div>
+<div class="wdTiles" id="wdTiles"></div>
+<div class="wdAct"><button class="btn ghost" id="wdSay" type="button" data-en="🔊 Listen">🔊 듣기</button><button class="btn ghost" id="wdDel" type="button" data-en="⌫ Delete">⌫ 지우기</button><button class="btn ghost" id="wdGive" type="button" data-en="🏳️ Give up">🏳️ 포기</button></div>
+</div>
+<div class="panel">
+<div class="ckStat"><span id="wdNo">문제 0 / 10</span><span id="wdScore">⭐ 0</span></div>
+<p class="cmsg" id="wdMsg" aria-live="polite"></p>
+<div class="row"><button class="btn" id="wdGo" type="button">시작</button><span class="jua" id="wdTime" style="font-size:24px;margin-left:auto;font-variant-numeric:tabular-nums">0.0초</span></div>
+<p id="wdBest" style="color:var(--mute);font-size:14px;margin:10px 0 0"></p>
+</div>
+</div>
+</div>
+</section>

@@ -1,0 +1,16 @@
+<section id="v-find" hidden>
+<div class="band wrap">
+<div class="top"><a class="back" href="#" data-en="← Playground">← 놀이터</a><h2 data-en="Find Hidden Solcat">숨은 솔캣 찾기</h2></div>
+<p class="lead" data-en="Solcat 🐱 is hiding in the picture. Tap every Solcat before time runs out. A wrong tap costs 3 seconds. Each stage has more things and smaller pictures!">그림 속에 솔캣 🐱이 숨어 있어요. 시간 안에 솔캣을 모두 찾아 톡 눌러요. 엉뚱한 곳을 누르면 3초가 줄어요. 단계가 올라갈수록 물건이 많아지고 그림이 작아져요!</p>
+<div class="stage">
+<div class="chBox"><canvas id="fdCv"></canvas></div>
+<div class="panel">
+<div class="chStat"><span data-en="Stage">단계</span><span class="big" id="fdLv">1</span></div>
+<div class="chStat"><span id="fdLeft"></span><span id="fdTime"></span></div>
+<div class="chStat"><span></span><span id="fdBestLine" style="font-size:16px;color:var(--mute)"></span></div>
+<p class="cmsg" id="fdMsg" aria-live="polite"></p>
+<div class="row"><button class="btn" id="fdGo" type="button"></button><button class="btn ghost" id="fdHint" type="button"></button><button class="btn ghost" type="button" data-snd></button></div>
+</div>
+</div>
+</div>
+</section>

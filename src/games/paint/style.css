@@ -1,0 +1,20 @@
+#ptBoard{background:#fffaf0;color:#1b1a17;border:3px solid #1b1a17;border-radius:18px;box-shadow:5px 5px 0 #1b1a17;padding:16px 12px;max-width:480px;margin:0 auto;font-family:Jua,sans-serif}
+.ptPair{display:flex;gap:10px;justify-content:center;align-items:flex-start}
+.ptSw{flex:1;text-align:center;font-size:18px}
+.ptCir{width:min(150px,34vw);aspect-ratio:1;border-radius:50%;border:4px solid #1b1a17;margin:0 auto 6px;transition:background-color .35s;background:#fff;position:relative}
+.ptBowl{box-shadow:inset 0 -10px 0 rgba(0,0,0,.12)}
+.ptBowl.empty::after{content:attr(data-t);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#9a8f80;font-size:15px}
+#ptDrops{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;min-height:16px;padding:0 4px}
+#ptDrops i{width:12px;height:12px;border-radius:50% 0 50% 50%;transform:rotate(-45deg);border:1.5px solid #1b1a17}
+#ptTubes{display:flex;gap:8px;justify-content:center;margin:14px 0 12px;flex-wrap:wrap}
+.ptTube{width:62px;height:88px;border:3px solid #1b1a17;border-radius:14px;background:#fff;color:#1b1a17;font-family:Jua,sans-serif;font-size:15px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 0 6px;cursor:pointer;box-shadow:3px 3px 0 #1b1a17;position:relative;touch-action:manipulation}
+.ptTube::before{content:'';position:absolute;top:8px;left:50%;width:36px;height:36px;margin-left:-18px;border-radius:50% 0 50% 50%;transform:rotate(-45deg);background:var(--c);border:3px solid #1b1a17}
+.ptTube:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #1b1a17}
+.ptTube:disabled{opacity:.35;cursor:default}
+.ptTube[hidden]{display:none}
+.ptBtns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.ptBtns .btn{font-size:16px;padding:8px 14px}
+.ptBtns .btn.ghost{background:#fff;color:#1b1a17;border-color:#1b1a17;box-shadow:3px 3px 0 #1b1a17}
+#ptRes{text-align:center;font-size:19px;min-height:2.8em;margin-top:10px;line-height:1.4}
+#ptRes small{font-size:15px;color:#6b665c}
+@media(max-width:720px){#ptTubes{gap:5px}.ptTube{width:52px;font-size:13px}.ptBtns{gap:6px}.ptBtns .btn{font-size:15px;padding:8px 10px;white-space:nowrap}}

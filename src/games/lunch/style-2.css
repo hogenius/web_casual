@@ -1,0 +1,12 @@
+/* 모바일: 규칙 패널을 위로, 식판은 화면 위에 붙여(sticky) 음식을 고르는 동안 계속 보이게, 칸·버튼은 작게 */
+@media(max-width:720px){
+  #v-lunch .stage>.panel{order:-1}
+  .lStick{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;border-bottom:2px solid var(--line)}
+  .tray{padding:8px;gap:6px;border-radius:18px;box-shadow:3px 3px 0 #1b1a17}
+  .slot{min-height:46px;font-size:15px;padding:3px}.slot.low{min-height:54px}.slot .lab{font-size:12px}
+  .lMini{display:flex;align-items:center;gap:8px;margin-top:8px}
+  #lMiniTxt{flex:1;font-family:Jua,sans-serif;font-size:16px;word-break:keep-all;cursor:pointer;text-decoration:underline dotted}
+  .lFoods h4{margin:10px 0 4px;font-size:16px}
+  .lChips{gap:6px}
+  .fchip{min-height:40px;padding:2px 11px;font-size:15px}
+}

@@ -1,0 +1,17 @@
+<section id="v-ramen" hidden>
+<div class="band wrap">
+<div class="top"><a class="back" href="#" data-en="← Playground">← 놀이터</a><h2 data-en="Ramen Water Challenge">라면 물 맞추기</h2></div>
+<p class="lead" data-en="Water pours while you hold the button (or the Space bar). Let go right at the yellow line! Every pot has a different faucet power, and a little more water drips after you let go. Your 5-round total gets a rank.">버튼(또는 스페이스바)을 누르고 있는 동안 물이 나와요. 노란 눈금에 맞춰 떼 보세요. 냄비마다 수도꼭지 세기가 다르고, 뗀 뒤에도 물이 조금 더 흘러요. 5판 합계로 등급을 매겨요.</p>
+<div class="stage">
+<div id="potbox"><svg id="pot" aria-label="냄비"></svg></div>
+<div class="panel">
+<div class="row" style="justify-content:space-between"><span data-en="Target">목표</span><span class="big" id="rTarget">550ml</span></div>
+<div class="row" style="justify-content:space-between"><span data-en="Now">지금</span><span class="big" id="rNow" style="color:var(--or)">0ml</span></div>
+<div class="rounds" id="rRounds"></div>
+<p id="rMsg" style="min-height:3em;margin:0 0 12px">수도꼭지 세기: 보통이에요</p>
+<button class="btn" id="pour" data-en="Hold to pour water">꾹 눌러 물 붓기</button>
+<div class="row" style="margin-top:10px"><button class="btn ghost" id="rNext" disabled data-en="Next pot">다음 냄비</button><button class="btn ghost" id="rReset" data-en="Start over">처음부터</button><span id="rBest" style="color:var(--mute);font-size:14px"></span></div>
+</div>
+</div>
+</div>
+</section>

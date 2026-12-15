@@ -1,0 +1,2 @@
+#gtCv{width:100%;max-width:480px;margin:0 auto;aspect-ratio:3/4;display:block;border:3px solid #1b1a17;border-radius:18px;touch-action:none;box-shadow:5px 5px 0 #1b1a17;background:#9fd479;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+@media(max-width:720px){#v-gate .stage{gap:12px}#v-gate .stage>.panel{padding:10px 14px;order:-1}#v-gate .chStat .big{font-size:30px}#v-gate .lead{margin-bottom:10px;font-size:15px}#v-gate .cmsg{min-height:3.2em;margin:6px 0}}

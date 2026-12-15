@@ -1,0 +1,20 @@
+<section id="v-bus" hidden>
+<div class="band wrap">
+<div class="top"><a class="back" href="#" data-en="← Playground">← 놀이터</a><h2 data-en="Solcat Bus Stop">솔캣 버스 정류장</h2></div>
+<p class="lead" data-en="Tap a car in the parking lot whose way out is clear (no car in front of its arrow). It drives up to the bus stop. The passenger at the front of the line hops into a car of the same color, and a full car leaves. If all stop spaces fill up and none matches the front passenger, the level is over. If you get stuck, a 🆘 help space opens once. Tap 📣 Call riders and passengers matching the buses at the stop move to the front of the line!">주차장에서 화살표 앞이 비어 있는 차를 누르면 정류장으로 나가요. 줄 맨 앞 손님은 같은 색 차에 알아서 타고, 자리가 꽉 찬 차는 출발해요. 정류장 칸이 다 찼는데 맨 앞 손님과 같은 색 차가 없으면 실패예요. 정류장이 꽉 차서 막히면 🆘 도움 칸이 한 번 열려요. 📣 탈 손님 부르기를 누르면 정류장 버스와 같은 색 손님이 줄 앞으로 와요.</p>
+<div class="stage">
+<div class="panel bsBox">
+<div class="bsQRow"><div class="bsGate" data-en="Line ▶">줄 ▶</div><div class="bsQ" id="bsQ"></div><span class="bsMore" id="bsMore"></span></div>
+<div class="bsRoad"><div class="bsSlots" id="bsSlots"></div></div>
+<div class="bsLotWrap" id="bsWrap"><div class="bsTip" id="bsTip" aria-live="polite"></div><div class="bsAct" id="bsAct"></div><div class="bsLot" id="bsLot"></div></div>
+</div>
+<div class="panel">
+<div class="bsLv"><button type="button" id="bsPrev" aria-label="이전 레벨">◀</button><span id="bsLvT">레벨 1</span><button type="button" id="bsNext" aria-label="다음 레벨">▶</button></div>
+<div class="ckStat"><span id="bsLeft">🧍 0명</span><span id="bsCars">🚗 0대</span></div>
+<p class="cmsg" id="bsMsg" aria-live="polite"></p>
+<div class="row"><button class="btn ghost" id="bsSort" type="button">📣 탈 손님 부르기</button><button class="btn ghost" id="bsRe" type="button" data-en="🔄 Restart">🔄 다시</button><button class="btn ghost" type="button" data-snd></button></div>
+<p id="bsBest" style="color:var(--mute);font-size:14px;margin:10px 0 0"></p>
+</div>
+</div>
+</div>
+</section>

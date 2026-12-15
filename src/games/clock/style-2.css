@@ -1,0 +1,13 @@
+.ckBox{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+#ckSvg{width:min(100%,380px);aspect-ratio:1/1;touch-action:none;user-select:none;-webkit-user-select:none}
+#ckSvg.drag{cursor:grab}
+#ckSvg .hand{transition:transform .35s ease-out}
+#ckSvg.drag .knob{opacity:.3}#ckSvg .hand.grab .knob{opacity:.55}#ckSvg .hand.grab line{stroke-width:9}
+#ckSvg.drag{cursor:grab}#ckSvg.drag:active{cursor:grabbing}
+#ckSvg.now .hand{transition:none}
+.ckHr{display:flex;gap:10px}
+.ckQ{font-family:Jua,sans-serif;font-size:clamp(28px,5vw,40px);text-align:center;margin:6px 0 10px;word-break:keep-all;line-height:1.2}
+.ckCh{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:10px}
+.ckCh button{min-height:58px;border:3px solid #1b1a17;border-radius:14px;background:#fff;color:#1b1a17;font-family:Jua,sans-serif;font-size:22px;box-shadow:3px 3px 0 #1b1a17;touch-action:manipulation}
+.ckCh button.ok{background:#8fd18a}.ckCh button.bad{background:#ff8a7a}
+.ckCh button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #1b1a17}

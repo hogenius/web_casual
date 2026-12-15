@@ -17,7 +17,7 @@ import http from 'node:http';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import {spawn} from 'node:child_process';
+import {spawn, spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -29,6 +29,10 @@ const noBot = args.includes('--no-bot');
 const names = args.filter(a => !a.startsWith('--'));
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const die = m => { console.error('[멈춤] ' + m); process.exit(2); };
+
+/* src/를 고치고 합치는 걸 잊어도 최신으로 테스트하도록 먼저 합친다 */
+const made = spawnSync('python', [path.join(ROOT, 'tools', 'build.py')], {encoding: 'utf8'});
+if (made.status) die((made.stdout + made.stderr).trim());
 
 /* --- 사본 서버 --- */
 const src = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');

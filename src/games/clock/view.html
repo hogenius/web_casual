@@ -1,0 +1,23 @@
+<section id="v-clock" hidden>
+<div class="band wrap">
+<div class="top"><a class="back" href="#" data-en="← Playground">← 놀이터</a><h2 data-en="What Time Is It?">시계 맞히기</h2></div>
+<p class="lead" data-en="There are 10 questions. Look at the clock and pick the right time, or drag the long hand with your finger to show the time asked. You can drag the short hand too. Both hands move together, just like a real clock. Stuck? Press 🏳️ Give up to see the answer and move on.">문제는 10개예요. 시계를 보고 몇 시인지 고르거나, 말한 시각이 되도록 긴바늘을 손가락으로 돌려요. 짧은바늘을 잡고 돌려도 돼요. 두 바늘은 진짜 시계처럼 같이 움직여요. 모르겠으면 🏳️ 포기를 눌러 정답을 보고 넘어가요.</p>
+<div class="ckLv" id="ckLv"><span style="color:var(--mute);font-size:15px" data-en="Level">난이도</span></div>
+<div class="stage">
+<div class="panel ckBox">
+<svg id="ckSvg" viewBox="0 0 200 200" role="img" aria-label="바늘 시계"></svg>
+<div class="ckHr" id="ckHr" hidden><button class="btn ghost" id="ckHm" type="button" data-en="◀ 1 hour">◀ 1시간</button><button class="btn ghost" id="ckHp" type="button" data-en="1 hour ▶">1시간 ▶</button></div>
+</div>
+<div class="panel">
+<div class="ckStat"><span id="ckNo">문제 0 / 10</span><span id="ckScore">⭐ 0</span></div>
+<p class="ckQ" id="ckQ">시작을 누르세요</p>
+<div class="ckCh" id="ckCh"></div>
+<button class="btn" id="ckOk" type="button" style="width:100%" hidden data-en="This is the time!">이 시각이에요!</button>
+<button class="btn ghost" id="ckGive" type="button" style="display:block;margin:8px auto 0" hidden data-en="🏳️ Give up">🏳️ 포기</button>
+<p class="cmsg" id="ckMsg" aria-live="polite"></p>
+<div class="row"><button class="btn" id="ckGo" type="button">시작</button><span class="jua" id="ckTime" style="font-size:24px;margin-left:auto;font-variant-numeric:tabular-nums">0.0초</span></div>
+<p id="ckBest" style="color:var(--mute);font-size:14px;margin:10px 0 0"></p>
+</div>
+</div>
+</div>
+</section>

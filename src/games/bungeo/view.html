@@ -1,0 +1,17 @@
+<section id="v-bungeo" hidden>
+<div class="band wrap">
+<div class="top"><a class="back" href="#" data-en="← Playground">← 놀이터</a><h2 data-en="Fish Bread Bakery">붕어빵 굽기</h2></div>
+<p class="lead" data-en="Each tap on a mold goes to the next step: pour batter and filling → flip → take out. The filling is picked for you to match the order (you can still change it). When a bar under the mold reaches the green box and the hint flashes green, it's time to flip or take it out. Fill the customer's whole order for a bonus! (Fish bread is a fish-shaped Korean pastry.)">틀을 누를 때마다 반죽 붓기(속까지 한 번에) → 뒤집기 → 꺼내기 순서로 진행돼요. 넣을 속은 손님 주문에 맞춰 저절로 골라져요(직접 바꿀 수도 있어요). 틀 아래 막대가 <b>초록 칸</b>에 들어오고 안내 글자가 초록으로 반짝이면 뒤집거나 꺼낼 때예요. 손님이 주문한 맛을 다 채우면 보너스!</p>
+<div class="stage">
+<div class="board" id="bungeoB"></div>
+<div class="panel">
+<div class="row" style="justify-content:space-between"><span data-en="Time left">남은 시간</span><span class="big" id="bungeoTime">90초</span></div>
+<div class="row" style="justify-content:space-between"><span data-en="Score">점수</span><span class="big" id="bungeoScore" style="color:var(--or)">0</span></div>
+<p class="cmsg" id="bungeoMsg">시작을 누르면 손님이 와요.</p>
+<div class="order" id="bungeoOrder"></div>
+<div class="row" style="margin:0 0 12px"><span data-en="Filling">넣을 속</span><button class="tm" id="bfRed" aria-pressed="true" data-en="Red bean">팥</button><button class="tm" id="bfCream" aria-pressed="false" data-en="Custard">슈크림</button></div>
+<div class="row"><button class="btn" id="bungeoGo">시작</button><button class="tm" data-snd aria-pressed="true">소리 켜짐</button><span id="bungeoBest" style="color:var(--mute);font-size:14px"></span></div>
+</div>
+</div>
+</div>
+</section>

@@ -1,0 +1,11 @@
+/* rope */
+#ropeList{position:relative}
+#ropeList::before{content:'';position:absolute;left:28px;top:0;bottom:0;width:8px;border-radius:4px;background:repeating-linear-gradient(#ff6b8b 0 18px,#ffd23f 18px 36px)}
+.rStage{min-height:72vh;display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center}
+.rKnot{width:26px;height:26px;margin-left:19px;border-radius:50%;background:var(--bg);border:4px solid var(--line);position:relative}
+.rBody{padding:24px 0}
+.rEm{display:block;line-height:1.1}
+.rBody h3{font-size:clamp(26px,4vw,36px);margin:10px 0 4px}
+.rBody p{margin:4px 0;max-width:40ch}
+.rCmp{color:var(--or);font-family:Jua,sans-serif;font-size:20px}
+.rEnd{text-align:center;padding:40px 16px 90px}

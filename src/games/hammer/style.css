@@ -1,0 +1,6 @@
+#hmCv{width:100%;aspect-ratio:4/3;display:block;border:3px solid #1b1a17;border-radius:18px;touch-action:none;box-shadow:5px 5px 0 #1b1a17;background:#9ad0ff;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.hmPad{display:none;margin-top:12px;gap:10px}
+.hmPad button{flex:1;min-height:80px;border:3px solid #1b1a17;border-radius:18px;background:var(--ye);font-family:Jua,sans-serif;font-size:26px;color:#1b1a17;box-shadow:4px 4px 0 #1b1a17;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.hmPad button.on{transform:translate(3px,3px);box-shadow:1px 1px 0 #1b1a17}
+@media(max-width:720px),(pointer:coarse){.hmPad{display:flex}}
+@media(max-width:720px){#v-hammer .stage{gap:12px}#v-hammer .stage>.panel{padding:10px 14px;order:-1}#v-hammer .chStat .big{font-size:30px}#v-hammer .lead{margin-bottom:10px;font-size:15px}#v-hammer .cmsg{min-height:3.2em;margin:6px 0}}

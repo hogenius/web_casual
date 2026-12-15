@@ -8,11 +8,23 @@
 - 대상: **초등학생**. 쉬운 말, 폭력·개인정보 수집 없음 (만 14세 미만 개인정보 규정 고려).
 - 광고: 2026-12-11 사용자 결정으로 Google AdSense 도입. 비맞춤 광고만, 홈 화면에만(게임 화면·조작 버튼 근처 금지). 방침은 `privacy.html` (광고·통계 바뀌면 같이 고칠 것).
 - neal.fun 스타일 참고 사이트지만 **그대로 베끼기 금지**. 장르·메커닉만 빌리고 이름·그림·레벨은 직접 창작.
-- 게임은 단일 파일 `index.html` (HTML+CSS+JS)에. 게임별 소개 페이지 `/<게임>/index.html`, `og/<게임>.png`, `sitemap.xml`은 `python tools/gen_pages.py` + `bash tools/render_og.sh`로 생성 (새 게임 추가 시 PAGES·ORDER에 글 추가 후 재생성). 외부 의존성은 Google Fonts(Jua 제목, Gowun Dodum 본문)만.
+- **고치는 곳은 `src/`**. `index.html`은 `python tools/build.py`가 `src/` 조각을 합쳐 만드는 파일이라 직접 고치지 않는다(사이트에는 지금도 이 파일 하나가 올라감). 게임별 소개 페이지 `/<게임>/index.html`, `og/<게임>.png`, `sitemap.xml`은 `python tools/gen_pages.py` + `bash tools/render_og.sh`로 생성 (새 게임 추가 시 PAGES·ORDER에 글 추가 후 재생성). 외부 의존성은 Google Fonts(Jua 제목, Gowun Dodum 본문)만.
 - `localStorage` 키 `ttanjit-lab` 바꾸지 말 것 (기존 기록 호환).
 - 결제(도메인 구매 등)는 사용자가 직접. Claude는 결제 정보 입력 안 함.
 
-## 코드 지도 (`index.html`)
+## 파일 구조 (2026-12-15 게임별로 분리)
+```
+src/index.html              틀. "@@ 경로" 줄 자리에 조각이 들어감. 머리말·아이콘 <symbol>·홈 로고·푸터는 여기에 직접
+src/base/css, src/base/js   공통(여러 게임이 같이 쓰는 모양·함수). start.js = 화면 목록 views, 언어, 라우팅 / save.js = 저장 / cook.js = 소리 sfx, 요리 엔진 / share.js = 자랑 문구 BRAG
+src/games/<게임>/           card.html 홈 카드, view.html 화면, style.css 모양, game.js 코드
+```
+- 조각 순서가 곧 실행·CSS 우선순위라 순서를 함부로 바꾸지 않는다. `style-2.css`, `game-2.js`처럼 번호가 붙은 것은 원래 파일에서 떨어져 있던 부분.
+- 합친 뒤에는 모든 게임이 한 스코프라 변수 접두사 규칙은 그대로다. 두 게임 이상이 쓰는 함수·모양은 `src/base/`에 둔다.
+- 한 게임만 되돌리기: `git log --oneline -- src/games/<게임>`으로 찾아 `git checkout <커밋> -- src/games/<게임>` 후 배포. 분리 전(커밋 `7f5d62c`까지) 상태는 `git show <커밋>:index.html`에서 그 게임 부분을 옮긴다.
+- `index.html`을 직접 고치면 build가 덮어쓰지 않고 멈춘다. 변경을 `src/`로 옮기고 `python tools/build.py --force`.
+
+## 코드 지도
+아래 표의 위치는 합친 `index.html` 기준. 찾을 때는 `src/`에서 grep.
 | 위치 | 내용 |
 |---|---|
 | `<svg>` 안 `<symbol id=…>` | 아이콘. `#logo` = 미끄럼틀+고양이 얼굴 로고 (og.png 미리보기 그림에도 들어감) |
@@ -37,11 +49,11 @@
 지형: `TR`(wall/milk/crumb/tack/erase), 격자 `T.g`(셀 `TC`=10px, 1벽 2우유 3가루 4압정), 별도 캔버스 `#btr`에 `T.dirty`일 때만 다시 그림. 벽은 막힘(비행 유닛·포탄은 통과, 고무줄·테이프는 막힘). 길찾기: 0.3초마다 편별로 적 위치에서 BFS 거리 지도(`FL`, `buildFlow`), 목표까지 직선이 벽에 막히면(`los`) `flowDir`로 거리가 줄어드는 칸을 따라감. 근접·고무줄·테이프는 직선이 막히면 공격 대신 이동. 그래도 못 가면 축 미끄러짐→`u.side` 방향 옆걸음. 그리기는 `brush(k,x,y)`가 유닛/지형 공통 처리.
 창이 가려지면 rAF가 멈춰 전투가 안 움직임: 테스트는 rAF를 가로채 수동으로 프레임을 돌리는 식으로.
 
-새 게임은 `/new-game` 스킬(`.claude/skills/new-game/SKILL.md`) 순서로: 기획서(`tools/specs/<게임>.md`) → 확인 → 제작 → 플레이 테스트 → 배포. 등록할 곳: 홈 카드(`data-date`) + `<section id="v-이름">` + `views` 배열 등록 + 해시 `#이름` + 푸터 놀이 설명서 링크 + `gen_pages.py`의 PAGES·ORDER + 자랑 문구 `BRAG`. 빠뜨리면 `python tools/check.py`가 알려 준다. neal.fun 등 남의 게임을 그대로 베끼지 않는다(재미 요소만 참고, 내용·이름·그림은 새로).
+새 게임은 `/new-game` 스킬(`.claude/skills/new-game/SKILL.md`) 순서로: 기획서(`tools/specs/<게임>.md`) → 확인 → 제작 → 플레이 테스트 → 배포. 등록할 곳: `src/index.html`의 `@@` 줄(card·style·view·game), 홈 카드(`data-date`) + `<section id="v-이름">` + `views` 배열 등록 + 해시 `#이름` + 푸터 놀이 설명서 링크 + `gen_pages.py`의 PAGES·ORDER + 자랑 문구 `BRAG`. 빠뜨리면 `python tools/check.py`가 알려 준다. neal.fun 등 남의 게임을 그대로 베끼지 않는다(재미 요소만 참고, 내용·이름·그림은 새로).
 
 ## 로컬 테스트
 ```powershell
-cd "G:\내 드라이브\02_workspace\web_casual"; python -m http.server 8765
+cd "G:\내 드라이브\02_workspace\web_casual"; python tools/build.py; python -m http.server 8765
 ```
 → http://127.0.0.1:8765/ (`python3` 아님, `python`).
 주의: 창이 가려진(비활성) 브라우저에서는 requestAnimationFrame이 멈춰 전투가 정지한 것처럼 보임. 버그 아님, 창을 앞으로.
@@ -58,7 +70,7 @@ cd "G:\내 드라이브\02_workspace\web_casual"; python -m http.server 8765
   ```powershell
   cd "G:\내 드라이브\02_workspace\web_casual"; python tools/deploy.py "변경 내용"
   ```
-  소개 페이지 생성 → 바뀐 게임의 미리보기 그림만 다시 찍기 → `tools/check.py` 검사 → 커밋·푸시 → solcat.my 내용이 커밋과 같아질 때까지 확인. 검사 오류면 아무것도 안 올림. `--dry`는 커밋 직전까지만, `--stage 폴더`는 아티팩트용 `index.html` 복사.
+  `src/` 합치기 → 소개 페이지 생성 → 바뀐 게임의 미리보기 그림만 다시 찍기 → `tools/check.py` 검사 → 커밋·푸시 → solcat.my 내용이 커밋과 같아질 때까지 확인. 검사 오류면 아무것도 안 올림. `--dry`는 커밋 직전까지만, `--stage 폴더`는 아티팩트용 `index.html` 복사.
   `git add -A`로 올리므로 올리기 전 `--dry`로 변경 목록 확인.
 - 새 PC 준비: `winget install Git.Git GitHub.cli` → `gh auth login --web` → `gh auth setup-git`.
   (터미널에서 `gh auth login` 실행 시 `Authenticate Git…? (Y/n)` 질문에서 Enter 필요)
@@ -75,7 +87,7 @@ cd "G:\내 드라이브\02_workspace\web_casual"; python -m http.server 8765
 - 절차:
   1. `get_artifact`로 현재 version 확인 → `base_version`
   2. G: 경로는 publish_files가 거부함 → **세션 scratchpad에 `index.html` 복사**(`deploy.py --stage 폴더`) 후 그 경로로 `publish_files` (`as: index.html`, slug, base_version)
-  3. 작은 수정은 `edit_version`도 가능 (단, 그 경우 G: 원본에도 같은 수정 반영할 것 — 원본이 기준)
+  3. `edit_version`으로 아티팩트만 따로 고치지 말 것 — `src/`가 기준
 
 ## 이름·도메인 결정 현황 (2026-12-09)
 - 이름 변천: 딴짓 연구소 → 오분놀이터 → 생뚱놀이터 → **솔캣 놀이터** (2026-12-09, 도메인 solcat.my에 맞춤. 부제 "맥락 없이 재밌는 웹 장난감")

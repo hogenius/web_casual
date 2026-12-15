@@ -1,0 +1,18 @@
+<section id="v-battle" hidden>
+<div id="bbox">
+<canvas id="bbg" aria-hidden="true"></canvas><canvas id="btr" aria-hidden="true"></canvas><canvas id="bcv" aria-label="전장. 병사를 고르고 드래그해서 배치. 종류가 다른 병사끼리 싸워요. 팀 대전을 켜면 왼쪽은 파랑, 오른쪽은 빨강 편이에요"></canvas>
+<div class="bhud btl"><a class="bb" href="#" data-en="← Playground">← 놀이터</a><h2 data-en="Notebook Wars">공책 대전</h2></div>
+<div class="bhud btr"><button class="bb" id="bMode" aria-pressed="false">팀 대전: 꺼짐</button><button class="bb" id="bDemo" data-en="Demo Battle">예시 전투</button><button class="bb" id="bClr" data-en="New Page">새 공책</button><button class="bb" id="bRun">일시정지</button><button class="bb" id="bSnd" aria-pressed="false">소리 꺼짐</button></div>
+<div class="bhud score" id="bScore" hidden><span style="color:#2453d6"><span data-en="Blue">파랑</span> <b id="bs0">0</b></span><div class="sbar"><i id="bb0" style="background:#2453d6;width:50%"></i><i id="bb1" style="background:#e0332e;width:50%"></i></div><span style="color:#e0332e"><b id="bs1">0</b> <span data-en="Red">빨강</span></span></div>
+<div class="bhud" id="bCnt"></div>
+<button class="bhud btn" id="bStart" hidden data-en="Start!">시작!</button>
+<div class="bhud" id="bEnd" hidden><h3 id="bEndT"></h3><div class="row"><button class="btn" id="bNew" data-en="New Battle">새 전투</button><button class="btn ghost" id="bStat" data-en="See Results">결과 보기</button></div></div>
+<div class="bhud" id="bStats" role="dialog" aria-modal="true" aria-labelledby="bStT" hidden><div class="bmbox"><button class="bmx" id="bStX" aria-label="닫기">✕</button><div id="bStBody"></div></div></div>
+<div class="bhud bpal">
+<div class="btabs"><button class="btab" id="bTabU" aria-pressed="true" data-en="Soldiers">병사</button><button class="btab" id="bTabT" aria-pressed="false" data-en="Terrain">지형</button></div>
+<div class="units" id="bUnits"></div>
+<div class="units" id="bTerr" hidden></div>
+<p id="bInfo"></p>
+</div>
+</div>
+</section>

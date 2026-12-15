@@ -1,0 +1,20 @@
+  /* ---------- 세상에서 제일 긴 줄넘기 ---------- */
+  const RP=[[.003,'🐜','개미 키만큼','개미 한 마리 키. 줄넘기는커녕 발가락에 걸려요.'],[.03,'📎','클립 길이만큼','아직 손가락 하나도 못 넘어요.'],[.18,'✏️','새 연필만큼','필통에 쏙 들어가는 줄넘기.'],[.46,'🐈','고양이 몸길이만큼','고양이는 줄넘기에 관심이 없어요.'],[1.3,'🧒','초등학생 키만큼','이제 반으로 접으면 혼자 넘을 수 있을지도.'],[5.5,'🦒','기린 키만큼','두 명이 돌리면 긴 줄넘기를 할 수 있어요.'],[11,'🚌','시내버스 길이만큼','버스 한 대를 통째로 넘는 줄.'],[16,'🏫','4층 학교 건물 높이만큼','옥상에서 늘어뜨리면 운동장에 닿아요.'],[237,'🗼','남산서울타워 높이만큼','탑 꼭대기에서 늘어뜨리면 바람에 엄청 흔들려요.'],[555,'🏙️','롯데월드타워 높이만큼','우리나라에서 제일 높은 건물이에요.'],[1947,'⛰️','한라산 높이만큼','우리나라에서 제일 높은 산. 줄을 들고 올라가면 하루가 걸려요.'],[8849,'🏔️','에베레스트산 높이만큼','세계에서 제일 높은 산이에요.'],[11000,'✈️','비행기가 나는 높이만큼','창밖 구름보다 훨씬 위까지 닿아요.'],[325000,'🚄','서울에서 부산까지만큼','곧게 쭉 이으면 이 정도. KTX로 2시간 반쯤 걸려요.'],[400000,'🛰️','우주정거장 높이만큼','우주 비행사가 줄 끝을 잡아 줄지도.'],[40075000,'🌏','지구 한 바퀴만큼','지구 허리를 한 바퀴 감는 줄.'],[384400000,'🌕','달까지만큼','빛도 1초 넘게 걸리는 거리.'],[149600000000,'☀️','태양까지만큼','빛으로도 8분 넘게 걸려요.']];
+  /* 영어 [제목, 설명] (RP 와 같은 순서) */
+  const RPE=[['As tall as an ant','One ant tall. Forget jumping, it just trips your toes.'],['As long as a paper clip','You can’t even jump over one finger yet.'],['As long as a new pencil','A jump rope that fits in your pencil case.'],['As long as a cat','Cats are not interested in jumping rope.'],['As tall as a kid','Fold it in half and maybe you can jump by yourself.'],['As tall as a giraffe','Two people can swing it for a group jump!'],['As long as a city bus','A rope long enough to jump over a whole bus.'],['As tall as a 4-story school','Hang it from the roof and it reaches the playground.'],['As tall as Namsan Seoul Tower','Hang it from the top and it swings like crazy in the wind.'],['As tall as Lotte World Tower','The tallest building in Korea.'],['As tall as Hallasan','The tallest mountain in South Korea. Carrying the rope up takes a whole day.'],['As tall as Mount Everest','The tallest mountain in the world.'],['As high as planes fly','It reaches way above the clouds outside the window.'],['As far as Seoul to Busan','Stretched out straight, about this far. The KTX train takes about 2.5 hours.'],['As high as the space station','Maybe an astronaut will hold the other end.'],['Once around the Earth','A rope that wraps all the way around Earth’s belly.'],['All the way to the Moon','Even light takes more than 1 second to get there.'],['All the way to the Sun','Even light takes more than 8 minutes.']];
+  const rpLoc=()=>LT('ko-KR','en-US');
+  const lenTxt=m=>m<.01?Math.round(m*1000)+'mm':m<1?Math.round(m*100)+'cm':m<10000?(Math.round(m*10)/10).toLocaleString(rpLoc())+'m':(m/1000<1e8?Math.round(m/1000).toLocaleString(rpLoc()):won(m/1000))+'km';
+  const ratioTxt=r=>r<10?r.toFixed(1):Math.round(r).toLocaleString(rpLoc());
+  const rpT=i=>LANG==='en'?RPE[i]:[RP[i][2],RP[i][3]];
+  $('#ropeList').innerHTML=RP.map(([m,e],i)=>`<div class="rStage" data-i="${i}"><span class="rKnot" aria-hidden="true"></span><div class="rBody"><span class="rEm" style="font-size:${Math.min(150,56+i*6)}px" aria-hidden="true">${e}</span><h3></h3><p class="big"></p>${i?'<p class="rCmp"></p>':''}<p class="rDesc"></p></div></div>`).join('');
+  let ropeI=0;
+  const ropeShow=i=>{ropeI=i;$('#ropeLen').textContent=lenTxt(RP[i][0]);$('#ropeStep').textContent=`${rpT(i)[0]} · ${i+1} / ${RP.length}`;};
+  /* 글자 채우기 (언어가 바뀌면 다시). 요소는 그대로 두어 IntersectionObserver 가 계속 본다 */
+  const ropePaint=()=>{[...$('#ropeList').children].forEach((el,i)=>{const m=RP[i][0],[tt,dd]=rpT(i);el.querySelector('h3').textContent=tt;el.querySelector('.big').textContent=lenTxt(m);
+      const c=el.querySelector('.rCmp');if(c){const x=ratioTxt(m/RP[i-1][0]);c.textContent=LT(`앞보다 약 ${x}배 길어요`,`About ${x}× longer than the one before`);}
+      el.querySelector('.rDesc').textContent=dd;});ropeShow(ropeI);};
+  const rIO=new IntersectionObserver(es=>{for(const en of es)if(en.isIntersecting)ropeShow(+en.target.dataset.i);},{rootMargin:'-45% 0px -45% 0px'});
+  for(const el of $('#ropeList').children)rIO.observe(el);
+  ropePaint();LANGCB.push(ropePaint);
+  $('#ropeTop').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+

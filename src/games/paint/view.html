@@ -1,0 +1,20 @@
+<section id="v-paint" hidden>
+<div class="band wrap">
+<div class="top"><a class="back" href="#" data-en="← Playground">← 놀이터</a><h2 data-en="Paint Mixing">색깔 섞기 물감</h2></div>
+<p class="lead" data-en="Tap the paint tubes to drop paint into your bowl, then press Done when it matches the target color. Red + yellow makes orange, yellow + blue makes green! White and black join later. 10 colors per game, up to 100 points each.">물감 튜브를 누르면 그릇에 한 방울씩 들어가요. 왼쪽 색과 똑같아졌다 싶으면 '완성!'을 눌러요. 빨강+노랑은 주황, 노랑+파랑은 초록! 중간부터 하양·검정 물감도 생겨요. 한 판에 10가지 색, 색마다 100점까지 받아요.</p>
+<div class="stage">
+<div class="chBox"><div id="ptBoard">
+<div class="ptPair"><div class="ptSw"><div class="ptCir" id="ptGoal"></div><span data-en="Target">만들 색</span></div><div class="ptSw"><div class="ptCir ptBowl empty" id="ptMix" data-t="비어 있어요"></div><span data-en="My paint">내 물감</span><div id="ptDrops"></div></div></div>
+<div id="ptTubes"></div>
+<div class="ptBtns"><button class="btn ghost" id="ptUndo" type="button" data-en="↶ Remove one">↶ 한 방울 빼기</button><button class="btn ghost" id="ptClear" type="button" data-en="Empty">비우기</button><button class="btn" id="ptDone" type="button"></button></div>
+<div id="ptRes" aria-live="polite"></div>
+</div></div>
+<div class="panel">
+<div class="chStat"><span data-en="Score">점수</span><span class="big" id="ptScore">0</span></div>
+<div class="chStat"><span id="ptRound"></span><span id="ptBestLine" style="font-size:16px;color:var(--mute)"></span></div>
+<p class="cmsg" id="ptMsg" aria-live="polite"></p>
+<div class="row"><button class="btn" id="ptGo" type="button"></button><button class="btn ghost" type="button" data-snd></button></div>
+</div>
+</div>
+</div>
+</section>

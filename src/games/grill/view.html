@@ -1,0 +1,16 @@
+<section id="v-grill" hidden>
+<div class="band wrap">
+<div class="top"><a class="back" href="#" data-en="← Playground">← 놀이터</a><h2 data-en="Meat Grill">고기 굽기</h2></div>
+<p class="lead" data-en="Tap an empty spot to put food on, and tap the food to flip it. Only the side touching the fire cooks. The bars under the food show how cooked the top and bottom are. When the bottom bar reaches the &lt;b&gt;green box&lt;/b&gt;, flip it. When both bars are in the green, tap the shiny &quot;Serve&quot; button! If a bar goes red, it's burnt.">빈 자리를 누르면 재료가 올라가고, 재료를 누르면 뒤집혀요. 불에 닿은 아래쪽만 익어요. 재료 아래 막대는 윗면·아랫면이 익은 정도예요. 아랫면 막대가 <b>초록 칸</b>에 들어오면 뒤집고, 두 막대가 다 초록 칸이면 반짝이는 "접시로"를 누르세요! 빨갛게 넘치면 탄 거예요.</p>
+<div class="stage">
+<div class="board" id="grillB"></div>
+<div class="panel">
+<div class="row" style="justify-content:space-between"><span data-en="Time left">남은 시간</span><span class="big" id="grillTime">60초</span></div>
+<div class="row" style="justify-content:space-between"><span data-en="Score">점수</span><span class="big" id="grillScore" style="color:var(--or)">0</span></div>
+<p class="cmsg" id="grillMsg">시작을 누르면 60초 동안 구워요.</p>
+<p style="margin:0 0 12px"><span data-en="Next:">다음 재료:</span> <b class="jua" id="grillNext" style="font-size:20px"></b></p>
+<div class="row"><button class="btn" id="grillGo">시작</button><button class="tm" data-snd aria-pressed="true">소리 켜짐</button><span id="grillBest" style="color:var(--mute);font-size:14px"></span></div>
+</div>
+</div>
+</div>
+</section>

@@ -1,0 +1,14 @@
+/* 모바일: 엘리베이터를 가로 한 줄로 줄여 문제·숫자 패드가 한 화면에 들어오게 */
+@media(max-width:720px){
+  .ggShaft{flex-direction:row;min-height:0;padding:10px 12px;gap:12px;background-size:100% 50px}
+  .ggFloor{flex:0 0 auto;font-size:15px;padding:4px 8px;min-width:0;border-width:2px}
+  #ggFl{font-size:28px}
+  .ggCar{flex:0 0 auto;width:80px;border-width:3px;box-shadow:3px 3px 0 #1b1a17}
+  .ggIn{font-size:52px;padding-bottom:4px}
+  #ggSay{flex:1;font-size:18px;text-align:left;min-height:0}
+  .ggTime{margin:8px 0}
+  .ggQ{font-size:40px;margin:2px 0 8px}
+  .ggPad{gap:6px;margin-bottom:8px}
+  .ggPad button{min-height:50px;font-size:24px}
+  #ggStart{min-height:44px}
+}

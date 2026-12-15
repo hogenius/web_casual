@@ -1,0 +1,15 @@
+/* word (받아쓰기 낱말 퍼즐) */
+.wdBox{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}
+.wdPic{font-size:96px;line-height:1.1;min-height:106px}
+.wdHint{font-size:19px;margin:0;word-break:keep-all}
+.wdSnd{font-family:Jua,sans-serif;font-size:22px;color:#c2410c;margin:0;min-height:1.2em}
+.wdSlots{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:6px 0 2px}
+.wdSlot{width:60px;height:66px;border:3px dashed #1b1a17;border-radius:12px;background:#fff;color:#1b1a17;font-family:Jua,sans-serif;font-size:36px;display:grid;place-items:center}
+.wdSlot.on{border-style:solid;background:#fff6cf}
+.wdSlots.ok .wdSlot{background:#8fd18a;border-style:solid}
+.wdSlots.bad{animation:ggshake .4s}
+.wdSlots.bad .wdSlot{background:#ff8a7a;border-style:solid}
+.wdTiles{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:8px 0 10px}
+.wdTiles button{min-height:62px;border:3px solid #1b1a17;border-radius:14px;background:#fff;color:#1b1a17;font-family:Jua,sans-serif;font-size:30px;box-shadow:3px 3px 0 #1b1a17;touch-action:manipulation}
+.wdTiles button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #1b1a17}
+.wdTiles button:disabled{opacity:.25;box-shadow:none}

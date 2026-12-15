@@ -1,0 +1,19 @@
+<section id="v-elevator" hidden>
+<div class="band wrap">
+<div class="top"><a class="back" href="#" data-en="← Playground">← 놀이터</a><h2 data-en="Solcat Elevator">솔캣 엘리베이터</h2></div>
+<p class="lead" data-en="Drive the elevator with Solcat from floor 30 down to the playground on floor 1. At each floor the doors open: look closely at who is waiting. Animal neighbors step in by themselves if you wait. But raccoons dressed up as neighbors must be stopped with the Close button (Space on PC) before they get in. Watch for a striped tail, a fake mustache, raccoon ears, a dark eye mask or a tail in the shadow! If a rider is being chased by bees, close the doors right after they step in. When two guests come, check the one behind too: if it's a raccoon, close right after the first one gets in. When nobody is there or the rider is in, press Close to go on. A raccoon or bees getting in costs a ❤️, and losing all 3 ends the ride.">솔캣과 함께 엘리베이터를 운전해서 30층에서 1층 놀이터까지 내려가요. 층마다 문이 열리면 앞에 선 손님을 잘 살펴봐요. 동물 주민은 기다리면 알아서 타요. 하지만 주민으로 변장한 장난꾸러기 너구리는 타기 전에 닫힘 버튼(PC는 스페이스바)으로 막아야 해요. 줄무늬 꼬리, 가짜 수염, 너구리 귀, 눈가 무늬, 꼬리 달린 그림자를 잘 봐요! 꿀벌에 쫓기는 손님은 타자마자 얼른 닫아요. 손님 둘이 오면 뒤따라오는 손님도 잘 봐요. 너구리라면 앞 손님이 탄 뒤 얼른 닫아요. 아무도 없거나 손님이 타면 닫힘을 눌러 출발해요. 너구리가 타거나 꿀벌이 들어오면 ❤️가 줄고, 3개를 다 잃으면 끝나요.</p>
+<div class="stage">
+<div class="panel lvBox">
+<div class="lvCab"><div class="lvTop"><span class="lvNum" id="lvNum">▼ 30</span></div>
+<div class="lvScene" id="lvScene"><svg class="lvHall" viewBox="0 0 400 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="520" fill="#f1e4c8"/><path d="M0 0H400L272 100H128Z" fill="#fbf5e8"/><path d="M0 0L128 100V310L0 520Z" fill="#e8d6b2"/><path d="M400 0L272 100V310L400 520Z" fill="#e8d6b2"/><path d="M0 520L128 310H272L400 520Z" fill="#cfb38a"/><path d="M30 470H370M61 420H339M80 380H320M96 350H304" stroke="#bf9f74" stroke-width="2"/><ellipse cx="200" cy="112" rx="24" ry="5" fill="#fff4b8"/><rect x="164" y="150" width="72" height="76" rx="4" fill="#bfe6ff" stroke="#8a6d4b" stroke-width="4"/><g id="lvLobby" style="display:none"><text x="200" y="214" font-size="40" text-anchor="middle">🌳</text><text x="352" y="492" font-size="52" text-anchor="middle">🛝</text><text x="46" y="330" font-size="36" text-anchor="middle">🎈</text></g><path d="M200 150V226M164 188H236" stroke="#8a6d4b" stroke-width="3"/><rect x="30" y="170" width="64" height="38" rx="6" fill="#fff" stroke="#1b1a17" stroke-width="3"/><text id="lvSign" x="62" y="198" font-family="Jua,sans-serif" font-size="24" text-anchor="middle" fill="#1b1a17">30F</text><text x="332" y="478" font-size="46" text-anchor="middle">🪴</text></svg><div class="lvG" id="lvG"></div><div class="lvBees" id="lvBees" hidden>🐝🐝🐝</div><div class="lvDoor l"></div><div class="lvDoor r"></div><div class="lvFx" id="lvFx"></div><div class="lvTime" id="lvTime" hidden></div></div></div>
+<div class="lvCtl"><div class="lvRide"><small data-en="On board">탄 손님</small><span id="lvRideL"></span></div><button class="lvClose" id="lvClose" type="button" disabled><b>▶◀</b><span data-en="Close">닫힘</span></button></div>
+</div>
+<div class="panel">
+<div class="ckStat"><span id="lvFl">30층</span><span id="lvSv">🐾 0명</span><span id="lvHt">❤️❤️❤️</span></div>
+<p class="cmsg" id="lvMsg" aria-live="polite"></p>
+<div class="row"><button class="btn" id="lvGo" type="button">출발</button><button class="btn ghost" type="button" data-snd></button></div>
+<p id="lvBest" style="color:var(--mute);font-size:14px;margin:10px 0 0"></p>
+</div>
+</div>
+</div>
+</section>

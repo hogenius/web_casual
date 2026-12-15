@@ -1,0 +1,4 @@
+#jcCv{width:100%;max-width:480px;margin:0 auto;aspect-ratio:24/28;display:block;border:3px solid #1b1a17;border-radius:18px;touch-action:manipulation;box-shadow:5px 5px 0 #1b1a17;background:#fff1dc;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.jcBtns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.jcBtns .btn{font-size:16px;padding:8px 14px}
+@media(max-width:720px){#v-juice .stage{gap:12px}#v-juice .stage>.panel{padding:10px 14px;order:-1}#v-juice .chStat .big{font-size:30px}#v-juice .lead{margin-bottom:10px;font-size:15px}#v-juice .cmsg{min-height:3.2em;margin:6px 0}}

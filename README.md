@@ -11,7 +11,8 @@
 
 ## 구성
 
-단일 파일 `index.html` (HTML + CSS + JS, 외부 의존성은 Google Fonts뿐).
+사이트는 `index.html` 하나 (HTML + CSS + JS, 외부 의존성은 Google Fonts뿐).
+이 파일은 `src/`의 게임별 조각을 `python tools/build.py`로 합쳐 만든다. 고칠 때는 `src/`를 고친다.
 해시 라우팅으로 화면 전환.
 
 | 주소 | 게임 | 장르 | 핵심 |
@@ -37,9 +38,9 @@
 
 ## 수정 → 재배포
 
-1. `index.html` 수정
+1. `src/` 수정 후 `python tools/deploy.py "변경 내용"` (합치기, 검사, 푸시, 반영 확인)
 2. Claude Code에게 "솔캣 놀이터 재발행" 요청 (위 slug로 publish, 절차는 `CLAUDE.md`)
-3. 로컬 확인: 이 폴더에서 `python -m http.server 8765` → http://127.0.0.1:8765/
+3. 로컬 확인: 이 폴더에서 `python tools/build.py` 후 `python -m http.server 8765` → http://127.0.0.1:8765/
 
 ## 도메인
 

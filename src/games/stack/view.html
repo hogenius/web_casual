@@ -1,0 +1,15 @@
+<section id="v-stack" hidden>
+<div class="band wrap">
+<div class="top"><a class="back" href="#" data-en="← Playground">← 놀이터</a><h2 data-en="Box Tower">상자 탑 쌓기</h2></div>
+<p class="lead" data-en="Tap the board or the big button to drop the sliding box (Space on a computer). Any part hanging over the box below is cut off. Line it up perfectly and nothing is cut; three perfect drops in a row make the box wider!">판이나 큰 버튼을 톡 눌러 움직이는 상자를 내려놓아요(컴퓨터는 스페이스). 아래 상자에서 삐져나간 부분은 잘려 나가요. 딱 맞추면 안 잘리고, 세 번 연속 딱 맞추면 상자가 넓어져요!</p>
+<div class="stage">
+<div class="chBox"><canvas id="skCv"></canvas><div class="rnPad"><button class="rnJump" id="skDropBtn" type="button" data-en="⬇ Drop">⬇ 내려놓기</button></div></div>
+<div class="panel">
+<div class="chStat"><span data-en="Floors">층수</span><span class="big" id="skScore">0</span></div>
+<div class="chStat"><span id="skPerf">✨ 0</span><span id="skBestLine" style="font-size:16px;color:var(--mute)"></span></div>
+<p class="cmsg" id="skMsg" aria-live="polite"></p>
+<div class="row"><button class="btn" id="skGo" type="button"></button><button class="btn ghost" type="button" data-snd></button></div>
+</div>
+</div>
+</div>
+</section>

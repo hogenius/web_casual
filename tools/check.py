@@ -14,6 +14,7 @@ import subprocess
 import sys
 import tempfile
 
+import build
 import gen_pages as gp
 
 sys.stdout.reconfigure(encoding='utf-8')
@@ -172,7 +173,13 @@ def check_keep():
                     warns.append(f'{f}: 이메일 주소처럼 보이는 글이 있음')
 
 
+def check_build():
+    if build.build() != SRC.replace('\r\n', '\n'):
+        errors.append('index.html이 src/와 다름 (src/를 고치고 python tools/build.py 실행)')
+
+
 def main():
+    check_build()
     doc = Doc()
     doc.feed(SRC)
     games = check_register(doc)

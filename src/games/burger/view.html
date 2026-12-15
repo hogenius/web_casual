@@ -1,0 +1,16 @@
+<section id="v-burger" hidden>
+<div class="band wrap">
+<div class="top"><a class="back" href="#" data-en="← Playground">← 놀이터</a><h2 data-en="Solcat Burger Shop">솔캣 버거 가게</h2></div>
+<p class="lead" data-en="Drag left and right anywhere on the board (or use ← →) to move the plate and catch falling ingredients — your finger doesn’t need to be on the plate. Catch them in the order on the ticket, bottom to top, and finish with the top bun! Wrong ingredients lose points, and socks or bones cost 3 seconds. You have 60 seconds, and every finished burger adds 3 more.">판 아무 데나 손가락을 대고 좌우로 끌면(컴퓨터는 ← → 키) 접시가 움직여요. 접시를 직접 누르지 않아도 돼요. 주문서에 적힌 순서(아래부터 위로)대로 받고, 마지막에 위쪽 빵을 받으면 완성! 엉뚱한 재료는 점수가 깎이고, 양말·뼈다귀를 받으면 3초가 줄어요. 60초 동안 만들고, 햄버거를 완성할 때마다 3초가 늘어요.</p>
+<div class="stage">
+<div class="chBox"><canvas id="buCv"></canvas></div>
+<div class="panel">
+<div class="chStat"><span data-en="Score">점수</span><span class="big" id="buScore">0</span></div>
+<div class="chStat"><span id="buDone"></span><span id="buTime"></span></div>
+<div class="chStat"><span></span><span id="buBestLine" style="font-size:16px;color:var(--mute)"></span></div>
+<p class="cmsg" id="buMsg" aria-live="polite"></p>
+<div class="row"><button class="btn" id="buGo" type="button"></button><button class="btn ghost" type="button" data-snd></button></div>
+</div>
+</div>
+</div>
+</section>

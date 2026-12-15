@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""solcat.my 배포: 페이지 생성 -> 미리보기 그림 -> 검사 -> 커밋·푸시 -> 사이트 반영 확인.
+"""solcat.my 배포: src/ 합치기 -> 페이지 생성 -> 미리보기 그림 -> 검사 -> 커밋·푸시 -> 사이트 반영 확인.
 
     python tools/deploy.py --dry                 커밋 직전까지만 (무엇이 올라갈지 확인)
     python tools/deploy.py "Rocket: new sound"   배포
@@ -93,6 +93,9 @@ def main():
     git('fetch', '-q', 'origin', 'main')
     if git('rev-list', '--count', 'HEAD..origin/main') != '0':
         sys.exit('[멈춤] 다른 PC에서 올린 변경이 있음. git pull 먼저')
+    step('src/ 합치기')
+    if tool('build.py'):
+        sys.exit('[멈춤] index.html을 못 만듦')
     step('소개 페이지 생성')
     if tool('gen_pages.py'):
         sys.exit('[멈춤] gen_pages.py 실패')

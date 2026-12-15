@@ -1,0 +1,16 @@
+<section id="v-juice" hidden>
+<div class="band wrap">
+<div class="top"><a class="back" href="#" data-en="← Playground">← 놀이터</a><h2 data-en="Solcat Juice Shop">솔캣 주스 가게</h2></div>
+<p class="lead" data-en="Tap a cup, then tap another cup to pour the top juice into it. You can only pour onto the same flavor or into an empty cup, and each cup holds 4 layers. Make every cup a single flavor! Undo as much as you like, and get one extra cup per stage if you're stuck.">컵을 누르고 다른 컵을 누르면 맨 위 주스가 그 컵으로 따라져요. 같은 맛 위나 빈 컵에만 부을 수 있고, 컵 하나에 4칸까지 들어가요. 모든 컵을 한 가지 맛으로 만들어요! 되돌리기는 몇 번이든 되고, 막히면 단계마다 컵을 하나 더 받을 수 있어요.</p>
+<div class="stage">
+<div class="chBox"><canvas id="jcCv"></canvas>
+<div class="jcBtns"><button class="btn ghost" id="jcUndo" type="button" data-en="↶ Undo">↶ 되돌리기</button><button class="btn ghost" id="jcCup" type="button" data-en="＋ Extra cup">＋ 컵 하나 더</button><button class="btn ghost" id="jcReset" type="button" data-en="↺ Retry">↺ 다시 하기</button></div></div>
+<div class="panel">
+<div class="chStat"><span data-en="Stage">단계</span><span class="big" id="jcStage">-</span></div>
+<div class="chStat"><span id="jcMoves"></span><span id="jcBestLine" style="font-size:16px;color:var(--mute)"></span></div>
+<p class="cmsg" id="jcMsg" aria-live="polite"></p>
+<div class="row"><button class="btn" id="jcGo" type="button"></button><button class="btn ghost" type="button" data-snd></button></div>
+</div>
+</div>
+</div>
+</section>

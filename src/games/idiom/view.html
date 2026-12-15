@@ -1,0 +1,21 @@
+<section id="v-idiom" hidden>
+<div class="band wrap">
+<div class="top"><a class="back" href="#" data-en="← Playground">← 놀이터</a><h2 data-en="Four-Character Idiom Puzzle">사자성어 퍼즐</h2></div>
+<p class="lead" data-en="10 questions. Read the meaning in the box, then tap 4 letter cards in order to fill the ? squares and complete the Korean four-character idiom. Tap a filled square to take its card back. If you're wrong, the letters in the right place stay green and you can try again. 💡 Hint shows the first consonant of a letter in its square. Right on the first try is ⭐3; each miss or hint costs ⭐1.">문제는 10개예요. 네모 칸 아래 뜻을 읽고, 글자 카드 4장을 차례로 눌러 ? 칸을 채워 사자성어를 완성해요. 채운 칸을 누르면 그 카드가 돌아가요. 틀리면 자리가 맞은 글자는 초록색으로 남으니 다시 도전해요. 💡 힌트를 누르면 칸에 그 글자의 첫 자음이 떠요. 한 번에 맞히면 ⭐3개, 틀리거나 힌트를 쓸 때마다 ⭐ 하나씩 줄어요.</p>
+<div class="stage">
+<div class="panel sjBox">
+<div class="sjSlots" id="sjSlots" aria-live="polite"></div>
+<p class="sjHanja" id="sjHanja"></p>
+<p class="sjMean" id="sjMean">시작을 누르세요</p>
+<div class="sjTiles" id="sjTiles"></div>
+<div class="wdAct"><button class="btn ghost" id="sjHint" type="button" data-en="💡 Hint">💡 힌트</button><button class="btn ghost" id="sjClr" type="button" data-en="⌫ Clear">⌫ 비우기</button><button class="btn ghost" id="sjGive" type="button" data-en="🏳️ Give up">🏳️ 포기</button></div>
+</div>
+<div class="panel">
+<div class="ckStat"><span id="sjNo">문제 0 / 10</span><span id="sjScore">⭐ 0</span></div>
+<p class="cmsg" id="sjMsg" aria-live="polite"></p>
+<div class="row"><button class="btn" id="sjGo" type="button">시작</button><button class="btn ghost" type="button" data-snd></button></div>
+<p id="sjBest" style="color:var(--mute);font-size:14px;margin:10px 0 0"></p>
+</div>
+</div>
+</div>
+</section>

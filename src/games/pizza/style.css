@@ -1,0 +1,7 @@
+/* pizza */
+.pzBox{width:min(100%,520px);margin-inline:auto;position:relative}
+.pzLive{position:absolute;top:12px;left:50%;transform:translateX(-50%);font-family:Jua,sans-serif;font-size:clamp(28px,6vw,42px);line-height:1.2;background:rgba(255,255,255,.9);color:#1b1a17;border:3px solid #1b1a17;border-radius:999px;padding:2px 18px;pointer-events:none;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pzLive[data-lv="2"]{color:#2f9e5b}.pzLive[data-lv="1"]{color:#e8590c}.pzLive[data-lv="0"]{color:#c92a2a}
+#pzCv{width:100%;aspect-ratio:1/1;display:block;border:3px solid #1b1a17;border-radius:18px;touch-action:none;cursor:crosshair;box-shadow:5px 5px 0 #1b1a17}
+#pzCust{font-size:64px;line-height:1.1;text-align:center;margin:8px 0}
+#pzSay{text-align:center;min-height:3em;word-break:keep-all}

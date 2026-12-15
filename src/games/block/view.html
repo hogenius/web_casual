@@ -1,0 +1,15 @@
+<section id="v-block" hidden>
+<div class="band wrap">
+<div class="top"><a class="back" href="#" data-en="← Playground">← 놀이터</a><h2 data-en="Block Fill">블록 채우기</h2></div>
+<p class="lead" data-en="Drag one of the three blocks below onto the 8×8 board. Fill a whole row or column and it disappears for points. Clear lines in a row for a combo! When there’s no room for the blocks left, the game ends.">아래 블록 3개 중 하나를 끌어서 8×8 판에 놓아요. 가로나 세로 한 줄을 꽉 채우면 줄이 사라지고 점수를 받아요. 계속 줄을 지우면 연속 점수! 남은 블록을 놓을 자리가 없으면 끝나요.</p>
+<div class="stage">
+<div class="chBox"><canvas id="bkCv"></canvas></div>
+<div class="panel">
+<div class="chStat"><span data-en="Score">점수</span><span class="big" id="bkScore">0</span></div>
+<div class="chStat"><span id="bkLines">🧹 0</span><span id="bkBestLine" style="font-size:16px;color:var(--mute)"></span></div>
+<p class="cmsg" id="bkMsg" aria-live="polite"></p>
+<div class="row"><button class="btn" id="bkNew" type="button"></button><button class="btn ghost" type="button" data-snd></button></div>
+</div>
+</div>
+</div>
+</section>

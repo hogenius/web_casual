@@ -1,0 +1,18 @@
+<section id="v-proverb" hidden>
+<div class="band wrap">
+<div class="top"><a class="back" href="#" data-en="← Playground">← 놀이터</a><h2 data-en="Proverb Line Match">속담 줄긋기</h2></div>
+<p class="lead" data-en="5 rounds, 5 Korean proverbs each. Tap a beginning on the left, then its ending on the right (or drag a line between them). A right match stays colored and shows what the proverb means. A wrong match reads out the silly sentence you made, so try again! No mistakes in a round earns ⭐3, up to 2 mistakes ⭐2, more ⭐1.">한 판에 속담 5개, 모두 5판이에요. 왼쪽 앞부분을 누르고 오른쪽 뒷부분을 누르면 줄이 이어져요. 손가락으로 쭉 끌어서 그어도 돼요. 맞으면 줄이 남고 속담 뜻이 나와요. 틀리면 내가 만든 엉뚱한 문장을 보여 주니 다시 이어 봐요! 한 판을 안 틀리면 ⭐3개, 2번까지 틀리면 ⭐2개, 더 틀리면 ⭐1개예요.</p>
+<div class="stage">
+<div class="panel pvBox">
+<div class="pvBoard" id="pvBoard"><div class="pvCol" id="pvL"></div><div class="pvCol" id="pvR"></div><svg class="pvSvg" id="pvSvg" aria-hidden="true"></svg></div>
+<p class="sjMean pvMean" id="pvMean">시작을 누르세요</p>
+</div>
+<div class="panel">
+<div class="ckStat"><span id="pvNo">판 0 / 5</span><span id="pvScore">⭐ 0</span></div>
+<p class="cmsg" id="pvMsg" aria-live="polite"></p>
+<div class="row"><button class="btn" id="pvGo" type="button">시작</button><button class="btn ghost" type="button" data-snd></button></div>
+<p id="pvBest" style="color:var(--mute);font-size:14px;margin:10px 0 0"></p>
+</div>
+</div>
+</div>
+</section>

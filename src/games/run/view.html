@@ -1,0 +1,15 @@
+<section id="v-run" hidden>
+<div class="band wrap">
+<div class="top"><a class="back" href="#" data-en="← Playground">← 놀이터</a><h2 data-en="Solcat Dash">솔캣 달리기</h2></div>
+<p class="lead" data-en="Press the big ⬆ Jump button (or tap the board) to jump. On a computer, use Space or ↑. Hold it longer to jump higher, which you need for the tall box stacks. Jump over pots, bikes and pigeons. 🐟 is +10!">⬆ 점프 버튼(또는 판을 톡)을 누르면 점프해요. 컴퓨터는 스페이스·↑ 키예요. 꾹 누르면 더 높이 뛰어요. 높은 상자 더미는 꾹 눌러야 넘어요. 화분·자전거·비둘기를 뛰어넘어요. 🐟는 +10점!</p>
+<div class="stage">
+<div class="chBox"><canvas id="rnCv"></canvas><div class="rnPad"><button class="rnJump" id="rnJumpBtn" type="button" data-en="⬆ Jump">⬆ 점프</button></div></div>
+<div class="panel">
+<div class="chStat"><span data-en="Score">점수</span><span class="big" id="rnScore">0</span></div>
+<div class="chStat"><span id="rnDist" style="font-size:18px">0m</span><span id="rnBestLine" style="font-size:16px;color:var(--mute)"></span></div>
+<p class="cmsg" id="rnMsg" aria-live="polite"></p>
+<div class="row"><button class="btn" id="rnGo" type="button"></button><button class="btn ghost" type="button" data-snd></button></div>
+</div>
+</div>
+</div>
+</section>

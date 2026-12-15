@@ -29,15 +29,17 @@ description: 솔캣 놀이터(solcat.my, web_casual)에 새 미니 게임을 추
 사용자에게 기획서를 짧게 요약해(비슷한 게임 검색 결과와 우리가 다르게 할 점 포함) 보여 주고 **확인을 받는다**: "이대로 만들어서 사이트에 올릴까요?"
 확인 전에는 코드를 쓰지 않는다. 정말 갈리는 선택만 묻고 나머지는 추천값으로 정해 요약에 적는다.
 
-## 3. 제작 (`index.html`)
-최근 게임(`솔캣 로켓`, `솔캣 뿅망치` 블록)을 본보기로 읽고 같은 구조로 쓴다.
+## 3. 제작 (`src/`)
+`src/games/<게임>/`에 `card.html`, `view.html`, `style.css`, `game.js`를 만든다. `src/games/rocket/`, `src/games/hammer/`를 본보기로 읽고 같은 구조로 쓴다.
+`index.html`은 만들어지는 파일이니 고치지 않는다. 합치기: `python tools/build.py`.
 
 등록할 곳:
-1. 홈 카드 `<a class="card" href="#<게임>" data-date="오늘">`: 직접 그린 SVG, `data-en` 제목·소개. 보이는 순서는 JS가 정한다(출시일이 같으면 파일에서 뒤에 있는 카드가 먼저)
-2. `<section id="v-<게임>" hidden>`: 제목 줄, 설명 `.lead`, 판, 패널
-3. `const views` 배열
-4. 푸터: 놀이 설명서 `.ftGuide` 링크, 새 소식 `#ftUpd`(한국어 + `data-en`)
-5. `BRAG`: 친구에게 보내기 자랑 문구
+0. `src/index.html`: `@@ games/<게임>/…` 네 줄을 각각 다른 게임의 card·style·view·game 줄 옆에. style은 `@@ base/css/responsive.css`보다, game은 `@@ base/js/share.js`보다 앞
+1. `card.html`: 홈 카드 `<a class="card" href="#<게임>" data-date="오늘">`: 직접 그린 SVG, `data-en` 제목·소개. 보이는 순서는 JS가 정한다(출시일이 같으면 파일에서 뒤에 있는 카드가 먼저)
+2. `view.html`: `<section id="v-<게임>" hidden>`: 제목 줄, 설명 `.lead`, 판, 패널
+3. `src/base/js/start.js`: `const views` 배열
+4. `src/index.html` 푸터: 놀이 설명서 `.ftGuide` 링크, 새 소식 `#ftUpd`(한국어 + `data-en`)
+5. `src/base/js/share.js`의 `BRAG`: 친구에게 보내기 자랑 문구
 6. `tools/gen_pages.py`: `PAGES` 글, `ORDER`
 7. `CLAUDE.md` 코드 지도 표에 한 줄
 
@@ -62,7 +64,8 @@ node tools/playtest.mjs <게임>
 - `[실패]`가 없을 때까지 고친다. 봇 기준을 낮춰서 통과시키지 않는다.
 - 저장된 **스크린샷을 직접 본다**(휴대폰 한국어·영어, PC, 플레이 중). 글자 넘침, 겹침, 빈 화면은 자동으로 안 잡힌다.
 - 테스트 코드를 `index.html`에 넣지 않는다. 봇의 `T.ev()`로 안의 변수를 모두 볼 수 있다.
-- 공통 코드(라우팅, `cookGame`, `LT`, CSS 공통 부분)를 건드렸으면 `node tools/playtest.mjs all`(약 2분).
+- 다른 게임 폴더의 함수나 모양을 빌려 쓰지 않는다. 같이 쓸 것은 `src/base/`로 옮긴다.
+- `src/base/`를 건드렸으면 `node tools/playtest.mjs all`(약 2분).
 
 ## 5. 배포
 ```
@@ -78,4 +81,4 @@ python tools/deploy.py "Add <영어 이름> game (#<게임>)" --stage <세션 sc
 손맛과 재미는 봇이 판단하지 못하니 "재미있다"고 단정하지 않는다.
 
 ## 조정 요청이 오면
-기획서의 숫자 표를 고치고 → 코드 → 4 → 5 순서. 숫자가 바뀌면 소개 페이지 글(`gen_pages.py`)과 봇의 기준 값도 맞춘다. "무슨 뜻인지 말해봐"라고 하면 설명만 하고 확인을 기다린다.
+기획서의 숫자 표를 고치고 → `src/games/<게임>/` 코드 → 4 → 5 순서. 숫자가 바뀌면 소개 페이지 글(`gen_pages.py`)과 봇의 기준 값도 맞춘다. "무슨 뜻인지 말해봐"라고 하면 설명만 하고 확인을 기다린다.

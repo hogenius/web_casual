@@ -1,0 +1,16 @@
+<section id="v-gate" hidden>
+<div class="band wrap">
+<div class="top"><a class="back" href="#" data-en="← Playground">← 놀이터</a><h2 data-en="Number Gates">숫자 문 통과</h2></div>
+<p class="lead" data-en="Drag left and right (or use ← →) to move the Solcat crowd. Each row has two gates: pick the one that makes more cats! Blue gates add or multiply, red gates and puppy packs take cats away. At the end, you win if you have more cats than the puppies.">손가락으로 좌우로 끌어(컴퓨터는 ← → 키) 솔캣 무리를 움직여요. 줄마다 문이 두 개! 고양이가 더 많아지는 쪽으로 지나가요. 파란 문은 더하거나 곱하고, 빨간 문과 강아지 떼는 고양이를 줄여요. 마지막에 강아지 무리보다 많으면 이겨요.</p>
+<div class="stage">
+<div class="chBox"><canvas id="gtCv"></canvas></div>
+<div class="panel">
+<div class="chStat"><span data-en="Stage">단계</span><span class="big" id="gtSt">1</span></div>
+<div class="chStat"><span id="gtN"></span><span id="gtBoss"></span></div>
+<div class="chStat"><span></span><span id="gtBestLine" style="font-size:16px;color:var(--mute)"></span></div>
+<p class="cmsg" id="gtMsg" aria-live="polite"></p>
+<div class="row"><button class="btn" id="gtGo" type="button"></button><button class="btn ghost" type="button" data-snd></button></div>
+</div>
+</div>
+</div>
+</section>

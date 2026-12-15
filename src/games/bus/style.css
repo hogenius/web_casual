@@ -1,0 +1,39 @@
+.bsBox{display:flex;flex-direction:column;gap:10px}
+.bsQRow{display:flex;align-items:center;gap:8px;padding:8px;border:3px solid #1b1a17;border-radius:14px;background:#fff8e6;color:#1b1a17;min-height:58px}
+.bsGate{flex:none;padding:4px 8px;border-radius:10px;background:#2f9e5b;color:#fff;font-family:Jua,sans-serif;font-size:14px;line-height:1.1;text-align:center}
+.bsQ{display:flex;gap:4px;overflow:hidden;flex:1;align-items:flex-end;min-width:0;padding-top:11px}
+.bsP{flex:none;width:18px;height:30px;display:flex;flex-direction:column;align-items:center}
+.bsP s{display:block;width:13px;height:13px;border-radius:50%;background:#ffd8b0;border:2px solid var(--c);box-sizing:border-box;margin-bottom:1px}
+.bsP i{display:grid;place-items:center;width:18px;height:16px;border-radius:9px 9px 4px 4px;background:var(--c);color:var(--t);font-style:normal;font-size:9px;font-weight:900;line-height:1}
+.bsP.first{transform:scale(1.35);transform-origin:50% 100%;margin:0 6px 0 3px}
+.bsMore{flex:none;font-family:Jua,sans-serif;font-size:14px;color:#6b6457}
+.bsRoad{padding:8px;border:3px solid #1b1a17;border-radius:14px;background:#3f4654}
+.bsSlots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.bsSlot{height:84px;border-radius:10px;border:2px dashed #7a8394;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#c9d0db;font-size:12px;position:relative}
+.bsSlot.vip{border-color:#f5b82e;color:#f5b82e;background:#4a3a1a;opacity:.75;font-family:Jua,sans-serif;font-size:13px;line-height:1.2;text-align:center}
+.bsSlot.has{border-style:solid;border-color:#5b6475;padding:3px}
+.bsBus{position:relative;width:100%;height:100%;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:4px 2px;font-weight:900;font-size:11px;line-height:1}
+.bsBus.bsHit{animation:bsPop .18s}
+@keyframes bsPop{50%{transform:scale(1.08)}}
+.bsBus.bsGo{animation:bsGo .45s ease-in forwards}
+@keyframes bsGo{20%{transform:translateY(4px)}to{transform:translateY(-130%);opacity:0}}
+.bsSeats{display:grid;gap:3px}
+.bsSeats i{width:8px;height:8px;border-radius:50%;background:rgba(0,0,0,.3)}
+.bsSeats i.on{background:#fff}
+.bsTip{position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:5;max-width:92%;padding:7px 14px;border-radius:999px;background:#1b1a17;color:#fff;font-family:Jua,sans-serif;font-size:15px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none;box-shadow:0 3px 0 rgba(0,0,0,.25);opacity:0;transition:opacity .15s}
+.bsTip.on{opacity:1}
+.bsLotWrap{position:relative;display:flex;justify-content:center;padding:8px;border:3px solid #1b1a17;border-radius:14px;background:#cbd5e1}
+.bsLot{position:relative;background-color:#e2e8f0;background-image:linear-gradient(#bcc6d3 1px,transparent 1px),linear-gradient(90deg,#bcc6d3 1px,transparent 1px);border-radius:6px}
+.bsCar{position:absolute;border-radius:8px;display:flex;align-items:center;justify-content:center;gap:2px;font-weight:900;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.28);touch-action:manipulation;line-height:1;transition:transform .12s}
+.bsCar.v{flex-direction:column}
+.bsCar:active{transform:scale(.94)}
+.bsCar b{background:rgba(0,0,0,.25);color:#fff;border-radius:4px;padding:1px 3px;font-size:.85em}
+.bsLv{display:flex;align-items:center;justify-content:center;gap:10px;font-family:Jua,sans-serif;font-size:22px;margin-bottom:8px}
+.bsLv button{width:40px;height:40px;border-radius:50%;border:3px solid #1b1a17;background:#fff;color:#1b1a17;font-size:16px;cursor:pointer}
+.bsLv button:disabled{opacity:.35;cursor:default}
+.bsAct{position:absolute;inset:0;z-index:6;display:none;align-items:center;justify-content:center;padding:12px;border-radius:11px;background:rgba(27,26,23,.55)}
+.bsAct.on{display:flex}
+.bsRes{max-width:300px;padding:16px 18px;border:3px solid #1b1a17;border-radius:16px;background:#fff8e6;color:#1b1a17;text-align:center;box-shadow:0 6px 0 rgba(0,0,0,.3)}
+.bsRes p{margin:0 0 12px;font-family:Jua,sans-serif;font-size:18px;line-height:1.35}
+.bsResB{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.bsResB .btn{white-space:nowrap}

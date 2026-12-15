@@ -1,0 +1,6 @@
+.ggAns{display:inline-block;min-width:1.8em;border-bottom:4px solid var(--or);color:var(--or)}
+.ggPad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.ggPad button{min-height:56px;border:3px solid #1b1a17;border-radius:12px;background:#fff;color:#1b1a17;font-family:Jua,sans-serif;font-size:26px;box-shadow:2px 2px 0 #1b1a17;touch-action:manipulation}
+.ggPad button.ok{background:var(--gr);color:#fff}
+.ggPad button:active{transform:translate(2px,2px);box-shadow:none}
+.ggMiss{font-size:15px;color:var(--mute);margin:10px 0 0;word-break:keep-all}

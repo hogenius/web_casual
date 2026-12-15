@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="맥락 없이 재밌는 웹 장난감 모음. 라면 물 맞추기, 구구단 엘리베이터, 시계 맞히기, 받아쓰기 낱말 퍼즐, 채소 썰기 등. 로그인 없이 휴대폰에서 바로 놀아요.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="솔캣 놀이터">
+<meta property="og:title" content="솔캣 놀이터 · 맥락 없이 재밌는 웹 장난감">
+<meta property="og:description" content="라면 물 맞추기, 구구단 엘리베이터, 채소 썰기… 맥락 없이 재밌는 웹 장난감. 로그인 없이 바로 놀아요!">
+<meta property="og:url" content="https://solcat.my/">
+<meta property="og:image" content="https://solcat.my/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="솔캣 놀이터 로고와 놀이 그림">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="naver-site-verification" content="4f97e07346784316e7829b866490e1716b4c3fe3">
+<meta name="google-site-verification" content="zz9tb_qGTmzrMus6_78CVo0Hm1uIKd15gajdndIZnvA">
+<link rel="canonical" href="https://solcat.my/">
+<!-- Google AdSense: 비맞춤 광고만 요청 (어린이 이용 고려, privacy.html 참고) -->
+<script>(window.adsbygoogle=window.adsbygoogle||[]).requestNonPersonalizedAds=1;</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2525134721400281" crossorigin="anonymous"></script>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/icon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>(()=>{const d=new Date(),m=d.getMonth(),t=d.getDate();if(m===11||(m===0&&t===1))document.documentElement.classList.add('xmas');})();</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"솔캣 놀이터","alternateName":"Solcat Playground","url":"https://solcat.my/","inLanguage":["ko","en"],"description":"맥락 없이 재밌는 웹 장난감 모음. 로그인 없이 휴대폰에서 바로 놀아요."}</script>
+<title>솔캣 놀이터</title>
+<meta name="claude:search" content="솔캣 놀이터는 맥락 없이 재밌는 웹 장난감을 모아 둔 미니게임 포털이다. 라면 물을 눈금에 맞춰 붓는 타이밍 게임, 다람쥐를 고용해 도토리를 모으는 클리커, 재료 두 개를 섞어 한식 요리를 발견하는 조합 게임, 공책 위에 문구 병사를 그어 소환하면 자동으로 싸우는 전투 샌드박스, 아래 면만 익는 고기를 때맞춰 뒤집는 고기 굽기, 손님 주문에 맞춰 팥·슈크림 붕어빵을 굽는 게임, 100억 원으로 물건을 사 보는 큰 숫자 체험, 줄넘기 줄을 개미 키부터 태양까지 늘려 보는 크기 비교, 늘어나는 규칙에 맞춰 급식 식판을 채우는 퍼즐, 손으로 그린 피자 도우가 얼마나 동그란지 재는 게임, 공룡부터 지금까지 한국사 연표를 옆으로 넘겨 보는 시간여행, 누를 때마다 다른 방구 소리가 나는 도감 수집 장난감이 있다. 컬러풀한 일러스트 카드 그리드에서 게임을 골라 바로 플레이한다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+@@ base/css/common.css
+@@ games/ramen/style.css
+@@ games/acorn/style.css
+@@ games/kitchen/style.css
+@@ base/css/slot.css
+@@ games/kitchen/style-2.css
+@@ games/battle/style.css
+@@ base/css/toggle.css
+@@ games/battle/style-2.css
+@@ base/css/cook.css
+@@ games/money/style.css
+@@ games/rope/style.css
+@@ games/lunch/style.css
+@@ base/css/toast.css
+@@ games/lunch/style-2.css
+@@ games/pizza/style.css
+@@ games/time/style.css
+@@ games/fart/style.css
+@@ games/gugu/style.css
+@@ base/css/shake.css
+@@ games/gugu/style-2.css
+@@ games/clock/style.css
+@@ base/css/levels.css
+@@ games/clock/style-2.css
+@@ base/css/stat-row.css
+@@ games/clock/style-3.css
+@@ games/word/style.css
+@@ base/css/actions.css
+@@ games/word/style-2.css
+@@ games/chop/style.css
+@@ base/css/board.css
+@@ games/chop/style-2.css
+@@ base/css/stat.css
+@@ games/run/style.css
+@@ base/css/pad.css
+@@ games/stack/style.css
+@@ games/paint/style.css
+@@ games/road/style.css
+@@ base/css/paint-road.css
+@@ games/juice/style.css
+@@ games/idiom/style.css
+@@ base/css/note.css
+@@ games/idiom/style-2.css
+@@ games/proverb/style.css
+@@ games/riddle/style.css
+@@ games/elevator/style.css
+@@ games/bus/style.css
+@@ games/rocket/style.css
+@@ games/hammer/style.css
+@@ games/bus/style-2.css
+@@ games/burger/style.css
+@@ games/gate/style.css
+@@ games/plane/style.css
+@@ games/kick/style.css
+@@ games/find/style.css
+@@ games/block/style.css
+@@ games/stack/style-2.css
+@@ games/poop/style.css
+@@ games/pack/style.css
+@@ base/css/stat-phone.css
+@@ games/gugu/style-3.css
+@@ base/css/responsive.css
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="logo" viewBox="0 0 100 100"><path d="M22 92V40M22 52h-10M22 66h-10M22 80h-10M12 92V40" stroke="#1b1a17" stroke-width="5" stroke-linecap="round"/><path d="M22 40 H36 Q56 40 66 66 Q74 88 94 88" fill="none" stroke="#1b1a17" stroke-width="16" stroke-linecap="round"/><path d="M22 40 H36 Q56 40 66 66 Q74 88 94 88" fill="none" stroke="#ffd23f" stroke-width="9" stroke-linecap="round"/><path d="M17 20 L18 3 L30 12z M47 20 L46 3 L34 12z" fill="#ffb347" stroke="#1b1a17" stroke-width="4" stroke-linejoin="round"/><path d="M20.5 13 L21 7.5 L25.5 11z M43.5 13 L43 7.5 L38.5 11z" fill="#ff9eb5"/><ellipse cx="32" cy="25" rx="18" ry="14" fill="#ffb347" stroke="#1b1a17" stroke-width="4"/><path d="M26 12.5 q2 4 0 7 M32 11.5 v6 M38 12.5 q-2 4 0 7" stroke="#e07b1a" stroke-width="2.5" stroke-linecap="round" fill="none"/><circle cx="25" cy="24" r="2.8" fill="#1b1a17"/><circle cx="39" cy="24" r="2.8" fill="#1b1a17"/><circle cx="25.9" cy="23" r=".9" fill="#fff"/><circle cx="39.9" cy="23" r=".9" fill="#fff"/><ellipse cx="20" cy="30" rx="3.2" ry="2" fill="#ff7a9a" opacity=".7"/><ellipse cx="44" cy="30" rx="3.2" ry="2" fill="#ff7a9a" opacity=".7"/><path d="M30.3 28 h3.4 l-1.7 2z" fill="#ff5a7a" stroke="#1b1a17" stroke-width="1.2" stroke-linejoin="round"/><path d="M28.5 32 q1.75 2 3.5 0 q1.75 2 3.5 0" fill="none" stroke="#1b1a17" stroke-width="1.8" stroke-linecap="round"/><path d="M11 27 h-7 M11 31 l-6 2 M53 27 h7 M53 31 l6 2" stroke="#1b1a17" stroke-width="1.8" stroke-linecap="round"/><g style="display:var(--xmhat,none)"><path d="M16 15 Q22 0 38 1 Q52 2 59 9 L53 12 Q47 7 41 7 Q47 10 48 15z" fill="#e63946" stroke="#1b1a17" stroke-width="3" stroke-linejoin="round"/><rect x="12" y="12" width="40" height="8" rx="4" fill="#fff" stroke="#1b1a17" stroke-width="3"/><circle cx="58" cy="9.5" r="5" fill="#fff" stroke="#1b1a17" stroke-width="3"/></g></symbol>
+<symbol id="acorn" viewBox="0 0 100 100"><path d="M24 46 Q50 102 76 46 Z" fill="#c9792e" stroke="#1b1a17" stroke-width="4"/><path d="M34 52 Q42 80 50 88" fill="none" stroke="#e9a35a" stroke-width="5" stroke-linecap="round"/><path d="M18 46 Q20 22 50 20 Q80 22 82 46 Z" fill="#7a4a22" stroke="#1b1a17" stroke-width="4"/><path d="M30 34h40M26 41h48" stroke="#5a3416" stroke-width="3"/><path d="M50 20 Q52 8 60 6" fill="none" stroke="#1b1a17" stroke-width="5" stroke-linecap="round"/></symbol>
+<symbol id="squirrel" viewBox="0 0 100 100"><path d="M62 80 Q96 74 88 40 Q82 14 62 24 Q78 34 70 56 Z" fill="#d9822b" stroke="#1b1a17" stroke-width="4"/><ellipse cx="42" cy="66" rx="22" ry="20" fill="#e89a46" stroke="#1b1a17" stroke-width="4"/><circle cx="32" cy="40" r="15" fill="#e89a46" stroke="#1b1a17" stroke-width="4"/><path d="M24 28 L22 16 L32 26" fill="#e89a46" stroke="#1b1a17" stroke-width="4" stroke-linejoin="round"/><circle cx="27" cy="38" r="3" fill="#1b1a17"/><ellipse cx="44" cy="72" rx="9" ry="7" fill="#fbe3c2"/></symbol>
+<symbol id="tree" viewBox="0 0 100 100"><rect x="42" y="56" width="16" height="36" fill="#7a4a22" stroke="#1b1a17" stroke-width="4"/><circle cx="50" cy="40" r="30" fill="#2f9e5b" stroke="#1b1a17" stroke-width="4"/><circle cx="40" cy="30" r="9" fill="#5cc483"/><circle cx="62" cy="46" r="4" fill="#c9792e"/><circle cx="38" cy="52" r="4" fill="#c9792e"/></symbol>
+<symbol id="belt" viewBox="0 0 100 100"><rect x="8" y="50" width="84" height="22" rx="11" fill="#9aa3b5" stroke="#1b1a17" stroke-width="4"/><circle cx="22" cy="61" r="6" fill="#1b1a17"/><circle cx="50" cy="61" r="6" fill="#1b1a17"/><circle cx="78" cy="61" r="6" fill="#1b1a17"/><use href="#acorn" x="18" y="16" width="30" height="34"/><use href="#acorn" x="52" y="16" width="30" height="34"/></symbol>
+<symbol id="owl" viewBox="0 0 100 100"><ellipse cx="50" cy="58" rx="30" ry="34" fill="#8a6a4a" stroke="#1b1a17" stroke-width="4"/><circle cx="38" cy="46" r="11" fill="#fff" stroke="#1b1a17" stroke-width="3"/><circle cx="62" cy="46" r="11" fill="#fff" stroke="#1b1a17" stroke-width="3"/><circle cx="38" cy="46" r="4"/><circle cx="62" cy="46" r="4"/><path d="M27 46h22M51 46h22" stroke="#1b1a17" stroke-width="2"/><path d="M46 58l4 7 4-7z" fill="#ffb02e" stroke="#1b1a17" stroke-width="2"/><path d="M24 28l8 10M76 28l-8 10" stroke="#1b1a17" stroke-width="4"/></symbol>
+<symbol id="rocket" viewBox="0 0 100 100"><path d="M50 8 Q72 30 66 72 H34 Q28 30 50 8Z" fill="#e8e3d8" stroke="#1b1a17" stroke-width="4"/><circle cx="50" cy="40" r="9" fill="#3f7cf2" stroke="#1b1a17" stroke-width="3"/><path d="M34 60 L20 80 L36 74Z M66 60 L80 80 L64 74Z" fill="#ff6b8b" stroke="#1b1a17" stroke-width="3"/><path d="M40 74 Q50 98 60 74Z" fill="#ffd23f" stroke="#1b1a17" stroke-width="3"/></symbol>
+<symbol id="moonfarm" viewBox="0 0 100 100"><circle cx="50" cy="60" r="36" fill="#e8e3d8" stroke="#1b1a17" stroke-width="4"/><circle cx="36" cy="68" r="7" fill="#cfc8b8"/><circle cx="62" cy="78" r="5" fill="#cfc8b8"/><circle cx="67" cy="56" r="4" fill="#cfc8b8"/><rect x="45" y="14" width="9" height="16" fill="#7a4a22" stroke="#1b1a17" stroke-width="3"/><circle cx="49.5" cy="13" r="11" fill="#2f9e5b" stroke="#1b1a17" stroke-width="3"/><circle cx="44" cy="10" r="3" fill="#5cc483"/></symbol>
+<symbol id="timem" viewBox="0 0 100 100"><path d="M14 30 L6 20 M86 30 L94 20" stroke="#1b1a17" stroke-width="5" stroke-linecap="round"/><circle cx="50" cy="52" r="36" fill="#ffd23f" stroke="#1b1a17" stroke-width="4"/><circle cx="50" cy="52" r="27" fill="#fff" stroke="#1b1a17" stroke-width="3"/><path d="M50 52 V32 M50 52 L64 60" stroke="#1b1a17" stroke-width="4" stroke-linecap="round"/><circle cx="50" cy="52" r="3" fill="#1b1a17"/><path d="M24 88 q-12 2 -12 -10 M76 88 q12 2 12 -10" fill="none" stroke="#3f7cf2" stroke-width="4" stroke-linecap="round"/></symbol>
+<symbol id="fleet" viewBox="0 0 100 100"><path d="M36 74 l-8 18 M64 74 l8 18" stroke="#ffd23f" stroke-width="5" stroke-linecap="round" opacity=".7"/><ellipse cx="50" cy="60" rx="42" ry="14" fill="#9aa3b5" stroke="#1b1a17" stroke-width="4"/><path d="M28 56 Q30 28 50 28 Q70 28 72 56Z" fill="#9fd4ff" stroke="#1b1a17" stroke-width="4"/><path d="M42 38 l-3 -8 7 4 M58 38 l3 -8 -7 4" fill="#e89a46" stroke="#1b1a17" stroke-width="2" stroke-linejoin="round"/><circle cx="50" cy="44" r="9" fill="#e89a46" stroke="#1b1a17" stroke-width="3"/><circle cx="47" cy="43" r="1.6" fill="#1b1a17"/><circle cx="53" cy="43" r="1.6" fill="#1b1a17"/><circle cx="24" cy="62" r="3.5" fill="#ffd23f"/><circle cx="50" cy="67" r="3.5" fill="#ffd23f"/><circle cx="76" cy="62" r="3.5" fill="#ffd23f"/></symbol>
+<symbol id="bhole" viewBox="0 0 100 100"><ellipse cx="50" cy="54" rx="45" ry="15" fill="none" stroke="#ff7a1a" stroke-width="7"/><circle cx="50" cy="54" r="24" fill="#1b1a17" stroke="#8a5cf6" stroke-width="4"/><path d="M5 54 Q50 82 95 54" fill="none" stroke="#ff7a1a" stroke-width="7"/><path d="M38 50 q12 -10 24 0" fill="none" stroke="#8a5cf6" stroke-width="3" stroke-linecap="round"/><use href="#acorn" x="66" y="4" width="28" height="28"/></symbol>
+<symbol id="multi" viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="#8a5cf6" stroke="#1b1a17" stroke-width="4"/><circle cx="50" cy="50" r="32" fill="#ff6b8b"/><circle cx="50" cy="50" r="22" fill="#ffd23f"/><circle cx="50" cy="50" r="13" fill="#fff" stroke="#1b1a17" stroke-width="3"/><use href="#acorn" x="40" y="39" width="20" height="22"/></symbol>
+<clipPath id="clip-pork"><rect x="12" y="16" width="76" height="38" rx="8"/></clipPath>
+<clipPath id="clip-shrimp"><path d="M28 22 Q66 6 80 34 Q84 58 58 60 L56 46 Q68 44 64 34 Q56 22 30 34Z M28 22 L12 12 L16 30 L30 34Z"/></clipPath>
+<clipPath id="clip-mush"><path d="M18 36 Q18 12 50 12 Q82 12 82 36Z M40 36 h20 v20 q0 6 -10 6 q-10 0 -10 -6Z"/></clipPath>
+</defs>
+</svg>
+
+<main>
+<section id="v-home">
+<div class="band wrap">
+<div class="hbar" id="hbar" inert><div class="hbarIn"><a class="hlogo" href="#" data-en="Solcat&lt;svg aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#logo&quot;/&gt;&lt;/svg&gt;Playground">솔캣<svg aria-hidden="true"><use href="#logo"/></svg>놀이터</a><button class="langBtn" type="button" aria-label="Change language / 언어 바꾸기">EN</button></div></div>
+<button class="langBtn" id="langBtn" type="button" aria-label="Change language / 언어 바꾸기">EN</button>
+<div class="logo"><h1 data-en="Solcat&lt;svg aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#logo&quot;/&gt;&lt;/svg&gt;Playground">솔캣<svg aria-hidden="true"><use href="#logo"/></svg>놀이터</h1><p data-en="Silly little web toys, no context needed">맥락 없이 재밌는 웹 장난감</p><p class="xmMsg" data-en="🎄 Merry Christmas and Happy New Year! 🎁">🎄 메리 크리스마스, 즐거운 연말 보내요! 🎁</p><svg class="xmLights" id="xmLights" viewBox="0 0 560 44" aria-hidden="true"></svg></div><div id="xmSnow" aria-hidden="true"></div>
+<div class="grid">
+@@ games/ramen/card.html
+@@ games/acorn/card.html
+@@ games/kitchen/card.html
+@@ games/battle/card.html
+@@ games/grill/card.html
+@@ games/bungeo/card.html
+@@ games/money/card.html
+@@ games/rope/card.html
+@@ games/lunch/card.html
+@@ games/pizza/card.html
+@@ games/time/card.html
+@@ games/fart/card.html
+@@ games/gugu/card.html
+@@ games/clock/card.html
+@@ games/word/card.html
+@@ games/stack/card.html
+@@ games/run/card.html
+@@ games/poop/card.html
+@@ games/pack/card.html
+@@ games/block/card.html
+@@ games/find/card.html
+@@ games/kick/card.html
+@@ games/plane/card.html
+@@ games/gate/card.html
+@@ games/burger/card.html
+@@ games/paint/card.html
+@@ games/road/card.html
+@@ games/juice/card.html
+@@ games/rocket/card.html
+@@ games/hammer/card.html
+@@ games/bus/card.html
+@@ games/elevator/card.html
+@@ games/riddle/card.html
+@@ games/proverb/card.html
+@@ games/idiom/card.html
+@@ games/chop/card.html
+</div>
+</div>
+<div class="fbar" id="fbar" inert><p><a class="ftCoffee" href="https://buymeacoffee.com/hogenius" target="_blank" rel="noopener" data-en="☕ Enjoyed it? Buy us a coffee (for grown-ups)">☕ 재미있으셨다면 커피 한 잔 후원해 주세요(어른용)</a></p>
+<p data-en="© 2026 Solcat Playground · solcat.my">© 2026 솔캣 놀이터 · solcat.my</p></div>
+<footer class="foot">
+<p class="ftNew"><span class="ftBadge" data-en="News">새 소식</span> <span id="ftUpd" data-en="Dec 14 · New toys: Solcat Rocket, Solcat Squeaky Hammer, Solcat Bus Stop and Solcat Elevator! (Dec 13 brought Solcat Riddles, Proverb Line Match and Four-Character Idiom Puzzle, Dec 12 brought Solcat Juice Shop, and Dec 11 brought Solcat Road Link, Paint Mixing, Solcat Burger Shop, Number Gates, Paper Plane Landing, Solcat Penalty Kicks, Find Hidden Solcat, Block Fill, Box Tower, Solcat Dash, Solcat Poop Dodge and Parcel Packing, and every game got its own how-to-play page.)">12월 14일 · 새 장난감 '솔캣 로켓', '솔캣 뿅망치', '솔캣 버스 정류장', '솔캣 엘리베이터'가 생겼습니다. (12월 13일에는 '솔캣 수수께끼', '속담 줄긋기', '사자성어 퍼즐', 12월 12일에는 '솔캣 주스 가게', 12월 11일에는 '솔캣 길 잇기', '색깔 섞기 물감', '솔캣 버거 가게', '숫자 문 통과', '종이비행기 착지', '솔캣 승부차기', '숨은 솔캣 찾기', '블록 채우기', '상자 탑 쌓기', '솔캣 달리기', '솔캣 똥 피하기', '택배 차곡차곡'이 생기고, 놀이마다 설명서 페이지가 생겼습니다.)</span></p>
+<p><span data-en="Toys:">장난감</span> <b id="ftCnt"></b><span data-en="">개</span><span data-en=" · No login · We never ask for personal information ·"> · 로그인 없음 · 개인정보를 받지 않습니다 ·</span> <a href="/privacy.html" data-en="Privacy policy">개인정보처리방침</a></p>
+<p><span data-en="Records are saved only in this browser ·">기록은 이 브라우저에만 저장됩니다 ·</span> <button class="ftClr" id="ftClr" type="button" data-en="Clear records">기록 지우기</button></p>
+<p class="ftGuide"><span data-en="How to play:">놀이 설명서:</span> <a href="/rocket/" data-en="Solcat Rocket">솔캣 로켓</a> · <a href="/hammer/" data-en="Solcat Squeaky Hammer">솔캣 뿅망치</a> · <a href="/bus/" data-en="Solcat Bus Stop">솔캣 버스 정류장</a> · <a href="/elevator/" data-en="Solcat Elevator">솔캣 엘리베이터</a> · <a href="/riddle/" data-en="Solcat Riddles">솔캣 수수께끼</a> · <a href="/proverb/" data-en="Proverb Line Match">속담 줄긋기</a> · <a href="/idiom/" data-en="Four-Character Idiom Puzzle">사자성어 퍼즐</a> · <a href="/juice/" data-en="Solcat Juice Shop">솔캣 주스 가게</a> · <a href="/road/" data-en="Solcat Road Link">솔캣 길 잇기</a> · <a href="/paint/" data-en="Paint Mixing">색깔 섞기 물감</a> · <a href="/burger/" data-en="Solcat Burger Shop">솔캣 버거 가게</a> · <a href="/gate/" data-en="Number Gates">숫자 문 통과</a> · <a href="/plane/" data-en="Paper Plane Landing">종이비행기 착지</a> · <a href="/kick/" data-en="Solcat Penalty Kicks">솔캣 승부차기</a> · <a href="/find/" data-en="Find Hidden Solcat">숨은 솔캣 찾기</a> · <a href="/block/" data-en="Block Fill">블록 채우기</a> · <a href="/stack/" data-en="Box Tower">상자 탑 쌓기</a> · <a href="/run/" data-en="Solcat Dash">솔캣 달리기</a> · <a href="/poop/" data-en="Solcat Poop Dodge">솔캣 똥 피하기</a> · <a href="/pack/" data-en="Parcel Packing">택배 차곡차곡</a> · <a href="/chop/" data-en="Solcat Chop Chop">솔캣 채소 썰기</a> · <a href="/word/" data-en="Korean Spelling Puzzle">받아쓰기 낱말 퍼즐</a> · <a href="/clock/" data-en="Clock Reading">시계 맞히기</a> · <a href="/gugu/" data-en="Times Table Elevator">구구단 엘리베이터</a> · <a href="/ramen/" data-en="Ramen Water Pour">라면 물 맞추기</a> · <a href="/acorn/" data-en="Acorn Factory">도토리 공장</a> · <a href="/kitchen/" data-en="Kitchen Alchemy">부엌 연금술</a> · <a href="/battle/" data-en="Notebook Battle">공책 대전</a> · <a href="/grill/" data-en="Meat Grill">고기 굽기</a> · <a href="/bungeo/" data-en="Fish Bread Bakery">붕어빵 굽기</a> · <a href="/money/" data-en="Spend 10 Billion Won">용돈 100억 쓰기</a> · <a href="/rope/" data-en="World’s Longest Jump Rope">세상에서 제일 긴 줄넘기</a> · <a href="/lunch/" data-en="School Lunch Rules">급식 규칙 지키기</a> · <a href="/pizza/" data-en="Perfect Circle Pizza">완벽한 동그라미 피자</a> · <a href="/time/" data-en="Class Time Travel">우리 반 시간여행</a> · <a href="/fart/" data-en="Fart Station">방구 정거장</a></p>
+<p class="ftDad" data-en="Have fun playing, Sol! – Dad">솔이야 게임 재밌게 하렴 - 아빠가</p>
+<p><a class="ftCoffee" href="https://buymeacoffee.com/hogenius" target="_blank" rel="noopener" data-en="☕ Enjoyed it? Buy us a coffee (for grown-ups)">☕ 재미있으셨다면 커피 한 잔 후원해 주세요(어른용)</a></p>
+<p data-en="© 2026 Solcat Playground · solcat.my">© 2026 솔캣 놀이터 · solcat.my</p>
+</footer>
+</section>
+
+@@ games/ramen/view.html
+
+@@ games/acorn/view.html
+
+@@ games/kitchen/view.html
+
+@@ games/battle/view.html
+
+@@ games/grill/view.html
+
+@@ games/bungeo/view.html
+
+@@ games/money/view.html
+
+@@ games/rope/view.html
+
+@@ games/lunch/view.html
+
+@@ games/pizza/view.html
+
+@@ games/time/view.html
+
+@@ games/fart/view.html
+
+@@ games/gugu/view.html
+
+@@ games/clock/view.html
+@@ games/word/view.html
+@@ games/chop/view.html
+@@ games/run/view.html
+@@ games/poop/view.html
+@@ games/pack/view.html
+@@ games/stack/view.html
+@@ games/block/view.html
+@@ games/find/view.html
+@@ games/kick/view.html
+@@ games/plane/view.html
+@@ games/gate/view.html
+@@ games/burger/view.html
+@@ games/paint/view.html
+@@ games/road/view.html
+@@ games/rocket/view.html
+@@ games/hammer/view.html
+@@ games/bus/view.html
+@@ games/elevator/view.html
+@@ games/riddle/view.html
+@@ games/proverb/view.html
+@@ games/idiom/view.html
+@@ games/juice/view.html
+</main>
+
+<script>
+@@ base/js/stats.js
+</script>
+<script>
+{
+@@ base/js/dom.js
+@@ games/kitchen/data.js
+@@ games/acorn/data.js
+@@ base/js/save.js
+
+@@ base/js/start.js
+@@ games/ramen/game.js
+@@ games/acorn/game.js
+@@ games/kitchen/game.js
+@@ games/battle/game.js
+@@ base/js/cook.js
+@@ games/grill/game.js
+@@ base/js/cook-gauge.js
+@@ games/grill/game-2.js
+@@ games/bungeo/game.js
+@@ base/js/cook-loop.js
+@@ games/money/game.js
+@@ games/rope/game.js
+@@ games/lunch/game.js
+@@ games/pizza/game.js
+@@ games/time/game.js
+@@ games/fart/game.js
+@@ games/gugu/game.js
+@@ games/clock/game.js
+@@ games/word/game.js
+@@ games/chop/game.js
+@@ games/run/game.js
+@@ games/poop/game.js
+@@ games/stack/game.js
+@@ games/block/game.js
+@@ games/find/game.js
+@@ base/js/random.js
+@@ games/find/game-2.js
+@@ games/kick/game.js
+@@ games/plane/game.js
+@@ games/gate/game.js
+@@ games/burger/game.js
+@@ games/paint/game.js
+@@ games/road/game.js
+@@ games/juice/game.js
+@@ games/idiom/game.js
+@@ games/proverb/game.js
+@@ games/riddle/game.js
+@@ base/js/shuffle.js
+@@ games/riddle/game-2.js
+@@ games/bus/game.js
+@@ games/rocket/game.js
+@@ games/hammer/game.js
+@@ games/bus/game-2.js
+@@ games/elevator/game.js
+@@ games/pack/game.js
+@@ base/js/share.js
+}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+/* cooking (grill, bungeo) */
+.board{display:grid;gap:10px;padding:16px;border:3px solid #1b1a17;border-radius:18px;align-content:center;min-height:340px}
+#grillB{grid-template-columns:repeat(3,minmax(0,1fr));background:repeating-linear-gradient(90deg,#2b2d31 0 26px,#4a4d55 26px 31px)}
+#bungeoB{grid-template-columns:repeat(3,minmax(0,1fr));background:#3b3f47}
+.cs{position:relative;display:grid;gap:4px;justify-items:center}
+.food{width:100%;padding:0;border:0;background:transparent;border-radius:14px;touch-action:manipulation}
+.food svg{width:100%;height:auto;display:block;pointer-events:none}
+.take{min-height:36px;padding:0 14px;border:2px solid #1b1a17;border-radius:999px;background:var(--ye);color:#1b1a17;font-family:Jua,sans-serif;font-size:16px}
+.take:disabled{opacity:.3;cursor:default}
+.take.ready{animation:ready .55s ease-in-out infinite alternate}
+@keyframes ready{to{transform:scale(1.12);box-shadow:0 0 0 4px rgba(255,210,63,.45)}}
+.gauge{width:100%;height:auto;display:block}
+.food.flip{animation:flip .34s ease-in-out}
+@keyframes flip{50%{transform:translateY(-16px) scaleY(.04)}}
+.food.flipx{animation:flipx .34s ease-in-out}
+@keyframes flipx{50%{transform:translateY(-16px) scaleX(.04)}}
+.hint.ready{color:#5cd68a;animation:ready .55s ease-in-out infinite alternate}
+.hint{font-family:Jua,sans-serif;font-size:15px;min-height:1.3em;color:#ffd23f}
+.cmsg{min-height:3em;margin:10px 0 12px}
+.order{border:2px dashed var(--line);border-radius:12px;padding:10px 12px;margin:0 0 10px;min-height:4.4em}
+.tm[aria-pressed=true]{background:var(--ye);color:#1b1a17;border-color:#1b1a17}
+.tm:disabled{opacity:.4;cursor:not-allowed}
+/* 공통: 화면 위에 붙는 상태 줄 (money, rope) */
+.stickyBar{position:sticky;top:0;z-index:5;background:var(--bg);border-block:2px solid var(--line);padding:10px max(5vw,16px)}
+.stickyBar .wrap{display:flex;align-items:baseline;gap:4px 14px;flex-wrap:wrap}
+.stickyBar .sub{color:var(--mute);font-size:14px}
