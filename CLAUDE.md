@@ -37,7 +37,7 @@
 지형: `TR`(wall/milk/crumb/tack/erase), 격자 `T.g`(셀 `TC`=10px, 1벽 2우유 3가루 4압정), 별도 캔버스 `#btr`에 `T.dirty`일 때만 다시 그림. 벽은 막힘(비행 유닛·포탄은 통과, 고무줄·테이프는 막힘). 길찾기: 0.3초마다 편별로 적 위치에서 BFS 거리 지도(`FL`, `buildFlow`), 목표까지 직선이 벽에 막히면(`los`) `flowDir`로 거리가 줄어드는 칸을 따라감. 근접·고무줄·테이프는 직선이 막히면 공격 대신 이동. 그래도 못 가면 축 미끄러짐→`u.side` 방향 옆걸음. 그리기는 `brush(k,x,y)`가 유닛/지형 공통 처리.
 창이 가려지면 rAF가 멈춰 전투가 안 움직임: 테스트는 rAF를 가로채 수동으로 프레임을 돌리는 식으로.
 
-새 게임 추가: 홈 카드(`data-date`) + `<section id="v-이름">` + `views` 배열 등록 + 해시 `#이름` + 푸터 놀이 설명서 링크 + `gen_pages.py`의 PAGES·ORDER + 자랑 문구 `BRAG`. 빠뜨리면 `python tools/check.py`가 알려 준다. neal.fun 등 남의 게임을 그대로 베끼지 않는다(재미 요소만 참고, 내용·이름·그림은 새로).
+새 게임은 `/new-game` 스킬(`.claude/skills/new-game/SKILL.md`) 순서로: 기획서(`tools/specs/<게임>.md`) → 확인 → 제작 → 플레이 테스트 → 배포. 등록할 곳: 홈 카드(`data-date`) + `<section id="v-이름">` + `views` 배열 등록 + 해시 `#이름` + 푸터 놀이 설명서 링크 + `gen_pages.py`의 PAGES·ORDER + 자랑 문구 `BRAG`. 빠뜨리면 `python tools/check.py`가 알려 준다. neal.fun 등 남의 게임을 그대로 베끼지 않는다(재미 요소만 참고, 내용·이름·그림은 새로).
 
 ## 로컬 테스트
 ```powershell
@@ -45,6 +45,9 @@ cd "G:\내 드라이브\02_workspace\web_casual"; python -m http.server 8765
 ```
 → http://127.0.0.1:8765/ (`python3` 아님, `python`).
 주의: 창이 가려진(비활성) 브라우저에서는 requestAnimationFrame이 멈춰 전투가 정지한 것처럼 보임. 버그 아님, 창을 앞으로.
+
+자동 플레이 테스트: `node tools/playtest.mjs <게임>`(또는 `all`, 약 2분). 화면 없는 크롬으로 휴대폰·PC·영어 화면을 열어 오류·넘침을 보고 `tools/bots/<게임>.js` 봇을 돌린 뒤 스크린샷을 남김. 테스트용 코드는 사본에만 들어가므로 `index.html`에 넣었다 지울 필요 없음.
+새 PC에서 다른 폴더에서도 `/new-game`을 쓰려면 `~/.claude/skills/new-game`을 이 폴더의 스킬로 링크.
 
 ## GitHub (원본 저장소 + 공개 서비스)
 - 저장소: https://github.com/hogenius/web_casual (공개, 브랜치 `main`)
