@@ -5,13 +5,13 @@
      틀리거나 놓치면 하트 -1, 그 뒤 HNSAFE초는 더 줄지 않는다. 빈 과녁에 누르면 연속 기록만 끊긴다 */
   S.horn=S.horn||{best:0};
   const hnCv=$('#hnCv'),hnX=hnCv.getContext('2d'),HNW=800,HNH=600,HNT=330,HNR=70,HNSEA=372,HNIN=900,HNINK='#1b1a17';
-  /* 단계: [성공 횟수부터, 한 박(초), 속도, 마디 모양들]. 한 마디 = 4박 = 8칸, 숫자는 빙하가 닿는 칸 */
-  const HNLV=[[0,.76,250,[[0,4]]],[10,.7,270,[[0,2,4],[0,2,4],[0,4,6],[0,2,4,6]]],[30,.62,340,[[0,2,4,6],[0,2,4,6],[0,3,6],[0,2,5],[0,3,5]]],
-    [60,.62,490,[[0,2,3,4,6],[0,2,4,5,6],[0,1,2,4,6],[0,3,4,6],[0,2,4,6]]],[100,.56,545,[[0,1,2,4,5,6],[0,2,3,4,6,7],[0,1,2,3,4,6],[0,2,3,5,6],[0,1,2,4,6]]]];
+  /* 빠르기: [성공 횟수, 빙하 간격(초) = 한 박, 속도]. 사이는 고르게 이어서 조금씩 빨라진다.
+     빙하는 쉬는 박, 엇박 없이 한 박에 하나씩. 간격 × 속도가 늘 150px을 넘어야 한다 */
+  const HNLV=[[0,.85,250],[10,.75,260],[30,.6,310],[60,.45,390],[100,.35,460],[150,.28,545]];
+  const hnLv=()=>{const i=HNLV.findIndex(l=>hn.n<l[0]);if(i<0)return HNLV[HNLV.length-1].slice(1);const a=HNLV[i-1],b=HNLV[i],k=(hn.n-a[0])/(b[0]-a[0]);return [a[1]+(b[1]-a[1])*k,a[2]+(b[2]-a[2])*k];};
   const HNSAFE=1.6;
   /* 반주 화음: 네 마디가 돈다. [쿵 소리, 짝 소리 두 음]. 도·미·솔 어느 것을 불어도 어울리는 화음만 쓴다 */
   const HNCH=[[130.81,329.63,392],[220,261.63,329.63],[174.61,261.63,440],[196,261.63,392]];
-  const hnLv=()=>HNLV.filter(l=>hn.n>=l[0]).pop();
   const hn={on:false,over:false,n:0,hp:3,combo:0,pg:0,v:250,song:0,ice:[],fx:[],bars:[],end:0,barN:0,prev:null,safe:0,pulse:0,made:0,last:-1,run:0,toot:0,side:0,bad:0,lit:0,clock:0,endAt:-9,nb:false};
   const HNDPR=()=>Math.min(3,window.devicePixelRatio||1);
   const hnFit=()=>{const r=hnCv.getBoundingClientRect();if(!r.width)return;const d=HNDPR();hnCv.width=Math.round(r.width*d);hnCv.height=Math.round(r.height*d);
@@ -38,10 +38,10 @@
   const hnToot=(nt,up,when)=>{if(!cAudio())return;const t=cAC.currentTime+(when||0),s=cAC.createBufferSource(),g=cAC.createGain();s.buffer=hnNote(nt,up);g.gain.setValueAtTime(up?.08:.4,t);s.connect(g);g.connect(hnOut());s.start(t);
     if(up)return;if(hnNow){hnNow.gain.setValueAtTime(.4,t);hnNow.gain.linearRampToValueAtTime(0,t+.035);}hnNow=g;};
   /* 반주 한 칸(8분음표): 쿵-짝-쿵-짝. 펭귄이 늘면 찰찰이 → 종 → 펭귄 나팔 → 더 촘촘한 찰찰이 → 높은 종이 차례로 더해진다 */
-  const hnBand=(i,bar,when)=>{if(!cAudio())return;const t=cAC.currentTime+Math.max(0,when),c=HNCH[bar%4],pg=hn.pg;
+  const hnBand=(i,bar,when,beat)=>{if(!cAudio())return;const t=cAC.currentTime+Math.max(0,when),c=HNCH[bar%4],pg=hn.pg;
     if(i===0||i===4){tone(i?c[0]*(c[0]<150?1.5:.75):c[0],t,.34,'triangle',.2);tone(90,t,.1,'sine',.16,50);}
     if(i===2||i===6){tone(c[1],t,.2,'triangle',.055);tone(c[2],t,.2,'triangle',.055);burst(t,.05,2600,.07);}
-    if(pg>=1&&i%2||pg>=4)burst(t,.035,7000,i%2?.05:.03);
+    if(pg>=1&&i%2||pg>=4&&beat>.45)burst(t,.035,7000,i%2?.05:.03);
     if(pg>=2&&i%4===0)tone(c[1+i/4]*2,t,.5,'sine',.035);
     if(pg>=3&&i===6)hnToot(bar%2?0:2,true,when);
     if(pg>=5&&i%2===0)tone(c[1+i/2%2]*4,t,.3,'sine',.018);};
@@ -59,10 +59,10 @@
     if(b===hn.last&&hn.same>=3)b=b===2?1:2;
     hn.run=(b===2)===hn.side1?hn.run+1:1;hn.side1=b===2;hn.same=b===hn.last?hn.same+1:1;hn.last=b;hn.made++;return b;};
   /* 한 마디 만들기. 짝수째 마디는 절반쯤 앞 마디 가락을 되풀이해서 노래처럼 들린다 */
-  const hnSpawn=()=>{const l=hnLv(),[,beat,v,shapes]=l,again=hn.barN%2&&hn.prev&&hn.prev.l===l&&Math.random()<.5,at=again?hn.prev.at:shapes[Math.floor(Math.random()*shapes.length)],nts=[];
-    at.forEach((c,i)=>{const nt=again?hnUse(hn.prev.nts[i]):hnPick();nts.push(nt);hn.ice.push({t:hn.end+c*beat/2,x:999,nt,big:nt===2?1:0,s:0,k:0,ph:Math.random()*6});});
-    hn.prev={l,at,nts};hn.bars.push({t:hn.end,beat,n:hn.barN++,i:0});hn.goal=v;hn.goalT=Math.max(.3,hn.end-hn.song);hn.end+=beat*4;};
-  const hnStart=()=>{if(hn.on)return;Object.assign(hn,{on:true,over:false,n:0,hp:3,combo:0,pg:0,v:250,goal:250,goalT:0,song:0,ice:[],fx:[],bars:[{t:.15,beat:.76,n:0,i:0}],end:.15+.76*4,barN:0,prev:null,safe:0,pulse:0,made:0,last:-1,run:0,same:0,side1:false,toot:0,bad:0,nb:false});
+  const hnSpawn=()=>{const [beat,v]=hnLv(),again=hn.barN%2&&hn.prev&&Math.random()<.5,nts=[];
+    for(let i=0;i<4;i++){const nt=again?hnUse(hn.prev[i]):hnPick();nts.push(nt);hn.ice.push({t:hn.end+i*beat,x:999,nt,big:nt===2?1:0,s:0,k:0,ph:Math.random()*6});}
+    hn.prev=nts;hn.bars.push({t:hn.end,beat,n:hn.barN++,i:0});hn.goal=v;hn.goalT=Math.max(.3,hn.end-hn.song);hn.end+=beat*4;};
+  const hnStart=()=>{if(hn.on)return;Object.assign(hn,{on:true,over:false,n:0,hp:3,combo:0,pg:0,v:250,goal:250,goalT:0,song:0,ice:[],fx:[],bars:[{t:.15,beat:.85,n:0,i:0}],end:.15+.85*4,barN:0,prev:null,safe:0,pulse:0,made:0,last:-1,run:0,same:0,side1:false,toot:0,bad:0,nb:false});
     hnReady();sfx('start');hnPaint();hnSay();hnCv.parentNode.scrollIntoView({block:'center',behavior:'smooth'});};
   const hnEnd=()=>{hn.on=false;hn.over=true;hn.endAt=hn.clock;hn.bars=[];hn.nb=hn.n>(S.horn.best||0);if(hn.nb){S.horn.best=hn.n;save();toast(LT(`🎺 새 최고 기록! 나팔 ${hn.n}번`,`🎺 New best! ${hn.n} toots`));}
     setTimeout(()=>sfx(hn.nb?'perfect':'end'),250);hnPaint();hnSay();};
@@ -138,7 +138,7 @@
       /* 새 속도에는 그 마디가 과녁에 닿기 전까지 천천히 맞춘다(빙하가 뒤로 가지 않게) */
       if(hn.goalT>dt){hn.v+=(hn.goal-hn.v)*dt/hn.goalT;hn.goalT-=dt;}else hn.v=hn.goal;
       /* 반주는 0.1초 앞서 예약해서 화면이 잠깐 느려도 박자가 고르다 */
-      for(const b of hn.bars)while(b.i<8&&b.t+b.i*b.beat/2<hn.song+.1){hnBand(b.i,b.n,b.t+b.i*b.beat/2-hn.song);b.i++;}
+      for(const b of hn.bars)while(b.i<8&&b.t+b.i*b.beat/2<hn.song+.1){hnBand(b.i,b.n,b.t+b.i*b.beat/2-hn.song,b.beat);b.i++;}
       for(const b of hn.bars){const q=(hn.song-b.t)/b.beat;if(q>=0&&q<4&&q%1<dt/b.beat)hn.pulse=1;}
       hn.bars=hn.bars.filter(b=>hn.song<b.t+b.beat*4+.1);
       for(const b of hn.ice){b.x=HNT+(b.t-hn.song)*hn.v;b.k+=dt;if(hn.on&&!b.s&&b.x<HNT-HNR)hnBad(b);}

@@ -16,9 +16,11 @@ async T => {
   T.tap('#hnL'); res.다시시작 = g('hn.on') && g('hn.hp') === 3;
   /* 연달아 놓쳐도 1.6초에 하트는 1개. 빠른 단계에서 첫 하트가 준 뒤를 본다 */
   start(); g('hn.n=100,0'); wait(() => g('hn.hp') < 3); let miss = 0; for (let i = 0; i < 90; i++) { T.frame(); } miss = g('hn.ice.filter(b=>b.s===2).length'); res.하트보호 = g('hn.hp') === 2 && miss >= 1;
-  /* 세 종류가 고루 나오고, 모두 박자 칸(8분음표) 위에 있다 */
-  start(); const kinds = [0, 0, 0]; let off = 0, gap = 999; for (const n of [0, 10, 30, 60, 100]) { g('hn.n=' + n + ',0'); for (let i = 0; i < 40; i++) { g('hn.ice=[],hnSpawn(),0'); const [ts, b0] = g('[hn.ice.map(b=>[b.t,b.nt]),hn.bars[hn.bars.length-1]]'); ts.forEach(([t, k], i) => { kinds[k]++; const q = (t - b0.t) / (b0.beat / 2); if (Math.abs(q - Math.round(q)) > 1e-6) off++; if (i) gap = Math.min(gap, (t - ts[i - 1][0]) * g('hn.goal')); }); } }
-  const sum = kinds[0] + kinds[1] + kinds[2]; res.도미솔 = kinds; res.최소간격px = Math.round(gap); res.박자맞음 = off === 0 && gap >= 141 && Math.min(...kinds) > sum * .2;
+  /* 세 종류가 고루 나오고, 쉬는 박·엇박 없이 한 박에 하나씩 이어지며, 갈수록 간격이 줄기만 한다 */
+  start(); const kinds = [0, 0, 0]; let off = 0, gap = 999, lastT = null, lastB = 9; g('hn.bars=[],0'); const beats = [];
+  for (let n = 0; n <= 170; n += 2) { g('hn.n=' + n + ',hn.ice=[],hnSpawn(),0'); const [ts, b0, v] = g('[hn.ice.map(b=>[b.t,b.nt]),hn.bars[hn.bars.length-1],hn.goal]');
+    if (b0.beat > lastB + 1e-9) off++; ts.forEach(([t, k], i) => { kinds[k]++; if (lastT !== null && Math.abs(t - lastT - (i ? b0.beat : lastB)) > 1e-6) off++; lastT = t; gap = Math.min(gap, b0.beat * v); }); lastB = b0.beat; if (n % 34 === 0) beats.push(+b0.beat.toFixed(2)); }
+  const sum = kinds[0] + kinds[1] + kinds[2]; res.도미솔 = kinds; res.간격 = beats; res.최소간격px = Math.round(gap); res.박자맞음 = off === 0 && gap >= 141 && Math.min(...kinds) > sum * .2;
 
   /* 사람처럼: 가운데 오는 때를 노리되 ±err초 흔들림 */
   const play = async (err, pick, max, shots) => { start(); let t = 0, two = 0, back = 0; const lastX = new Map(), plan = new Map(), want = {20: '묶음2', 45: '묶음3', 120: '가장빠름'}; let id = 0;
