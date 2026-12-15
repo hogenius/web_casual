@@ -21,11 +21,18 @@ async T => {
   only(); wait(() => { if (inT() >= 0 && g('hn.pk.left') > 0) hit(inT()); return g('hn.pk.left') === 0; }); res.펭귄같은가락 = g('JSON.stringify(hn.echo.map(e=>e.nt))===JSON.stringify(hn.pk.seq)') && g('hn.hp') === 3;
   res.다음전에끝남 = g('hn.song+hn.echo[hn.echo.length-1].t<hn.bars[0].t+hn.bars[0].beat*hn.bars[0].tot-.05'); wait(() => g('hn.sing>.1')); await T.shot('펭귄');
   /* 묶음 크기와 간격: 1~5개, 한 박에 하나씩, 다음 묶음 전에 쉬는 박이 있다 */
-  start(); const kinds = [0, 0, 0], sizes = []; let off = 0, gap = 999, end = null; g('hn.bars=[],0');
-  for (let i = 0; i < 60; i++) { g('hn.n=Math.min(170,hn.made),hn.ice=[],hnSpawn(),0'); const [ts, b, v] = g('[hn.ice.map(b=>[b.t,b.nt]),hn.bars[hn.bars.length-1],hn.goal]'); sizes.push(ts.length); gap = Math.min(gap, b.beat * v);
+  start(); const kinds = [0, 0, 0, 0], sizes = [], mel = []; let off = 0, gap = 999, end = null; g('hn.bars=[],0');
+  for (let i = 0; i < 150; i++) { g('hn.n=Math.min(170,hn.made),hn.ice=[],hnSpawn(),0'); const [ts, b, v] = g('[hn.ice.map(b=>[b.t,b.nt]),hn.bars[hn.bars.length-1],hn.goal]'); sizes.push(ts.length); mel.push(ts.map(x => '도미솔파'[x[1]]).join('')); gap = Math.min(gap, b.beat * v);
     ts.forEach(([t, k], i) => { kinds[k]++; if (Math.abs(t - b.t - i * b.beat) > 1e-6) off++; }); if (end !== null && ts[0][0] - end < b.beat * 1.5) off++; end = ts[ts.length - 1][0]; }
-  const sum = kinds[0] + kinds[1] + kinds[2]; res.도미솔 = kinds; res.묶음크기 = sizes.slice(0, 24).join(''); res.최소간격px = Math.round(gap);
-  res.박자맞음 = off === 0 && gap >= 141 && Math.min(...kinds) > sum * .2 && [1, 2, 3, 4, 5].every(k => sizes.includes(k)) && Math.max(...sizes) === 5;
+  const sum = kinds[0] + kinds[1] + kinds[2], five = mel.filter(m => m.length === 5), fa = five.filter(m => m === '솔솔파미도').length; res.도미솔파 = kinds; res.가락 = mel.slice(0, 30).join(' '); res.솔솔파미도비율 = +(fa / five.length).toFixed(2);
+  res.가락규칙 = mel.every(m => !m.includes('파') || m === '솔솔파미도') && five[0] === '솔솔파미도' && mel.find(m => m.length === 3) === '도미솔' && fa / five.length > .2 && fa / five.length < .45 && [1, 2, 3, 4, 5].every(k => mel.filter(m => m.length === k).every((m, i, a) => !i || m !== a[i - 1]));
+  res.묶음크기 = sizes.slice(0, 24).join(''); res.최소간격px = Math.round(gap);
+  res.박자맞음 = off === 0 && gap >= 141 && Math.min(...kinds.slice(0, 3)) > sum * .2 && [1, 2, 3, 4, 5].every(k => sizes.includes(k)) && Math.max(...sizes) === 5;
+
+  /* 솔솔파미도를 눌러 본다: 오른쪽 3번, 왼쪽 2번 */
+  start(); g('hn.made=100,hn.ice=[],hn.bars=[],hn.end=hn.song+2.5,0'); while (!g('hn.ice.some(b=>b.nt===3)')) g('hn.ice=[],hn.bars=[],hn.mel=[],hn.end=hn.song+2.5,hnSpawn(),0');
+  g('hn.pk=hn.ice[0].pack,0'); const keys = []; let shot = false; const faIn = () => g('hn.ice.some(b=>b.nt===3&&Math.abs(b.x-HNT)<=20)'); const step = () => wait(() => { const k = inT(); if (k >= 0 && g('hn.pk.left') > 0) { keys.push(k); hit(k); } if (!shot && keys.length === 3 && faIn()) return shot = true; return g('hn.pk.left') === 0; }); step(); if (shot) { await T.shot('파'); step(); }
+  res.솔솔파미도누르기 = keys.join('') === '11100' && g('hn.hp') === 3 && g('hn.echo.map(e=>e.nt).join("")') === '22310';
 
   /* 사람처럼: 가운데 오는 때를 노리되 ±err초 흔들림 */
   const play = async (err, pick, max, shots) => { start(); let t = 0, two = 0, back = 0; const lastX = new Map(), plan = new Map(), want = {20: '묶음2', 45: '묶음3', 120: '가장빠름'}; let id = 0;
@@ -40,6 +47,6 @@ async T => {
   const one = []; for (let i = 0; i < 5; i++) one.push((await play(.05, () => 0, 300)).n); res.한버튼만 = one;
   res.흔들림큰봇 = []; for (let i = 0; i < 3; i++) res.흔들림큰봇.push((await play(.15, b => b, 400)).n);
   const saved = JSON.parse(localStorage.getItem('ttanjit-lab')).horn.best; res.저장 = saved;
-  res.ok = res.시작됨 && res.빈과녁_하트그대로 && res.맞으면점수 && res.반대면하트 && res.한화면 && res.놓치면끝 && res.다시시작 && res.묶음하트하나 && res.펭귄같은가락 && res.다음전에끝남 && res.박자맞음 && good.back === 0 && good.n >= 150 && good.two === 0 && Math.max(...one) < 30 && saved >= good.n;
+  res.ok = res.시작됨 && res.빈과녁_하트그대로 && res.맞으면점수 && res.반대면하트 && res.한화면 && res.놓치면끝 && res.다시시작 && res.묶음하트하나 && res.펭귄같은가락 && res.다음전에끝남 && res.박자맞음 && res.가락규칙 && res.솔솔파미도누르기 && good.back === 0 && good.n >= 150 && good.two === 0 && Math.max(...one) < 30 && saved >= good.n;
   return res;
 }
