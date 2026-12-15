@@ -34,6 +34,12 @@ async T => {
   g('hn.pk=hn.ice[0].pack,0'); const keys = []; let shot = false; const faIn = () => g('hn.ice.some(b=>b.nt===3&&Math.abs(b.x-HNT)<=20)'); const step = () => wait(() => { const k = inT(); if (k >= 0 && g('hn.pk.left') > 0) { keys.push(k); hit(k); } if (!shot && keys.length === 3 && faIn()) return shot = true; return g('hn.pk.left') === 0; }); step(); if (shot) { await T.shot('파'); step(); }
   res.솔솔파미도누르기 = keys.join('') === '11100' && g('hn.hp') === 3 && g('hn.echo.map(e=>e.nt).join("")') === '22310';
 
+  /* 펭귄: 실수하면 한 마리만 말풍선을 띄우고 떠난다. 끝날 때는 모두 남는다 */
+  only(); g('hn.pg=5,hn.fw=5,0'); wait(() => g('hn.hp') === 2); const left = g('hn.pg') === 4 && g('hn.bye.length') === 1; T.step(.6); await T.shot('펭귄떠남1'); T.step(.6); await T.shot('펭귄떠남2'); T.step(.6);
+  res.펭귄떠남 = left && g('hn.bye.length') === 0 && g('hn.pg') <= 4;
+  only(); g('hn.pg=5,hn.fw=5,hn.hp=1,0'); wait(() => g('hn.over')); T.step(1.2); res.끝에모두남음 = g('hn.over') && g('hn.pg') === 5 && g('hn.bye.length') === 0; await T.shot('펭귄끝');
+  only(); g('hn.pg=4,hn.hp=1,hn.bye=[{i:4,k:.3}],0'); g('hnEnd(),0'); res.떠나려다남음 = g('hn.pg') === 5; T.step(1);
+
   /* 사람처럼: 가운데 오는 때를 노리되 ±err초 흔들림 */
   const play = async (err, pick, max, shots) => { start(); let t = 0, two = 0, back = 0; const lastX = new Map(), plan = new Map(), want = {20: '묶음2', 45: '묶음3', 120: '가장빠름'}; let id = 0;
     while (g('hn.on') && t < 400 && g('hn.n') < max) {
@@ -47,6 +53,6 @@ async T => {
   const one = []; for (let i = 0; i < 5; i++) one.push((await play(.05, () => 0, 300)).n); res.한버튼만 = one;
   res.흔들림큰봇 = []; for (let i = 0; i < 3; i++) res.흔들림큰봇.push((await play(.15, b => b, 400)).n);
   const saved = JSON.parse(localStorage.getItem('ttanjit-lab')).horn.best; res.저장 = saved;
-  res.ok = res.시작됨 && res.빈과녁_하트그대로 && res.맞으면점수 && res.반대면하트 && res.한화면 && res.놓치면끝 && res.다시시작 && res.묶음하트하나 && res.펭귄같은가락 && res.다음전에끝남 && res.박자맞음 && res.가락규칙 && res.솔솔파미도누르기 && good.back === 0 && good.n >= 150 && good.two === 0 && Math.max(...one) < 30 && saved >= good.n;
+  res.ok = res.시작됨 && res.빈과녁_하트그대로 && res.맞으면점수 && res.반대면하트 && res.한화면 && res.놓치면끝 && res.다시시작 && res.묶음하트하나 && res.펭귄같은가락 && res.다음전에끝남 && res.박자맞음 && res.가락규칙 && res.솔솔파미도누르기 && res.펭귄떠남 && res.끝에모두남음 && res.떠나려다남음 && good.back === 0 && good.n >= 150 && good.two === 0 && Math.max(...one) < 30 && saved >= good.n;
   return res;
 }

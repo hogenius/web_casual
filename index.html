@@ -5816,7 +5816,7 @@ function start(data){
   const hnLv=()=>{const i=HNLV.findIndex(l=>hn.n<l[0]);if(i<0)return HNLV[HNLV.length-1].slice(1);const a=HNLV[i-1],b=HNLV[i],k=(hn.n-a[0])/(b[0]-a[0]);return [a[1]+(b[1]-a[1])*k,a[2]+(b[2]-a[2])*k];};
   /* 반주 화음: 네 마디가 돈다. [쿵 소리, 짝 소리 두 음]. 도·미·솔 어느 것을 불어도 어울리는 화음만 쓴다 */
   const HNCH=[[130.81,329.63,392],[220,261.63,329.63],[174.61,261.63,440],[196,261.63,392]];
-  const hn={on:false,over:false,n:0,hp:3,combo:0,pg:0,v:250,song:0,ice:[],fx:[],bars:[],end:0,barN:0,echo:[],pulse:0,sing:0,made:0,mel:[],toot:0,side:0,bad:0,lit:0,clock:0,endAt:-9,nb:false};
+  const hn={on:false,over:false,n:0,hp:3,combo:0,pg:0,v:250,song:0,ice:[],fx:[],bars:[],end:0,barN:0,echo:[],pulse:0,sing:0,made:0,mel:[],bye:[],fw:1,toot:0,side:0,bad:0,lit:0,clock:0,endAt:-9,nb:false};
   const HNDPR=()=>Math.min(3,window.devicePixelRatio||1);
   const hnFit=()=>{const r=hnCv.getBoundingClientRect();if(!r.width)return;const d=HNDPR();hnCv.width=Math.round(r.width*d);hnCv.height=Math.round(r.height*d);
     hnX.setTransform(hnCv.width/HNW,0,0,hnCv.height/HNH,0,0);};
@@ -5864,13 +5864,16 @@ function start(data){
   const hnSpawn=()=>{const [beat,v]=hnLv(),sz=HNSZ.filter(z=>hn.made>=z[0]).pop()[1],k=sz[Math.floor(Math.random()*sz.length)],pack={left:k,ok:true,seq:hnPick(k),et:hn.end+k*beat,st:beat/2};
     pack.seq.forEach((nt,i)=>hn.ice.push({t:hn.end+i*beat,x:999,nt,big:nt>1?1:0,pack,s:0,k:0,ph:Math.random()*6}));
     hn.bars.push({t:hn.end,beat,tot:HNTOT[k],n:hn.barN++,i:0,fa:pack.seq.includes(3)});hn.goal=v;hn.goalT=Math.max(.3,hn.end-hn.song);hn.end+=beat*HNTOT[k];};
-  const hnStart=()=>{if(hn.on)return;Object.assign(hn,{on:true,over:false,n:0,hp:3,combo:0,pg:1,v:250,goal:250,goalT:0,song:0,ice:[],fx:[],bars:[{t:.15,beat:.7,tot:4,n:0,i:0}],end:.15+.7*4,barN:0,echo:[],pulse:0,sing:0,made:0,mel:[],toot:0,bad:0,nb:false});
+  const hnStart=()=>{if(hn.on)return;Object.assign(hn,{on:true,over:false,n:0,hp:3,combo:0,pg:1,v:250,goal:250,goalT:0,song:0,ice:[],fx:[],bars:[{t:.15,beat:.7,tot:4,n:0,i:0}],end:.15+.7*4,barN:0,echo:[],pulse:0,sing:0,made:0,mel:[],bye:[],fw:1,toot:0,bad:0,nb:false});
     hnReady();sfx('start');hnPaint();hnSay();hnCv.parentNode.scrollIntoView({block:'center',behavior:'smooth'});};
-  const hnEnd=()=>{hn.on=false;hn.over=true;hn.endAt=hn.clock;hn.bars=[];hn.echo=[];hn.nb=hn.n>(S.horn.best||0);if(hn.nb){S.horn.best=hn.n;save();toast(LT(`🎺 새 최고 기록! 나팔 ${hn.n}번`,`🎺 New best! ${hn.n} toots`));}
+  /* 끝날 때는 펭귄이 떠나지 않는다. 말풍선만 띄우고 아직 서 있던 펭귄도 다시 남는다 */
+  const hnEnd=()=>{const stay=hn.bye.filter(p=>p.k<HNBYE);hn.pg=Math.min(5,hn.pg+stay.length);hn.bye=hn.bye.filter(p=>p.k>=HNBYE);hn.on=false;hn.over=true;hn.endAt=hn.clock;hn.bars=[];hn.echo=[];hn.sing=0;hn.nb=hn.n>(S.horn.best||0);if(hn.nb){S.horn.best=hn.n;save();toast(LT(`🎺 새 최고 기록! 나팔 ${hn.n}번`,`🎺 New best! ${hn.n} toots`));}
     setTimeout(()=>sfx(hn.nb?'perfect':'end'),250);hnPaint();hnSay();};
   /* 묶음을 하나도 안 틀렸으면 펭귄들이 쉬는 박에 맞춰 따라 부른다 */
   const hnDone=b=>{const p=b.pack;if(--p.left||!p.ok)return;p.seq.forEach((nt,i)=>{const t=p.et+i*p.st-hn.song;hn.echo.push({t,nt});hnToot(nt,true,Math.max(0,t));});};
-  const hnBad=b=>{b.s=2;b.k=0;hn.bad=.35;hn.combo=0;if(b.pack.ok){b.pack.ok=false;hn.hp--;hn.pg=Math.max(1,hn.pg-1);sfx('bad');}else sfx('flip');hnDone(b);if(hn.hp<=0)hnEnd();};
+  /* 실수하면 맨 뒤 펭귄이 HNBYE초 동안 말풍선(....)을 띄우고 HNOUT초 동안 옆으로 스윽 사라진다. 마지막 1마리는 남는다 */
+  const HNBYE=.9,HNOUT=.7;
+  const hnBad=b=>{b.s=2;b.k=0;hn.bad=.35;hn.combo=0;if(b.pack.ok){b.pack.ok=false;hn.hp--;if(hn.hp>0&&hn.pg>1)hn.bye.push({i:--hn.pg,k:0});sfx('bad');}else sfx('flip');hnDone(b);if(hn.hp<=0)hnEnd();};
   const hnPress=big=>{if(!hn.on){if(!hn.over||hn.clock-hn.endAt>.8)hnStart();return;}
     const b=hn.ice.find(b=>!b.s&&Math.abs(b.x-HNT)<=HNR);hn.side=big;
     if(!b){hn.combo=0;sfx('flip');hn.toot=.08;return;}
@@ -5904,11 +5907,15 @@ function start(data){
     x.beginPath();x.moveTo(-14,-14);x.quadraticCurveTo(-40,-34,-74,-32);x.lineTo(-42,-82);x.quadraticCurveTo(-28,-44,6,-22);x.closePath();x.fillStyle='#ffd23f';x.fill();st(4,HNINK);
     x.save();x.translate(-58,-57);x.rotate(-1);x.fillStyle='#b8860b';x.beginPath();x.ellipse(0,0,31,10,0,0,7);x.fill();st(4,HNINK);x.restore();x.restore();
     x.beginPath();x.moveTo(6,18);x.quadraticCurveTo(-14,30,-36,18);st(17,HNINK);st(10,O);x.restore();};
-  const hnPeng=(x,i)=>{const s=hn.sing>0,cx=504+i*54,cy=488-hn.pulse*4-(s?Math.sin(Math.min(1,hn.sing/.16)*Math.PI/2)*16:0)+Math.sin(hn.clock*2+i)*2;x.save();x.translate(cx,cy);x.lineJoin='round';x.lineWidth=3.5;x.strokeStyle=HNINK;
+  const hnPeng=(x,i,dx=0,al=1)=>{const s=hn.sing>0&&i<hn.pg,cx=504+i*54+dx,cy=488-hn.pulse*4-(s?Math.sin(Math.min(1,hn.sing/.16)*Math.PI/2)*16:0)+Math.sin(hn.clock*2+i)*2;x.save();x.globalAlpha=al;x.translate(cx,cy);x.lineJoin='round';x.lineWidth=3.5;x.strokeStyle=HNINK;
     x.fillStyle='#33405e';x.beginPath();x.ellipse(0,0,22,32,0,0,7);x.fill();x.stroke();x.fillStyle='#fff';x.beginPath();x.ellipse(0,7,14,21,0,0,7);x.fill();
     for(const k of [-1,1]){x.fillStyle='#fff';x.beginPath();x.arc(k*7,-14,6,0,7);x.fill();x.fillStyle=HNINK;x.beginPath();x.arc(k*7-1,-14,2.8,0,7);x.fill();}
     x.fillStyle='#ff9a3d';x.beginPath();x.moveTo(-6,-7);x.lineTo(6,-7);x.lineTo(0,s?6:1);x.closePath();x.fill();x.beginPath();x.ellipse(-8,32,8,4,0,0,7);x.ellipse(8,32,8,4,0,0,7);x.fill();
-    x.fillStyle=['#e0405a','#ffd23f','#5cc46b','#4aa8ff','#c77dff'][i];x.beginPath();x.moveTo(0,-4);x.lineTo(-10,-1);x.lineTo(-10,8);x.lineTo(10,-1);x.lineTo(10,8);x.closePath();x.globalAlpha=.95;x.translate(0,6);x.fill();x.restore();};
+    x.fillStyle=['#e0405a','#ffd23f','#5cc46b','#4aa8ff','#c77dff'][i];x.beginPath();x.moveTo(0,-4);x.lineTo(-10,-1);x.lineTo(-10,8);x.lineTo(10,-1);x.lineTo(10,8);x.closePath();x.globalAlpha=.95*al;x.translate(0,6);x.fill();x.restore();};
+  /* 펭귄 머리 위 말풍선: 점 네 개가 하나씩 찍힌다. k = 뜬 지 몇 초 */
+  const hnDots=(x,i,k,dx=0,al=1)=>{if(k<=0)return;const g=Math.min(1,k/.12);x.save();x.globalAlpha=al;x.translate(504+i*54+dx,430+Math.sin(hn.clock*2+i)*2);x.scale(g,g);x.lineJoin='round';
+    x.beginPath();x.moveTo(-5,13);x.lineTo(0,23);x.lineTo(6,13);x.lineTo(13,13);x.quadraticCurveTo(24,13,24,0);x.quadraticCurveTo(24,-14,13,-14);x.lineTo(-13,-14);x.quadraticCurveTo(-24,-14,-24,0);x.quadraticCurveTo(-24,13,-13,13);x.closePath();x.fillStyle='#fff';x.fill();x.lineWidth=3;x.strokeStyle=HNINK;x.stroke();
+    x.fillStyle=HNINK;for(let d=0;d<4&&k>.1+d*.13;d++){x.beginPath();x.arc(-13.5+d*9,0,3,0,7);x.fill();}x.restore();};
   const hnBg=x=>{let g=x.createLinearGradient(0,0,0,HNSEA);g.addColorStop(0,'#111a42');g.addColorStop(1,'#3a4f95');x.fillStyle=g;x.fillRect(0,0,HNW,HNSEA+20);
     for(const s of hnStar){x.globalAlpha=.45+.4*Math.sin(hn.clock*1.5+s[3]);x.fillStyle='#fff';x.beginPath();x.arc(s[0],s[1],s[2],0,7);x.fill();}x.globalAlpha=1;
     [['#58e0b0',70,.34],['#9b7bff',125,.28],['#5fd0ff',30,.2]].forEach(([c,y,a],k)=>{x.globalAlpha=a;x.fillStyle=c;x.beginPath();for(let i=0;i<=20;i++)x.lineTo(i*40,y+Math.sin(i*.5+hn.clock*.35+k*2)*22);for(let i=20;i>=0;i--)x.lineTo(i*40,y+50+Math.sin(i*.42+hn.clock*.3+k*2+.6)*24);x.fill();});x.globalAlpha=1;
@@ -5924,7 +5931,9 @@ function start(data){
     x.strokeStyle='rgba(255,255,255,.3)';x.lineWidth=4;x.lineCap='round';x.beginPath();for(let i=0;i<12;i++){const wx=((i*137-hn.clock*(20+i%3*8))%860+860)%860-30,wy=HNSEA+34+(i*53)%170;x.moveTo(wx,wy);x.quadraticCurveTo(wx+16,wy-7,wx+32,wy);}x.stroke();
     const tc=hn.bad>0?'#ff5a5a':'#ffd23f';x.lineJoin='round';x.beginPath();x.roundRect(L,TT,W,TH-TT,8);x.lineWidth=10;x.strokeStyle=HNINK;x.stroke();x.lineWidth=5+hn.pulse*4;x.strokeStyle=tc;x.stroke();
     x.lineCap='butt';x.setLineDash([13,9]);x.beginPath();x.moveTo(L+6,TM);x.lineTo(L+W-5,TM);x.lineWidth=8;x.strokeStyle='rgba(27,26,23,.55)';x.stroke();x.lineWidth=4;x.strokeStyle=tc;x.stroke();x.setLineDash([]);
-    if(hn.pg){const w=470+hn.pg*54;hnPath(x,[[468,530],[480,514],[w+12,514],[w+26,530],[w+6,552],[486,552]],'#eefaff');for(let i=0;i<hn.pg;i++)hnPeng(x,i);}
+    if(hn.pg){const w=470+hn.fw*54;hnPath(x,[[468,530],[480,514],[w+12,514],[w+26,530],[w+6,552],[486,552]],'#eefaff');for(let i=0;i<hn.pg;i++)hnPeng(x,i);
+      for(const p of hn.bye){const q=Math.max(0,(p.k-HNBYE)/HNOUT),dx=q*q*90;hnPeng(x,p.i,dx,1-q);hnDots(x,p.i,p.k,dx,1-q);}
+      if(hn.over)for(let i=0;i<hn.pg;i++)hnDots(x,i,hn.clock-hn.endAt-i*.08);}
     hnCat(x);
     for(const f of hn.fx){x.globalAlpha=Math.min(1,f.l*2);if(f.note){x.font=`bold ${54*(f.s||1)}px sans-serif`;x.textAlign='center';x.textBaseline='middle';x.lineWidth=7;x.lineJoin='round';x.strokeStyle=HNINK;const nx=f.x+Math.sin(f.l*7)*8;x.strokeText(f.nt>1?'♫':'♪',nx,f.y);x.fillStyle=['#8fe3f7','#a6f2b4','#c4bfff','#ffb3d3'][f.nt];x.fillText(f.nt>1?'♫':'♪',nx,f.y);}else{x.fillStyle='#fff3a8';x.beginPath();x.arc(f.x,f.y,6,0,7);x.fill();}}x.globalAlpha=1;
     /* 하트와 점수 */
@@ -5938,6 +5947,9 @@ function start(data){
     const dt=Math.max(0,Math.min(.04,hnPrev?(ts-hnPrev)/1000:0));hnPrev=ts;hn.clock+=dt;
     for(const k of ['toot','bad','lit'])if(hn[k]>0)hn[k]-=dt;
     hn.pulse=Math.max(0,hn.pulse-dt*4);if(hn.sing>0)hn.sing-=dt;
+    for(const p of hn.bye)p.k+=dt;hn.bye=hn.bye.filter(p=>p.k<HNBYE+HNOUT);
+    /* 얼음판은 서 있는 펭귄 수에 맞춰 부드럽게 늘고 준다 */
+    hn.fw+=(Math.max(hn.pg,...hn.bye.filter(p=>p.k<HNBYE+HNOUT*.5).map(p=>p.i+1))-hn.fw)*Math.min(1,dt*7);
     for(const e of hn.echo){e.t-=dt;if(e.t<=0){hn.sing=.16;hn.fx.push({note:1,nt:e.nt,s:.7,x:504+Math.floor(Math.random()*hn.pg)*54,y:436,vx:10+Math.random()*30,l:.8});}}hn.echo=hn.echo.filter(e=>e.t>0);
     for(const f of hn.fx){f.l-=dt;f.x+=f.vx*dt;f.y+=(f.note?-130:f.vy)*dt;}hn.fx=hn.fx.filter(f=>f.l>0);
     if(hn.on){hn.song+=dt;while(hn.end-hn.song<(HNIN-HNT)/hn.v)hnSpawn();
