@@ -1,18 +1,22 @@
   /* ===== 솔캣 빙하 나팔 =====
      캔버스 논리 크기 800×600. 기획과 숫자: tools/specs/horn.md
-     반주(hn.bars)가 먼저 흐르고, 빙하는 반주 박자에 정확히 과녁 가운데에 닿는다: x = HNT + (도착 시각 - hn.song) × 속도.
+     빙하는 묶음(hn.bars 한 개 = 묶음 + 쉬는 박)으로 온다. 묶음 안은 한 박에 하나씩 고르게, 그다음 쉬는 동안 펭귄이 방금 분 가락을 따라 부른다.
+     빙하는 반주 박자에 정확히 과녁 가운데에 닿는다: x = HNT + (도착 시각 - hn.song) × 속도.
      과녁(HNT) ±HNR 안에 들어왔을 때 작은 빙하 두 종류(도·미)는 왼쪽, 큰 빙하(솔)는 오른쪽. 간격이 항상 판정 폭보다 넓어 둘이 같이 들어오지 않는다.
-     틀리거나 놓치면 하트 -1, 그 뒤 HNSAFE초는 더 줄지 않는다. 빈 과녁에 누르면 연속 기록만 끊긴다 */
+     틀리거나 놓치면 하트 -1(한 묶음에 1개만). 빈 과녁에 누르면 연속 기록만 끊긴다 */
   S.horn=S.horn||{best:0};
   const hnCv=$('#hnCv'),hnX=hnCv.getContext('2d'),HNW=800,HNH=600,HNT=330,HNR=70,HNSEA=372,HNIN=900,HNINK='#1b1a17';
   /* 빠르기: [성공 횟수, 빙하 간격(초) = 한 박, 속도]. 사이는 고르게 이어서 조금씩 빨라진다.
-     빙하는 쉬는 박, 엇박 없이 한 박에 하나씩. 간격 × 속도가 늘 150px을 넘어야 한다 */
-  const HNLV=[[0,.85,250],[10,.75,260],[30,.6,310],[60,.45,390],[100,.35,460],[150,.28,545]];
+     엇박은 없다. 간격 × 속도가 늘 150px을 넘어야 한다 */
+  const HNLV=[[0,.7,250],[10,.65,270],[30,.55,320],[60,.42,410],[100,.34,470],[150,.28,545]];
+  /* 묶음 크기: [지금까지 나온 빙하 수부터, 고를 크기들(여러 번 적힌 것이 더 자주)] */
+  const HNSZ=[[0,[1]],[2,[2]],[6,[3,3,3,2]],[24,[4,4,3,2]],[48,[4,5,5,3,2]],[90,[5,5,5,4,3]]];
+  /* 묶음 하나가 차지하는 박 수(묶음 + 쉼). 펭귄은 묶음이 끝난 다음 박부터 반 박에 하나씩 부른다. 쿵짝이 맞게 모두 짝수 */
+  const HNTOT=[0,2,4,6,6,8];
   const hnLv=()=>{const i=HNLV.findIndex(l=>hn.n<l[0]);if(i<0)return HNLV[HNLV.length-1].slice(1);const a=HNLV[i-1],b=HNLV[i],k=(hn.n-a[0])/(b[0]-a[0]);return [a[1]+(b[1]-a[1])*k,a[2]+(b[2]-a[2])*k];};
-  const HNSAFE=1.6;
   /* 반주 화음: 네 마디가 돈다. [쿵 소리, 짝 소리 두 음]. 도·미·솔 어느 것을 불어도 어울리는 화음만 쓴다 */
   const HNCH=[[130.81,329.63,392],[220,261.63,329.63],[174.61,261.63,440],[196,261.63,392]];
-  const hn={on:false,over:false,n:0,hp:3,combo:0,pg:0,v:250,song:0,ice:[],fx:[],bars:[],end:0,barN:0,prev:null,safe:0,pulse:0,made:0,last:-1,run:0,toot:0,side:0,bad:0,lit:0,clock:0,endAt:-9,nb:false};
+  const hn={on:false,over:false,n:0,hp:3,combo:0,pg:0,v:250,song:0,ice:[],fx:[],bars:[],end:0,barN:0,echo:[],pulse:0,sing:0,made:0,last:-1,run:0,toot:0,side:0,bad:0,lit:0,clock:0,endAt:-9,nb:false};
   const HNDPR=()=>Math.min(3,window.devicePixelRatio||1);
   const hnFit=()=>{const r=hnCv.getBoundingClientRect();if(!r.width)return;const d=HNDPR();hnCv.width=Math.round(r.width*d);hnCv.height=Math.round(r.height*d);
     hnX.setTransform(hnCv.width/HNW,0,0,hnCv.height/HNH,0,0);};
@@ -34,39 +38,39 @@
     for(let ch=0;ch<2;ch++){const d=b.getChannelData(ch);let l=0;for(let i=0;i<n;i++){l=l*.6+(Math.random()*2-1)*.4;d[i]=l*Math.exp(-i/n*6);}}
     c.buffer=b;wet.gain.value=.22;hnBus=cAC.createGain();hnBus.connect(cAC.destination);hnBus.connect(c);c.connect(wet);wet.connect(cAC.destination);return hnBus;};
   const hnReady=()=>{if(cAudio()){hnOut();[[0],[1],[2],[0,true],[1,true],[2,true]].forEach(([b,u],i)=>setTimeout(()=>hnNote(b,u),i*60));}};
-  /* nt 0 도, 1 미, 2 솔. up이면 펭귄이 반주에 얹는 작은 나팔. 솔캣 나팔은 하나라 새로 불면 앞 소리를 끊는다 */
-  const hnToot=(nt,up,when)=>{if(!cAudio())return;const t=cAC.currentTime+(when||0),s=cAC.createBufferSource(),g=cAC.createGain();s.buffer=hnNote(nt,up);g.gain.setValueAtTime(up?.08:.4,t);s.connect(g);g.connect(hnOut());s.start(t);
+  /* nt 0 도, 1 미, 2 솔. up이면 펭귄이 따라 부는 작은 나팔. 솔캣 나팔은 하나라 새로 불면 앞 소리를 끊는다 */
+  const hnToot=(nt,up,when)=>{if(!cAudio())return;const t=cAC.currentTime+(when||0),s=cAC.createBufferSource(),g=cAC.createGain();s.buffer=hnNote(nt,up);g.gain.setValueAtTime(up?.16+.025*hn.pg:.4,t);s.connect(g);g.connect(hnOut());s.start(t);
     if(up)return;if(hnNow){hnNow.gain.setValueAtTime(.4,t);hnNow.gain.linearRampToValueAtTime(0,t+.035);}hnNow=g;};
-  /* 반주 한 칸(8분음표): 쿵-짝-쿵-짝. 펭귄이 늘면 찰찰이 → 종 → 펭귄 나팔 → 더 촘촘한 찰찰이 → 높은 종이 차례로 더해진다 */
-  const hnBand=(i,bar,when,beat)=>{if(!cAudio())return;const t=cAC.currentTime+Math.max(0,when),c=HNCH[bar%4],pg=hn.pg;
-    if(i===0||i===4){tone(i?c[0]*(c[0]<150?1.5:.75):c[0],t,.34,'triangle',.2);tone(90,t,.1,'sine',.16,50);}
-    if(i===2||i===6){tone(c[1],t,.2,'triangle',.055);tone(c[2],t,.2,'triangle',.055);burst(t,.05,2600,.07);}
-    if(pg>=1&&i%2||pg>=4&&beat>.45)burst(t,.035,7000,i%2?.05:.03);
-    if(pg>=2&&i%4===0)tone(c[1+i/4]*2,t,.5,'sine',.035);
-    if(pg>=3&&i===6)hnToot(bar%2?0:2,true,when);
-    if(pg>=5&&i%2===0)tone(c[1+i/2%2]*4,t,.3,'sine',.018);};
+  /* 반주 한 칸(반 박): 쿵-짝-쿵-짝. 펭귄이 늘면 찰찰이 → 종 → 더 촘촘한 찰찰이 → 높은 종이 더해진다. 펭귄이 따라 부를 때는 작게 */
+  const hnBand=(i,bar,when,beat)=>{if(!cAudio())return;const t=cAC.currentTime+Math.max(0,when),c=HNCH[bar%4],pg=hn.pg,m=hn.echo.length?.4:1;i%=8;
+    if(i===0||i===4){tone(i?c[0]*(c[0]<150?1.5:.75):c[0],t,.34,'triangle',.2*m);tone(90,t,.1,'sine',.16*m,50);}
+    if(i===2||i===6){tone(c[1],t,.2,'triangle',.055*m);tone(c[2],t,.2,'triangle',.055*m);burst(t,.05,2600,.07*m);}
+    if(pg>=2&&i%2||pg>=4&&beat>.45)burst(t,.035,7000,(i%2?.05:.03)*m);
+    if(pg>=3&&i%4===0)tone(c[1+i/4]*2,t,.5,'sine',.035*m);
+    if(pg>=5&&i%2===0)tone(c[1+i/2%2]*4,t,.3,'sine',.018*m);};
   const hnSay=()=>{$('#hnMsg').textContent=hn.over?LT(`하트를 다 썼어요! 나팔을 ${hn.n}번 불었어요.`,`Out of hearts! You played ${hn.n} ${hn.n===1?'toot':'toots'}.`)+(hn.nb?LT(' 새 최고 기록!',' New best!'):'')
     :hn.on?LT('네모 안에 들어오면! 작은 빙하(도, 미)는 왼쪽, 큰 빙하(솔)는 오른쪽.','When it enters the box: small = left (do, mi), big = right (sol).'):LT('시작을 누르면 빙하가 떠내려와요.','Press Start and the icebergs drift in.');};
   const hnPaint=()=>{$('#hnScore').textContent=hn.n;$('#hnBestLine').textContent=S.horn.best?LT(`최고 ${S.horn.best}번`,`Best ${S.horn.best}`):'';
     $('#hnGo').textContent=hn.on?LT('연주 중…','Playing…'):hn.over?LT('다시 시작','Play again'):LT('시작','Start');$('#hnGo').disabled=hn.on;
     hnCv.setAttribute('aria-label',LT('밤바다에서 나팔을 부는 솔캣과 떠내려오는 빙하','Solcat playing a horn at night while icebergs drift by'));};
   LANGCB.push(()=>{hnPaint();hnSay();});
-  /* 다음 음: 처음은 도미솔도, 그 뒤는 앞 음에서 옮겨 간다. 같은 음은 3번, 같은 버튼은 4번까지만 이어진다 */
+  /* 다음 음: 처음은 도 / 솔 / 도솔 / 미도 / 도미솔, 그 뒤는 앞 음에서 옮겨 간다. 같은 음은 3번, 같은 버튼은 4번까지만 이어진다 */
+  const HNFIRST=[0,2,0,2,1,0,0,1,2];
   const HNGO=[[.15,.45,.4],[.32,.12,.56],[.3,.35,.35]];
-  const hnPick=()=>{let b;if(hn.made<4)b=[0,1,2,0][hn.made];else{const p=HNGO[hn.last]||HNGO[0];let r=Math.random();b=r<p[0]?0:r<p[0]+p[1]?1:2;}
-    return hnUse(b);};
-  const hnUse=b=>{if(hn.run>=4&&(b===2)===hn.side1)b=hn.side1?(Math.random()<.5?0:1):2;
+  const hnPick=()=>{let b;if(hn.made<9)b=HNFIRST[hn.made];else{const p=HNGO[hn.last]||HNGO[0];let r=Math.random();b=r<p[0]?0:r<p[0]+p[1]?1:2;}
+    if(hn.run>=4&&(b===2)===hn.side1)b=hn.side1?(Math.random()<.5?0:1):2;
     if(b===hn.last&&hn.same>=3)b=b===2?1:2;
     hn.run=(b===2)===hn.side1?hn.run+1:1;hn.side1=b===2;hn.same=b===hn.last?hn.same+1:1;hn.last=b;hn.made++;return b;};
-  /* 한 마디 만들기. 짝수째 마디는 절반쯤 앞 마디 가락을 되풀이해서 노래처럼 들린다 */
-  const hnSpawn=()=>{const [beat,v]=hnLv(),again=hn.barN%2&&hn.prev&&Math.random()<.5,nts=[];
-    for(let i=0;i<4;i++){const nt=again?hnUse(hn.prev[i]):hnPick();nts.push(nt);hn.ice.push({t:hn.end+i*beat,x:999,nt,big:nt===2?1:0,s:0,k:0,ph:Math.random()*6});}
-    hn.prev=nts;hn.bars.push({t:hn.end,beat,n:hn.barN++,i:0});hn.goal=v;hn.goalT=Math.max(.3,hn.end-hn.song);hn.end+=beat*4;};
-  const hnStart=()=>{if(hn.on)return;Object.assign(hn,{on:true,over:false,n:0,hp:3,combo:0,pg:0,v:250,goal:250,goalT:0,song:0,ice:[],fx:[],bars:[{t:.15,beat:.85,n:0,i:0}],end:.15+.85*4,barN:0,prev:null,safe:0,pulse:0,made:0,last:-1,run:0,same:0,side1:false,toot:0,bad:0,nb:false});
+  const hnSpawn=()=>{const [beat,v]=hnLv(),sz=HNSZ.filter(z=>hn.made>=z[0]).pop()[1],k=sz[Math.floor(Math.random()*sz.length)],pack={left:k,ok:true,seq:[],et:hn.end+k*beat,st:beat/2};
+    for(let i=0;i<k;i++){const nt=hnPick();pack.seq.push(nt);hn.ice.push({t:hn.end+i*beat,x:999,nt,big:nt===2?1:0,pack,s:0,k:0,ph:Math.random()*6});}
+    hn.bars.push({t:hn.end,beat,tot:HNTOT[k],n:hn.barN++,i:0});hn.goal=v;hn.goalT=Math.max(.3,hn.end-hn.song);hn.end+=beat*HNTOT[k];};
+  const hnStart=()=>{if(hn.on)return;Object.assign(hn,{on:true,over:false,n:0,hp:3,combo:0,pg:1,v:250,goal:250,goalT:0,song:0,ice:[],fx:[],bars:[{t:.15,beat:.7,tot:4,n:0,i:0}],end:.15+.7*4,barN:0,echo:[],pulse:0,sing:0,made:0,last:-1,run:0,same:0,side1:false,toot:0,bad:0,nb:false});
     hnReady();sfx('start');hnPaint();hnSay();hnCv.parentNode.scrollIntoView({block:'center',behavior:'smooth'});};
-  const hnEnd=()=>{hn.on=false;hn.over=true;hn.endAt=hn.clock;hn.bars=[];hn.nb=hn.n>(S.horn.best||0);if(hn.nb){S.horn.best=hn.n;save();toast(LT(`🎺 새 최고 기록! 나팔 ${hn.n}번`,`🎺 New best! ${hn.n} toots`));}
+  const hnEnd=()=>{hn.on=false;hn.over=true;hn.endAt=hn.clock;hn.bars=[];hn.echo=[];hn.nb=hn.n>(S.horn.best||0);if(hn.nb){S.horn.best=hn.n;save();toast(LT(`🎺 새 최고 기록! 나팔 ${hn.n}번`,`🎺 New best! ${hn.n} toots`));}
     setTimeout(()=>sfx(hn.nb?'perfect':'end'),250);hnPaint();hnSay();};
-  const hnBad=b=>{b.s=2;b.k=0;hn.bad=.35;hn.combo=0;if(hn.safe<=0){hn.safe=HNSAFE;hn.hp--;hn.pg=Math.max(0,hn.pg-1);sfx('bad');}else sfx('flip');if(hn.hp<=0)hnEnd();};
+  /* 묶음을 하나도 안 틀렸으면 펭귄들이 쉬는 박에 맞춰 따라 부른다 */
+  const hnDone=b=>{const p=b.pack;if(--p.left||!p.ok)return;p.seq.forEach((nt,i)=>{const t=p.et+i*p.st-hn.song;hn.echo.push({t,nt});hnToot(nt,true,Math.max(0,t));});};
+  const hnBad=b=>{b.s=2;b.k=0;hn.bad=.35;hn.combo=0;if(b.pack.ok){b.pack.ok=false;hn.hp--;hn.pg=Math.max(1,hn.pg-1);sfx('bad');}else sfx('flip');hnDone(b);if(hn.hp<=0)hnEnd();};
   const hnPress=big=>{if(!hn.on){if(!hn.over||hn.clock-hn.endAt>.8)hnStart();return;}
     const b=hn.ice.find(b=>!b.s&&Math.abs(b.x-HNT)<=HNR);hn.side=big;
     if(!b){hn.combo=0;sfx('flip');hn.toot=.08;return;}
@@ -74,7 +78,7 @@
     b.s=1;b.k=0;hn.n++;hn.combo++;hn.toot=.22;hn.lit=.2;hnToot(b.nt);if(hn.combo%10===0&&hn.pg<5){hn.pg++;sfx('good');}
     hn.fx.push({note:1,nt:b.nt,x:HNT-92,y:HNSEA+20,vx:-30-Math.random()*50,l:1});
     if(Math.abs(b.x-HNT)<=22)for(let i=0;i<7;i++){const a=i*.9;hn.fx.push({x:b.x,y:HNSEA-60,vx:Math.cos(a)*170,vy:Math.sin(a)*170,l:.5});}
-    hnPaint();};
+    hnDone(b);hnPaint();};
   /* ---- 그리기 ---- */
   const hnStar=Array.from({length:46},(_,i)=>[(i*173.3)%HNW,(i*97.7)%210+8,1+(i%3)*.7,i]);
   const hnPath=(x,pts,fill,lw=4)=>{x.beginPath();pts.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.closePath();x.fillStyle=fill;x.fill();if(lw){x.lineWidth=lw;x.strokeStyle=HNINK;x.stroke();}};
@@ -99,7 +103,7 @@
     x.beginPath();x.moveTo(-14,-14);x.quadraticCurveTo(-40,-34,-74,-32);x.lineTo(-42,-82);x.quadraticCurveTo(-28,-44,6,-22);x.closePath();x.fillStyle='#ffd23f';x.fill();st(4,HNINK);
     x.save();x.translate(-58,-57);x.rotate(-1);x.fillStyle='#b8860b';x.beginPath();x.ellipse(0,0,31,10,0,0,7);x.fill();st(4,HNINK);x.restore();x.restore();
     x.beginPath();x.moveTo(6,18);x.quadraticCurveTo(-14,30,-36,18);st(17,HNINK);st(10,O);x.restore();};
-  const hnPeng=(x,i)=>{const s=hn.pulse>.35,cx=504+i*54,cy=488-hn.pulse*11+Math.sin(hn.clock*2+i)*2;x.save();x.translate(cx,cy);x.lineJoin='round';x.lineWidth=3.5;x.strokeStyle=HNINK;
+  const hnPeng=(x,i)=>{const s=hn.sing>0,cx=504+i*54,cy=488-hn.pulse*4-(s?Math.sin(Math.min(1,hn.sing/.16)*Math.PI/2)*16:0)+Math.sin(hn.clock*2+i)*2;x.save();x.translate(cx,cy);x.lineJoin='round';x.lineWidth=3.5;x.strokeStyle=HNINK;
     x.fillStyle='#33405e';x.beginPath();x.ellipse(0,0,22,32,0,0,7);x.fill();x.stroke();x.fillStyle='#fff';x.beginPath();x.ellipse(0,7,14,21,0,0,7);x.fill();
     for(const k of [-1,1]){x.fillStyle='#fff';x.beginPath();x.arc(k*7,-14,6,0,7);x.fill();x.fillStyle=HNINK;x.beginPath();x.arc(k*7-1,-14,2.8,0,7);x.fill();}
     x.fillStyle='#ff9a3d';x.beginPath();x.moveTo(-6,-7);x.lineTo(6,-7);x.lineTo(0,s?6:1);x.closePath();x.fill();x.beginPath();x.ellipse(-8,32,8,4,0,0,7);x.ellipse(8,32,8,4,0,0,7);x.fill();
@@ -121,9 +125,9 @@
     x.lineCap='butt';x.setLineDash([13,9]);x.beginPath();x.moveTo(L+6,TM);x.lineTo(L+W-5,TM);x.lineWidth=8;x.strokeStyle='rgba(27,26,23,.55)';x.stroke();x.lineWidth=4;x.strokeStyle=tc;x.stroke();x.setLineDash([]);
     if(hn.pg){const w=470+hn.pg*54;hnPath(x,[[468,530],[480,514],[w+12,514],[w+26,530],[w+6,552],[486,552]],'#eefaff');for(let i=0;i<hn.pg;i++)hnPeng(x,i);}
     hnCat(x);
-    for(const f of hn.fx){x.globalAlpha=Math.min(1,f.l*2);if(f.note){x.font='bold 54px sans-serif';x.textAlign='center';x.textBaseline='middle';x.lineWidth=7;x.lineJoin='round';x.strokeStyle=HNINK;const nx=f.x+Math.sin(f.l*7)*8;x.strokeText(f.nt===2?'♫':'♪',nx,f.y);x.fillStyle=['#8fe3f7','#a6f2b4','#c4bfff'][f.nt];x.fillText(f.nt===2?'♫':'♪',nx,f.y);}else{x.fillStyle='#fff3a8';x.beginPath();x.arc(f.x,f.y,6,0,7);x.fill();}}x.globalAlpha=1;
+    for(const f of hn.fx){x.globalAlpha=Math.min(1,f.l*2);if(f.note){x.font=`bold ${54*(f.s||1)}px sans-serif`;x.textAlign='center';x.textBaseline='middle';x.lineWidth=7;x.lineJoin='round';x.strokeStyle=HNINK;const nx=f.x+Math.sin(f.l*7)*8;x.strokeText(f.nt===2?'♫':'♪',nx,f.y);x.fillStyle=['#8fe3f7','#a6f2b4','#c4bfff'][f.nt];x.fillText(f.nt===2?'♫':'♪',nx,f.y);}else{x.fillStyle='#fff3a8';x.beginPath();x.arc(f.x,f.y,6,0,7);x.fill();}}x.globalAlpha=1;
     /* 하트와 점수 */
-    for(let i=0;i<3;i++){x.save();if(hn.safe>0&&i<hn.hp)x.globalAlpha=.65+.35*Math.cos(hn.safe*12);x.translate(HNW-38-i*48,40);x.scale(1.25,1.25);x.beginPath();x.moveTo(0,13);x.bezierCurveTo(-24,-4,-12,-20,0,-8);x.bezierCurveTo(12,-20,24,-4,0,13);x.fillStyle=i<hn.hp?'#ff4d6d':'rgba(255,255,255,.18)';x.fill();x.lineWidth=3;x.strokeStyle=HNINK;x.stroke();x.restore();}
+    for(let i=0;i<3;i++){x.save();x.translate(HNW-38-i*48,40);x.scale(1.25,1.25);x.beginPath();x.moveTo(0,13);x.bezierCurveTo(-24,-4,-12,-20,0,-8);x.bezierCurveTo(12,-20,24,-4,0,13);x.fillStyle=i<hn.hp?'#ff4d6d':'rgba(255,255,255,.18)';x.fill();x.lineWidth=3;x.strokeStyle=HNINK;x.stroke();x.restore();}
     x.font='58px Jua,sans-serif';x.textAlign='left';x.textBaseline='middle';x.lineWidth=9;x.lineJoin='round';x.strokeStyle=HNINK;x.strokeText(hn.n,22,46);x.fillStyle='#fff';x.fillText(hn.n,22,46);
     if(hn.bad>0){x.fillStyle=`rgba(255,60,60,${hn.bad*.45})`;x.fillRect(0,0,HNW,HNH);}
     if(!hn.on){x.fillStyle='rgba(17,20,45,.6)';x.fillRect(0,96,HNW,80);x.fillStyle='#fff';x.font='38px Jua,sans-serif';x.textAlign='center';x.fillText(hn.over?LT('판을 누르면 다시 해요','Tap the board to play again'):LT('판을 누르면 시작해요','Tap the board to start'),HNW/2,138);}};
@@ -132,15 +136,16 @@
     if(!hnCv.width||Math.abs(hnCv.getBoundingClientRect().width*HNDPR()-hnCv.width)>2)hnFit();
     const dt=Math.max(0,Math.min(.04,hnPrev?(ts-hnPrev)/1000:0));hnPrev=ts;hn.clock+=dt;
     for(const k of ['toot','bad','lit'])if(hn[k]>0)hn[k]-=dt;
-    hn.pulse=Math.max(0,hn.pulse-dt*4);if(hn.safe>0)hn.safe-=dt;
+    hn.pulse=Math.max(0,hn.pulse-dt*4);if(hn.sing>0)hn.sing-=dt;
+    for(const e of hn.echo){e.t-=dt;if(e.t<=0){hn.sing=.16;hn.fx.push({note:1,nt:e.nt,s:.7,x:504+Math.floor(Math.random()*hn.pg)*54,y:436,vx:10+Math.random()*30,l:.8});}}hn.echo=hn.echo.filter(e=>e.t>0);
     for(const f of hn.fx){f.l-=dt;f.x+=f.vx*dt;f.y+=(f.note?-130:f.vy)*dt;}hn.fx=hn.fx.filter(f=>f.l>0);
     if(hn.on){hn.song+=dt;while(hn.end-hn.song<(HNIN-HNT)/hn.v)hnSpawn();
       /* 새 속도에는 그 마디가 과녁에 닿기 전까지 천천히 맞춘다(빙하가 뒤로 가지 않게) */
       if(hn.goalT>dt){hn.v+=(hn.goal-hn.v)*dt/hn.goalT;hn.goalT-=dt;}else hn.v=hn.goal;
       /* 반주는 0.1초 앞서 예약해서 화면이 잠깐 느려도 박자가 고르다 */
-      for(const b of hn.bars)while(b.i<8&&b.t+b.i*b.beat/2<hn.song+.1){hnBand(b.i,b.n,b.t+b.i*b.beat/2-hn.song,b.beat);b.i++;}
-      for(const b of hn.bars){const q=(hn.song-b.t)/b.beat;if(q>=0&&q<4&&q%1<dt/b.beat)hn.pulse=1;}
-      hn.bars=hn.bars.filter(b=>hn.song<b.t+b.beat*4+.1);
+      for(const b of hn.bars)while(b.i<b.tot*2&&b.t+b.i*b.beat/2<hn.song+.1){hnBand(b.i,b.n,b.t+b.i*b.beat/2-hn.song,b.beat);b.i++;}
+      for(const b of hn.bars){const q=(hn.song-b.t)/b.beat;if(q>=0&&q<b.tot&&q%1<dt/b.beat)hn.pulse=1;}
+      hn.bars=hn.bars.filter(b=>hn.song<b.t+b.beat*b.tot+.1);
       for(const b of hn.ice){b.x=HNT+(b.t-hn.song)*hn.v;b.k+=dt;if(hn.on&&!b.s&&b.x<HNT-HNR)hnBad(b);}
       hn.ice=hn.ice.filter(b=>b.x>-80);}
     hnDraw();};
