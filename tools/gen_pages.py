@@ -14,7 +14,7 @@ import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
-LASTMOD = '2026-12-14'
+LASTMOD = '2026-12-15'
 
 # 게임별 글: how(놀이 방법), good(이런 점이 좋아요), tip(꿀팁)
 PAGES = {
@@ -162,6 +162,15 @@ PAGES = {
   good=['떨어지는 물체의 속도와 거리를 보고 "언제 움직일지" 판단하는 타이밍 감각을 길러요.',
         '연타로 연료를 채우는 짧은 순간에 손가락 순발력도 쓸 수 있어요.'],
   tip='처음엔 연료를 조금만 넣고 천천히 감을 익혀 보세요. 운석이 로켓 바로 옆을 다 지나간 다음에 줄을 옮기세요. 다음 줄을 미리 보고 어느 칸이 비는지 생각해 두면 훨씬 오래 날 수 있어요.'),
+ 'snow': dict(
+  desc='솔캣과 함께 눈덩이를 굴려 키우고, 몸통과 머리를 쌓아 시간 안에 눈사람을 많이 만드는 게임.',
+  how=['판을 누른 채 끌면 솔캣이 눈덩이를 굴려 손가락을 따라와요. 컴퓨터는 마우스로 끌거나 화살표 키를 써요.',
+       '눈 위를 굴리면 눈덩이가 커져요. 지나간 자리는 눈이 없어져 풀밭이 되고, 시간이 지나면 다시 쌓여요.',
+       '점선 동그라미만큼 커지면 위쪽 눈사람 자리로 가져가요. 첫 번째 눈덩이는 몸통, 두 번째는 머리가 돼요.',
+       '60초로 시작하고, 눈사람을 완성할 때마다 시간이 늘어나요. 2번째 눈사람부터는 모닥불, 4번째부터는 움직이는 햇볕이 눈덩이를 녹이니 피해서 굴려요.'],
+  good=['눈이 남은 길을 미리 살펴보고 어디로 갈지 정하는 계획 세우기를 연습해요.',
+        '커질수록 무거워지는 눈덩이를 원하는 곳으로 옮기며 손 조절 감각을 길러요.'],
+  tip='왔던 길로 되돌아가지 말고 크게 한 바퀴 돌아 눈사람 자리 쪽으로 오세요. 다 컸을 때 바로 올릴 수 있어요.'),
  'hammer': dict(
   desc='양쪽에서 달려오는 장난꾸러기 너구리를 타이밍에 맞춰 왼쪽, 오른쪽으로 뿅망치를 휘둘러 막는 반응 속도 게임.',
   how=['시작을 누르면 너구리들이 마당 양쪽 끝에서 가운데 솔캣에게 달려와요.',
@@ -345,7 +354,7 @@ PAGES = {
   tip='여러 개가 한 줄로 날아올 때 길게 한 번에 그으면 콤보 점수를 노릴 수 있어요.'),
 }
 
-ORDER = ['rocket', 'hammer', 'bus', 'elevator', 'riddle', 'proverb', 'idiom', 'juice', 'road', 'paint', 'burger', 'gate', 'plane', 'kick', 'find', 'block', 'stack', 'run', 'poop', 'pack', 'chop', 'word', 'clock', 'gugu', 'ramen', 'acorn', 'kitchen', 'battle', 'grill',
+ORDER = ['snow', 'rocket', 'hammer', 'bus', 'elevator', 'riddle', 'proverb', 'idiom', 'juice', 'road', 'paint', 'burger', 'gate', 'plane', 'kick', 'find', 'block', 'stack', 'run', 'poop', 'pack', 'chop', 'word', 'clock', 'gugu', 'ramen', 'acorn', 'kitchen', 'battle', 'grill',
          'bungeo', 'money', 'rope', 'lunch', 'pizza', 'time', 'fart']
 
 

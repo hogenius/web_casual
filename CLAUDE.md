@@ -39,6 +39,7 @@ src/games/<게임>/           card.html 홈 카드, view.html 화면, style.css 
 | `const ITEMS` | 도토리 공장 구매 항목 10종 (sq/tree/belt/owl/rocket/moonfarm/timem/fleet/bhole/multi, 가격 ×1.12). id = 아이콘 `<symbol id>` (sq만 squirrel). `NEWS`는 누적 단계별 소식 |
 | `mult`, `needTotal` | 도토리 환생: `A.rebirths`(유지) 1번마다 생산·클릭 +100%(배율 1+횟수). 환생 조건 이번 판 누적 `A.total` ≥ 3,000×(횟수+1). 시장 버튼 게이지는 CSS 변수 `--p`. 초등학생 대상이라 밸런스는 후하게 |
 | `const views` | 해시 라우팅 대상 화면 목록 |
+| `sb` (`src/games/snow/`) | 눈덩이 굴리기: 눈밭 칸 `sb.g`(12px, 0 풀밭~1 눈), `sbClear`가 먹은 양을 돌려줌, `sbGoal` 목표 크기, `sbStack` 몸통·머리 올리기. 숫자는 `tools/specs/snow.md` |
 | `const UT`, `const TEAM` | 공책 대전 유닛 15종 스탯·팀(파랑/빨강 볼펜). 특수 필드: `kb`(밀치기), `aoe`(둘레 공격), `kami`(자폭 반경), `heal`(치료량, 아군 대상), `split`(죽으면 갈라질 유닛), `fly`(겹침 무시), `hide`(팔레트에 안 보임: clipS), `shot`(band/glue/staple/tape/beam) |
 | `window.claude?.hot` | 아티팩트 핫리로드 snapshot/ready |
 
