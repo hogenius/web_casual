@@ -5813,9 +5813,26 @@ function start(data){
   const hnFit=()=>{const r=hnCv.getBoundingClientRect();if(!r.width)return;const d=HNDPR();hnCv.width=Math.round(r.width*d);hnCv.height=Math.round(r.height*d);
     hnX.setTransform(hnCv.width/HNW,0,0,hnCv.height/HNH,0,0);};
   window.addEventListener('resize',hnFit);
-  /* 나팔 소리: 톱니파에 한 옥타브 위를 살짝 섞는다. big 0 도, 1 솔. up이면 펭귄이 따라 부르는 높은 소리 */
-  const hnToot=(big,up,when)=>{if(!cAudio())return;const t=cAC.currentTime+(when||0),f=(big?392:261.6)*(up?2:1);
-    if(up){tone(f,t,.12,'triangle',.07);return;}tone(f,t,.3,'sawtooth',.07);tone(f,t,.34,'triangle',.16);tone(f*2,t,.2,'sine',.05);};
+  /* 나팔 소리: 금관악기 소리를 직접 계산해 한 번 만들어 두고 튼다(녹음 파일 없음).
+     금관다운 점 세 가지: 세게 불수록 높은 배음이 늦게 따라 나와 "뿌와" 하고 밝아짐, 첫 순간 입김 소리와 살짝 낮은 음에서 미끄러져 올라감, 길게 불면 떨림 */
+  const hnWave=(f,sr,len)=>{const N=Math.floor(sr*len),o=new Float32Array(N),K=Math.min(24,Math.floor(sr*.42/f)),P=new Float64Array(K+1).map((_,k)=>k*1109),T=Float32Array.from({length:4096},(_,i)=>Math.sin(i/4096*2*Math.PI));let ph=0,ns=0,top=0;
+    /* 배음 크기: 나팔관이 1200Hz 근처를 키우고 그 위는 빠르게 줄어든다 */
+    const A=Array.from({length:K+1},(_,k)=>{const h=k*f;return k?(.55/Math.pow(k,.55)+.9*Math.exp(-(((h-1150)/620)**2)))/(1+(h/2400)**3):0;});
+    for(let i=0;i<N;i++){const t=i/sr,at=Math.min(1,t/.018),rel=Math.min(1,(len-t)/.13),e=at*(t<.09?1:.74+.26*Math.exp(-(t-.09)*9))*rel*rel*(3-2*rel);
+      const br=Math.min(1,t/.045)*(.8+.2*Math.exp(-t*7))*rel,vib=t>.2?Math.sin((t-.2)*34.5)*.005*Math.min(1,(t-.2)/.15):0;
+      ph+=4096*f*(1-.022*Math.exp(-t/.018)+vib)/sr;const q=Math.pow(br,.34);let v=0,g=1;for(let k=1;k<=K;k++){g*=q;v+=A[k]*g*T[(k*ph+P[k])&4095];}
+      ns=ns*.72+(Math.random()*2-1)*.28;o[i]=e*v+ns*(.9*Math.exp(-t/.016)+.05*e)*Math.min(1,t/.003);top=Math.max(top,Math.abs(o[i]));}
+    for(let i=0;i<N;i++)o[i]*=.9/top;return o;};
+  const hnBuf={};let hnBus=null,hnNow=null;
+  const hnNote=(big,up)=>{const key=big+(up?'u':'');if(!hnBuf[key]){const w=hnWave((big?392:261.63)*(up?2:1),cAC.sampleRate,up?.2:.5),b=cAC.createBuffer(1,w.length,cAC.sampleRate);b.copyToChannel(w,0);hnBuf[key]=b;}return hnBuf[key];};
+  /* 밤바다 울림을 살짝 */
+  const hnOut=()=>{if(hnBus)return hnBus;const c=cAC.createConvolver(),n=Math.floor(cAC.sampleRate*.7),b=cAC.createBuffer(2,n,cAC.sampleRate),wet=cAC.createGain();
+    for(let ch=0;ch<2;ch++){const d=b.getChannelData(ch);let l=0;for(let i=0;i<n;i++){l=l*.6+(Math.random()*2-1)*.4;d[i]=l*Math.exp(-i/n*6);}}
+    c.buffer=b;wet.gain.value=.22;hnBus=cAC.createGain();hnBus.connect(cAC.destination);hnBus.connect(c);c.connect(wet);wet.connect(cAC.destination);return hnBus;};
+  const hnReady=()=>{if(cAudio()){hnOut();[[0],[1],[0,true],[1,true]].forEach(([b,u],i)=>setTimeout(()=>hnNote(b,u),i*60));}};
+  /* big 0 도, 1 솔. up이면 펭귄이 따라 부는 작은 나팔. 솔캣 나팔은 하나라 새로 불면 앞 소리를 끊는다 */
+  const hnToot=(big,up,when)=>{if(!cAudio())return;const t=cAC.currentTime+(when||0),s=cAC.createBufferSource(),g=cAC.createGain();s.buffer=hnNote(big,up);g.gain.setValueAtTime(up?.12:.4,t);s.connect(g);g.connect(hnOut());s.start(t);
+    if(up)return;if(hnNow){hnNow.gain.setValueAtTime(.4,t);hnNow.gain.linearRampToValueAtTime(0,t+.035);}hnNow=g;};
   const hnSay=()=>{$('#hnMsg').textContent=hn.over?LT(`하트를 다 썼어요! 나팔을 ${hn.n}번 불었어요.`,`Out of hearts! You played ${hn.n} ${hn.n===1?'toot':'toots'}.`)+(hn.nb?LT(' 새 최고 기록!',' New best!'):'')
     :hn.on?LT('둥근 불빛에 들어오면! 작은 빙하는 왼쪽, 큰 빙하는 오른쪽.','When it enters the light: small = left, big = right.'):LT('시작을 누르면 빙하가 떠내려와요.','Press Start and the icebergs drift in.');};
   const hnPaint=()=>{$('#hnScore').textContent=hn.n;$('#hnBestLine').textContent=S.horn.best?LT(`최고 ${S.horn.best}번`,`Best ${S.horn.best}`):'';
@@ -5828,7 +5845,7 @@ function start(data){
     for(let i=0;i<len;i++){const big=hnPick();pack.seq.push(big);hn.ice.push({x:HNIN+i*v*beat,big,pack,s:0,k:0,ph:Math.random()*6});}
     hn.next=(len-1)*beat+r0+Math.random()*(r1-r0);hn.goal=v;};
   const hnStart=()=>{if(hn.on)return;Object.assign(hn,{on:true,over:false,n:0,hp:3,combo:0,pg:0,v:250,goal:250,next:.2,ice:[],fx:[],echo:[],made:0,last:-1,run:0,toot:0,bad:0,nb:false});
-    sfx('start');hnPaint();hnSay();hnCv.parentNode.scrollIntoView({block:'center',behavior:'smooth'});};
+    hnReady();sfx('start');hnPaint();hnSay();hnCv.parentNode.scrollIntoView({block:'center',behavior:'smooth'});};
   const hnEnd=()=>{hn.on=false;hn.over=true;hn.endAt=hn.clock;hn.echo=[];hn.nb=hn.n>(S.horn.best||0);if(hn.nb){S.horn.best=hn.n;save();toast(LT(`🎺 새 최고 기록! 나팔 ${hn.n}번`,`🎺 New best! ${hn.n} toots`));}
     setTimeout(()=>sfx(hn.nb?'perfect':'end'),250);hnPaint();hnSay();};
   const hnDone=b=>{const p=b.pack;if(--p.left)return;
