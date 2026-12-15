@@ -38,7 +38,7 @@ def tool(name):
 
 def render_og():
     """카드 그림이나 제목이 바뀐 게임과 그림이 없는 게임만 다시 찍는다 (찍는 설정은 render_og.sh와 같음)."""
-    changed = {os.path.basename(x)[:-5] for x in git('diff', '--name-only', 'HEAD', '--', 'tools/og_src').splitlines()}
+    changed = {os.path.basename(x)[:-5] for x in (git('diff', '--name-only', 'HEAD', '--', 'tools/og_src') + '\n' + git('ls-files', '--others', '--exclude-standard', '--', 'tools/og_src')).split()}
     src = os.path.join(ROOT, 'tools', 'og_src')
     for f in sorted(os.listdir(src)):
         v, png = f[:-5], os.path.join(ROOT, 'og', f[:-5] + '.png')

@@ -1,6 +1,7 @@
   /* 친구에게 보내기: 게임마다 제목 줄 오른쪽에 버튼. solcat.my/#게임 링크와 (기록이 있으면) 자랑 문구를 보낸다.
      휴대폰은 기본 공유 창(카톡 등), 공유 창이 없으면 클립보드에 복사. 보낸 횟수는 GoatCounter 이벤트 share-게임 */
   const BRAG={
+    horn:()=>S.horn.best&&LT(`솔캣 빙하 나팔에서 나팔 ${S.horn.best}번 성공!`,`I played ${S.horn.best} ${S.horn.best===1?'toot':'toots'} in Solcat Iceberg Horn!`),
     snow:()=>S.snow.best&&LT(`솔캣 눈덩이 굴리기에서 눈사람 ${S.snow.best}개 완성!`,`I built ${S.snow.best} ${S.snow.best===1?'snowman':'snowmen'} in Solcat Snow Roll!`),
     rocket:()=>S.rocket.best&&LT(`솔캣 로켓으로 ${S.rocket.best.toLocaleString('ko-KR')}m까지 날았어요!`,`My Solcat Rocket flew ${S.rocket.best.toLocaleString('en-US')} m high!`),
     hammer:()=>S.hammer.best&&LT(`솔캣 뿅망치에서 너구리 ${S.hammer.best}마리 뿅!`,`I bonked ${S.hammer.best} raccoons in Solcat Squeaky Hammer!`),

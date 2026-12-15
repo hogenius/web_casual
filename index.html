@@ -676,6 +676,13 @@ body.bfull{overflow:hidden}
 #sbKnob{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border:3px solid #1b1a17;border-radius:50%;background:#ffb347}
 @media(max-width:720px),(pointer:coarse){.sbPad{display:block}#sbCv{width:min(100%,600px,calc((100svh - 204px)*5/6))}}
 @media(max-width:720px){#v-snow .stage{gap:12px}#v-snow .stage>.panel{padding:10px 14px;order:-1}#v-snow .chStat .big{font-size:30px}#v-snow .lead{margin-bottom:10px;font-size:15px}#v-snow .cmsg{min-height:3em;margin:6px 0}}
+#hnCv{width:100%;aspect-ratio:4/3;display:block;border:3px solid #1b1a17;border-radius:18px;touch-action:none;cursor:pointer;box-shadow:5px 5px 0 #1b1a17;background:#1d2a5c;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.hnPad{display:flex;margin-top:14px;gap:12px}
+.hnPad button{flex:1;min-height:104px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:3px solid #1b1a17;border-radius:18px;background:#8fe3f7;font-family:Jua,sans-serif;font-size:20px;color:#1b1a17;box-shadow:4px 4px 0 #1b1a17;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:pointer}
+.hnPad #hnR{background:#a9a1ff}
+.hnPad svg{width:60px;height:44px;pointer-events:none}
+.hnPad button.on{transform:translate(3px,3px);box-shadow:1px 1px 0 #1b1a17}
+@media(max-width:720px){#v-horn .stage{gap:12px}#v-horn .stage>.panel{padding:10px 14px;order:-1}#v-horn .chStat .big{font-size:30px}#v-horn .lead{margin-bottom:10px;font-size:15px}#v-horn .cmsg{min-height:3em;margin:6px 0}}
 @media(max-width:720px){.chStat .big{font-size:32px}#chCv{aspect-ratio:3/4}#v-chop .stage{gap:12px}#v-chop .stage>.panel{padding:12px 14px}#v-chop .lead{margin-bottom:10px}#v-chop .cmsg{min-height:1.5em;margin:6px 0}}
 /* 모바일: 엘리베이터를 가로 한 줄로 줄여 문제·숫자 패드가 한 화면에 들어오게 */
 @media(max-width:720px){
@@ -877,15 +884,19 @@ body.bfull{overflow:hidden}
 <span class="art" style="background:#bfe3f7"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 70 Q80 52 160 68 T320 62 V200 H0Z" fill="#fff"/><path d="M0 70 Q80 52 160 68 T320 62" fill="none" stroke="#1b1a17" stroke-width="3"/><path d="M-6 168 Q60 190 112 158 T196 138" fill="none" stroke="#9fce7c" stroke-width="44" stroke-linecap="round"/><g stroke="#1b1a17" stroke-width="3.5" stroke-linejoin="round"><circle cx="208" cy="122" r="46" fill="#fff"/><path d="M92 112l-6-26 18 10h16l18-10-6 26z" fill="#ffb347"/><ellipse cx="108" cy="146" rx="26" ry="22" fill="#ffb347"/><circle cx="112" cy="116" r="24" fill="#ffb347"/><path d="M128 138l28-8M126 152l34-4" stroke-width="13" stroke-linecap="round"/><path d="M128 138l28-8M126 152l34-4" stroke="#ffb347" stroke-width="7" stroke-linecap="round"/><path d="M90 132q22 12 46 0l2 9q-24 12-50 0z" fill="#e0405a"/></g><g fill="#1b1a17"><circle cx="106" cy="113" r="3"/><circle cx="122" cy="113" r="3"/></g><path d="M110 121q4 4 8 0" fill="none" stroke="#1b1a17" stroke-width="2.5" stroke-linecap="round"/><path d="M186 100q8-12 22-14M226 146q10-6 12-18" fill="none" stroke="#bcd9ea" stroke-width="5" stroke-linecap="round"/><g fill="#fff"><circle cx="40" cy="30" r="4"/><circle cx="120" cy="22" r="3"/><circle cx="196" cy="40" r="4"/><circle cx="280" cy="26" r="3"/></g></svg></span>
 <span class="cap"><h2><span data-en="Solcat Snow Roll">솔캣 눈덩이 굴리기</span></h2><p data-en="Roll a snowball bigger and bigger, stack body and head, and build as many snowmen as you can before time runs out!">눈덩이를 데굴데굴 굴려 키우고, 몸통과 머리를 쌓아요. 시간 안에 눈사람을 몇 개 만들까요?</p></span>
 </a>
+<a class="card" href="#horn" data-date="2026-12-15">
+<span class="art" style="background:#1d2a5c"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 34Q80 8 160 40T320 26V62Q240 84 160 66T0 70Z" fill="#58e0b0" opacity=".45"/><path d="M0 62Q90 44 170 70T320 58V80Q240 98 160 84T0 92Z" fill="#9b7bff" opacity=".4"/><g fill="#fff"><circle cx="40" cy="22" r="2"/><circle cx="120" cy="16" r="2"/><circle cx="214" cy="20" r="2"/><circle cx="290" cy="14" r="2"/></g><g transform="translate(26 0)"><circle cx="196" cy="96" r="44" fill="#ffe98a" opacity=".45"/><circle cx="196" cy="96" r="44" fill="none" stroke="#ffd23f" stroke-width="4" stroke-dasharray="9 7"/><g stroke="#1b1a17" stroke-width="3.5" stroke-linejoin="round"><path d="M164 132l14-52 14 18 14-40 24 74z" fill="#c4bfff"/><path d="M262 132l14-32 12 10 16 22z" fill="#c9f5ff"/></g></g><path d="M0 130Q20 124 40 130T80 130T120 130T160 130T200 130T240 130T280 130T320 130V200H0Z" fill="#2f6fb5"/><g transform="translate(42 0)"><g stroke="#1b1a17" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"><path d="M28 172l20-16h104l18 16-22 18H48z" fill="#eefaff"/><ellipse cx="108" cy="148" rx="24" ry="21" fill="#ffb347"/><path d="M90 102l-4-24 17 10h14l17-10-4 24z" fill="#ffb347"/><circle cx="110" cy="108" r="23" fill="#ffb347"/><path d="M90 126q20 10 40 0l2 9q-22 11-44 0z" fill="#e0405a"/><path d="M90 116L70 124" stroke-width="10"/><path d="M90 116L70 124" stroke="#ffd23f" stroke-width="4"/><circle cx="60" cy="128" r="14" fill="none" stroke-width="12"/><circle cx="60" cy="128" r="14" fill="none" stroke="#ffd23f" stroke-width="5.5"/><path d="M52 116L22 108Q30 92 30 76Q44 92 62 112Z" fill="#ffd23f"/></g><g fill="#1b1a17"><circle cx="102" cy="106" r="3"/><circle cx="119" cy="106" r="3"/></g><g fill="#fff" font-size="30" font-weight="bold"><text x="30" y="62">♪</text><text x="60" y="44">♫</text></g></g></svg></span>
+<span class="cap"><h2><span data-en="Solcat Iceberg Horn">솔캣 빙하 나팔</span></h2><p data-en="Icebergs drift into the light! Small one: do. Big one: sol. Do-sol-sol! Toot along and penguins join the band.">빙하가 줄지어 떠내려와요! 작으면 도, 크면 솔. 도솔솔~ 나팔을 불면 펭귄들이 모여들어요.</p></span>
+</a>
 </div>
 </div>
 <div class="fbar" id="fbar" inert><p><a class="ftCoffee" href="https://buymeacoffee.com/hogenius" target="_blank" rel="noopener" data-en="☕ Enjoyed it? Buy us a coffee (for grown-ups)">☕ 재미있으셨다면 커피 한 잔 후원해 주세요(어른용)</a></p>
 <p data-en="© 2026 Solcat Playground · solcat.my">© 2026 솔캣 놀이터 · solcat.my</p></div>
 <footer class="foot">
-<p class="ftNew"><span class="ftBadge" data-en="News">새 소식</span> <span id="ftUpd" data-en="Dec 15 · New toy: Solcat Snow Roll! (Dec 14 brought Solcat Rocket, Solcat Squeaky Hammer, Solcat Bus Stop and Solcat Elevator, Dec 13 brought Solcat Riddles, Proverb Line Match and Four-Character Idiom Puzzle, Dec 12 brought Solcat Juice Shop, and Dec 11 brought Solcat Road Link, Paint Mixing, Solcat Burger Shop, Number Gates, Paper Plane Landing, Solcat Penalty Kicks, Find Hidden Solcat, Block Fill, Box Tower, Solcat Dash, Solcat Poop Dodge and Parcel Packing, and every game got its own how-to-play page.)">12월 15일 · 새 장난감 '솔캣 눈덩이 굴리기'가 생겼습니다. (12월 14일에는 '솔캣 로켓', '솔캣 뿅망치', '솔캣 버스 정류장', '솔캣 엘리베이터', 12월 13일에는 '솔캣 수수께끼', '속담 줄긋기', '사자성어 퍼즐', 12월 12일에는 '솔캣 주스 가게', 12월 11일에는 '솔캣 길 잇기', '색깔 섞기 물감', '솔캣 버거 가게', '숫자 문 통과', '종이비행기 착지', '솔캣 승부차기', '숨은 솔캣 찾기', '블록 채우기', '상자 탑 쌓기', '솔캣 달리기', '솔캣 똥 피하기', '택배 차곡차곡'이 생기고, 놀이마다 설명서 페이지가 생겼습니다.)</span></p>
+<p class="ftNew"><span class="ftBadge" data-en="News">새 소식</span> <span id="ftUpd" data-en="Dec 15 · New toys: Solcat Iceberg Horn and Solcat Snow Roll! (Dec 14 brought Solcat Rocket, Solcat Squeaky Hammer, Solcat Bus Stop and Solcat Elevator, Dec 13 brought Solcat Riddles, Proverb Line Match and Four-Character Idiom Puzzle, Dec 12 brought Solcat Juice Shop, and Dec 11 brought Solcat Road Link, Paint Mixing, Solcat Burger Shop, Number Gates, Paper Plane Landing, Solcat Penalty Kicks, Find Hidden Solcat, Block Fill, Box Tower, Solcat Dash, Solcat Poop Dodge and Parcel Packing, and every game got its own how-to-play page.)">12월 15일 · 새 장난감 '솔캣 빙하 나팔', '솔캣 눈덩이 굴리기'가 생겼습니다. (12월 14일에는 '솔캣 로켓', '솔캣 뿅망치', '솔캣 버스 정류장', '솔캣 엘리베이터', 12월 13일에는 '솔캣 수수께끼', '속담 줄긋기', '사자성어 퍼즐', 12월 12일에는 '솔캣 주스 가게', 12월 11일에는 '솔캣 길 잇기', '색깔 섞기 물감', '솔캣 버거 가게', '숫자 문 통과', '종이비행기 착지', '솔캣 승부차기', '숨은 솔캣 찾기', '블록 채우기', '상자 탑 쌓기', '솔캣 달리기', '솔캣 똥 피하기', '택배 차곡차곡'이 생기고, 놀이마다 설명서 페이지가 생겼습니다.)</span></p>
 <p><span data-en="Toys:">장난감</span> <b id="ftCnt"></b><span data-en="">개</span><span data-en=" · No login · We never ask for personal information ·"> · 로그인 없음 · 개인정보를 받지 않습니다 ·</span> <a href="/privacy.html" data-en="Privacy policy">개인정보처리방침</a></p>
 <p><span data-en="Records are saved only in this browser ·">기록은 이 브라우저에만 저장됩니다 ·</span> <button class="ftClr" id="ftClr" type="button" data-en="Clear records">기록 지우기</button></p>
-<p class="ftGuide"><span data-en="How to play:">놀이 설명서:</span> <a href="/snow/" data-en="Solcat Snow Roll">솔캣 눈덩이 굴리기</a> · <a href="/rocket/" data-en="Solcat Rocket">솔캣 로켓</a> · <a href="/hammer/" data-en="Solcat Squeaky Hammer">솔캣 뿅망치</a> · <a href="/bus/" data-en="Solcat Bus Stop">솔캣 버스 정류장</a> · <a href="/elevator/" data-en="Solcat Elevator">솔캣 엘리베이터</a> · <a href="/riddle/" data-en="Solcat Riddles">솔캣 수수께끼</a> · <a href="/proverb/" data-en="Proverb Line Match">속담 줄긋기</a> · <a href="/idiom/" data-en="Four-Character Idiom Puzzle">사자성어 퍼즐</a> · <a href="/juice/" data-en="Solcat Juice Shop">솔캣 주스 가게</a> · <a href="/road/" data-en="Solcat Road Link">솔캣 길 잇기</a> · <a href="/paint/" data-en="Paint Mixing">색깔 섞기 물감</a> · <a href="/burger/" data-en="Solcat Burger Shop">솔캣 버거 가게</a> · <a href="/gate/" data-en="Number Gates">숫자 문 통과</a> · <a href="/plane/" data-en="Paper Plane Landing">종이비행기 착지</a> · <a href="/kick/" data-en="Solcat Penalty Kicks">솔캣 승부차기</a> · <a href="/find/" data-en="Find Hidden Solcat">숨은 솔캣 찾기</a> · <a href="/block/" data-en="Block Fill">블록 채우기</a> · <a href="/stack/" data-en="Box Tower">상자 탑 쌓기</a> · <a href="/run/" data-en="Solcat Dash">솔캣 달리기</a> · <a href="/poop/" data-en="Solcat Poop Dodge">솔캣 똥 피하기</a> · <a href="/pack/" data-en="Parcel Packing">택배 차곡차곡</a> · <a href="/chop/" data-en="Solcat Chop Chop">솔캣 채소 썰기</a> · <a href="/word/" data-en="Korean Spelling Puzzle">받아쓰기 낱말 퍼즐</a> · <a href="/clock/" data-en="Clock Reading">시계 맞히기</a> · <a href="/gugu/" data-en="Times Table Elevator">구구단 엘리베이터</a> · <a href="/ramen/" data-en="Ramen Water Pour">라면 물 맞추기</a> · <a href="/acorn/" data-en="Acorn Factory">도토리 공장</a> · <a href="/kitchen/" data-en="Kitchen Alchemy">부엌 연금술</a> · <a href="/battle/" data-en="Notebook Battle">공책 대전</a> · <a href="/grill/" data-en="Meat Grill">고기 굽기</a> · <a href="/bungeo/" data-en="Fish Bread Bakery">붕어빵 굽기</a> · <a href="/money/" data-en="Spend 10 Billion Won">용돈 100억 쓰기</a> · <a href="/rope/" data-en="World’s Longest Jump Rope">세상에서 제일 긴 줄넘기</a> · <a href="/lunch/" data-en="School Lunch Rules">급식 규칙 지키기</a> · <a href="/pizza/" data-en="Perfect Circle Pizza">완벽한 동그라미 피자</a> · <a href="/time/" data-en="Class Time Travel">우리 반 시간여행</a> · <a href="/fart/" data-en="Fart Station">방구 정거장</a></p>
+<p class="ftGuide"><span data-en="How to play:">놀이 설명서:</span> <a href="/horn/" data-en="Solcat Iceberg Horn">솔캣 빙하 나팔</a> · <a href="/snow/" data-en="Solcat Snow Roll">솔캣 눈덩이 굴리기</a> · <a href="/rocket/" data-en="Solcat Rocket">솔캣 로켓</a> · <a href="/hammer/" data-en="Solcat Squeaky Hammer">솔캣 뿅망치</a> · <a href="/bus/" data-en="Solcat Bus Stop">솔캣 버스 정류장</a> · <a href="/elevator/" data-en="Solcat Elevator">솔캣 엘리베이터</a> · <a href="/riddle/" data-en="Solcat Riddles">솔캣 수수께끼</a> · <a href="/proverb/" data-en="Proverb Line Match">속담 줄긋기</a> · <a href="/idiom/" data-en="Four-Character Idiom Puzzle">사자성어 퍼즐</a> · <a href="/juice/" data-en="Solcat Juice Shop">솔캣 주스 가게</a> · <a href="/road/" data-en="Solcat Road Link">솔캣 길 잇기</a> · <a href="/paint/" data-en="Paint Mixing">색깔 섞기 물감</a> · <a href="/burger/" data-en="Solcat Burger Shop">솔캣 버거 가게</a> · <a href="/gate/" data-en="Number Gates">숫자 문 통과</a> · <a href="/plane/" data-en="Paper Plane Landing">종이비행기 착지</a> · <a href="/kick/" data-en="Solcat Penalty Kicks">솔캣 승부차기</a> · <a href="/find/" data-en="Find Hidden Solcat">숨은 솔캣 찾기</a> · <a href="/block/" data-en="Block Fill">블록 채우기</a> · <a href="/stack/" data-en="Box Tower">상자 탑 쌓기</a> · <a href="/run/" data-en="Solcat Dash">솔캣 달리기</a> · <a href="/poop/" data-en="Solcat Poop Dodge">솔캣 똥 피하기</a> · <a href="/pack/" data-en="Parcel Packing">택배 차곡차곡</a> · <a href="/chop/" data-en="Solcat Chop Chop">솔캣 채소 썰기</a> · <a href="/word/" data-en="Korean Spelling Puzzle">받아쓰기 낱말 퍼즐</a> · <a href="/clock/" data-en="Clock Reading">시계 맞히기</a> · <a href="/gugu/" data-en="Times Table Elevator">구구단 엘리베이터</a> · <a href="/ramen/" data-en="Ramen Water Pour">라면 물 맞추기</a> · <a href="/acorn/" data-en="Acorn Factory">도토리 공장</a> · <a href="/kitchen/" data-en="Kitchen Alchemy">부엌 연금술</a> · <a href="/battle/" data-en="Notebook Battle">공책 대전</a> · <a href="/grill/" data-en="Meat Grill">고기 굽기</a> · <a href="/bungeo/" data-en="Fish Bread Bakery">붕어빵 굽기</a> · <a href="/money/" data-en="Spend 10 Billion Won">용돈 100억 쓰기</a> · <a href="/rope/" data-en="World’s Longest Jump Rope">세상에서 제일 긴 줄넘기</a> · <a href="/lunch/" data-en="School Lunch Rules">급식 규칙 지키기</a> · <a href="/pizza/" data-en="Perfect Circle Pizza">완벽한 동그라미 피자</a> · <a href="/time/" data-en="Class Time Travel">우리 반 시간여행</a> · <a href="/fart/" data-en="Fart Station">방구 정거장</a></p>
 <p class="ftDad" data-en="Have fun playing, Sol! – Dad">솔이야 게임 재밌게 하렴 - 아빠가</p>
 <p><a class="ftCoffee" href="https://buymeacoffee.com/hogenius" target="_blank" rel="noopener" data-en="☕ Enjoyed it? Buy us a coffee (for grown-ups)">☕ 재미있으셨다면 커피 한 잔 후원해 주세요(어른용)</a></p>
 <p data-en="© 2026 Solcat Playground · solcat.my">© 2026 솔캣 놀이터 · solcat.my</p>
@@ -1220,6 +1231,21 @@ body.bfull{overflow:hidden}
 <div class="chStat"><span id="sbBestLine" style="font-size:16px;color:var(--mute)"></span></div>
 <p class="cmsg" id="sbMsg" aria-live="polite"></p>
 <div class="row"><button class="btn" id="sbGo" type="button"></button><button class="btn ghost" type="button" data-snd></button></div>
+</div>
+</div>
+</div>
+</section>
+<section id="v-horn" hidden>
+<div class="band wrap">
+<div class="top"><a class="back" href="#" data-en="← Playground">← 놀이터</a><h2 data-en="Solcat Iceberg Horn">솔캣 빙하 나팔</h2></div>
+<p class="lead" data-en="Icebergs drift in from the right. When one enters the round light, toot the horn! Small iceberg: left button (do). Big iceberg: right button (sol). They come in little groups, so play them in a row, like do-sol-sol! Computers: left / right click or the ← → keys. The wrong button or a missed iceberg costs a heart (only one per group). Lose all 3 and it's over.">오른쪽에서 빙하가 떠내려와요. 둥근 불빛 안에 들어오는 순간 나팔을 불어요! 작은 빙하는 왼쪽 버튼(도), 큰 빙하는 오른쪽 버튼(솔)이에요. 묶음으로 줄지어 오니까 "도솔솔!" 하고 연달아 눌러요. 컴퓨터는 마우스 왼쪽·오른쪽 클릭이나 ← → 키예요. 반대로 누르거나 놓치면 하트가 줄어요(한 묶음에 1개만). 하트 3개를 다 잃으면 끝!</p>
+<div class="stage">
+<div class="chBox"><canvas id="hnCv"></canvas><div class="hnPad"><button id="hnL" type="button"><svg viewBox="0 0 60 44" aria-hidden="true"><path d="M8 40l14-22 12 8 16 14z" fill="#c9f5ff" stroke="#1b1a17" stroke-width="3" stroke-linejoin="round"/></svg><span data-en="Small · Do">작은 빙하 · 도</span></button><button id="hnR" type="button"><svg viewBox="0 0 60 44" aria-hidden="true"><path d="M4 41l12-28 9 9L36 3l19 38z" fill="#c4bfff" stroke="#1b1a17" stroke-width="3" stroke-linejoin="round"/></svg><span data-en="Big · Sol">큰 빙하 · 솔</span></button></div></div>
+<div class="panel">
+<div class="chStat"><span data-en="Toots">나팔</span><span class="big" id="hnScore">0</span></div>
+<div class="chStat"><span id="hnBestLine" style="font-size:16px;color:var(--mute)"></span></div>
+<p class="cmsg" id="hnMsg" aria-live="polite"></p>
+<div class="row"><button class="btn" id="hnGo" type="button"></button><button class="btn ghost" type="button" data-snd></button></div>
 </div>
 </div>
 </div>
@@ -1576,7 +1602,7 @@ function start(data){
     for(let i=0;i<n;i++){const z=10+Math.random()*16,dur=9+Math.random()*10;
       h+=`<i style="left:${(Math.random()*100).toFixed(1)}%;font-size:${z.toFixed(0)}px;opacity:${(.5+Math.random()*.45).toFixed(2)};--sw:${(Math.random()*60-30).toFixed(0)}px;animation-duration:${dur.toFixed(1)}s;animation-delay:-${(Math.random()*dur).toFixed(1)}s">${Math.random()<.6?'❄':'•'}</i>`;}
     sn.innerHTML=h;}
-  const views=['ramen','acorn','kitchen','battle','grill','bungeo','money','rope','lunch','pizza','time','fart','gugu','clock','word','chop','pack','poop','run','stack','block','find','kick','plane','gate','burger','paint','road','juice','idiom','proverb','riddle','elevator','bus','hammer','rocket','snow'];
+  const views=['ramen','acorn','kitchen','battle','grill','bungeo','money','rope','lunch','pizza','time','fart','gugu','clock','word','chop','pack','poop','run','stack','block','find','kick','plane','gate','burger','paint','road','juice','idiom','proverb','riddle','elevator','bus','hammer','rocket','snow','horn'];
   const ENTER={};/* 화면에 들어올 때 할 일 (아래 각 게임에서 등록) */
   /* ===== 언어 (한국어/영어) =====
      data-en 이 붙은 요소는 영어일 때 그 값(HTML)으로, 한국어일 때 원래 내용으로 바꾼다.
@@ -5772,9 +5798,132 @@ function start(data){
   ENTER.snow=()=>{sbFit();sbPaint();sbSay();};
   sbPaint();sbSay();
 
+  /* ===== 솔캣 빙하 나팔 =====
+     캔버스 논리 크기 800×600. 기획과 숫자: tools/specs/horn.md
+     빙하가 오른쪽에서 묶음(hn.packs)으로 떠내려온다. 묶음 안은 일정한 간격(박자), 묶음 사이 쉬는 시간과 도·솔 순서는 랜덤.
+     과녁(HNT) ±HNR 안에 들어왔을 때 작은 빙하는 왼쪽(도), 큰 빙하는 오른쪽(솔). 간격이 항상 판정 폭보다 넓어 둘이 같이 들어오지 않는다.
+     틀리거나 놓치면 하트 -1(한 묶음에 1개만). 빈 과녁에 누르면 연속 기록만 끊긴다 */
+  S.horn=S.horn||{best:0};
+  const hnCv=$('#hnCv'),hnX=hnCv.getContext('2d'),HNW=800,HNH=600,HNT=330,HNR=70,HNSEA=372,HNIN=900,HNINK='#1b1a17';
+  /* 단계: [성공 횟수부터, 최소, 최대 개수, 묶음 안 간격, 쉼 최소, 쉼 최대, 속도] */
+  const HNLV=[[0,1,1,.6,1.2,1.6,250],[10,2,3,.6,1.2,1.8,270],[30,3,4,.45,1,1.6,345],[60,4,6,.35,.9,1.4,440],[100,5,8,.28,.7,1.2,545]];
+  const hnLv=()=>HNLV.filter(l=>hn.n>=l[0]).pop();
+  const hn={on:false,over:false,n:0,hp:3,combo:0,pg:0,v:250,next:0,ice:[],fx:[],echo:[],made:0,last:-1,run:0,toot:0,side:0,bad:0,lit:0,clock:0,endAt:-9,nb:false};
+  const HNDPR=()=>Math.min(3,window.devicePixelRatio||1);
+  const hnFit=()=>{const r=hnCv.getBoundingClientRect();if(!r.width)return;const d=HNDPR();hnCv.width=Math.round(r.width*d);hnCv.height=Math.round(r.height*d);
+    hnX.setTransform(hnCv.width/HNW,0,0,hnCv.height/HNH,0,0);};
+  window.addEventListener('resize',hnFit);
+  /* 나팔 소리: 톱니파에 한 옥타브 위를 살짝 섞는다. big 0 도, 1 솔. up이면 펭귄이 따라 부르는 높은 소리 */
+  const hnToot=(big,up,when)=>{if(!cAudio())return;const t=cAC.currentTime+(when||0),f=(big?392:261.6)*(up?2:1);
+    if(up){tone(f,t,.12,'triangle',.07);return;}tone(f,t,.3,'sawtooth',.07);tone(f,t,.34,'triangle',.16);tone(f*2,t,.2,'sine',.05);};
+  const hnSay=()=>{$('#hnMsg').textContent=hn.over?LT(`하트를 다 썼어요! 나팔을 ${hn.n}번 불었어요.`,`Out of hearts! You played ${hn.n} ${hn.n===1?'toot':'toots'}.`)+(hn.nb?LT(' 새 최고 기록!',' New best!'):'')
+    :hn.on?LT('둥근 불빛에 들어오면! 작은 빙하는 왼쪽, 큰 빙하는 오른쪽.','When it enters the light: small = left, big = right.'):LT('시작을 누르면 빙하가 떠내려와요.','Press Start and the icebergs drift in.');};
+  const hnPaint=()=>{$('#hnScore').textContent=hn.n;$('#hnBestLine').textContent=S.horn.best?LT(`최고 ${S.horn.best}번`,`Best ${S.horn.best}`):'';
+    $('#hnGo').textContent=hn.on?LT('연주 중…','Playing…'):hn.over?LT('다시 시작','Play again'):LT('시작','Start');$('#hnGo').disabled=hn.on;
+    hnCv.setAttribute('aria-label',LT('밤바다에서 나팔을 부는 솔캣과 떠내려오는 빙하','Solcat playing a horn at night while icebergs drift by'));};
+  LANGCB.push(()=>{hnPaint();hnSay();});
+  const hnPick=()=>{let b;if(hn.made<4)b=hn.made%2;else{b=Math.random()<.5?0:1;if(b===hn.last&&hn.run>=4)b=1-b;}
+    hn.run=b===hn.last?hn.run+1:1;hn.last=b;hn.made++;return b;};
+  const hnSpawn=()=>{const [,a,b,beat,r0,r1,v]=hnLv(),len=a+Math.floor(Math.random()*(b-a+1)),pack={left:len,ok:true,seq:[]};
+    for(let i=0;i<len;i++){const big=hnPick();pack.seq.push(big);hn.ice.push({x:HNIN+i*v*beat,big,pack,s:0,k:0,ph:Math.random()*6});}
+    hn.next=(len-1)*beat+r0+Math.random()*(r1-r0);hn.goal=v;};
+  const hnStart=()=>{if(hn.on)return;Object.assign(hn,{on:true,over:false,n:0,hp:3,combo:0,pg:0,v:250,goal:250,next:.2,ice:[],fx:[],echo:[],made:0,last:-1,run:0,toot:0,bad:0,nb:false});
+    sfx('start');hnPaint();hnSay();hnCv.parentNode.scrollIntoView({block:'center',behavior:'smooth'});};
+  const hnEnd=()=>{hn.on=false;hn.over=true;hn.endAt=hn.clock;hn.echo=[];hn.nb=hn.n>(S.horn.best||0);if(hn.nb){S.horn.best=hn.n;save();toast(LT(`🎺 새 최고 기록! 나팔 ${hn.n}번`,`🎺 New best! ${hn.n} toots`));}
+    setTimeout(()=>sfx(hn.nb?'perfect':'end'),250);hnPaint();hnSay();};
+  const hnDone=b=>{const p=b.pack;if(--p.left)return;
+    if(p.ok&&p.seq.length>1){const st=Math.max(.09,Math.min(.15,.75/p.seq.length));p.seq.forEach((big,i)=>{hn.echo.push({t:.22+i*st,big});hnToot(big,true,.22+i*st);});}};
+  const hnBad=b=>{b.s=2;b.k=0;hn.bad=.35;hn.combo=0;if(b.pack.ok){b.pack.ok=false;hn.hp--;hn.pg=Math.max(0,hn.pg-1);sfx('bad');}else sfx('flip');hnDone(b);if(hn.hp<=0)hnEnd();};
+  const hnPress=big=>{if(!hn.on){if(!hn.over||hn.clock-hn.endAt>.8)hnStart();return;}
+    const b=hn.ice.find(b=>!b.s&&Math.abs(b.x-HNT)<=HNR);hn.side=big;
+    if(!b){hn.combo=0;sfx('flip');hn.toot=.08;return;}
+    if(b.big!==big){hnBad(b);return;}
+    b.s=1;b.k=0;hn.n++;hn.combo++;hn.toot=.22;hn.lit=.2;hnToot(big);if(hn.combo%10===0&&hn.pg<5){hn.pg++;sfx('good');}
+    hn.fx.push({note:1,big,x:HNT-92,y:HNSEA+20,vx:-30-Math.random()*50,l:1});
+    if(Math.abs(b.x-HNT)<=22)for(let i=0;i<7;i++){const a=i*.9;hn.fx.push({x:b.x,y:HNSEA-60,vx:Math.cos(a)*170,vy:Math.sin(a)*170,l:.5});}
+    hnDone(b);hnPaint();};
+  /* ---- 그리기 ---- */
+  const hnStar=Array.from({length:46},(_,i)=>[(i*173.3)%HNW,(i*97.7)%210+8,1+(i%3)*.7,i]);
+  const hnPath=(x,pts,fill,lw=4)=>{x.beginPath();pts.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.closePath();x.fillStyle=fill;x.fill();if(lw){x.lineWidth=lw;x.strokeStyle=HNINK;x.stroke();}};
+  /* 빙하: 큰 것은 높은 봉우리 둘에 보라, 작은 것은 낮고 하늘색. 크기와 색이 모두 다르게 */
+  const hnIce=(x,b)=>{const bob=Math.sin(hn.clock*2+b.ph)*3,hit=b.s===1,bad=b.s===2;x.save();x.translate(b.x+(bad?Math.sin(b.k*50)*5*Math.max(0,1-b.k*3):0),HNSEA+8+bob-(hit?Math.sin(Math.min(1,b.k*4)*Math.PI)*26:0));
+    if(b.big){hnPath(x,[[-60,8],[-46,-92],[-22,-66],[6,-168],[34,-84],[60,8]],bad?'#8d8fa8':hit?'#ffe27a':'#c4bfff');x.fillStyle='rgba(255,255,255,.75)';x.beginPath();x.moveTo(6,-162);x.lineTo(-6,-118);x.lineTo(6,-128);x.lineTo(19,-114);x.closePath();x.fill();x.fillStyle='rgba(60,50,140,.18)';x.beginPath();x.moveTo(8,-120);x.lineTo(32,-82);x.lineTo(57,6);x.lineTo(22,6);x.closePath();x.fill();}
+    else{hnPath(x,[[-40,8],[-22,-42],[-6,-30],[10,-58],[40,8]],bad?'#8d9aa8':hit?'#ffe27a':'#c9f5ff');x.fillStyle='rgba(255,255,255,.8)';x.beginPath();x.moveTo(10,-52);x.lineTo(1,-32);x.lineTo(11,-37);x.lineTo(20,-30);x.closePath();x.fill();}
+    x.restore();};
+  const hnCat=x=>{const on=hn.toot>0,p=on?1:0,cy=468+Math.sin(hn.clock*2)*3;x.save();x.translate(HNT,cy);x.lineJoin=x.lineCap='round';
+    hnPath(x,[[-128,66],[-96,44],[104,44],[132,66],[96,96],[-92,96]],'#eefaff');x.fillStyle='#b8dff0';x.beginPath();x.moveTo(-122,70);x.lineTo(128,70);x.lineTo(95,94);x.lineTo(-91,94);x.closePath();x.fill();
+    const O='#ffb347',st=(w,c)=>{x.lineWidth=w;x.strokeStyle=c;x.stroke();};
+    x.beginPath();x.moveTo(58,38);x.quadraticCurveTo(104,36,92,-2+Math.sin(hn.clock*3)*6);st(17,HNINK);st(9,O);
+    x.fillStyle=O;x.beginPath();x.ellipse(24,20,42,36,0,0,7);x.fill();st(4,HNINK);
+    for(const s of [-1,1]){x.beginPath();x.moveTo(20+s*10,-66);x.lineTo(20+s*34,-92);x.lineTo(20+s*38,-46);x.closePath();x.fillStyle=O;x.fill();st(4,HNINK);}
+    x.fillStyle=O;x.beginPath();x.arc(20,-36,40,0,7);x.fill();st(4,HNINK);
+    x.fillStyle=HNINK;if(on){x.beginPath();for(const s of [4,34]){x.moveTo(s-6,-42);x.quadraticCurveTo(s,-49,s+6,-42);}st(4,HNINK);}else for(const s of [4,34]){x.beginPath();x.arc(s,-42,4.5,0,7);x.fill();}
+    x.fillStyle='#ff8f8f';x.beginPath();x.arc(38,-24,7+p*4,0,7);x.arc(-4,-24,6+p*4,0,7);x.fill();
+    x.fillStyle='#e0405a';x.beginPath();x.roundRect(-14,-4,70,17,8);x.fill();st(3.5,HNINK);x.beginPath();x.roundRect(36,6,16,32,5);x.fill();st(3.5,HNINK);
+    /* 둥글게 감긴 나팔: 입대 → 동그란 관 → 위를 보는 나팔꽃 */
+    const g=1+p*.12;x.save();x.translate(-52,6);x.scale(g,g);x.beginPath();x.moveTo(58,-30);x.lineTo(16,-8);st(13,HNINK);st(6,'#ffd23f');x.beginPath();x.arc(0,0,21,0,7);st(17,HNINK);st(9,'#ffd23f');
+    x.beginPath();x.moveTo(-14,-14);x.quadraticCurveTo(-40,-34,-74,-32);x.lineTo(-42,-82);x.quadraticCurveTo(-28,-44,6,-22);x.closePath();x.fillStyle='#ffd23f';x.fill();st(4,HNINK);
+    x.save();x.translate(-58,-57);x.rotate(-1);x.fillStyle='#b8860b';x.beginPath();x.ellipse(0,0,31,10,0,0,7);x.fill();st(4,HNINK);x.restore();x.restore();
+    x.beginPath();x.moveTo(6,18);x.quadraticCurveTo(-14,30,-36,18);st(17,HNINK);st(10,O);x.restore();};
+  const hnPeng=(x,i)=>{const s=hn.echo.length&&hn.echo[0].t<.1,cx=504+i*54,cy=488-(s?9*(.5+.5*Math.sin(i*2+hn.clock*30)):0)+Math.sin(hn.clock*2+i)*2;x.save();x.translate(cx,cy);x.lineJoin='round';x.lineWidth=3.5;x.strokeStyle=HNINK;
+    x.fillStyle='#33405e';x.beginPath();x.ellipse(0,0,22,32,0,0,7);x.fill();x.stroke();x.fillStyle='#fff';x.beginPath();x.ellipse(0,7,14,21,0,0,7);x.fill();
+    for(const k of [-1,1]){x.fillStyle='#fff';x.beginPath();x.arc(k*7,-14,6,0,7);x.fill();x.fillStyle=HNINK;x.beginPath();x.arc(k*7-1,-14,2.8,0,7);x.fill();}
+    x.fillStyle='#ff9a3d';x.beginPath();x.moveTo(-6,-7);x.lineTo(6,-7);x.lineTo(0,s?6:1);x.closePath();x.fill();x.beginPath();x.ellipse(-8,32,8,4,0,0,7);x.ellipse(8,32,8,4,0,0,7);x.fill();
+    x.fillStyle=['#e0405a','#ffd23f','#5cc46b','#4aa8ff','#c77dff'][i];x.beginPath();x.moveTo(0,-4);x.lineTo(-10,-1);x.lineTo(-10,8);x.lineTo(10,-1);x.lineTo(10,8);x.closePath();x.globalAlpha=.95;x.translate(0,6);x.fill();x.restore();};
+  const hnBg=x=>{let g=x.createLinearGradient(0,0,0,HNSEA);g.addColorStop(0,'#111a42');g.addColorStop(1,'#3a4f95');x.fillStyle=g;x.fillRect(0,0,HNW,HNSEA+20);
+    for(const s of hnStar){x.globalAlpha=.45+.4*Math.sin(hn.clock*1.5+s[3]);x.fillStyle='#fff';x.beginPath();x.arc(s[0],s[1],s[2],0,7);x.fill();}x.globalAlpha=1;
+    [['#58e0b0',70,.34],['#9b7bff',125,.28],['#5fd0ff',30,.2]].forEach(([c,y,a],k)=>{x.globalAlpha=a;x.fillStyle=c;x.beginPath();for(let i=0;i<=20;i++)x.lineTo(i*40,y+Math.sin(i*.5+hn.clock*.35+k*2)*22);for(let i=20;i>=0;i--)x.lineTo(i*40,y+50+Math.sin(i*.42+hn.clock*.3+k*2+.6)*24);x.fill();});x.globalAlpha=1;
+    /* 먼 눈 언덕과 등대 */
+    x.fillStyle='#53669f';x.beginPath();x.moveTo(0,HNSEA);for(let i=0;i<=16;i++)x.lineTo(i*50,HNSEA-22-Math.abs(Math.sin(i*1.7))*26);x.lineTo(HNW,HNSEA);x.fill();
+    hnPath(x,[[0,HNSEA],[0,330],[50,318],[104,344],[132,HNSEA]],'#eaf4ff',4);hnPath(x,[[38,328],[46,206],[78,206],[86,328]],'#fff',4);hnPath(x,[[41,290],[43,256],[81,256],[83,290]],'#e0405a',3);x.fillStyle='#ffe98a';x.fillRect(48,180,28,26);x.strokeStyle=HNINK;x.lineWidth=4;x.strokeRect(48,180,28,26);hnPath(x,[[40,180],[62,156],[84,180]],'#e0405a',4);};
+  const hnDraw=()=>{const x=hnX,TY=HNSEA-80,TR=HNR+22;hnBg(x);
+    /* 등대 불빛 → 둥근 과녁 */
+    const li=hn.lit>0?.3:0;x.fillStyle=`rgba(255,233,138,${.17+li*.4})`;x.save();x.beginPath();x.rect(0,0,HNW,HNH);x.arc(HNT,TY,TR,0,7);x.clip('evenodd');x.beginPath();x.moveTo(76,186);x.lineTo(HNT-20,TY-TR+2);x.lineTo(HNT-20,TY+TR-2);x.lineTo(76,202);x.fill();x.restore();
+    x.fillStyle=`rgba(255,233,138,${.32+li})`;x.beginPath();x.arc(HNT,TY,TR,0,7);x.fill();
+    for(const b of hn.ice)if(b.x<HNW+80)hnIce(x,b);
+    x.strokeStyle=hn.bad>0?'#ff5a5a':'#ffd23f';x.lineWidth=6;x.setLineDash([16,10]);x.beginPath();x.arc(HNT,TY,TR,0,7);x.stroke();x.setLineDash([]);
+    const g=x.createLinearGradient(0,HNSEA,0,HNH);g.addColorStop(0,'#3b86c9');g.addColorStop(1,'#1b4480');x.fillStyle=g;x.beginPath();x.moveTo(0,HNH);for(let i=0;i<=40;i++)x.lineTo(i*20,HNSEA+4+Math.sin(i*.9+hn.clock*2.2)*4);x.lineTo(HNW,HNH);x.fill();
+    x.strokeStyle='rgba(255,255,255,.3)';x.lineWidth=4;x.lineCap='round';x.beginPath();for(let i=0;i<12;i++){const wx=((i*137-hn.clock*(20+i%3*8))%860+860)%860-30,wy=HNSEA+34+(i*53)%170;x.moveTo(wx,wy);x.quadraticCurveTo(wx+16,wy-7,wx+32,wy);}x.stroke();
+    if(hn.pg){const w=470+hn.pg*54;hnPath(x,[[468,530],[480,514],[w+12,514],[w+26,530],[w+6,552],[486,552]],'#eefaff');for(let i=0;i<hn.pg;i++)hnPeng(x,i);}
+    hnCat(x);
+    for(const f of hn.fx){x.globalAlpha=Math.min(1,f.l*2);if(f.note){x.font='bold 54px sans-serif';x.textAlign='center';x.textBaseline='middle';x.lineWidth=7;x.lineJoin='round';x.strokeStyle=HNINK;const nx=f.x+Math.sin(f.l*7)*8;x.strokeText(f.big?'♫':'♪',nx,f.y);x.fillStyle=f.big?'#c4bfff':'#8fe3f7';x.fillText(f.big?'♫':'♪',nx,f.y);}else{x.fillStyle='#fff3a8';x.beginPath();x.arc(f.x,f.y,6,0,7);x.fill();}}x.globalAlpha=1;
+    /* 하트와 점수 */
+    for(let i=0;i<3;i++){x.save();x.translate(HNW-38-i*48,40);x.scale(1.25,1.25);x.beginPath();x.moveTo(0,13);x.bezierCurveTo(-24,-4,-12,-20,0,-8);x.bezierCurveTo(12,-20,24,-4,0,13);x.fillStyle=i<hn.hp?'#ff4d6d':'rgba(255,255,255,.18)';x.fill();x.lineWidth=3;x.strokeStyle=HNINK;x.stroke();x.restore();}
+    x.font='58px Jua,sans-serif';x.textAlign='left';x.textBaseline='middle';x.lineWidth=9;x.lineJoin='round';x.strokeStyle=HNINK;x.strokeText(hn.n,22,46);x.fillStyle='#fff';x.fillText(hn.n,22,46);
+    if(hn.bad>0){x.fillStyle=`rgba(255,60,60,${hn.bad*.45})`;x.fillRect(0,0,HNW,HNH);}
+    if(!hn.on){x.fillStyle='rgba(17,20,45,.6)';x.fillRect(0,96,HNW,80);x.fillStyle='#fff';x.font='38px Jua,sans-serif';x.textAlign='center';x.fillText(hn.over?LT('판을 누르면 다시 해요','Tap the board to play again'):LT('판을 누르면 시작해요','Tap the board to start'),HNW/2,138);}};
+  let hnPrev=0;
+  const hnLoop=ts=>{requestAnimationFrame(hnLoop);if($('#v-horn').hidden){hnPrev=0;return;}
+    if(!hnCv.width||Math.abs(hnCv.getBoundingClientRect().width*HNDPR()-hnCv.width)>2)hnFit();
+    const dt=Math.max(0,Math.min(.04,hnPrev?(ts-hnPrev)/1000:0));hnPrev=ts;hn.clock+=dt;
+    for(const k of ['toot','bad','lit'])if(hn[k]>0)hn[k]-=dt;
+    for(const e of hn.echo)e.t-=dt;hn.echo=hn.echo.filter(e=>e.t>0);
+    for(const f of hn.fx){f.l-=dt;f.x+=f.vx*dt;f.y+=(f.note?-130:f.vy)*dt;}hn.fx=hn.fx.filter(f=>f.l>0);
+    if(hn.on){hn.next-=dt;if(hn.next<=0)hnSpawn();
+      hn.v+=(hn.goal-hn.v)*Math.min(1,dt*1.5);
+      for(const b of hn.ice){b.x-=hn.v*dt;b.k+=dt;if(hn.on&&!b.s&&b.x<HNT-HNR)hnBad(b);}
+      hn.ice=hn.ice.filter(b=>b.x>-80);}
+    hnDraw();};
+  requestAnimationFrame(hnLoop);
+  /* 판: 마우스는 왼쪽/오른쪽 버튼, 손가락은 누른 쪽 */
+  hnCv.addEventListener('pointerdown',e=>{e.preventDefault();const r=hnCv.getBoundingClientRect();hnPress(e.pointerType==='mouse'?(e.button===2?1:0):(e.clientX<r.left+r.width/2?0:1));});
+  hnCv.addEventListener('contextmenu',e=>e.preventDefault());
+  const hnBtn=(b,on)=>b.classList.toggle('on',on);
+  [['#hnL',0],['#hnR',1]].forEach(([id,big])=>{const b=$(id);b.addEventListener('pointerdown',e=>{e.preventDefault();hnBtn(b,true);hnPress(e.pointerType==='mouse'&&e.button===2?1:big);});
+    for(const k of ['pointerup','pointercancel','pointerleave'])b.addEventListener(k,()=>hnBtn(b,false));b.addEventListener('contextmenu',e=>e.preventDefault());});
+  const HNKEY={ArrowLeft:0,a:0,A:0,ArrowRight:1,d:1,D:1};
+  window.addEventListener('keydown',e=>{if($('#v-horn').hidden)return;
+    if(e.key in HNKEY){e.preventDefault();if(e.repeat)return;hnBtn($(HNKEY[e.key]?'#hnR':'#hnL'),true);hnPress(HNKEY[e.key]);}
+    else if(e.key===' '&&!hn.on&&e.target.tagName!=='BUTTON'){e.preventDefault();hnStart();}});
+  window.addEventListener('keyup',e=>{if(e.key in HNKEY)hnBtn($(HNKEY[e.key]?'#hnR':'#hnL'),false);});
+  $('#hnGo').onclick=hnStart;
+  ENTER.horn=()=>{hnFit();hnPaint();hnSay();};
+  hnPaint();hnSay();
+
   /* 친구에게 보내기: 게임마다 제목 줄 오른쪽에 버튼. solcat.my/#게임 링크와 (기록이 있으면) 자랑 문구를 보낸다.
      휴대폰은 기본 공유 창(카톡 등), 공유 창이 없으면 클립보드에 복사. 보낸 횟수는 GoatCounter 이벤트 share-게임 */
   const BRAG={
+    horn:()=>S.horn.best&&LT(`솔캣 빙하 나팔에서 나팔 ${S.horn.best}번 성공!`,`I played ${S.horn.best} ${S.horn.best===1?'toot':'toots'} in Solcat Iceberg Horn!`),
     snow:()=>S.snow.best&&LT(`솔캣 눈덩이 굴리기에서 눈사람 ${S.snow.best}개 완성!`,`I built ${S.snow.best} ${S.snow.best===1?'snowman':'snowmen'} in Solcat Snow Roll!`),
     rocket:()=>S.rocket.best&&LT(`솔캣 로켓으로 ${S.rocket.best.toLocaleString('ko-KR')}m까지 날았어요!`,`My Solcat Rocket flew ${S.rocket.best.toLocaleString('en-US')} m high!`),
     hammer:()=>S.hammer.best&&LT(`솔캣 뿅망치에서 너구리 ${S.hammer.best}마리 뿅!`,`I bonked ${S.hammer.best} raccoons in Solcat Squeaky Hammer!`),

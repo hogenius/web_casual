@@ -1,0 +1,7 @@
+#hnCv{width:100%;aspect-ratio:4/3;display:block;border:3px solid #1b1a17;border-radius:18px;touch-action:none;cursor:pointer;box-shadow:5px 5px 0 #1b1a17;background:#1d2a5c;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.hnPad{display:flex;margin-top:14px;gap:12px}
+.hnPad button{flex:1;min-height:104px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:3px solid #1b1a17;border-radius:18px;background:#8fe3f7;font-family:Jua,sans-serif;font-size:20px;color:#1b1a17;box-shadow:4px 4px 0 #1b1a17;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:pointer}
+.hnPad #hnR{background:#a9a1ff}
+.hnPad svg{width:60px;height:44px;pointer-events:none}
+.hnPad button.on{transform:translate(3px,3px);box-shadow:1px 1px 0 #1b1a17}
+@media(max-width:720px){#v-horn .stage{gap:12px}#v-horn .stage>.panel{padding:10px 14px;order:-1}#v-horn .chStat .big{font-size:30px}#v-horn .lead{margin-bottom:10px;font-size:15px}#v-horn .cmsg{min-height:3em;margin:6px 0}}
