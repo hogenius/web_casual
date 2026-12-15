@@ -2,11 +2,11 @@
      캔버스 논리 크기 600×720, 위에서 비스듬히 본 마당 한 화면(이동 없음). 기획과 숫자: tools/specs/snow.md
      눈밭은 12px 칸(sb.g, 0 풀밭 ~ 1 눈). 눈덩이가 지나간 칸의 눈을 먹고 그만큼 넓이가 커진다(반지름² += 먹은 양×2.9).
      먹은 칸은 풀밭이 되어 14초에 걸쳐 다시 쌓인다. 목표 반지름이 되면 더 먹지 않고, 눈사람 자리(SBX,SBY)로 가져가면 몸통 → 머리 순서로 올라간다.
-     입력: 누른 채 끌기(눈덩이가 손가락을 따라감), 화살표 키. 끝은 시간이 다 됐을 때뿐 */
+     입력: 판 밑의 스틱(sb.st, 휴대폰), 판을 누른 채 끌기(눈덩이가 따라감), 화살표 키. 끝은 시간이 다 됐을 때뿐 */
   S.snow=S.snow||{best:0};
   const sbCv=$('#sbCv'),sbX=sbCv.getContext('2d'),SBW=600,SBH=720,SBC=12,SBGW=SBW/SBC,SBGH=SBH/SBC,SBTOP=84,SBX=300,SBY=206,SBR0=16;
   const sb={on:false,over:false,t:60,n:0,part:0,body:0,x:300,y:430,r:SBR0,vx:0,vy:0,dx:0,dy:-1,g:new Float32Array(SBGW*SBGH).fill(1),fires:[],sun:null,
-    ptr:null,keys:{},up:null,done:null,fill:0,clock:0,hurt:0,beep:0,ready:false,nb:false,dots:[],walk:0,say:''};
+    ptr:null,st:null,keys:{},up:null,done:null,fill:0,clock:0,hurt:0,beep:0,ready:false,nb:false,dots:[],walk:0,say:''};
   const sbGoal=()=>sb.part?Math.min(44,36+sb.n):Math.min(64,52+sb.n*2);
   const sbBonus=n=>Math.max(10,18-n);
   const sbFires=n=>n<1?0:n<2?1:n<4?2:3;
@@ -21,7 +21,7 @@
   /* 안내 문구: 지금 할 일 한 가지만 */
   const sbSay=()=>{let t;
     if(sb.over)t=LT(`시간이 다 됐어요! 눈사람 ${sb.n}개를 만들었어요.`,`Time's up! You built ${sb.n} ${sb.n===1?'snowman':'snowmen'}.`)+(sb.nb?LT(' 새 최고 기록!',' New best!'):'');
-    else if(!sb.on)t=LT('시작을 누르고, 판을 누른 채 눈덩이를 굴려요.','Press Start, then press and drag to roll the snowball.');
+    else if(!sb.on)t=LT('시작을 누르고 눈덩이를 굴려요.','Press Start and roll the snowball.');
     else if(sb.ready)t=sb.part?LT('다 컸어요! 몸통 위로 가져가서 머리를 올려요.','Big enough! Roll it to the body to add the head.'):LT('다 컸어요! 위쪽 눈사람 자리로 가져가요.','Big enough! Roll it to the snowman spot at the top.');
     else t=sb.part?LT('이번엔 머리! 점선만큼 굴려요.','Now the head! Fill the dotted circle.'):LT('몸통을 만들어요. 눈이 남은 길로 점선만큼 굴려요.','Make the body. Roll over fresh snow to fill the dotted circle.');
     if(t!==sb.say)$('#sbMsg').textContent=sb.say=t;};
@@ -38,7 +38,8 @@
   const sbBall=()=>{sb.x=SBX;sb.y=SBY+150;sb.r=SBR0;sb.vx=sb.vy=0;sb.ready=false;};
   const sbStart=()=>{if(sb.on)return;Object.assign(sb,{on:true,over:false,t:60,n:0,part:0,body:0,fires:[],sun:null,up:null,done:null,fill:0,hurt:0,beep:0,nb:false,dx:0,dy:-1});
     sb.g.fill(1);sbBall();sb.y=430;sfx('start');sbPaint();sbSay();sbCv.parentNode.scrollIntoView({block:'center',behavior:'smooth'});};
-  const sbEnd=()=>{sb.on=false;sb.over=true;sb.ptr=null;sb.endAt=sb.clock;sb.nb=sb.n>(S.snow.best||0);if(sb.nb){S.snow.best=sb.n;save();}
+  const sbStick=s=>{sb.st=s;sbStickAt(0,0,0,0);};
+  const sbEnd=()=>{sb.on=false;sb.over=true;sb.ptr=null;sbStick(null);sb.endAt=sb.clock;sb.nb=sb.n>(S.snow.best||0);if(sb.nb){S.snow.best=sb.n;save();}
     sfx(sb.nb?'perfect':'end');if(sb.nb)toast(LT(`⛄ 새 최고 기록! 눈사람 ${sb.n}개`,`⛄ New best! ${sb.n} ${sb.n===1?'snowman':'snowmen'}`));sbPaint();sbSay();};
   /* 자리에 올리기: 몸통이면 다음은 머리, 머리면 눈사람 완성 */
   const sbStack=()=>{sb.up={x:sb.x,y:sb.y,r:sb.r,part:sb.part,k:0};
@@ -48,9 +49,10 @@
   const sbStep=dt=>{
     sb.t-=dt;if(sb.t<=0){sb.t=0;sbEnd();return;}
     if(sb.t<10&&Math.ceil(sb.t)!==sb.beep){sb.beep=Math.ceil(sb.t);sfx('pop');}
-    /* 움직임: 가고 싶은 방향(키보드가 먼저, 없으면 손가락 쪽) */
+    /* 움직임: 가고 싶은 방향(키보드, 스틱, 판 위 손가락 순서) */
     const goal=sbGoal(),max=330-100*Math.min(1,(sb.r-SBR0)/(goal-SBR0)),K=sb.keys;let wx=(K.r||0)-(K.l||0),wy=(K.d||0)-(K.u||0);
     if(wx||wy){const d=Math.hypot(wx,wy);wx*=max/d;wy*=max/d;}
+    else if(sb.st){wx=sb.st.x*max;wy=sb.st.y*max;}
     else if(sb.ptr){wx=sb.ptr.x-sb.x;wy=sb.ptr.y-sb.y;const d=Math.hypot(wx,wy),v=Math.min(max,d*9);if(d>2){wx*=v/d;wy*=v/d;}else wx=wy=0;}
     const f=Math.min(1,dt*12);sb.vx+=(wx-sb.vx)*f;sb.vy+=(wy-sb.vy)*f;
     const ox=sb.x,oy=sb.y;sb.x=Math.max(sb.r,Math.min(SBW-sb.r,sb.x+sb.vx*dt));sb.y=Math.max(SBTOP+sb.r*.6,Math.min(SBH-sb.r,sb.y+sb.vy*dt));
@@ -149,7 +151,7 @@
     if(!sb.on){x.fillStyle='rgba(27,26,23,.55)';x.fillRect(0,SBH*.72-42,SBW,84);x.fillStyle='#fff';x.font='32px Jua,sans-serif';x.textAlign='center';
       x.fillText(sb.over?LT('판을 누르면 다시 해요','Tap the board to play again'):LT('판을 누르면 시작해요','Tap the board to start'),SBW/2,SBH*.72);}};
   let sbPrev=0;
-  const sbLoop=ts=>{requestAnimationFrame(sbLoop);if($('#v-snow').hidden){sbPrev=0;sb.ptr=null;sb.keys={};return;}
+  const sbLoop=ts=>{requestAnimationFrame(sbLoop);if($('#v-snow').hidden){sbPrev=0;sb.ptr=null;if(sb.st)sbStick(null);sb.keys={};return;}
     if(!sbCv.width||Math.abs(sbCv.getBoundingClientRect().width*SBDPR()-sbCv.width)>2)sbFit();
     const dt=Math.max(0,Math.min(.04,sbPrev?(ts-sbPrev)/1000:0));sbPrev=ts;sb.clock+=dt;
     if(sb.up){sb.up.k+=dt;if(sb.up.k>=.35)sb.up=null;}
@@ -164,12 +166,23 @@
   sbCv.addEventListener('pointermove',e=>{if(sb.ptr&&e.pointerId===sb.pid)sb.ptr=sbPos(e);});
   for(const k of ['pointerup','pointercancel'])sbCv.addEventListener(k,e=>{if(e.pointerId===sb.pid)sb.ptr=null;});
   sbCv.addEventListener('contextmenu',e=>e.preventDefault());
+  /* 스틱: 칸 아무 데나 누르면 그 자리가 가운데가 된다. 46px 밀면 최고 속도, 8px까지는 안 움직임. 더 멀리 밀면 바탕이 따라온다(그림은 칸 안에만) */
+  const sbPadEl=$('#sbPad'),SBSR=46;
+  const sbStickAt=(bx,by,kx,ky)=>{const mx=Math.max(0,sbPadEl.clientWidth/2-58),my=Math.max(0,sbPadEl.clientHeight/2-58);bx=Math.max(-mx,Math.min(mx,bx));by=Math.max(-my,Math.min(my,by));$('#sbBase').style.transform=`translate(${bx}px,${by}px)`;$('#sbKnob').style.transform=`translate(${kx}px,${ky}px)`;};
+  sbPadEl.addEventListener('pointerdown',e=>{e.preventDefault();if(!sb.on){if(sb.over&&sb.clock-sb.endAt<.8)return;sbStart();}
+    try{sbPadEl.setPointerCapture(e.pointerId);}catch(_){}const r=sbPadEl.getBoundingClientRect();
+    sb.st={id:e.pointerId,ox:e.clientX,oy:e.clientY,bx:e.clientX-r.left-r.width/2,by:e.clientY-r.top-r.height/2,x:0,y:0};sbStickAt(sb.st.bx,sb.st.by,0,0);});
+  sbPadEl.addEventListener('pointermove',e=>{const s=sb.st;if(!s||e.pointerId!==s.id)return;let dx=e.clientX-s.ox,dy=e.clientY-s.oy,d=Math.hypot(dx,dy);
+    if(d>SBSR){const k=1-SBSR/d;s.ox+=dx*k;s.oy+=dy*k;s.bx+=dx*k;s.by+=dy*k;dx-=dx*k;dy-=dy*k;d=SBSR;}
+    const v=d<8?0:(d-8)/(SBSR-8);s.x=d?dx/d*v:0;s.y=d?dy/d*v:0;sbStickAt(s.bx,s.by,dx,dy);});
+  for(const k of ['pointerup','pointercancel'])sbPadEl.addEventListener(k,e=>{if(sb.st&&e.pointerId===sb.st.id)sbStick(null);});
+  sbPadEl.addEventListener('contextmenu',e=>e.preventDefault());
   const SBKEY={ArrowLeft:'l',ArrowRight:'r',ArrowUp:'u',ArrowDown:'d'};
   window.addEventListener('keydown',e=>{if($('#v-snow').hidden)return;
     if(e.key in SBKEY){e.preventDefault();if(sb.on)sb.keys[SBKEY[e.key]]=1;}
     else if(e.key===' '&&!sb.on&&e.target.tagName!=='BUTTON'){e.preventDefault();sbStart();}});
   window.addEventListener('keyup',e=>{if(e.key in SBKEY)sb.keys[SBKEY[e.key]]=0;});
-  window.addEventListener('blur',()=>{sb.keys={};sb.ptr=null;});
+  window.addEventListener('blur',()=>{sb.keys={};sb.ptr=null;sbStick(null);});
   $('#sbGo').onclick=sbStart;
   ENTER.snow=()=>{sbFit();sbPaint();sbSay();};
   sbPaint();sbSay();

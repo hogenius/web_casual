@@ -6,6 +6,10 @@ async T => {
     cv.dispatchEvent(new PointerEvent(type, {bubbles: true, cancelable: true, pointerId: 7, pointerType: 'touch', isPrimary: true,
       clientX: r.left + x / 600 * r.width, clientY: r.top + (y + 56) / 720 * r.height})); };
   const down = (x, y) => send('pointerdown', x, y), move = (x, y) => send('pointermove', x, y), up = () => send('pointerup', 0, 0);
+  const pad = document.querySelector('#sbPad');
+  const stick = (type, x, y) => { const r = pad.getBoundingClientRect();
+    pad.dispatchEvent(new PointerEvent(type, {bubbles: true, cancelable: true, pointerId: 8, pointerType: 'touch', isPrimary: true,
+      clientX: r.left + r.width / 2 + x, clientY: r.top + r.height / 2 + y})); };
   T.step(.3);
 
   /* 1. 시작, 눈 위에서 커지고, 지나간 자리에서는 안 커짐 */
@@ -21,9 +25,15 @@ async T => {
   g('sb.on=false,sb.over=false,0'); T.tap('#sbGo'); let s = 0; while (g('sb.on') && s < 90) { T.step(.1); s += .1; } res.가만히끝 = +s.toFixed(1);
   T.step(1.2);
 
-  /* 5. 잘하는 봇: 눈이 많이 남은 쪽으로, 불·햇볕은 피해서. 다 크면 자리로 */
+  /* 스틱: 게임 화면 밑에 보이고, 밀면 그쪽으로 가고, 떼면 멈춤 */
+  const pr = pad.getBoundingClientRect(), cr = cv.getBoundingClientRect(); res.스틱보임 = pr.height > 100 && pr.top >= cr.bottom && pr.bottom - cr.top <= innerHeight;
+  stick('pointerdown', -90, 20); T.step(.2); const x0 = g('sb.x'), y0 = g('sb.y'); stick('pointermove', -40, 20); T.step(.5); const x1 = g('sb.x');
+  res.스틱오른쪽 = x1 - x0 > 80 && Math.abs(g('sb.y') - y0) < 3; stick('pointerup', -40, 20); T.step(.6); const x2 = g('sb.x'); T.step(.5); res.스틱떼면멈춤 = Math.abs(g('sb.x') - x2) < 1;
+  g('sb.t=.01,0'); T.step(1.2);
+
+  /* 5. 잘하는 봇(스틱으로): 눈이 많이 남은 쪽으로, 불·햇볕은 피해서. 다 크면 자리로 */
   const play = async shots => {
-    T.tap('#sbCv'); T.frame(); down(300, 430); let t = 0, next = 0; const log = [];
+    stick('pointerdown', 0, 0); T.frame(); let t = 0, next = 0; const log = [];
     while (g('sb.on') && t < 400) {
       if (t >= next) { next = t + .15;
         const p = g(`(()=>{const R=sb.r,G=sbGoal(),snow=(x,y)=>{const i=x/SBC|0,j=y/SBC|0;return x<0||y<SBTOP||x>=SBW||y>=SBH?-.5:sb.g[j*SBGW+i];};
@@ -33,8 +43,8 @@ async T => {
             else{for(let d=R+8;d<=R+150;d+=12)for(const w of [-.7,0,.7])v+=snow(sb.x+c*d-s*w*R,sb.y+s*d+c*w*R)*(d<R+70?1.4:.8);
               for(let d=15;d<=105;d+=15)v-=risk(sb.x+c*d,sb.y+s*d)*.7;v+=(c*sb.dx+s*sb.dy)*2;}
             if(v>bs){bs=v;best=[c,s];}}
-          return [sb.x+best[0]*130,sb.y+best[1]*130];})()`);
-        move(p[0], p[1]); }
+          return [best[0]*46,best[1]*46];})()`);
+        stick('pointerup', 0, 0); stick('pointerdown', 0, 0); stick('pointermove', p[0], p[1]); }
       const n = g('sb.n'); T.frame(); t += 1 / 60; if (g('sb.n') > n) log.push(+t.toFixed(1));
       if (shots) for (const [at, name] of [[2.5, '굴리기'], [6, '머리']]) if (Math.abs(t - at) < .0084) await T.shot(name);
       if (shots && !shots.d && g('sb.done&&!sb.up&&sb.done.k>.2')) { shots.d = 1; await T.shot('완성'); }
@@ -46,6 +56,6 @@ async T => {
   for (let i = 0; i < 4; i++) { T.step(1.2); runs.push(await play()); }
   res.봇눈사람 = runs.map(r => r.n); res.봇시간 = runs.map(r => r.t); res.완성시각 = runs[0].log.slice(0, 12);
   const top = Math.max(...res.봇눈사람), saved = JSON.parse(localStorage.getItem('ttanjit-lab')).snow.best; res.저장 = saved;
-  res.ok = res.시작됨 && res.커짐 && res.지나간자리 < 1.5 && res.덜큼_안올라감 && res.불에녹음 && Math.abs(res.가만히끝 - 60) < .2 && Math.min(...res.봇눈사람) >= 5 && top < 60 && saved === top;
+  res.ok = res.시작됨 && res.커짐 && res.지나간자리 < 1.5 && res.덜큼_안올라감 && res.불에녹음 && Math.abs(res.가만히끝 - 60) < .2 && res.스틱보임 && res.스틱오른쪽 && res.스틱떼면멈춤 && Math.min(...res.봇눈사람) >= 5 && top < 60 && saved === top;
   return res;
 }
