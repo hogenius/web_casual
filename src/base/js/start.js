@@ -39,10 +39,9 @@ function start(data){
   $('#ftCnt').textContent=document.querySelectorAll('#v-home .card').length;
   /* 카드 정렬과 표시
      - 각 카드 data-date = 출시일(YYYY-MM-DD). 그림 오른쪽 아래에 출시일, 오늘(이 기기 날짜) 나온 게임은 왼쪽 위에 NEW.
-     - 순서: 오늘 나온 게임(나중에 만든 것 먼저) → 나머지는 인기순(GoatCounter 공개 카운터 /#게임 조회 수).
-       조회 수가 같으면 출시일 최신순, 출시일도 같으면 나중에 만든 것 먼저.
-       인기 숫자는 6시간 저장, 새로 받은 숫자는 다음 방문부터 적용(보는 중에 카드가 움직이지 않게, 처음 받을 때만 바로).
-       조회 합계 30 미만이면 조회 수를 무시하고 출시일순. 오늘 나온 게임을 뺀 인기 상위 3개에 🔥 */
+     - 순서: 오늘 나온 게임(NEW) → 인기 게임 3개(🔥) → 나머지는 출시일 최신순. 출시일이 같으면 나중에 만든 것 먼저.
+     - 🔥: 오늘 나온 게임을 뺀 조회 수 상위 3개(GoatCounter 공개 카운터 /#게임), 조회 수 순. 조회 합계 30 미만이면 🔥 없이 모두 출시일순.
+       조회 수는 6시간 저장, 새로 받은 숫자는 다음 방문부터 적용(보는 중에 카드가 움직이지 않게, 처음 받을 때만 바로). */
   {const RK='solcat-rank',grid=$('#v-home .grid'),cards=[...grid.querySelectorAll('.card')],
      key=a=>a.getAttribute('href').slice(1),orig=new Map(cards.map((a,i)=>[key(a),i]));
    const d0=new Date(),today=`${d0.getFullYear()}-${String(d0.getMonth()+1).padStart(2,'0')}-${String(d0.getDate()).padStart(2,'0')}`;
@@ -54,10 +53,11 @@ function start(data){
      if(isNew(a))a.querySelector('.cap').insertAdjacentHTML('afterbegin','<span class="newb">NEW</span>');});
    let cnt=null;
    const apply=()=>{const sum=cnt?Object.values(cnt).reduce((a,b)=>a+b,0):0,pop=sum>=30;
-     const fresh=cards.filter(isNew).sort((a,b)=>orig.get(key(b))-orig.get(key(a)));
-     const rest=cards.filter(a=>!isNew(a)).sort((a,b)=>(pop?(cnt[key(b)]||0)-(cnt[key(a)]||0):0)||(b.dataset.date||'').localeCompare(a.dataset.date||'')||orig.get(key(b))-orig.get(key(a)));
-     [...fresh,...rest].forEach(a=>{grid.appendChild(a);a.querySelector('.hot')?.remove();});
-     if(pop)rest.slice(0,3).forEach(a=>{if(cnt[key(a)])a.querySelector('.cap').insertAdjacentHTML('afterbegin',`<span class="hot" title="${LT('인기 게임','Popular')}">🔥</span>`);});
+     const late=(a,b)=>(b.dataset.date||'').localeCompare(a.dataset.date||'')||orig.get(key(b))-orig.get(key(a)),n=a=>cnt[key(a)]||0;
+     const fresh=cards.filter(isNew).sort(late),old=cards.filter(a=>!isNew(a)).sort(late);
+     const hot=pop?old.filter(n).sort((a,b)=>n(b)-n(a)||late(a,b)).slice(0,3):[];
+     [...fresh,...hot,...old.filter(a=>!hot.includes(a))].forEach(a=>{grid.appendChild(a);a.querySelector('.hot')?.remove();});
+     hot.forEach(a=>a.querySelector('.cap').insertAdjacentHTML('afterbegin',`<span class="hot" title="${LT('인기 게임','Popular')}">🔥</span>`));
      cards.forEach(a=>a.classList.toggle('tagged',!!a.querySelector('.newb,.hot')));};
    let saved=null;try{saved=JSON.parse(localStorage.getItem(RK));}catch(e){}
    if(saved?.c)cnt=saved.c;

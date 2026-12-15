@@ -35,7 +35,7 @@ description: 솔캣 놀이터(solcat.my, web_casual)에 새 미니 게임을 추
 
 등록할 곳:
 0. `src/index.html`: `@@ games/<게임>/…` 네 줄을 각각 다른 게임의 card·style·view·game 줄 옆에. style은 `@@ base/css/responsive.css`보다, game은 `@@ base/js/share.js`보다 앞
-1. `card.html`: 홈 카드 `<a class="card" href="#<게임>" data-date="오늘">`: 직접 그린 SVG, `data-en` 제목·소개. 보이는 순서는 JS가 정한다(출시일이 같으면 파일에서 뒤에 있는 카드가 먼저)
+1. `card.html`: 홈 카드 `<a class="card" href="#<게임>" data-date="오늘">`: 직접 그린 SVG, `data-en` 제목·소개. 보이는 순서는 JS가 정한다(NEW → 🔥 3개 → 출시일 최신순. 출시일이 같으면 뒤에 있는 카드가 먼저이니 새 게임의 card 줄은 card 목록 맨 끝에)
 2. `view.html`: `<section id="v-<게임>" hidden>`: 제목 줄, 설명 `.lead`, 판, 패널
 3. `src/base/js/start.js`: `const views` 배열
 4. `src/index.html` 푸터: 놀이 설명서 `.ftGuide` 링크, 새 소식 `#ftUpd`(한국어 + `data-en`)
