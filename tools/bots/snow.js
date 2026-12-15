@@ -17,7 +17,7 @@ async T => {
   down(300, 430); T.step(.2); move(500, 430); T.step(1); const r1 = g('sb.r'); res.커짐 = r1 > 20;
   move(320, 430); T.step(.9); const r2 = g('sb.r'); res.지나간자리 = +(r2 - r1).toFixed(1);
   /* 2. 덜 컸을 때는 자리에 닿아도 안 올라감 */
-  g('sb.r=30,sb.x=300,sb.y=280,0'); g('sb.g.fill(0),0'); move(300, 206); T.step(.6); res.덜큼_안올라감 = g('sb.part') === 0 && g('sb.n') === 0;
+  g('sb.r=30,sb.x=300,sb.y=280,0'); g('sb.g.fill(0),0'); move(300, 220); T.step(.6); res.덜큼_안올라감 = g('sb.part') === 0 && g('sb.n') === 0;
   /* 3. 모닥불: 작아지지만 처음 크기 밑으로는 안 감 */
   g('sb.r=40,sb.x=150,sb.y=500,sb.fires=[{x:150,y:500,p:0}],0'); move(150, 500); T.step(.5); const m1 = g('sb.r'); T.step(4); const m2 = g('sb.r');
   res.불에녹음 = m1 < 40 && m2 >= 16 && m2 < 18; up();
@@ -29,7 +29,10 @@ async T => {
   const pr = pad.getBoundingClientRect(), cr = cv.getBoundingClientRect(); res.스틱보임 = pr.height > 100 && pr.top >= cr.bottom && pr.bottom - cr.top <= innerHeight;
   stick('pointerdown', -90, 20); T.step(.2); const x0 = g('sb.x'), y0 = g('sb.y'); stick('pointermove', -40, 20); T.step(.5); const x1 = g('sb.x');
   res.스틱오른쪽 = x1 - x0 > 80 && Math.abs(g('sb.y') - y0) < 3; stick('pointerup', -40, 20); T.step(.6); const x2 = g('sb.x'); T.step(.5); res.스틱떼면멈춤 = Math.abs(g('sb.x') - x2) < 1;
-  g('sb.t=.01,0'); T.step(1.2);
+  /* 시간 게이지와 5초 경보 */
+  const red = () => +getComputedStyle(document.querySelector('#sbAlarm')).opacity;
+  g('sb.t=30,0'); T.frame(); await T.shot('시간30초'); g('sb.t=5.3,0'); T.frame(); const a0 = red(); T.step(.8); const a1 = red(); await T.shot('경보');
+  g('sb.t=40,0'); T.frame(); const a2 = red(); g('sb.t=.01,0'); T.step(1.2); res.경보 = a0 === 0 && a1 > .8 && a2 === 0 && red() === 0;
 
   /* 5. 잘하는 봇(스틱으로): 눈이 많이 남은 쪽으로, 불·햇볕은 피해서. 다 크면 자리로 */
   const play = async shots => {
@@ -56,6 +59,6 @@ async T => {
   for (let i = 0; i < 4; i++) { T.step(1.2); runs.push(await play()); }
   res.봇눈사람 = runs.map(r => r.n); res.봇시간 = runs.map(r => r.t); res.완성시각 = runs[0].log.slice(0, 12);
   const top = Math.max(...res.봇눈사람), saved = JSON.parse(localStorage.getItem('ttanjit-lab')).snow.best; res.저장 = saved;
-  res.ok = res.시작됨 && res.커짐 && res.지나간자리 < 1.5 && res.덜큼_안올라감 && res.불에녹음 && Math.abs(res.가만히끝 - 60) < .2 && res.스틱보임 && res.스틱오른쪽 && res.스틱떼면멈춤 && Math.min(...res.봇눈사람) >= 5 && top < 60 && saved === top;
+  res.ok = res.시작됨 && res.커짐 && res.지나간자리 < 1.5 && res.덜큼_안올라감 && res.불에녹음 && Math.abs(res.가만히끝 - 60) < .2 && res.경보 && res.스틱보임 && res.스틱오른쪽 && res.스틱떼면멈춤 && Math.min(...res.봇눈사람) >= 5 && top < 60 && saved === top;
   return res;
 }

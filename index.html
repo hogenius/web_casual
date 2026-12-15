@@ -669,6 +669,7 @@ body.bfull{overflow:hidden}
 @media(prefers-reduced-motion:reduce){.pkTruck.go,.pkTruck.come,.pkTruck.go .pkWh{animation:none}.pkTruck.go{visibility:hidden}.pkPuff{display:none}}
 #sbCv{width:min(100%,600px,calc((100svh - 40px)*5/6));margin:0 auto;aspect-ratio:5/6;display:block;border:3px solid #1b1a17;border-radius:18px;touch-action:none;cursor:grab;box-shadow:5px 5px 0 #1b1a17;background:#a9d48a;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 #sbCv:active{cursor:grabbing}
+#sbAlarm{position:fixed;inset:0;z-index:50;pointer-events:none;opacity:0;background:radial-gradient(ellipse at center,rgba(255,40,40,.1) 35%,rgba(255,30,30,.38) 100%)}
 .sbPad{display:none;position:relative;height:150px;margin-top:14px;border:3px solid #1b1a17;border-radius:18px;background:#dff0fa;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;overflow:hidden}
 .sbPad span{position:absolute;left:14px;top:10px;max-width:88px;line-height:1.35;word-break:keep-all;font-family:Jua,sans-serif;font-size:15px;color:#4a6472;pointer-events:none}
 #sbBase{position:absolute;left:50%;top:50%;width:112px;height:112px;margin:-56px 0 0 -56px;border:3px dashed #6d93a8;border-radius:50%;background:#fff;pointer-events:none}
@@ -1208,6 +1209,7 @@ body.bfull{overflow:hidden}
 </div>
 </section>
 <section id="v-snow" hidden>
+<div id="sbAlarm" aria-hidden="true"></div>
 <div class="band wrap">
 <div class="top"><a class="back" href="#" data-en="← Playground">← 놀이터</a><h2 data-en="Solcat Snow Roll">솔캣 눈덩이 굴리기</h2></div>
 <p class="lead" data-en="Push the stick under the board and Solcat rolls the snowball that way (computers: drag with the mouse or use the arrow keys). Rolling over snow makes it bigger, but the snow you roll over is gone, so pick a snowy path! When the ball fills the dotted circle, bring it to the snowman spot: first the body, then the head. Each snowman adds time. Watch out for campfires and sunshine: they melt your snowball.">게임 화면 밑의 스틱을 밀면 솔캣이 그쪽으로 눈덩이를 굴려요(컴퓨터는 마우스로 끌거나 화살표 키). 눈 위를 굴리면 커지지만, 지나간 자리는 눈이 없어져 풀밭이 되니 눈이 남은 길로 가요! 점선 동그라미만큼 커지면 눈사람 자리로 가져가요. 첫 번째는 몸통, 두 번째는 머리예요. 눈사람을 완성하면 시간이 늘어나요. 모닥불과 햇볕에 닿으면 눈덩이가 녹으니 조심해요.</p>
@@ -5581,8 +5583,8 @@ function start(data){
      먹은 칸은 풀밭이 되어 14초에 걸쳐 다시 쌓인다. 목표 반지름이 되면 더 먹지 않고, 눈사람 자리(SBX,SBY)로 가져가면 몸통 → 머리 순서로 올라간다.
      입력: 판 밑의 스틱(sb.st, 휴대폰), 판을 누른 채 끌기(눈덩이가 따라감), 화살표 키. 끝은 시간이 다 됐을 때뿐 */
   S.snow=S.snow||{best:0};
-  const sbCv=$('#sbCv'),sbX=sbCv.getContext('2d'),SBW=600,SBH=720,SBC=12,SBGW=SBW/SBC,SBGH=SBH/SBC,SBTOP=84,SBX=300,SBY=206,SBR0=16;
-  const sb={on:false,over:false,t:60,n:0,part:0,body:0,x:300,y:430,r:SBR0,vx:0,vy:0,dx:0,dy:-1,g:new Float32Array(SBGW*SBGH).fill(1),fires:[],sun:null,
+  const sbCv=$('#sbCv'),sbX=sbCv.getContext('2d'),SBW=600,SBH=720,SBC=12,SBGW=SBW/SBC,SBGH=SBH/SBC,SBTOP=96,SBX=300,SBY=220,SBR0=16;
+  const sb={on:false,over:false,t:60,tm:60,n:0,part:0,body:0,x:300,y:430,r:SBR0,vx:0,vy:0,dx:0,dy:-1,g:new Float32Array(SBGW*SBGH).fill(1),fires:[],sun:null,
     ptr:null,st:null,keys:{},up:null,done:null,fill:0,clock:0,hurt:0,beep:0,ready:false,nb:false,dots:[],walk:0,say:''};
   const sbGoal=()=>sb.part?Math.min(44,36+sb.n):Math.min(64,52+sb.n*2);
   const sbBonus=n=>Math.max(10,18-n);
@@ -5613,7 +5615,7 @@ function start(data){
       sb.fires.push({x,y,p:Math.random()*6});k--;}
     if(sb.n>=3&&!sb.sun){const a=Math.random()*6.28;sb.sun={x:Math.random()<.5?110:SBW-110,y:SBH-130,vx:Math.cos(a)*45,vy:Math.sin(a)*45,r:85};}};
   const sbBall=()=>{sb.x=SBX;sb.y=SBY+150;sb.r=SBR0;sb.vx=sb.vy=0;sb.ready=false;};
-  const sbStart=()=>{if(sb.on)return;Object.assign(sb,{on:true,over:false,t:60,n:0,part:0,body:0,fires:[],sun:null,up:null,done:null,fill:0,hurt:0,beep:0,nb:false,dx:0,dy:-1});
+  const sbStart=()=>{if(sb.on)return;Object.assign(sb,{on:true,over:false,t:60,tm:60,n:0,part:0,body:0,fires:[],sun:null,up:null,done:null,fill:0,hurt:0,beep:0,nb:false,dx:0,dy:-1});
     sb.g.fill(1);sbBall();sb.y=430;sfx('start');sbPaint();sbSay();sbCv.parentNode.scrollIntoView({block:'center',behavior:'smooth'});};
   const sbStick=s=>{sb.st=s;sbStickAt(0,0,0,0);};
   const sbEnd=()=>{sb.on=false;sb.over=true;sb.ptr=null;sbStick(null);sb.endAt=sb.clock;sb.nb=sb.n>(S.snow.best||0);if(sb.nb){S.snow.best=sb.n;save();}
@@ -5621,11 +5623,14 @@ function start(data){
   /* 자리에 올리기: 몸통이면 다음은 머리, 머리면 눈사람 완성 */
   const sbStack=()=>{sb.up={x:sb.x,y:sb.y,r:sb.r,part:sb.part,k:0};
     if(!sb.part){sb.body=sb.r;sb.part=1;sfx('place');}
-    else{sb.head=sb.r;sb.done={k:0,i:sb.n,rb:sb.body,rh:sb.r};sb.t+=sbBonus(sb.n);sb.gain={v:sbBonus(sb.n),k:1.4};sb.n++;sb.part=0;sb.body=0;sb.fill=1;sfx('bonus');sbPaint();}
+    else{sb.head=sb.r;sb.done={k:0,i:sb.n,rb:sb.body,rh:sb.r};sb.t+=sbBonus(sb.n);sb.tm=Math.max(60,sb.t);sb.gain={v:sbBonus(sb.n),k:1.4};sb.n++;sb.part=0;sb.body=0;sb.fill=1;sfx('bonus');sbPaint();}
     sbBall();if(sb.done&&sb.done.k===0)sbPlace();sbSay();};
+  /* 5초 남으면 화면 전체가 1초에 한 번 부드럽게 붉어진다(깜빡임이 빠르면 눈에 해로우니 더 빠르게 하지 않는다). 움직임 줄이기 설정이면 은은하게 켜 두기만 */
+  const sbCalm=window.matchMedia('(prefers-reduced-motion: reduce)');
+  const sbAlarm=()=>{const v=sb.on&&sb.t<=5?(sbCalm.matches?.5:.25+.75*Math.sin(Math.PI*(sb.t%1))):0;if(v!==sb.red)$('#sbAlarm').style.opacity=sb.red=v;};
   const sbStep=dt=>{
     sb.t-=dt;if(sb.t<=0){sb.t=0;sbEnd();return;}
-    if(sb.t<10&&Math.ceil(sb.t)!==sb.beep){sb.beep=Math.ceil(sb.t);sfx('pop');}
+    if(sb.t<10&&Math.ceil(sb.t)!==sb.beep){sb.beep=Math.ceil(sb.t);if(sb.beep>5)sfx('pop');else if(cAudio()){const t=cAC.currentTime;tone(880,t,.13,'square',.05);tone(660,t+.17,.16,'square',.05);}}
     /* 움직임: 가고 싶은 방향(키보드, 스틱, 판 위 손가락 순서) */
     const goal=sbGoal(),max=330-100*Math.min(1,(sb.r-SBR0)/(goal-SBR0)),K=sb.keys;let wx=(K.r||0)-(K.l||0),wy=(K.d||0)-(K.u||0);
     if(wx||wy){const d=Math.hypot(wx,wy);wx*=max/d;wy*=max/d;}
@@ -5721,10 +5726,13 @@ function start(data){
     if(sb.on){x.strokeStyle=sb.ready?'#2f9e5b':'#e07b1a';x.lineWidth=sb.ready?5:3.5;if(!sb.ready){x.setLineDash([8,8]);x.lineDashOffset=sb.clock*10;}x.beginPath();x.arc(sb.x,sb.y,sb.ready?sb.r+5:goal,0,7);x.stroke();x.setLineDash([]);x.lineDashOffset=0;}
     for(const q of sb.fires)if(q.y>=sb.y)sbFire(x,q);
     if(sb.up){const u=sb.up,k=u.k/.35,ty=u.part?SBY-(sb.done?sb.done.rb:sb.body)*.72-u.r*.72:SBY;sbBallDraw(x,u.x+(SBX-u.x)*k,u.y+(ty-u.y)*k-Math.sin(k*Math.PI)*40,u.r);}
-    /* 남은 시간 */
-    x.textAlign='left';x.textBaseline='middle';x.font='30px Jua,sans-serif';x.lineJoin='round';x.lineWidth=6;x.strokeStyle='#fff';const low=sb.on&&sb.t<10,tt=LT(`${Math.ceil(sb.t)}초`,`${Math.ceil(sb.t)}s`);
-    x.strokeText(tt,16,34);x.fillStyle=low?'#e03131':SBINK;x.fillText(tt,16,34);
-    if(sb.gain){const w=x.measureText(tt).width;x.globalAlpha=Math.min(1,sb.gain.k*2);x.font='24px Jua,sans-serif';x.strokeText('+'+sb.gain.v,24+w,34);x.fillStyle='#2f9e5b';x.fillText('+'+sb.gain.v,24+w,34);x.globalAlpha=1;}
+    /* 남은 시간: 맨 위 게이지. 꽉 찬 길이는 60초(시간을 얻어 60초가 넘으면 그때의 시간) */
+    const bx=12,by=6,bw=SBW-24,bh=37,k=Math.max(0,Math.min(1,sb.t/sb.tm)),tt=LT(`${Math.ceil(sb.t)}초`,`${Math.ceil(sb.t)}s`);
+    x.fillStyle='#fff';x.beginPath();x.roundRect(bx,by,bw,bh,18);x.fill();x.save();x.clip();x.fillStyle=sb.t<=5?'#ff5252':sb.t<=15?'#ffa62b':'#5cc46b';x.fillRect(bx,by,bw*k,bh);x.fillStyle='rgba(255,255,255,.35)';x.fillRect(bx,by+4,bw*k,6);x.restore();
+    x.strokeStyle=SBINK;x.lineWidth=3;x.beginPath();x.roundRect(bx,by,bw,bh,18);x.stroke();
+    x.textAlign='center';x.textBaseline='middle';x.font='31px Jua,sans-serif';x.lineJoin='round';x.lineWidth=6;x.strokeStyle='#fff';x.strokeText(tt,SBW/2,by+bh/2+1);x.fillStyle=SBINK;x.fillText(tt,SBW/2,by+bh/2+1);
+    if(sb.gain){x.globalAlpha=Math.min(1,sb.gain.k*2);x.strokeText('+'+sb.gain.v,SBW/2+76,by+bh/2+1);x.fillStyle='#1f7a41';x.fillText('+'+sb.gain.v,SBW/2+76,by+bh/2+1);x.globalAlpha=1;}
+    x.textBaseline='middle';
     if(!sb.on){x.fillStyle='rgba(27,26,23,.55)';x.fillRect(0,SBH*.72-42,SBW,84);x.fillStyle='#fff';x.font='32px Jua,sans-serif';x.textAlign='center';
       x.fillText(sb.over?LT('판을 누르면 다시 해요','Tap the board to play again'):LT('판을 누르면 시작해요','Tap the board to start'),SBW/2,SBH*.72);}};
   let sbPrev=0;
@@ -5734,7 +5742,7 @@ function start(data){
     if(sb.up){sb.up.k+=dt;if(sb.up.k>=.35)sb.up=null;}
     else if(sb.done){sb.done.k+=dt;if(sb.done.k>1.5)sb.done=null;}
     if(sb.gain){sb.gain.k-=dt;if(sb.gain.k<=0)sb.gain=null;}
-    if(sb.on)sbStep(dt);sbDraw();};
+    if(sb.on)sbStep(dt);sbAlarm();sbDraw();};
   requestAnimationFrame(sbLoop);
   /* 터치는 손가락에 눈덩이가 가려지지 않게 손가락보다 조금 위를 따라온다 */
   const sbPos=e=>{const r=sbCv.getBoundingClientRect();return {x:(e.clientX-r.left)/r.width*SBW,y:(e.clientY-r.top)/r.height*SBH-(e.pointerType==='mouse'?0:56)};};

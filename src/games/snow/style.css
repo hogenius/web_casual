@@ -1,5 +1,6 @@
 #sbCv{width:min(100%,600px,calc((100svh - 40px)*5/6));margin:0 auto;aspect-ratio:5/6;display:block;border:3px solid #1b1a17;border-radius:18px;touch-action:none;cursor:grab;box-shadow:5px 5px 0 #1b1a17;background:#a9d48a;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 #sbCv:active{cursor:grabbing}
+#sbAlarm{position:fixed;inset:0;z-index:50;pointer-events:none;opacity:0;background:radial-gradient(ellipse at center,rgba(255,40,40,.1) 35%,rgba(255,30,30,.38) 100%)}
 .sbPad{display:none;position:relative;height:150px;margin-top:14px;border:3px solid #1b1a17;border-radius:18px;background:#dff0fa;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;overflow:hidden}
 .sbPad span{position:absolute;left:14px;top:10px;max-width:88px;line-height:1.35;word-break:keep-all;font-family:Jua,sans-serif;font-size:15px;color:#4a6472;pointer-events:none}
 #sbBase{position:absolute;left:50%;top:50%;width:112px;height:112px;margin:-56px 0 0 -56px;border:3px dashed #6d93a8;border-radius:50%;background:#fff;pointer-events:none}
