@@ -38,18 +38,17 @@
   $('#jcUndo').onclick=()=>{if(jc.ph!=='play'||!jc.hist.length)return;jc.cups=jc.hist.pop();jc.sel=-1;jc.moves=Math.max(0,jc.moves-1);jc.pour=null;sfx('plop');jcPaint();};
   $('#jcCup').onclick=()=>{if(jc.ph!=='play'||jc.extra)return;jc.extra=true;jc.hist.push(jc.cups.map(c=>c.slice()));jc.cups.push([]);jc.sel=-1;sfx('place');jcPaint();jcSay(LT('빈 컵이 하나 생겼어요!','Here is an extra empty cup!'));};
   $('#jcReset').onclick=()=>{if(jc.ph!=='play')return;jc.cups=jc.start.map(c=>c.slice());jc.hist=[];jc.sel=-1;jc.moves=0;jc.extra=false;jc.pour=null;sfx('flip');jcPaint();jcSay();};
-  /* 소리(사용자가 들어 보고 고름): 컵 고르기 = '뽁', 따르기 = '졸졸졸'과 '퐁퐁퐁' 중 무작위.
+  /* 소리(사용자가 들어 보고 고름): 컵 고르기 = '뽁', 따르기 = '졸졸졸'('퐁퐁퐁'도 섞어 봤다가 계속 들으면 이상해서 뺌).
      물방울(jcBub)을 하나하나 더해 만든다. 잡음은 모래 소리, 또렷한 음이 같은 간격으로 오르면 닭 소리처럼 들리니 쓰지 않는다 */
   const JCSR=44100,jcBub=(d,t,f,amp,tau,rise)=>{const s=Math.floor(t*JCSR),n=Math.min(d.length-s,Math.floor(tau*6*JCSR));let ph=0;
     for(let i=0;i<n;i++){const u=i/JCSR;ph+=2*Math.PI*f*(1+rise*Math.min(3,u/tau))/JCSR;d[s+i]+=amp*Math.sin(ph)*(1-Math.exp(-u/.0015))*Math.exp(-u/tau);}};
   const jcPourD=k=>.4+k*.1;
   const JCMIX={
     brook(d,k){const L=jcPourD(k);for(let t=0;t<L;t+=.008+Math.random()*.022){const f=340*Math.pow(4,Math.pow(Math.random(),1.6));jcBub(d,t,f,(.25+Math.random()*.75)*Math.min(1,(L-t)*6+.2),14/f,.1);}},
-    drops(d,k){let t=0;for(let i=0;i<2+k;i++){jcBub(d,t,[760,980,680,1100,840,720][i],1,.032,.28);t+=.11+Math.random()*.06;}const e=Math.floor(.061*JCSR);for(let i=e;i<d.length;i++)d[i]+=d[i-e]*.22;},
     pop(d){jcBub(d,0,405,1,.04,.35);jcBub(d,.085,840,.35,.025,.2);}};
   const jcSnd=(id,k,len)=>{if(!cAudio())return;const b=cAC.createBuffer(1,Math.floor(len*JCSR),JCSR),d=b.getChannelData(0);JCMIX[id](d,k);let m=0;for(const v of d)m=Math.max(m,Math.abs(v));
     for(let i=0;i<d.length;i++)d[i]*=.32/m*Math.min(1,(d.length-i)/2000);const s=cAC.createBufferSource();s.buffer=b;s.connect(cAC.destination);s.start(cAC.currentTime);};
-  const jcPourSnd=k=>jcSnd(Math.random()<.5?'brook':'drops',k,jcPourD(k)+.5);
+  const jcPourSnd=k=>jcSnd('brook',k,jcPourD(k)+.5);
   const jcHit=e=>{const r=jcCv.getBoundingClientRect(),x=(e.clientX-r.left)*JCW/r.width,y=(e.clientY-r.top)*JCH/r.height;
     let best=-1,bd=1e9;jcLay().forEach((L,i)=>{const dx=Math.abs(x-L.x),cy=L.yb-L.h/2;if(dx<JCW/jc.cups.length*.6+10&&y>L.yb-L.h-50&&y<L.yb+30){const d=dx+Math.abs(y-cy)*.2;if(d<bd){bd=d;best=i;}}});return best;};
   jcCv.addEventListener('pointerdown',e=>{e.preventDefault();if(!jc.on){jcStart();return;}if(jc.ph!=='play')return;const i=jcHit(e);if(i<0){jc.sel=-1;return;}
