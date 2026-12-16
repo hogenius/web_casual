@@ -1,0 +1,15 @@
+<section id="v-fishing" hidden>
+<div class="band wrap">
+<div class="top"><a class="back" href="#" data-en="← Playground">← 놀이터</a><h2 data-en="Solcat Ice Fishing">솔캣 얼음낚시</h2></div>
+<p class="lead" data-en="Hold to let the line down, let go to bring it up. That's all! Fish that touch the line hang on in a row, up to 5. Bring them up to the hole and you score their points times how many you caught: three 1-point fish together make 3 × 3 = 9! The deeper, the more points. But a long line bumps into things easily. Touch an old boot or the playful seal and every fish on the line gets away and you lose a moment. You have 60 seconds! Computers: mouse, space bar or the ↓ key.">누르고 있으면 낚싯줄이 내려가고, 떼면 올라와요. 이것만 알면 돼요! 줄에 닿은 물고기는 줄줄이 매달려요(최대 5마리). 얼음 구멍까지 올리면 물고기 점수를 더해서 마릿수만큼 곱해요. 1점짜리 3마리를 한 번에 올리면 3 × 3 = 9점! 깊은 곳 물고기일수록 점수가 커요. 하지만 줄이 길면 잘 부딪혀요. 헌 장화나 장난꾸러기 물범에 닿으면 매달린 물고기가 모두 도망가고 잠깐 쉬어야 해요. 시간은 60초! 컴퓨터는 마우스나 스페이스, ↓ 키예요.</p>
+<div class="stage">
+<div class="chBox"><canvas id="fsCv"></canvas><button id="fsBtn" type="button"><svg viewBox="0 0 34 48" aria-hidden="true"><path d="M13 3v27a6 6 0 1 1-10-4" fill="none" stroke="#1b1a17" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M27 12v26M20 31l7 8 6-8" fill="none" stroke="#e0405a" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-en="Hold: down · Let go: up">누르면 아래로 · 떼면 위로</span></button></div>
+<div class="panel">
+<div class="chStat"><span data-en="Score">점수</span><span class="big" id="fsScore">0</span></div>
+<div class="chStat"><span id="fsBestLine" style="font-size:16px;color:var(--mute)"></span></div>
+<p class="cmsg" id="fsMsg" aria-live="polite"></p>
+<div class="row"><button class="btn" id="fsGo" type="button"></button><button class="btn ghost" type="button" data-snd></button></div>
+</div>
+</div>
+</div>
+</section>
