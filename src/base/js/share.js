@@ -24,7 +24,7 @@
     ramen:()=>S.best!=null&&LT(`최고 ${S.best}점!`,`My best is ${S.best} pts!`),
     pizza:()=>S.pizzaBest&&LT(`동그라미 ${S.pizzaBest.toFixed(1)}점!`,`My circle scored ${S.pizzaBest.toFixed(1)}!`),
     gugu:()=>S.gugu.best&&LT(`손님 ${S.gugu.best}명 태웠어!`,`I carried ${S.gugu.best} riders!`),
-    chop:()=>S.chop.best&&LT(`${S.chop.best.toLocaleString('ko-KR')}점!`,`I scored ${S.chop.best.toLocaleString('en-US')}!`),
+    chop:()=>S.chop.ta?LT(`솔캣 채소 썰기에서 10초 동안 과일 ${S.chop.ta}개를 썰었어요!`,`I sliced ${S.chop.ta} fruits in 10 seconds in Solcat Chop Chop!`):S.chop.best&&LT(`${S.chop.best.toLocaleString('ko-KR')}점!`,`I scored ${S.chop.best.toLocaleString('en-US')}!`),
     kitchen:()=>{const n=S.found.length-fresh().found.length;return n>0&&LT(`한식 ${n}개 발견!`,`I discovered ${n} dishes!`);},
     fart:()=>S.fart.found.length&&LT(`방구 ${S.fart.found.length}가지 모았어!`,`I collected ${S.fart.found.length} farts!`),
     clock:()=>{const b=S.clock.best[S.clock.lv];return b&&LT(`${ckLvName(S.clock.lv)} ⭐${b.ok}개!`,`${ckLvName(S.clock.lv)}: ⭐${b.ok}!`);},
