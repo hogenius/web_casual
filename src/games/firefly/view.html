@@ -1,0 +1,15 @@
+<section id="v-firefly" hidden>
+<div class="band wrap">
+<div class="top"><a class="back" href="#" data-en="← Playground">← 놀이터</a><h2 data-en="Solcat Firefly Path">솔캣 반딧불 길</h2></div>
+<p class="lead" data-en="Watch the leader firefly light up flowers on the way home. When the lights go out, link the same flowers in the same order. Draw with your finger or tap them one by one. A wrong flower costs one heart, and the right one blinks so you can go on from there. There is no time limit! Computers: mouse, or arrow keys and space.">대장 반딧불이가 꽃을 밝히며 집까지 가는 길을 잘 보세요. 불이 꺼지면 같은 차례로 꽃을 이어요. 손가락으로 죽 그어도 되고, 하나씩 눌러도 돼요. 틀리면 하트가 하나 줄고, 맞는 꽃이 반짝여요. 거기부터 이어 가면 돼요. 시간 제한은 없어요! 컴퓨터는 마우스나 방향키와 스페이스예요.</p>
+<div class="stage">
+<div class="chBox"><canvas id="ffCv"></canvas><button id="ffPeek" type="button"><svg viewBox="0 0 48 34" aria-hidden="true"><path d="M3 17Q24-9 45 17Q24 43 3 17z" fill="#fff" stroke="#1b1a17" stroke-width="4" stroke-linejoin="round"/><circle cx="24" cy="17" r="8" fill="#1b1a17"/><circle cx="27" cy="14" r="3" fill="#fff27a"/></svg><span id="ffPeekT"></span></button></div>
+<div class="panel">
+<div class="chStat"><span data-en="Stages cleared">깬 단계</span><span class="big" id="ffScore">0</span></div>
+<div class="chStat"><span id="ffBestLine" style="font-size:16px;color:var(--mute)"></span></div>
+<p class="cmsg" id="ffMsg" aria-live="polite"></p>
+<div class="row"><button class="btn" id="ffGo" type="button"></button><button class="btn ghost" type="button" data-snd></button></div>
+</div>
+</div>
+</div>
+</section>

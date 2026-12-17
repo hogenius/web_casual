@@ -39,6 +39,7 @@ src/games/<게임>/           card.html 홈 카드, view.html 화면, style.css 
 | `const ITEMS` | 도토리 공장 구매 항목 10종 (sq/tree/belt/owl/rocket/moonfarm/timem/fleet/bhole/multi, 가격 ×1.12). id = 아이콘 `<symbol id>` (sq만 squirrel). `NEWS`는 누적 단계별 소식 |
 | `mult`, `needTotal` | 도토리 환생: `A.rebirths`(유지) 1번마다 생산·클릭 +100%(배율 1+횟수). 환생 조건 이번 판 누적 `A.total` ≥ 3,000×(횟수+1). 시장 버튼 게이지는 CSS 변수 `--p`. 초등학생 대상이라 밸런스는 후하게 |
 | `const views` | 해시 라우팅 대상 화면 목록 |
+| `ff` (`src/games/firefly/`) | 반딧불 길: 단계 표 `FFLV`, 들판 만들기 `ffField`(꽃 자리 `ffPlace`, 길 `ffRoute`), 꽃 고르기 `ffPick`, 긋기 판정 `ffMove`, 한 프레임 `ffStep`. 숫자는 `tools/specs/firefly.md` |
 | `fs` (`src/games/fishing/`) | 얼음낚시: 물고기 표 `FSK`, 단계 표 `FSLV`, 한 프레임 `fsStep`, 닿음 `fsTouch`, 올리기 `fsLand`(점수 합 × 마릿수), 걸림 `fsSnag`. 숫자는 `tools/specs/fishing.md` |
 | `hn` (`src/games/horn/`) | 빙하 나팔: 빠르기 표 `HNLV`, 묶음 크기 `HNSZ`, 가락 목록 `HNMEL`(파는 솔솔파미도에만), 묶음 만들기 `hnSpawn`, 펭귄 따라 부르기 `hnDone`, 반주 `hnBand`, 누르기 `hnPress`, 하트 `hnBad`. 숫자는 `tools/specs/horn.md` |
 | `sb` (`src/games/snow/`) | 눈덩이 굴리기: 눈밭 칸 `sb.g`(12px, 0 풀밭~1 눈), `sbClear`가 먹은 양을 돌려줌, `sbGoal` 목표 크기, `sbStack` 몸통·머리 올리기. 숫자는 `tools/specs/snow.md` |
