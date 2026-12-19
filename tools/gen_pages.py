@@ -11,10 +11,22 @@ import html
 import json
 import os
 import re
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from page_extra import EXTRA, THEMES  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
-LASTMOD = '2026-12-15'
+LASTMOD = '2026-12-19'
+
+# 새 게임이 아닌 큰 변경만 적는다(새 게임은 홈 카드 data-date로 자동). 최신이 위.
+NOTES = [
+    ('2026-12-19', '게임마다 부모님·선생님 안내와 놀고 나서 나눌 이야기를 덧붙이고, 주제별 놀이 모음과 사이트 소개 페이지를 만들었어요.'),
+    ('2026-12-19', '솔캣 블록 바구니: 모형이 천천히 저절로 돌고, 화면에 보이는 블록만 바구니에 담기도록 바뀌었어요. 단계가 오르면 모형 속 블록과 함정 바구니가 나와요.'),
+    ('2026-12-16', '솔캣 채소 썰기에 10초 타임어택 모드가 생겼어요.'),
+    ('2026-12-11', '놀이마다 설명서 페이지가 생겼어요.'),
+]
 
 # 게임별 글: how(놀이 방법), good(이런 점이 좋아요), tip(꿀팁)
 PAGES = {
@@ -442,9 +454,110 @@ ol,ul{padding-left:1.4em}li{margin:4px 0;word-break:keep-all}
 .en{color:var(--mute);font-size:15px;border-top:2px solid var(--line);margin-top:34px;padding-top:12px}
 .more{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;padding:0;list-style:none}
 .more a{display:block;padding:10px 14px;border:2px solid var(--line);border-radius:12px;text-decoration:none;background:var(--panel);font-family:Jua,sans-serif}
+h3{font-family:Jua,sans-serif;font-size:21px;margin:22px 0 4px}p{word-break:keep-all}
+.facts{list-style:none;padding:0}.facts b{display:inline-block;min-width:6.5em}
+.glist{list-style:none;padding:0;display:grid;gap:12px}.glist li{border:2px solid var(--line);border-radius:14px;padding:12px 16px;background:var(--panel)}.glist a.t{font-family:Jua,sans-serif;font-size:21px}
 footer{text-align:center;color:var(--mute);font-size:14px;margin-top:40px}
 @media(max-width:640px){.hero{grid-template-columns:1fr}.hero .art{order:-1}.hero .art svg{min-height:180px;max-height:220px}}
 '''
+
+
+FOOTNAV = ('<a href="/about/">사이트 소개</a> · <a href="/news/">업데이트 기록</a> · 주제별 놀이: '
+           + ' · '.join(f'<a href="/theme/{k}/">{t["name"]}</a>' for k, t in THEMES.items()))
+
+
+def shell(title, desc, url, body, lang_en=''):
+    esc = html.escape
+    return f'''<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(desc)}">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="솔캣 놀이터">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(desc)}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="https://solcat.my/og.png">
+<meta property="og:locale" content="ko_KR">
+{HEAD_COMMON}
+<style>{CSS}</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">{LOGO}</svg>
+<main>
+<div class="top"><a class="home" href="/">솔캣<svg aria-hidden="true"><use href="#logo"/></svg>놀이터</a><a href="/">모든 놀이 보기 →</a></div>
+{body}
+{lang_en}
+<footer>{FOOTNAV}<br>로그인 없이 바로 노는 웹 장난감 · <a href="/privacy.html">개인정보처리방침</a><br>© 2026 솔캣 놀이터 · solcat.my</footer>
+</main>
+</body>
+</html>
+'''
+
+
+def glist(vs):
+    return '<ul class="glist">' + ''.join(
+        f'<li><a class="t" href="/{v}/">{card(v)["ko"]}</a> <small>· {EXTRA[v]["age"]} · {EXTRA[v]["mins"]}</small><br>'
+        f'{html.escape(PAGES[v]["desc"])} <a href="/#{v}">바로 놀기 →</a></li>' for v in vs) + '</ul>'
+
+
+def theme_page(k):
+    t = THEMES[k]
+    vs = [v for v in ORDER if k in EXTRA[v]['tags']]
+    others = ' · '.join(f'<a href="/theme/{o}/">{THEMES[o]["name"]}</a>' for o in THEMES if o != k)
+    body = (f'<h1>{t["name"]}</h1><p class="lede">{html.escape(t["intro"])}</p>'
+            f'<p>이 주제의 놀이 {len(vs)}개예요. 이름을 누르면 놀이 설명서로, "바로 놀기"를 누르면 게임으로 가요.</p>'
+            f'{glist(vs)}<h2>다른 주제</h2><p>{others}</p>')
+    en = f'<section class="en" lang="en"><b>{t["en"]}</b> — {len(vs)} free browser games for kids. No login needed.</section>'
+    return shell(f'{t["name"]} - 솔캣 놀이터', t['intro'], f'https://solcat.my/theme/{k}/', body, en)
+
+
+def about_page():
+    n = len(ORDER)
+    themes = ''.join(f'<li><a href="/theme/{k}/">{t["name"]}</a> ({sum(k in EXTRA[v]["tags"] for v in ORDER)}개)</li>' for k, t in THEMES.items())
+    body = f'''<h1>솔캣 놀이터 소개</h1>
+<p class="lede">솔캣 놀이터는 아빠가 아이와 함께 놀려고 하나씩 직접 만든 작은 웹 게임 모음이에요. 지금 {n}개의 놀이가 있고, 아이가 재미있어하는 것과 어려워하는 것을 보며 계속 고치고 늘려 가고 있어요.</p>
+<h2>이런 마음으로 만들어요</h2>
+<ul>
+<li><b>초등학생 눈높이</b>: 무섭거나 폭력적인 장면, 뽑기·결제처럼 도박을 닮은 요소는 넣지 않아요.</li>
+<li><b>로그인 없이 바로</b>: 가입도, 앱 설치도 필요 없어요. 휴대폰, 태블릿, 컴퓨터 브라우저에서 모두 돌아가요.</li>
+<li><b>개인정보를 받지 않아요</b>: 점수 같은 기록은 이 기기의 브라우저에만 저장돼요. 자세한 내용은 <a href="/privacy.html">개인정보처리방침</a>에 있어요.</li>
+<li><b>직접 만든 게임만</b>: 그림, 소리, 이름, 규칙을 모두 새로 만들어요. 다른 게임의 캐릭터나 그림을 가져오지 않아요.</li>
+<li><b>놀면서 배우기</b>: 구구단, 시계 보기, 맞춤법, 속담처럼 학교에서 배우는 것과 이어지는 놀이가 많아요. 그래도 공부보다 놀이가 먼저예요.</li>
+<li><b>한국어와 영어</b>: 모든 놀이를 한국어와 영어로 할 수 있어요.</li>
+</ul>
+<h2>어떻게 만들어요?</h2>
+<p>새 놀이는 먼저 규칙과 숫자(속도, 시간, 난이도)를 기획서로 정하고, 자동으로 수십 번 플레이해 보는 테스트 프로그램으로 "이길 수 있는지, 너무 어렵지 않은지, 휴대폰 화면에 다 들어가는지"를 확인한 뒤에 올려요. 그다음 아이가 직접 해 보고 말해 준 것을 반영해 고쳐요.</p>
+<h2>주제별로 골라 보세요</h2>
+<ul>{themes}</ul>
+<h2>소식과 문의</h2>
+<p>무엇이 새로 생기고 바뀌었는지는 <a href="/news/">업데이트 기록</a>에 날짜별로 적어 둬요. 고쳤으면 하는 점이나 궁금한 점은 <a href="https://github.com/hogenius/web_casual/issues">GitHub 이슈</a>로 남겨 주세요.</p>'''
+    en = '<section class="en" lang="en"><b>About Solcat Playground</b> — a small collection of original web games a dad makes for his kid. No login, no personal data, playable in Korean and English.</section>'
+    return shell('솔캣 놀이터 소개', f'아빠가 아이와 함께 놀려고 직접 만든 웹 게임 {n}개. 로그인 없이, 개인정보 없이, 놀면서 배우는 초등학생 놀이터예요.',
+                 'https://solcat.my/about/', body, en)
+
+
+def news_page():
+    dates = {}
+    for v in ORDER:
+        d = re.search(r'<a class="card" href="#' + v + r'" data-date="([0-9-]+)"', SRC).group(1)
+        dates.setdefault(d, []).append(v)
+    items = {}
+    for d, vs in dates.items():
+        items.setdefault(d, []).append('새 놀이: ' + ', '.join(f'<a href="/{v}/">{card(v)["ko"]}</a>' for v in vs))
+    for d, t in NOTES:
+        items.setdefault(d, []).append(html.escape(t))
+    def kd(d):
+        y, m, dd = d.split('-')
+        return f'{y}년 {int(m)}월 {int(dd)}일'
+    body = '<h1>업데이트 기록</h1><p class="lede">솔캣 놀이터에 새로 생긴 놀이와 바뀐 점을 날짜별로 적어요.</p>' + ''.join(
+        f'<h2>{kd(d)}</h2><ul>' + ''.join(f'<li>{t}</li>' for t in items[d]) + '</ul>' for d in sorted(items, reverse=True))
+    en = '<section class="en" lang="en"><b>Updates</b> — new games and changes on Solcat Playground, newest first.</section>'
+    return shell('업데이트 기록 - 솔캣 놀이터', '솔캣 놀이터에 새로 생긴 놀이와 바뀐 점을 날짜별로 정리한 기록이에요.',
+                 'https://solcat.my/news/', body, en)
 
 
 def page(v):
@@ -452,6 +565,8 @@ def page(v):
     title = f'{c["ko"]} - 솔캣 놀이터'
     url = f'https://solcat.my/{v}/'
     more = ''.join(f'<li><a href="/{o}/">{card(o)["ko"]}</a></li>' for o in ORDER if o != v)
+    x = EXTRA[v]
+    themes = ' · '.join(f'<a href="/theme/{t}/">{THEMES[t]["name"]}</a>' for t in x['tags'])
     how = ''.join(f'<li>{x}</li>' for x in p['how'])
     good = ''.join(f'<li>{x}</li>' for x in p['good'])
     esc = html.escape
@@ -499,11 +614,17 @@ def page(v):
 <ul>{good}</ul>
 <h2>꿀팁</h2>
 <p class="tip">💡 {esc(p['tip'])}</p>
+<h2>부모님·선생님께</h2>
+<ul class="facts"><li><b>권장 나이</b> {x['age']} (참고용이에요)</li><li><b>한 판 시간</b> {x['mins']}</li><li><b>주제</b> {themes}</li><li><b>준비물</b> 없음 · 로그인 없음 · 개인정보를 받지 않아요</li></ul>
+<h3>놀고 나서 이야기해 봐요</h3>
+<p>{esc(x['talk'])}</p>
+<h3>이렇게 같이 해 보세요</h3>
+<p>{esc(x['use'])}</p>
 <p><a class="play" href="/#{v}">▶ {c['ko']} 하러 가기</a></p>
 <section class="en" lang="en"><b>{esc(c['en'])}</b> — {esc(c['blurb_en'])} Free to play in your browser, no login needed. <a href="/#{v}">Play now →</a></section>
 <h2>다른 놀이</h2>
 <ul class="more">{more}</ul>
-<footer>로그인 없이 바로 노는 웹 장난감 · <a href="/privacy.html">개인정보처리방침</a><br>© 2026 솔캣 놀이터 · solcat.my</footer>
+<footer>{FOOTNAV}<br>로그인 없이 바로 노는 웹 장난감 · <a href="/privacy.html">개인정보처리방침</a><br>© 2026 솔캣 놀이터 · solcat.my</footer>
 </main>
 </body>
 </html>
@@ -529,6 +650,12 @@ p{{margin:0;font-size:28px;font-weight:700;line-height:1.45;word-break:keep-all}
 
 def main():
     assert sorted(PAGES) == sorted(ORDER), set(PAGES) ^ set(ORDER)
+    assert sorted(EXTRA) == sorted(ORDER), set(EXTRA) ^ set(ORDER)
+    assert all(t in THEMES for v in ORDER for t in EXTRA[v]['tags'])
+    extra = [('about', about_page()), ('news', news_page())] + [('theme/' + k, theme_page(k)) for k in THEMES]
+    for d, h in extra:
+        os.makedirs(os.path.join(ROOT, d), exist_ok=True)
+        open(os.path.join(ROOT, d, 'index.html'), 'w', encoding='utf-8', newline='\n').write(h)
     os.makedirs(os.path.join(ROOT, 'og'), exist_ok=True)
     os.makedirs(os.path.join(ROOT, 'tools', 'og_src'), exist_ok=True)
     for v in ORDER:
@@ -537,6 +664,7 @@ def main():
         open(os.path.join(d, 'index.html'), 'w', encoding='utf-8', newline='\n').write(page(v))
         open(os.path.join(ROOT, 'tools', 'og_src', v + '.html'), 'w', encoding='utf-8', newline='\n').write(og(v))
     urls = [('https://solcat.my/', 'weekly', '1.0')] + [(f'https://solcat.my/{v}/', 'monthly', '0.8') for v in ORDER] \
+        + [(f'https://solcat.my/{d}/', 'weekly' if d == 'news' else 'monthly', '0.6') for d, _ in extra] \
         + [('https://solcat.my/privacy.html', 'yearly', '0.2')]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
         f'  <url>\n    <loc>{u}</loc>\n    <lastmod>{LASTMOD}</lastmod>\n    <changefreq>{f}</changefreq>\n    <priority>{pr}</priority>\n  </url>\n'
