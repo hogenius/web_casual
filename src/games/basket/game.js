@@ -167,7 +167,7 @@
     :LT('맨 앞 바구니를 누르면 받침에 올라가 화면에 보이는 같은 색 블록을 모아요.','Tap a front basket to put it on the stand. It collects blocks of its color that you can see.');};
   const vbPaint=()=>{$('#vbScore').textContent=vb.won?S.basket.lv-1:S.basket.lv;$('#vbBestLine').textContent=S.basket.best?LT(`최고 ${S.basket.best}단계까지 깼어요`,`Best: ${S.basket.best} cleared`):'';
     $('#vbMoreT').textContent=LT(`한 칸 더 (${vb.extra}번)`,`One more spot (${vb.extra})`);$('#vbMore').disabled=vb.won||!vb.extra;
-    $('#vbRetry').textContent=vb.won?LT('다음 단계','Next stage'):LT('다시 하기','Try again');$('#vbRetry').classList.toggle('go',vb.won);
+    $('#vbRetry').textContent=vb.won?LT('다음 단계','Next stage'):LT('다시 하기','Try again');$('#vbRetry').classList.toggle('go',vb.won);$('#vbPrev').disabled=S.basket.lv<=1;
     if(vb.g){const m=VBM[vb.g.B.mi];vbCv.setAttribute('aria-label',LT(`${m.ko} 블록 모형과 바구니`,`${m.en} block model and baskets`));}};
   LANGCB.push(()=>{vbPaint();vbSay();});
   /* ---- 조작: 끌면 돌리기, 맨 앞 바구니 누르기 ---- */
@@ -187,6 +187,8 @@
     if(r){e.preventDefault();vb.idle=0;vb.yaw+=r[0];vb.pitch=Math.max(-.17,Math.min(.61,vb.pitch+r[1]));return;}
     if(e.key===' '){e.preventDefault();if(vb.won)vbRetry();else if(vb.stuck)vbMore();}});
   $('#vbMore').onclick=vbMore;$('#vbRetry').onclick=vbRetry;
+  /* 이전 단계: 다음에 할 단계의 바로 앞 단계(깬 직후면 방금 깬 단계)를 다시 한다 */
+  $('#vbPrev').onclick=()=>{if(S.basket.lv<=1)return;S.basket.lv--;save();vbNew();vbPaint();$('#vbPrev').blur();};
   $('#vbReset').onclick=()=>{if(S.basket.lv===1&&!vb.won)return;S.basket.lv=1;save();vbNew();$('#vbReset').blur();};
   /* ---- 그리기 ---- */
   const vbRGB=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16));
