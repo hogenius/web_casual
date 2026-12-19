@@ -58,11 +58,14 @@ async T => {
   T.tap('#vbMore'); T.frame(); res.한칸더 = g('vb.cap') === g('vb.g.cap') + 1 && g('vb.extra') === 0 && !g('vb.stuck') && document.querySelector('#vbMore').disabled;
   res.여섯째칸 = g('vbPick(1)') && g('vb.cols[1].length') === g('vb.g.cols[1].length') - 1 && g('vb.tray.slice(0,vb.g.cap).every(b=>b&&b.c===99)'); T.step(.4); await T.shot('한칸더');
   /* 이전 단계: 3단계에서 누르면 2단계(2번째 모형), 깬 직후(won, lv는 이미 다음)면 방금 깬 단계, 1단계면 꺼짐 */
-  { const keep = g('S.basket.lv'); g('S.basket.lv=3;vbNew();vbPaint()'); T.frame(); T.tap('#vbPrev'); T.frame();
+  { const keep = g('S.basket.lv'), keepBest = g('S.basket.best||0'); g('S.basket.lv=3;vbNew();vbPaint()'); T.frame(); T.tap('#vbPrev'); T.frame();
     const a = g('S.basket.lv') === 2 && !g('vb.won') && JSON.parse(localStorage.getItem('ttanjit-lab')).basket.lv === 2;
     g('S.basket.lv=5;vb.won=true;vbPaint()'); T.tap('#vbPrev'); T.frame(); const b = g('S.basket.lv') === 4 && !g('vb.won');
     g('S.basket.lv=1;vbNew();vbPaint()'); T.frame(); const c = g("$('#vbPrev').disabled");
-    res.이전단계 = a && b && c; g(`S.basket.lv=${keep};save();vbNew();vbPaint()`); T.frame(); }
+    g('S.basket.best=4;S.basket.lv=2;vbNew();vbPaint()'); T.frame(); T.tap('#vbNext'); T.frame(); const d = g('S.basket.lv') === 3;
+    T.tap('#vbNext'); T.frame(); const e = g('S.basket.lv') === 4; T.tap('#vbNext'); T.frame(); const f = g('S.basket.lv') === 5 && g("$('#vbNext').disabled");
+    T.tap('#vbNext'); T.frame(); res.다음단계버튼 = d && e && f && g('S.basket.lv') === 5;
+    res.이전단계 = a && b && c; g(`S.basket.best=${keepBest};S.basket.lv=${keep};save();vbNew();vbPaint()`); T.frame(); }
   T.tap('#vbRetry'); T.frame(); res.다시하기 = trayN() === 0 && g('vb.cap') === g('vb.g.cap') && g('vb.extra') === 1 && g('[...vb.on].every(v=>v)') && !g('vb.stuck');
 
   /* 끌어서 돌리기: 바구니는 안 눌림 */
@@ -100,6 +103,6 @@ async T => {
   const vs = res.보이는것만; res.보이는것만ok = vs.넓게보임 > 300 && vs.놓침 <= vs.넓게보임 * .02 && vs.안보이는데봄 <= vs.블록 * .03;
   g('S.basket.lv=1,S.basket.best=1,save(),vbNew(),0');
 
-  res.ok = genOk && ['겉블록', '보이는것만ok', '연출끝나야비움', '숨음알림', '저절로돌기', '첫판', '뒤는안눌림', '순서대로풀림', '다날아감', '저장', '다음단계', '막힘', '한칸더', '여섯째칸', '다시하기', '이전단계', '돌리기', '끌면안올라감', '키보드', '한화면'].every(k => res[k]) && res.그리기ms < 6;
+  res.ok = genOk && ['겉블록', '보이는것만ok', '연출끝나야비움', '숨음알림', '저절로돌기', '첫판', '뒤는안눌림', '순서대로풀림', '다날아감', '저장', '다음단계', '막힘', '한칸더', '여섯째칸', '다시하기', '이전단계', '다음단계버튼', '돌리기', '끌면안올라감', '키보드', '한화면'].every(k => res[k]) && res.그리기ms < 6;
   return res;
 }
