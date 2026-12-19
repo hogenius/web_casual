@@ -31,12 +31,17 @@ async T => {
   /* 정한 순서대로 풀기: 그 바구니 앞을 막은 바구니(함정)는 먼저 올려 둔다(vbCheck와 같은 길).
      겉에 있는데 안 보여서 못 채우면 돌려서(손 떼면 저절로 돎) 채워질 때까지 기다림 */
   let solveOk = true, turned = 0, hideMsg = true;
-  const tapK = k => { for (;;) { const ci = g(`vb.cols.findIndex(q=>q.some(b=>b.k===${k}))`); if (ci < 0) return true;
+  /* 받침이 꽉 찼는데 다 찬 바구니가 블록을 받는 중이면 연출이 끝나 칸이 빌 때까지 기다림 */
+  const waitSlot = () => { for (let w = 0; w < 60 && g('vb.tray.slice(0,vb.cap).every(Boolean)&&vb.tray.some(b=>b&&b.need<=0)'); w++) T.step(.1); };
+  const tapK = k => { for (;;) { const ci = g(`vb.cols.findIndex(q=>q.some(b=>b.k===${k}))`); if (ci < 0) return true; waitSlot();
     const fk = g(`vb.cols[${ci}][0].k`); tapAt(...front(ci)); if (g('vb.stuck')) return false;
     if (g('vb.hide')) { turned++; if (!/돌려/.test(document.querySelector('#vbMsg').textContent)) hideMsg = false; for (let w = 0; w < 30 && g('vb.hide'); w++) T.step(1); }
     if (fk === k) return true; } };
   for (let k = 0; k < g('vb.g.seq.length'); k++) {
     if (!tapK(k)) { solveOk = false; break; }
+    /* 첫 바구니: 규칙상 다 찼어도 블록이 다 날아올 때까지 받침 칸을 차지하고, 다 오면 칸이 빔 */
+    if (k === 0) { const s0 = g('vb.tray.findIndex(b=>b&&b.k===0)'); const held = s0 >= 0 && g(`vb.tray[${s0}].need`) === 0 && g('vb.fly.length') > 0;
+      for (let w = 0; w < 60 && g('vb.fly.length'); w++) T.step(.1); T.frame(); res.연출끝나야비움 = held && g(`!vb.tray[${s0}]`) && !g('vb.stuck'); }
     if (k === 2) { T.step(.15); await T.shot('모으는중'); }
     T.step(.05);
   }
@@ -89,6 +94,6 @@ async T => {
   const vs = res.보이는것만; res.보이는것만ok = vs.넓게보임 > 300 && vs.놓침 <= vs.넓게보임 * .02 && vs.안보이는데봄 <= vs.블록 * .03;
   g('S.basket.lv=1,S.basket.best=1,save(),vbNew(),0');
 
-  res.ok = genOk && ['겉블록', '보이는것만ok', '숨음알림', '저절로돌기', '첫판', '뒤는안눌림', '순서대로풀림', '다날아감', '저장', '다음단계', '막힘', '한칸더', '여섯째칸', '다시하기', '돌리기', '끌면안올라감', '키보드', '한화면'].every(k => res[k]) && res.그리기ms < 6;
+  res.ok = genOk && ['겉블록', '보이는것만ok', '연출끝나야비움', '숨음알림', '저절로돌기', '첫판', '뒤는안눌림', '순서대로풀림', '다날아감', '저장', '다음단계', '막힘', '한칸더', '여섯째칸', '다시하기', '돌리기', '끌면안올라감', '키보드', '한화면'].every(k => res[k]) && res.그리기ms < 6;
   return res;
 }
