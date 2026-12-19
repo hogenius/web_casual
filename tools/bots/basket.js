@@ -7,6 +7,8 @@ async T => {
   const front = (ci, row = 0) => g(`(()=>{const r=vbColR(${ci},${row});return [r.x+r.w/2,r.y+r.h/2];})()`);
   const trayN = () => g('vb.tray.filter(Boolean).length');
   T.step(.2);
+  /* 가장 큰 판 그리기 시간(실제 시계 new Date). 맨 처음에 잰다: 헤드리스 크롬은 앞에서 많이 그린 뒤엔 밀린 그림을 그리느라 숫자가 크게 튄다. 모형 400개쯤을 한 바퀴 돌리며 60번 */
+  res.그리기ms = g(`(()=>{let mx=0,i0=0;for(const mi of [0,3,5,9]){S.basket.lv=15+mi;vbNew();const t0=new Date().getTime();for(let i=0;i<60;i++){vb.yaw+=.1;vbDraw();}mx=Math.max(mx,(new Date().getTime()-t0)/60);}return +mx.toFixed(2);})()`);
 
   /* 판: 단계마다 모형 10개 × 30판. 블록 수, 색 수, 바구니 크기, 한 바구니씩 올리면 다 풀리는지 */
   res.판 = g(`(()=>{const o={};for(const lv of VBLV){let bad=0,mn=1e9,mx=0,maxB=0;for(let mi=0;mi<VBM.length;mi++)for(let r=0;r<30;r++){const p=vbGen(mi,lv),n=p.B.C.length;mn=Math.min(mn,n);mx=Math.max(mx,n);
@@ -24,15 +26,18 @@ async T => {
   res.첫판 = g('vb.g.B.mi') === 0 && g('vb.cap') === 5 && g('vb.extra') === 1;
   /* 뒤 바구니는 안 눌림, 맨 앞은 받침으로 */
   const q0 = g('vb.cols[0].length'); tapAt(...front(0, 1)); res.뒤는안눌림 = trayN() === 0 && g('vb.cols[0].length') === q0 && g('vb.fly.length') === 0;
-  /* 정한 순서대로 맨 앞을 눌러 풀기: 바구니마다 바로 다 차야 함 */
-  let solveOk = true;
+  /* 정한 순서대로 맨 앞을 눌러 풀기: 안 보여서 못 채우면 돌려서(손 떼고 기다리면 저절로 돎) 다 차야 함 */
+  let solveOk = true, turned = 0, hideMsg = true;
   for (let k = 0; k < g('vb.g.seq.length'); k++) {
     const ci = g(`vb.cols.findIndex(q=>q[0]&&q[0].k===${k})`); if (ci < 0) { solveOk = false; break; }
-    tapAt(...front(ci)); if (trayN() !== 0) { solveOk = false; break; }
+    tapAt(...front(ci));
+    if (trayN() !== 0) { turned++; if (!g('vb.hide') || !/돌려/.test(document.querySelector('#vbMsg').textContent)) hideMsg = false;
+      for (let w = 0; w < 30 && trayN(); w++) T.step(1); }
+    if (trayN() !== 0) { solveOk = false; break; }
     if (k === 2) { T.step(.15); await T.shot('모으는중'); }
     T.step(.05);
   }
-  res.순서대로풀림 = solveOk && g('vb.won') && g('vb.left') === 0;
+  res.순서대로풀림 = solveOk && g('vb.won') && g('vb.left') === 0; res.돌려서채움 = turned; res.숨음알림 = hideMsg;
   T.step(3); res.다날아감 = g('vb.fly.length') === 0 && g('[...vb.vis].every(v=>!v)') && g('vb.done.length') === 0; await T.shot('깸');
   const sv = JSON.parse(localStorage.getItem('ttanjit-lab')).basket; res.저장 = sv.best === 1 && sv.lv === 2;
   tapAt(400, 300); T.frame(); res.다음단계 = !g('vb.won') && g('S.basket.lv') === 2 && g('vb.g.B.mi') === 1;
@@ -48,7 +53,10 @@ async T => {
 
   /* 끌어서 돌리기: 바구니는 안 눌림 */
   const y0 = g('vb.yaw'); ev('pointerdown', 400, 300); ev('pointermove', 450, 310); ev('pointermove', 500, 320); ev('pointerup', 500, 320); T.frame();
-  res.돌리기 = Math.abs(g('vb.yaw') - y0 - 100 * .0105) < .02 && !g('vb.spin') && trayN() === 0;
+  res.돌리기 = Math.abs(g('vb.yaw') - y0 - 100 * .0105) < .02 && g('vb.idle') < .1 && trayN() === 0;
+  /* 손 떼고 2초는 그대로, 그 뒤 천천히 돎 */
+  const y2 = g('vb.yaw'); T.step(2); const still = Math.abs(g('vb.yaw') - y2) < .001; T.step(3);
+  const sp = g('vb.yaw') - y2; res.저절로돌기 = still && sp > .15 && sp < .4;
   /* 바구니 위에서 시작해 끌어도 안 올라감 */
   const [fx, fy] = front(2); ev('pointerdown', fx, fy); ev('pointermove', fx + 60, fy); ev('pointerup', fx + 60, fy); T.frame(); res.끌면안올라감 = trayN() === 0;
   /* 키보드 */
@@ -59,13 +67,25 @@ async T => {
   res.면수 = {};
   for (const lv of [6, 10, 15, 20]) { g(`S.basket.lv=${lv},vbNew(),0`); T.frame(); for (const ci of [0, 1, 2]) tapAt(...front(ci)); T.step(.35); await T.shot(lv + '단계');
     res.면수[lv] = g('vb.faces'); }
-  /* 가장 큰 판 그리기 시간(실제 시계 new Date): 모형 400개쯤을 한 바퀴 돌리며 60번 */
-  res.그리기ms = g(`(()=>{let mx=0,i0=0;for(const mi of [0,3,5,9]){S.basket.lv=15+mi;vbNew();const t0=new Date().getTime();for(let i=0;i<60;i++){vb.yaw+=.1;vbDraw();}mx=Math.max(mx,(new Date().getTime()-t0)/60);}return +mx.toFixed(2);})()`);
   const r = cv.getBoundingClientRect(), mb = document.querySelector('#vbMore').getBoundingClientRect();
   res.한화면 = mb.bottom - r.top <= innerHeight && mb.height >= 48;
   res.바구니px = Math.round(r.width * 150 / 800);
+  /* (그리기 시간을 잰 뒤에: 픽셀 읽기가 뒤 그리기를 느리게 함) 보이는 블록만: 블록마다 다른 색(채널마다 16칸 간격, 경계에서 섞인 색은 버림)으로 실제 그림을 그려 화면에 보이는 블록을 센다.
+     넓게(40px 이상) 보이는 블록은 vbSeen도 보임, vbSeen이 보인다는 블록은 그림에 조금이라도 보임 */
+  res.보이는것만 = g(`(()=>{const c2=document.createElement('canvas');c2.width=800;c2.height=980;const x=c2.getContext('2d',{willReadFrequently:true});let miss=0,extra=0,tot=0,big=0;
+    const keep=[vb.g,vb.on,vb.vis,vb.yaw,vb.pitch];
+    for(let t=0;t<20;t++){const p=vbGen(t%VBM.length,VBLV[t%5]),B=p.B,n=B.C.length,on=new Uint8Array(n).fill(1);for(let i=0;i<n;i++)if(Math.random()<.25&&!B.nb[i].every(j=>j>=0))on[i]=0;
+      vb.g=p;vb.on=on;vb.vis=on;vb.yaw=Math.random()*7;vb.pitch=-.17+Math.random()*.78;const V=vbView(),cam=vbCam();
+      x.fillStyle='#000';x.fillRect(0,0,800,980);const ids=[];for(let i=0;i<n;i++)if(on[i])ids.push([i,V.pt(i)]);ids.sort((a,b)=>a[1][2]-b[1][2]);
+      const off=vbFaceSet.map(fs=>fs.map(o=>{const r=V.rot(...o);return [r[0]*V.k,-r[1]*V.k];})),fw=VBDIR.map(q=>V.rot(...q)[2]>1e-6);
+      for(const [i,[sx,sy]] of ids)for(let d=0;d<6;d++){if(!fw[d])continue;const j=B.nb[i][d];if(j>=0&&on[j])continue;const o=off[d];
+        x.beginPath();x.moveTo(sx+o[0][0],sy+o[0][1]);for(let q=1;q<4;q++)x.lineTo(sx+o[q][0],sy+o[q][1]);x.closePath();x.fillStyle='rgb('+[0,4,8].map(h=>((i+1)>>h&15)*16+8).join()+')';x.fill();}
+      const px=x.getImageData(0,0,800,980).data,cnt=new Map();for(let q=0;q<px.length;q+=4){if(px[q]%16!==8||px[q+1]%16!==8||px[q+2]%16!==8)continue;const id=(px[q]>>4)+(px[q+1]>>4<<4)+(px[q+2]>>4<<8)-1;if(id>=0)cnt.set(id,(cnt.get(id)||0)+1);}
+      for(let i=0;i<n;i++){if(!on[i])continue;const c=cnt.get(i)||0,sn=vbSeen(B,on,i,cam);tot++;if(c>=40){big++;if(!sn)miss++;}if(sn&&!c)extra++;}}
+    [vb.g,vb.on,vb.vis,vb.yaw,vb.pitch]=keep;return {넓게보임:big,놓침:miss,안보이는데봄:extra,블록:tot};})()`);
+  const vs = res.보이는것만; res.보이는것만ok = vs.넓게보임 > 300 && vs.놓침 <= vs.넓게보임 * .02 && vs.안보이는데봄 <= vs.블록 * .03;
   g('S.basket.lv=1,S.basket.best=1,save(),vbNew(),0');
 
-  res.ok = genOk && ['겉블록', '첫판', '뒤는안눌림', '순서대로풀림', '다날아감', '저장', '다음단계', '막힘', '한칸더', '여섯째칸', '다시하기', '돌리기', '끌면안올라감', '키보드', '한화면'].every(k => res[k]) && res.그리기ms < 6;
+  res.ok = genOk && ['겉블록', '보이는것만ok', '숨음알림', '저절로돌기', '첫판', '뒤는안눌림', '순서대로풀림', '다날아감', '저장', '다음단계', '막힘', '한칸더', '여섯째칸', '다시하기', '돌리기', '끌면안올라감', '키보드', '한화면'].every(k => res[k]) && res.그리기ms < 6;
   return res;
 }

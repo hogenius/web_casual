@@ -83,12 +83,22 @@
     /* 바구니는 겉 블록 중 가운데서 먼 것부터 가져간다(겉에서 한 겹씩 벗겨지게) */
     const d=P.map(p=>Math.hypot(...p)),order=[...V.keys()].sort((a,b)=>d[b]-d[a]||a-b),byC={};
     for(const i of order)(byC[C[i]]=byC[C[i]]||[]).push(i);
-    return {mi,N,P,C,nb,byC,R:Math.max(...d)+.9};};
+    return {mi,N,P,C,nb,byC,id,G:[ci,cj,cl],R:Math.max(...d)+.9};};
   /* ---- 규칙: 겉 블록 = 여섯 면 중 하나라도 비어 있는 블록 ---- */
   const vbOpen=(B,on,i)=>B.nb[i].some(j=>j<0||!on[j]);
-  const vbTake=(B,on,c)=>{for(const i of B.byC[c]||[])if(on[i]&&vbOpen(B,on,i))return i;return -1;};
+  /* 화면에 보이는 블록: 카메라 쪽을 향한 빈 면에서(가운데와 네 귀퉁이 근처 중 하나라도) 카메라 쪽으로 곧게 가며 다른 블록에 안 가리면 보임 */
+  const vbSeen=(B,on,i,cam)=>{const N=B.N,[gi,gj,gl]=B.G,P=B.P[i],L=B.R*2;
+    for(let d=0;d<6;d++){const n=VBDIR[d],dot=n[0]*cam[0]+n[1]*cam[1]+n[2]*cam[2];if(dot<.02)continue;const j=B.nb[i][d];if(j>=0&&on[j])continue;
+      const u=VBDIR[(d+2)%6],v=VBDIR[(d+4)%6];
+      for(const [a,b] of [[0,0],[.3,.3],[-.3,.3],[.3,-.3],[-.3,-.3]]){let x=P[0]+n[0]*.5+u[0]*a+v[0]*b,y=P[1]+n[1]*.5+u[1]*a+v[1]*b,z=P[2]+n[2]*.5+u[2]*a+v[2]*b,hit=false;
+        for(let t=.05;t<L;t+=.25){const X=Math.round(x+cam[0]*t+gi),Y=Math.round(y+cam[1]*t+gj),Z=Math.round(z+cam[2]*t+gl);if(X<0||Y<0||Z<0||X>=N||Y>=N||Z>=N)break;
+          const k=B.id[X+N*(Y+N*Z)];if(k>=0&&k!==i&&on[k]){hit=true;break;}}
+        if(!hit)return true;}}
+    return false;};
+  /* see가 있으면 화면에 보이는 블록만(놀 때), 없으면 겉 블록 모두(판 만들기·막힘 판정) */
+  const vbTake=(B,on,c,see)=>{for(const i of B.byC[c]||[])if(on[i]&&vbOpen(B,on,i)&&(!see||see(i)))return i;return -1;};
   /* 받침 바구니들이 왼쪽부터 돌아가며 한 개씩 가져간다. 다 찬 바구니는 받침에서 내린다. 가져간 [블록, 바구니]를 out에 */
-  const vbSettle=(B,on,tray,out)=>{for(let ch=true;ch;){ch=false;for(let s=0;s<tray.length;s++){const b=tray[s];if(!b||b.need<=0)continue;const i=vbTake(B,on,b.c);if(i<0)continue;
+  const vbSettle=(B,on,tray,out,see)=>{for(let ch=true;ch;){ch=false;for(let s=0;s<tray.length;s++){const b=tray[s];if(!b||b.need<=0)continue;const i=vbTake(B,on,b.c,see);if(i<0)continue;
     on[i]=0;b.need--;ch=true;if(out)out.push([i,b]);if(!b.need)tray[s]=null;}}};
   /* ---- 판 만들기: 겉에 보이는 색 하나를 골라 바구니 하나로 가져갈 수 있는 만큼 → 차례(seq)를 4줄에 나눠 담는다 ---- */
   const vbGen=(mi,lv)=>{const B=vbBuild(mi,lv[1]),n=B.C.length,on=new Uint8Array(n).fill(1),seq=[];let left=n;
@@ -109,29 +119,36 @@
     if(k==='win'){[523.25,659.25,783.99,1046.5,1318.5].forEach((f,i)=>vbBox(f,t+i*.09,.18));[1046.5,1318.5,1568].forEach((f,i)=>vbBox(f,t+.58,i?.11:.13));}};
   /* ---- 상태 ---- */
   const vb={g:null,on:null,vis:null,cols:[],tray:[],done:[],cap:VBCAP,extra:1,left:0,won:false,wonT:0,winSnd:false,stuck:false,
-    yaw:-.5,pitch:.38,spin:true,drag:null,fly:[],fx:[],clock:0,lastPop:0,faces:0};
+    yaw:-.5,pitch:.38,idle:99,hide:false,seen:[0,0],drag:null,fly:[],fx:[],clock:0,lastPop:0,faces:0};
   const vbStart=g=>{const n=g.B.C.length;Object.assign(vb,{g,on:new Uint8Array(n).fill(1),vis:new Uint8Array(n).fill(1),cols:g.cols.map(q=>q.map(b=>({...b,need:b.n,got:0,q:0,t:1}))),
-    tray:Array(6).fill(null),done:[],cap:VBCAP,extra:1,left:n,won:false,wonT:0,winSnd:false,stuck:false,drag:null,fly:[],fx:[]});vbPaint();vbSay();};
-  const vbNew=()=>{const lv=S.basket.lv;vbStart(vbGen((lv-1)%VBM.length,vbLv()));vb.yaw=-.5;vb.pitch=.38;};
+    tray:Array(6).fill(null),done:[],cap:VBCAP,extra:1,left:n,won:false,wonT:0,winSnd:false,stuck:false,hide:false,drag:null,fly:[],fx:[]});vbPaint();vbSay();};
+  const vbNew=()=>{const lv=S.basket.lv;vbStart(vbGen((lv-1)%VBM.length,vbLv()));vb.yaw=-.5;vb.pitch=.38;vb.idle=99;};
   const vbSlot=s=>{const w=112,g=16,x0=(VBW-(vb.cap*(w+g)-g))/2;return {x:x0+s*(w+g),y:590,w,h:100};};
   const vbColR=(ci,r)=>{const [y,h,w]=VBROW[r];return {x:115+ci*190-w/2,y,w,h};};
   const vbSlotIn=i=>{const s=vbSlot(i);return {x:s.x+5,y:s.y+6,w:s.w-10,h:s.h-10};};
   const vbRect=b=>{if(vb.tray[b.slot]!==b)return b.rect;const e=1-(1-Math.min(1,b.t))**3,to=vbSlotIn(b.slot),f=b.from;
     return {x:f.x+(to.x-f.x)*e,y:f.y+(to.y-f.y)*e,w:f.w+(to.w-f.w)*e,h:f.h+(to.h-f.h)*e};};
-  /* 바구니 올리기 → 가져가기 → 다 비면 성공, 받침이 꽉 찼는데 더 못 가져가면 막힘 */
-  const vbRun=()=>{const out=[],was=vb.stuck;vbSettle(vb.g.B,vb.on,vb.tray,out);
+  /* 카메라 쪽 방향(모형 좌표). vbView의 rot에서 화면 앞(z)으로 가는 방향 */
+  const vbCam=()=>{const cp=Math.cos(vb.pitch);return [-Math.sin(vb.yaw)*cp,Math.sin(vb.pitch),Math.cos(vb.yaw)*cp];};
+  /* 바구니 올리기 → 화면에 보이는 블록 가져가기(돌리면 다시 봄) → 다 비면 성공.
+     받침이 꽉 찼는데 어느 쪽으로 돌려도 가져갈 겉 블록이 없으면 막힘. 뒤에만 있으면 hide(돌려 보라고 알림) */
+  const vbRun=()=>{const out=[],was=vb.stuck,B=vb.g.B,cam=vbCam(),memo=new Map();vb.seen=[vb.yaw,vb.pitch];
+    vbSettle(B,vb.on,vb.tray,out,i=>{let v=memo.get(i);if(v===undefined){v=vbSeen(B,vb.on,i,cam);memo.set(i,v);}return v;});
     for(const [i,b] of out){b.q=Math.max(b.q,vb.clock+(b.t<1?.16:0))+VBGAP;vb.fly.push({i,b,at:b.q,t:-1});vb.left--;if(!b.need&&!b.rect){b.rect=vbSlotIn(b.slot);vb.done.push(b);}}
     if(!vb.left&&!vb.won){vb.won=true;vb.wonT=0;vb.drag=null;S.basket.best=Math.max(S.basket.best||0,S.basket.lv);S.basket.lv++;save();}
-    vb.stuck=!vb.won&&vb.tray.slice(0,vb.cap).every(Boolean);if(vb.stuck&&!was)vbSnd('stuck');vbPaint();vbSay();};
+    const wait=vb.tray.some(b=>b&&b.need>0&&vbTake(B,vb.on,b.c)>=0),hide=vb.hide;
+    vb.stuck=!vb.won&&vb.tray.slice(0,vb.cap).every(Boolean)&&!wait;vb.hide=!vb.won&&wait;if(vb.stuck&&!was)vbSnd('stuck');
+    if(out.length||vb.stuck!==was||vb.hide!==hide){vbPaint();vbSay();}};
   const vbPick=ci=>{if(vb.won||!vb.g)return false;const col=vb.cols[ci];if(!col||!col.length)return false;let s=-1;for(let i=0;i<vb.cap;i++)if(!vb.tray[i]){s=i;break;}if(s<0)return false;
-    const b=col.shift();b.slot=s;b.from=vbColR(ci,0);b.t=0;vb.tray[s]=b;vbSnd('up');vbRun();return true;};
-  const vbMore=()=>{if(vb.won||!vb.extra)return;vb.extra=0;vb.cap=6;vbRun();$('#vbMore').blur();};
+    const b=col.shift();b.slot=s;b.from=vbColR(ci,0);b.t=0;vb.tray[s]=b;vbSnd('up');vbRun();vbPaint();vbSay();return true;};
+  const vbMore=()=>{if(vb.won||!vb.extra)return;vb.extra=0;vb.cap=6;vbRun();vbPaint();vbSay();$('#vbMore').blur();};
   const vbRetry=()=>{if(vb.won){vbNew();}else vbStart(vb.g);$('#vbRetry').blur();};
   /* ---- 글 ---- */
   const vbSay=()=>{$('#vbMsg').textContent=vb.won?LT('모형을 다 모았어요! 다음 단계로 가 봐요.','You collected the whole model! On to the next stage.')
     :vb.stuck?(vb.extra?LT('받침이 꽉 찼는데 더 담을 블록이 없어요. 한 칸 더를 눌러 봐요.','The stand is full and no basket can take a block. Try One more spot.')
       :LT('받침이 꽉 찼어요. 다시 하기로 처음부터 해 봐요.','The stand is full. Press Try again to start this stage over.'))
-    :LT('맨 앞 바구니를 누르면 받침에 올라가 겉에 보이는 같은 색 블록을 모아요.','Tap a front basket to put it on the stand. It collects blocks of its color from the outside of the model.');};
+    :vb.hide?LT('같은 색 블록이 뒤에 숨어 있어요. 모형을 돌려 보여 줘요.','Blocks of that color are hiding. Turn the model to show them.')
+    :LT('맨 앞 바구니를 누르면 받침에 올라가 화면에 보이는 같은 색 블록을 모아요.','Tap a front basket to put it on the stand. It collects blocks of its color that you can see.');};
   const vbPaint=()=>{$('#vbScore').textContent=vb.won?S.basket.lv-1:S.basket.lv;$('#vbBestLine').textContent=S.basket.best?LT(`최고 ${S.basket.best}단계까지 깼어요`,`Best: ${S.basket.best} cleared`):'';
     $('#vbMoreT').textContent=LT(`한 칸 더 (${vb.extra}번)`,`One more spot (${vb.extra})`);$('#vbMore').disabled=vb.won||!vb.extra;
     $('#vbRetry').textContent=vb.won?LT('다음 단계','Next stage'):LT('다시 하기','Try again');$('#vbRetry').classList.toggle('go',vb.won);
@@ -143,7 +160,7 @@
   vbCv.addEventListener('pointerdown',e=>{e.preventDefault();if(vb.drag)return;const [x,y]=vbPt(e);try{vbCv.setPointerCapture(e.pointerId);}catch{}
     vb.drag={id:e.pointerId,x0:x,y0:y,yaw:vb.yaw,pitch:vb.pitch,moved:false,col:vbHit(x,y)};});
   vbCv.addEventListener('pointermove',e=>{const d=vb.drag;if(!d||d.id!==e.pointerId)return;const [x,y]=vbPt(e);if(!d.moved&&Math.hypot(x-d.x0,y-d.y0)>12)d.moved=true;
-    if(d.moved){vb.spin=false;vb.yaw=d.yaw+(x-d.x0)*.0105;vb.pitch=Math.max(-.17,Math.min(.61,d.pitch+(y-d.y0)*.006));}});
+    if(d.moved){vb.idle=0;vb.yaw=d.yaw+(x-d.x0)*.0105;vb.pitch=Math.max(-.17,Math.min(.61,d.pitch+(y-d.y0)*.006));}});
   const vbUp=e=>{const d=vb.drag;if(!d||d.id!==e.pointerId)return;vb.drag=null;if(d.moved||e.type!=='pointerup')return;
     if(vb.won){if(vb.wonT>.6)vbRetry();return;}if(d.col>=0)vbPick(d.col);};
   for(const k of ['pointerup','pointercancel','lostpointercapture'])vbCv.addEventListener(k,vbUp);
@@ -151,7 +168,7 @@
   window.addEventListener('keydown',e=>{if($('#v-basket').hidden||e.target.tagName==='BUTTON'&&(e.key===' '||e.key==='Enter'))return;
     if('1234'.includes(e.key)&&e.key.length===1){e.preventDefault();vbPick(+e.key-1);return;}
     const r={ArrowLeft:[-.26,0],ArrowRight:[.26,0],ArrowUp:[0,-.12],ArrowDown:[0,.12]}[e.key];
-    if(r){e.preventDefault();vb.spin=false;vb.yaw+=r[0];vb.pitch=Math.max(-.17,Math.min(.61,vb.pitch+r[1]));return;}
+    if(r){e.preventDefault();vb.idle=0;vb.yaw+=r[0];vb.pitch=Math.max(-.17,Math.min(.61,vb.pitch+r[1]));return;}
     if(e.key===' '){e.preventDefault();if(vb.won)vbRetry();else if(vb.stuck)vbMore();}});
   $('#vbMore').onclick=vbMore;$('#vbRetry').onclick=vbRetry;
   $('#vbReset').onclick=()=>{if(S.basket.lv===1&&!vb.won)return;S.basket.lv=1;save();vbNew();$('#vbReset').blur();};
@@ -213,7 +230,10 @@
   let vbPrev=0;
   const vbLoop=ts=>{requestAnimationFrame(vbLoop);if($('#v-basket').hidden||!vb.g){vbPrev=0;vb.drag=null;return;}
     if(!vbCv.width||Math.abs(vbCv.getBoundingClientRect().width*VBDPR()-vbCv.width)>2)vbFit();
-    const dt=Math.max(0,Math.min(.04,vbPrev?(ts-vbPrev)/1000:0));vbPrev=ts;vb.clock+=dt;if(vb.spin&&!vb.drag)vb.yaw+=dt*.2;
+    const dt=Math.max(0,Math.min(.04,vbPrev?(ts-vbPrev)/1000:0));vbPrev=ts;vb.clock+=dt;
+    /* 손을 떼고 2.5초 지나면 천천히(1.5초 동안 빨라져 초당 0.15) 돈다 */
+    if(vb.drag)vb.idle=0;else{vb.idle+=dt;vb.yaw+=dt*.15*Math.max(0,Math.min(1,(vb.idle-2.5)/1.5));}
+    if(vb.hide&&(Math.abs(vb.yaw-vb.seen[0])>.04||Math.abs(vb.pitch-vb.seen[1])>.04))vbRun();
     for(const s of vb.tray)if(s&&s.t<1)s.t+=dt/.2;
     const V=vbView();
     for(const f of vb.fly){if(f.t<0&&vb.clock>=f.at){f.t=0;f.p=V.pt(f.i);vb.vis[f.i]=0;}if(f.t<0)continue;f.t+=dt/VBFLY;
