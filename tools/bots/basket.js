@@ -54,9 +54,9 @@ async T => {
   /* 끌어서 돌리기: 바구니는 안 눌림 */
   const y0 = g('vb.yaw'); ev('pointerdown', 400, 300); ev('pointermove', 450, 310); ev('pointermove', 500, 320); ev('pointerup', 500, 320); T.frame();
   res.돌리기 = Math.abs(g('vb.yaw') - y0 - 100 * .0105) < .02 && g('vb.idle') < .1 && trayN() === 0;
-  /* 손 떼고 2초는 그대로, 그 뒤 천천히 돎 */
-  const y2 = g('vb.yaw'); T.step(2); const still = Math.abs(g('vb.yaw') - y2) < .001; T.step(3);
-  const sp = g('vb.yaw') - y2; res.저절로돌기 = still && sp > .15 && sp < .4;
+  /* 손 떼면 바로 천천히 돎: 0.3초 안에 움직이기 시작, 3초에 0.3~0.5라디안 */
+  const y2 = g('vb.yaw'); T.step(.3); const moving = g('vb.yaw') - y2 > .005; T.step(2.7);
+  const sp = g('vb.yaw') - y2; res.저절로돌기 = moving && sp > .3 && sp < .5;
   /* 바구니 위에서 시작해 끌어도 안 올라감 */
   const [fx, fy] = front(2); ev('pointerdown', fx, fy); ev('pointermove', fx + 60, fy); ev('pointerup', fx + 60, fy); T.frame(); res.끌면안올라감 = trayN() === 0;
   /* 키보드 */

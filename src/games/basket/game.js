@@ -231,8 +231,8 @@
   const vbLoop=ts=>{requestAnimationFrame(vbLoop);if($('#v-basket').hidden||!vb.g){vbPrev=0;vb.drag=null;return;}
     if(!vbCv.width||Math.abs(vbCv.getBoundingClientRect().width*VBDPR()-vbCv.width)>2)vbFit();
     const dt=Math.max(0,Math.min(.04,vbPrev?(ts-vbPrev)/1000:0));vbPrev=ts;vb.clock+=dt;
-    /* 손을 떼고 2.5초 지나면 천천히(1.5초 동안 빨라져 초당 0.15) 돈다 */
-    if(vb.drag)vb.idle=0;else{vb.idle+=dt;vb.yaw+=dt*.15*Math.max(0,Math.min(1,(vb.idle-2.5)/1.5));}
+    /* 손을 떼면 바로 천천히(0.5초 동안 빨라져 초당 0.15) 돈다 */
+    if(vb.drag)vb.idle=0;else{vb.idle+=dt;vb.yaw+=dt*.15*Math.min(1,vb.idle/.5);}
     if(vb.hide&&(Math.abs(vb.yaw-vb.seen[0])>.04||Math.abs(vb.pitch-vb.seen[1])>.04))vbRun();
     for(const s of vb.tray)if(s&&s.t<1)s.t+=dt/.2;
     const V=vbView();
