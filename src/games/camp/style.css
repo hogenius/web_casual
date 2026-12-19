@@ -1,0 +1,7 @@
+#cmCv{width:100%;aspect-ratio:10/11;display:block;border:3px solid #1b1a17;border-radius:18px;touch-action:none;cursor:pointer;box-shadow:5px 5px 0 #1b1a17;background:#fdf6e3;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.cmRow{display:flex;gap:12px;margin-top:14px}
+.cmRow button{flex:1;min-height:58px;display:flex;align-items:center;justify-content:center;gap:10px;border:3px solid #1b1a17;border-radius:18px;font-family:Jua,sans-serif;font-size:20px;color:#1b1a17;box-shadow:4px 4px 0 #1b1a17;touch-action:manipulation;cursor:pointer}
+.cmRow button:active:not(:disabled){transform:translate(3px,3px);box-shadow:1px 1px 0 #1b1a17}
+#cmHint{background:#fff27a}#cmHint svg{width:24px;height:32px;pointer-events:none}#cmHint:disabled{background:#d8d4c4;color:#5d594c;cursor:default}
+#cmHelp{background:#fff}#cmHelp[aria-pressed=true]{background:#a6e87a}
+@media(max-width:720px){#v-camp .stage{gap:12px}#v-camp .stage>.panel{padding:10px 14px;order:-1}#v-camp .chStat .big{font-size:30px}#v-camp .lead{margin-bottom:10px;font-size:15px}#v-camp .cmsg{min-height:3em;margin:6px 0}}

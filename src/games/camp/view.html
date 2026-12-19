@@ -1,0 +1,16 @@
+<section id="v-camp" hidden>
+<div class="band wrap">
+<div class="top"><a class="back" href="#" data-en="← Playground">← 놀이터</a><h2 data-en="Solcat Campsite">솔캣 캠핑장</h2></div>
+<p class="lead" data-en="Pitch one tent in each color, one in each row and one in each column. Tents must not touch, not even corner to corner, or the snoring keeps everyone awake! Tap a square once for a tent, twice for ✕ (not here), three times to clear it. Drag your finger to draw lots of ✕ at once. Computers: arrow keys, space for a tent and X for ✕.">색깔 구역마다, 가로줄과 세로줄마다 텐트를 하나씩 놓아요. 텐트끼리 붙으면 코 고는 소리에 잠을 못 자니 대각선으로도 붙이면 안 돼요! 칸을 한 번 누르면 텐트, 두 번 누르면 ✕(여기는 아님), 세 번 누르면 빈칸이에요. 손가락으로 죽 끌면 ✕가 한꺼번에 칠해져요. 컴퓨터는 방향키, 스페이스(텐트), X 키(✕)예요.</p>
+<div class="stage">
+<div class="chBox"><canvas id="cmCv"></canvas><div class="cmRow"><button id="cmHint" type="button"><svg viewBox="0 0 30 40" aria-hidden="true"><path d="M15 3a11 11 0 0 0-6 20v5h12v-5a11 11 0 0 0-6-20z" fill="#fff27a" stroke="#1b1a17" stroke-width="3.5" stroke-linejoin="round"/><path d="M10 33h10M12 38h6" stroke="#1b1a17" stroke-width="3.5" stroke-linecap="round"/></svg><span id="cmHintT"></span></button><button id="cmHelp" type="button"></button></div></div>
+<div class="panel">
+<div class="chStat"><span data-en="Stage">단계</span><span class="big" id="cmScore">1</span></div>
+<div class="chStat"><span id="cmBestLine" style="font-size:16px;color:var(--mute)"></span></div>
+<p class="cmsg" id="cmMsg" aria-live="polite"></p>
+<div class="row"><button class="btn" id="cmGo" type="button"></button><button class="btn ghost" type="button" data-snd></button></div>
+<div class="row"><button class="btn ghost" id="cmReset" type="button" data-en="Back to stage 1">1단계부터</button></div>
+</div>
+</div>
+</div>
+</section>
