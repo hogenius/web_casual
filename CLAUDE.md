@@ -8,7 +8,7 @@
 - 대상: **초등학생**. 쉬운 말, 폭력·개인정보 수집 없음 (만 14세 미만 개인정보 규정 고려).
 - 광고: 2026-12-11 사용자 결정으로 Google AdSense 도입. 비맞춤 광고만, 홈 화면에만(게임 화면·조작 버튼 근처 금지). 방침은 `privacy.html` (광고·통계 바뀌면 같이 고칠 것).
 - neal.fun 스타일 참고 사이트지만 **그대로 베끼기 금지**. 장르·메커닉만 빌리고 이름·그림·레벨은 직접 창작.
-- **고치는 곳은 `src/`**. `index.html`은 `python tools/build.py`가 `src/` 조각을 합쳐 만드는 파일이라 직접 고치지 않는다(사이트에는 지금도 이 파일 하나가 올라감). 게임별 소개 페이지 `/<게임>/index.html`, `og/<게임>.png`, `sitemap.xml`은 `python tools/gen_pages.py` + `bash tools/render_og.sh`로 생성 (새 게임 추가 시 PAGES·ORDER에 글 추가 후 재생성). 외부 의존성은 Google Fonts(Jua 제목, Gowun Dodum 본문)만.
+- **고치는 곳은 `src/`**. `index.html`은 `python tools/build.py`가 `src/` 조각을 합쳐 만드는 파일이라 직접 고치지 않는다(사이트에는 지금도 이 파일 하나가 올라감). 게임별 소개 페이지 `/<게임>/index.html`, `og/<게임>.png`, `sitemap.xml`은 `python tools/gen_pages.py` + `bash tools/render_og.sh`로 생성 (새 게임 추가 시 PAGES·ORDER, `tools/page_extra.py`의 EXTRA(권장 나이·시간·주제·이야기)에 글 추가 후 재생성. 주제별 모음 `/theme/*`, `/about/`, `/news/`도 같이 생성되며 큰 변경은 gen_pages.py의 NOTES에 한 줄). 외부 의존성은 Google Fonts(Jua 제목, Gowun Dodum 본문)만.
 - `localStorage` 키 `ttanjit-lab` 바꾸지 말 것 (기존 기록 호환).
 - 결제(도메인 구매 등)는 사용자가 직접. Claude는 결제 정보 입력 안 함.
 
@@ -55,7 +55,7 @@ src/games/<게임>/           card.html 홈 카드, view.html 화면, style.css 
 지형: `TR`(wall/milk/crumb/tack/erase), 격자 `T.g`(셀 `TC`=10px, 1벽 2우유 3가루 4압정), 별도 캔버스 `#btr`에 `T.dirty`일 때만 다시 그림. 벽은 막힘(비행 유닛·포탄은 통과, 고무줄·테이프는 막힘). 길찾기: 0.3초마다 편별로 적 위치에서 BFS 거리 지도(`FL`, `buildFlow`), 목표까지 직선이 벽에 막히면(`los`) `flowDir`로 거리가 줄어드는 칸을 따라감. 근접·고무줄·테이프는 직선이 막히면 공격 대신 이동. 그래도 못 가면 축 미끄러짐→`u.side` 방향 옆걸음. 그리기는 `brush(k,x,y)`가 유닛/지형 공통 처리.
 창이 가려지면 rAF가 멈춰 전투가 안 움직임: 테스트는 rAF를 가로채 수동으로 프레임을 돌리는 식으로.
 
-새 게임은 `/new-game` 스킬(`.claude/skills/new-game/SKILL.md`) 순서로: 기획서(`tools/specs/<게임>.md`) → 확인 → 제작 → 플레이 테스트 → 배포. 등록할 곳: `src/index.html`의 `@@` 줄(card·style·view·game), 홈 카드(`data-date`) + `<section id="v-이름">` + `views` 배열 등록 + 해시 `#이름` + 푸터 놀이 설명서 링크 + `gen_pages.py`의 PAGES·ORDER + 자랑 문구 `BRAG`. 빠뜨리면 `python tools/check.py`가 알려 준다. neal.fun 등 남의 게임을 그대로 베끼지 않는다(재미 요소만 참고, 내용·이름·그림은 새로).
+새 게임은 `/new-game` 스킬(`.claude/skills/new-game/SKILL.md`) 순서로: 기획서(`tools/specs/<게임>.md`) → 확인 → 제작 → 플레이 테스트 → 배포. 등록할 곳: `src/index.html`의 `@@` 줄(card·style·view·game), 홈 카드(`data-date`) + `<section id="v-이름">` + `views` 배열 등록 + 해시 `#이름` + 푸터 놀이 설명서 링크 + `gen_pages.py`의 PAGES·ORDER + `page_extra.py`의 EXTRA + 자랑 문구 `BRAG`. 빠뜨리면 `python tools/check.py`가 알려 준다. neal.fun 등 남의 게임을 그대로 베끼지 않는다(재미 요소만 참고, 내용·이름·그림은 새로).
 
 ## 로컬 테스트
 ```powershell
