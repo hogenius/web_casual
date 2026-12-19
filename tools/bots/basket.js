@@ -11,10 +11,12 @@ async T => {
   res.그리기ms = g(`(()=>{let mx=0,i0=0;for(const mi of [0,3,5,9]){S.basket.lv=15+mi;vbNew();const t0=new Date().getTime();for(let i=0;i<60;i++){vb.yaw+=.1;vbDraw();}mx=Math.max(mx,(new Date().getTime()-t0)/60);}return +mx.toFixed(2);})()`);
 
   /* 판: 단계마다 모형 10개 × 30판. 블록 수, 색 수, 바구니 크기, 한 바구니씩 올리면 다 풀리는지 */
-  res.판 = g(`(()=>{const o={};for(const lv of VBLV){let bad=0,mn=1e9,mx=0,maxB=0;for(let mi=0;mi<VBM.length;mi++)for(let r=0;r<30;r++){const p=vbGen(mi,lv),n=p.B.C.length;mn=Math.min(mn,n);mx=Math.max(mx,n);
+  res.판 = g(`(()=>{const o={};for(const lv of VBLV){let bad=0,mn=1e9,mx=0,maxB=0,trap=0;for(let mi=0;mi<VBM.length;mi++)for(let r=0;r<30;r++){const p=vbGen(mi,lv),n=p.B.C.length;mn=Math.min(mn,n);mx=Math.max(mx,n);
     if(n>lv[1]*1.1||n<lv[1]*.6||new Set(p.B.C).size<3)bad++;const on=new Uint8Array(n).fill(1);for(const q of p.seq){if(q.n>lv[3])bad++;const t=[{c:q.c,need:q.n}];vbSettle(p.B,on,t);if(t[0])bad++;}
-    if(on.some(v=>v))bad++;if(p.cols.flat().length!==p.seq.length)bad++;for(const c of p.cols)for(let i=1;i<c.length;i++)if(c[i].k<c[i-1].k)bad++;maxB=Math.max(maxB,p.seq.length);}
-    o[lv[1]]={틀림:bad,블록:mn+'~'+mx,바구니최대:maxB};}return o;})()`);
+    if(on.some(v=>v))bad++;if(p.cols.flat().length!==p.seq.length||p.cap!==lv[4]||!vbCheck(p.B,p.seq,p.cols,p.cap))bad++;maxB=Math.max(maxB,p.seq.length);
+    const nc=VBM[mi].c.length,full=new Uint8Array(n).fill(1);for(let i=0;i<n;i++)if(vbOpen(p.B,full,i)!==(p.B.C[i]<nc))bad++;
+    trap+=p.cols.reduce((a,c)=>a+c.slice(0,3).filter(b=>b.c>=nc&&b.k>=p.seq.length/2).length,0);}
+    o[lv[1]]={틀림:bad,블록:mn+'~'+mx,바구니최대:maxB,받침:lv[4],앞함정:+(trap/VBM.length/30).toFixed(1)};}return o;})()`);
   const genOk = Object.values(res.판).every(v => !v.틀림);
   /* 겉 블록 규칙: 여러 상태에서 vbTake가 고른 블록은 남아 있고 겉에 있고 그 색이다. 못 고르면 그런 블록이 없다 */
   res.겉블록 = g(`(()=>{let bad=0;for(let t=0;t<40;t++){const p=vbGen(t%VBM.length,VBLV[t%5]),B=p.B,n=B.C.length,on=new Uint8Array(n).fill(1);for(let i=0;i<n;i++)if(Math.random()<.3)on[i]=0;
@@ -26,14 +28,15 @@ async T => {
   res.첫판 = g('vb.g.B.mi') === 0 && g('vb.cap') === 5 && g('vb.extra') === 1;
   /* 뒤 바구니는 안 눌림, 맨 앞은 받침으로 */
   const q0 = g('vb.cols[0].length'); tapAt(...front(0, 1)); res.뒤는안눌림 = trayN() === 0 && g('vb.cols[0].length') === q0 && g('vb.fly.length') === 0;
-  /* 정한 순서대로 맨 앞을 눌러 풀기: 안 보여서 못 채우면 돌려서(손 떼고 기다리면 저절로 돎) 다 차야 함 */
+  /* 정한 순서대로 풀기: 그 바구니 앞을 막은 바구니(함정)는 먼저 올려 둔다(vbCheck와 같은 길).
+     겉에 있는데 안 보여서 못 채우면 돌려서(손 떼면 저절로 돎) 채워질 때까지 기다림 */
   let solveOk = true, turned = 0, hideMsg = true;
+  const tapK = k => { for (;;) { const ci = g(`vb.cols.findIndex(q=>q.some(b=>b.k===${k}))`); if (ci < 0) return true;
+    const fk = g(`vb.cols[${ci}][0].k`); tapAt(...front(ci)); if (g('vb.stuck')) return false;
+    if (g('vb.hide')) { turned++; if (!/돌려/.test(document.querySelector('#vbMsg').textContent)) hideMsg = false; for (let w = 0; w < 30 && g('vb.hide'); w++) T.step(1); }
+    if (fk === k) return true; } };
   for (let k = 0; k < g('vb.g.seq.length'); k++) {
-    const ci = g(`vb.cols.findIndex(q=>q[0]&&q[0].k===${k})`); if (ci < 0) { solveOk = false; break; }
-    tapAt(...front(ci));
-    if (trayN() !== 0) { turned++; if (!g('vb.hide') || !/돌려/.test(document.querySelector('#vbMsg').textContent)) hideMsg = false;
-      for (let w = 0; w < 30 && trayN(); w++) T.step(1); }
-    if (trayN() !== 0) { solveOk = false; break; }
+    if (!tapK(k)) { solveOk = false; break; }
     if (k === 2) { T.step(.15); await T.shot('모으는중'); }
     T.step(.05);
   }
@@ -44,12 +47,12 @@ async T => {
 
   /* 막힘: 담을 수 없는 바구니 5개로 받침을 채움 */
   g('vbNew(),0'); T.frame();
-  g('for(let s=0;s<5;s++)vb.tray[s]={c:99,n:5,need:5,got:0,q:0,t:1,slot:s,from:vbColR(0,0)};vbRun(),0'); T.step(.3);
+  g('for(let s=0;s<vb.cap;s++)vb.tray[s]={c:99,n:5,need:5,got:0,q:0,t:1,slot:s,from:vbColR(0,0)};vbRun(),0'); T.step(.3);
   const before = g('vb.cols.map(q=>q.length).join()');
   res.막힘 = g('vb.stuck') && !g('vbPick(1)') && g('vb.cols.map(q=>q.length).join()') === before; await T.shot('막힘');
-  T.tap('#vbMore'); T.frame(); res.한칸더 = g('vb.cap') === 6 && g('vb.extra') === 0 && !g('vb.stuck') && document.querySelector('#vbMore').disabled;
-  res.여섯째칸 = g('vbPick(1)') && g('vb.cols[1].length') === g('vb.g.cols[1].length') - 1 && g('vb.tray.slice(0,5).every(b=>b&&b.c===99)'); T.step(.4); await T.shot('한칸더');
-  T.tap('#vbRetry'); T.frame(); res.다시하기 = trayN() === 0 && g('vb.cap') === 5 && g('vb.extra') === 1 && g('[...vb.on].every(v=>v)') && !g('vb.stuck');
+  T.tap('#vbMore'); T.frame(); res.한칸더 = g('vb.cap') === g('vb.g.cap') + 1 && g('vb.extra') === 0 && !g('vb.stuck') && document.querySelector('#vbMore').disabled;
+  res.여섯째칸 = g('vbPick(1)') && g('vb.cols[1].length') === g('vb.g.cols[1].length') - 1 && g('vb.tray.slice(0,vb.g.cap).every(b=>b&&b.c===99)'); T.step(.4); await T.shot('한칸더');
+  T.tap('#vbRetry'); T.frame(); res.다시하기 = trayN() === 0 && g('vb.cap') === g('vb.g.cap') && g('vb.extra') === 1 && g('[...vb.on].every(v=>v)') && !g('vb.stuck');
 
   /* 끌어서 돌리기: 바구니는 안 눌림 */
   const y0 = g('vb.yaw'); ev('pointerdown', 400, 300); ev('pointermove', 450, 310); ev('pointermove', 500, 320); ev('pointerup', 500, 320); T.frame();
