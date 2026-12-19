@@ -39,6 +39,7 @@ src/games/<게임>/           card.html 홈 카드, view.html 화면, style.css 
 | `const ITEMS` | 도토리 공장 구매 항목 10종 (sq/tree/belt/owl/rocket/moonfarm/timem/fleet/bhole/multi, 가격 ×1.12). id = 아이콘 `<symbol id>` (sq만 squirrel). `NEWS`는 누적 단계별 소식 |
 | `mult`, `needTotal` | 도토리 환생: `A.rebirths`(유지) 1번마다 생산·클릭 +100%(배율 1+횟수). 환생 조건 이번 판 누적 `A.total` ≥ 3,000×(횟수+1). 시장 버튼 게이지는 CSS 변수 `--p`. 초등학생 대상이라 밸런스는 후하게 |
 | `const views` | 해시 라우팅 대상 화면 목록 |
+| `vb` (`src/games/basket/`) | 3D 블록 바구니: 단계 표 `VBLV`, 모형 `VBM`(f(x,y,z)+dots), 블록 만들기 `vbBuild`, 겉 블록 `vbOpen`/`vbTake`, 가져가기 `vbSettle`, 판 만들기 `vbGen`(한 바구니씩 푸는 순서 `seq` → 4줄), 3D 그리기 `vbView`/`vbModel`. 단계는 `S.basket.lv`. 숫자는 `tools/specs/basket.md` |
 | `cm` (`src/games/camp/`) | 캠핑장 퍼즐: 단계 표 `CMLV`, 판 만들기 `cmGen`(답 `cmQueens`, 구역 `cmGrow`, 답 세기 `cmCount`, 쉬운 생각 풀이 `cmLogic`), 규칙 검사 `cmCheck`, 도와주기 `cmBlocked`, 힌트 `cmHint`. 단계는 `S.camp.lv`에 저장. 숫자는 `tools/specs/camp.md` |
 | `ff` (`src/games/firefly/`) | 반딧불 길: 단계 표 `FFLV`, 들판 만들기 `ffField`(꽃 자리 `ffPlace`, 길 `ffRoute`), 꽃 고르기 `ffPick`, 긋기 판정 `ffMove`, 한 프레임 `ffStep`. 숫자는 `tools/specs/firefly.md` |
 | `fs` (`src/games/fishing/`) | 얼음낚시: 물고기 표 `FSK`, 단계 표 `FSLV`, 한 프레임 `fsStep`, 닿음 `fsTouch`, 올리기 `fsLand`(점수 합 × 마릿수), 걸림 `fsSnag`. 숫자는 `tools/specs/fishing.md` |

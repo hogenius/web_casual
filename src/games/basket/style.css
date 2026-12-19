@@ -1,0 +1,7 @@
+#vbCv{width:100%;aspect-ratio:800/980;display:block;border:3px solid #1b1a17;border-radius:18px;touch-action:none;cursor:pointer;box-shadow:5px 5px 0 #1b1a17;background:#fdf6e3;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.vbRow{display:flex;gap:12px;margin-top:14px}
+.vbRow button{flex:1;min-height:56px;display:flex;align-items:center;justify-content:center;gap:8px;border:3px solid #1b1a17;border-radius:18px;font-family:Jua,sans-serif;font-size:20px;color:#1b1a17;background:#fff;box-shadow:4px 4px 0 #1b1a17;touch-action:manipulation;cursor:pointer}
+.vbRow button:active:not(:disabled){transform:translate(3px,3px);box-shadow:1px 1px 0 #1b1a17}
+#vbMore svg{width:28px;height:28px;pointer-events:none}#vbMore:disabled{background:#d8d4c4;color:#5d594c;cursor:default}#vbMore:disabled svg{opacity:.5}
+#vbRetry.go{background:#a6e87a}
+@media(max-width:720px){#v-basket .stage{gap:12px}#v-basket .stage>.panel{padding:10px 14px;order:-1}#v-basket .chStat .big{font-size:30px}#v-basket .lead{margin-bottom:10px;font-size:15px}#v-basket .cmsg{min-height:3em;margin:6px 0}}

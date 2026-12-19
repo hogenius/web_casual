@@ -1,0 +1,15 @@
+<section id="v-basket" hidden>
+<div class="band wrap">
+<div class="top"><a class="back" href="#" data-en="← Playground">← 놀이터</a><h2 data-en="Solcat Block Baskets">솔캣 블록 바구니</h2></div>
+<p class="lead" data-en="Tap a front basket to put it on the stand. It collects blocks of its color, but only blocks you can see on the outside of the model. The number shows how many more it needs. Collect every block to clear the stage, but if the five spots fill up and nothing can be collected, you're stuck! Drag the model to turn it. Computers: keys 1 to 4 pick a basket and the arrow keys turn the model.">맨 앞 바구니를 누르면 받침에 올라가요. 바구니는 모형 겉에 보이는 같은 색 블록만 쏙쏙 모아요. 숫자는 더 담을 블록 수예요. 블록을 다 모으면 성공! 받침 5칸이 꽉 찼는데 담을 블록이 없으면 막혀요. 모형을 끌면 빙글 돌아가요. 컴퓨터는 1~4 키로 바구니를 고르고 방향키로 돌려요.</p>
+<div class="stage">
+<div class="chBox"><canvas id="vbCv"></canvas><div class="vbRow"><button id="vbMore" type="button"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="4" width="32" height="32" rx="9" fill="#fff27a" stroke="#1b1a17" stroke-width="3.5"/><path d="M20 12v16M12 20h16" stroke="#1b1a17" stroke-width="4" stroke-linecap="round"/></svg><span id="vbMoreT"></span></button><button id="vbRetry" type="button"></button></div></div>
+<div class="panel">
+<div class="chStat"><span data-en="Stage">단계</span><span class="big" id="vbScore">1</span></div>
+<div class="chStat"><span id="vbBestLine" style="font-size:16px;color:var(--mute)"></span></div>
+<p class="cmsg" id="vbMsg" aria-live="polite"></p>
+<div class="row"><button class="btn ghost" id="vbReset" type="button" data-en="Back to stage 1">1단계부터</button><button class="btn ghost" type="button" data-snd></button></div>
+</div>
+</div>
+</div>
+</section>

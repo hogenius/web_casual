@@ -1,6 +1,7 @@
   /* 친구에게 보내기: 게임마다 제목 줄 오른쪽에 버튼. solcat.my/#게임 링크와 (기록이 있으면) 자랑 문구를 보낸다.
      휴대폰은 기본 공유 창(카톡 등), 공유 창이 없으면 클립보드에 복사. 보낸 횟수는 GoatCounter 이벤트 share-게임 */
   const BRAG={
+    basket:()=>S.basket.best&&LT(`솔캣 블록 바구니에서 ${S.basket.best}단계까지 모형을 다 모았어요!`,`I collected every block up to stage ${S.basket.best} in Solcat Block Baskets!`),
     camp:()=>S.camp.best&&LT(`솔캣 캠핑장 퍼즐을 ${S.camp.best}단계까지 풀었어요!`,`I solved ${S.camp.best} ${S.camp.best===1?'stage':'stages'} of Solcat Campsite!`),
     firefly:()=>S.firefly.best&&LT(`솔캣 반딧불 길에서 ${S.firefly.best}단계를 깼어요!`,`I cleared ${S.firefly.best} ${S.firefly.best===1?'stage':'stages'} in Solcat Firefly Path!`),
     fishing:()=>S.fishing.best&&LT(`솔캣 얼음낚시에서 ${S.fishing.best}점을 모았어요!`,`I scored ${S.fishing.best} in Solcat Ice Fishing!`),
