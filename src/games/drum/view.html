@@ -1,0 +1,14 @@
+<section id="v-drum" hidden>
+<div class="band wrap">
+<div class="top"><a class="back" href="#" data-en="← Playground">← 놀이터</a><h2 data-en="Solcat Drum Fun">솔캣 드럼 놀이</h2></div>
+<p class="lead" data-en="Pick a song and paw notes fall down four lanes. When a note touches the line, hit the drum of the same color! Red is the big drum (boom), yellow the snare (tak), green the tom (tom), blue the cymbal (chang). Two notes joined by a bar mean hit both drums at once. Missing a note won't stop the song. Play to the end and get up to 3 stars. The first time, tap along to the clicks once so the game fits your device. Computers: D F J K or the arrow keys ← ↓ ↑ →.">노래를 고르면 발바닥 음표가 네 줄로 내려와요. 음표가 선에 닿을 때 같은 색 북을 둥! 빨강은 큰북 둥, 노랑은 작은북 탁, 초록은 탐탐 통, 파랑은 심벌 챙이에요. 막대로 이어진 두 음표는 두 북을 같이 쳐요. 놓쳐도 노래는 끝까지 가요. 끝까지 치면 별을 3개까지 받아요. 처음 한 번은 딸깍 소리에 맞춰 눌러서 내 기기에 박자를 맞춰요. 컴퓨터는 D F J K 키나 방향키 ← ↓ ↑ →예요.</p>
+<div class="stage">
+<div class="chBox"><canvas id="dmCv"></canvas><div class="dmPad"><button id="dmB0" type="button" data-en="Boom">둥</button><button id="dmB1" type="button" data-en="Tak">탁</button><button id="dmB2" type="button" data-en="Tom">통</button><button id="dmB3" type="button" data-en="Chang">챙</button></div></div>
+<div class="panel">
+<div class="chStat"><span data-en="Score">점수</span><span class="big" id="dmScore">0%</span></div>
+<p class="cmsg" id="dmMsg" aria-live="polite"></p>
+<div class="row"><button class="btn ghost" id="dmCal" type="button" data-en="Beat check">박자 맞추기</button><button class="btn ghost" id="dmStop" type="button" data-en="Stop">그만</button><button class="btn ghost" type="button" data-snd></button></div>
+</div>
+</div>
+</div>
+</section>
