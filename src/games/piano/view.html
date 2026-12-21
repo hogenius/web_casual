@@ -1,0 +1,14 @@
+<section id="v-piano" hidden>
+<div class="band wrap">
+<div class="top"><a class="back" href="#" data-en="← Playground">← 놀이터</a><h2 data-en="Solcat Piano Fun">솔캣 피아노 놀이</h2></div>
+<p class="lead" data-en="Pick a song and paw notes fall down four lanes. When a note touches the line, press the key of the same color, and that note of the tune plays! Low notes come on the left, high notes on the right. Two notes joined by a bar mean press both keys at once for a chord. Missed notes stay silent, but the song keeps going. Play to the end and get up to 3 stars. The first time, tap along to the clicks once so the game fits your device. Computers: D F J K or the arrow keys ← ↓ ↑ →.">노래를 고르면 발바닥 음표가 네 줄로 내려와요. 음표가 선에 닿을 때 같은 색 건반을 누르면 노래의 그 음이 나요! 낮은 음은 왼쪽, 높은 음은 오른쪽으로 내려와요. 막대로 이어진 두 음표는 두 건반을 같이 눌러 화음을 내요. 놓친 음은 비어서 들리지만 노래는 끝까지 가요. 끝까지 치면 별을 3개까지 받아요. 처음 한 번은 딸깍 소리에 맞춰 눌러서 내 기기에 박자를 맞춰요. 컴퓨터는 D F J K 키나 방향키 ← ↓ ↑ →예요.</p>
+<div class="stage">
+<div class="chBox"><canvas id="pnCv"></canvas><div class="pnPad"><button id="pnB0" type="button" aria-label="1"></button><button id="pnB1" type="button" aria-label="2"></button><button id="pnB2" type="button" aria-label="3"></button><button id="pnB3" type="button" aria-label="4"></button></div></div>
+<div class="panel">
+<div class="chStat"><span data-en="Score">점수</span><span class="big" id="pnScore">0%</span></div>
+<p class="cmsg" id="pnMsg" aria-live="polite"></p>
+<div class="row"><button class="btn ghost" id="pnCal" type="button" data-en="Beat check">박자 맞추기</button><button class="btn ghost" id="pnStop" type="button" data-en="Stop">그만</button><button class="btn ghost" type="button" data-snd></button></div>
+</div>
+</div>
+</div>
+</section>

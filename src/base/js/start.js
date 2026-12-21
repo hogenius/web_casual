@@ -16,7 +16,7 @@ function start(data){
     for(let i=0;i<n;i++){const z=10+Math.random()*16,dur=9+Math.random()*10;
       h+=`<i style="left:${(Math.random()*100).toFixed(1)}%;font-size:${z.toFixed(0)}px;opacity:${(.5+Math.random()*.45).toFixed(2)};--sw:${(Math.random()*60-30).toFixed(0)}px;animation-duration:${dur.toFixed(1)}s;animation-delay:-${(Math.random()*dur).toFixed(1)}s">${Math.random()<.6?'❄':'•'}</i>`;}
     sn.innerHTML=h;}
-  const views=['ramen','acorn','kitchen','battle','grill','bungeo','money','rope','lunch','pizza','time','fart','gugu','clock','word','chop','pack','poop','run','stack','block','find','kick','plane','gate','burger','paint','road','juice','idiom','proverb','riddle','elevator','bus','hammer','rocket','snow','horn','fishing','firefly','camp','basket','drum'];
+  const views=['ramen','acorn','kitchen','battle','grill','bungeo','money','rope','lunch','pizza','time','fart','gugu','clock','word','chop','pack','poop','run','stack','block','find','kick','plane','gate','burger','paint','road','juice','idiom','proverb','riddle','elevator','bus','hammer','rocket','snow','horn','fishing','firefly','camp','basket','piano'];
   const ENTER={};/* 화면에 들어올 때 할 일 (아래 각 게임에서 등록) */
   /* ===== 언어 (한국어/영어) =====
      data-en 이 붙은 요소는 영어일 때 그 값(HTML)으로, 한국어일 때 원래 내용으로 바꾼다.
@@ -72,7 +72,7 @@ function start(data){
     if(!b.classList.contains('warn')){b.classList.add('warn');b.textContent=LT('정말 지울까요? 도토리와 최고 기록이 모두 사라집니다. 한 번 더 누르면 지워집니다','Really clear? All acorns and best scores will be gone. Press again to clear');
       clearTimeout(ftClrT);ftClrT=setTimeout(()=>{b.classList.remove('warn');b.textContent=LT('기록 지우기','Clear records');},4000);return;}
     try{localStorage.removeItem('ttanjit-lab')}catch(err){}S=fresh();location.reload();};
-  const route=()=>{const h=location.hash.slice(1);const v=views.includes(h)?h:'home';
+  const route=()=>{let h=location.hash.slice(1);if(h==='drum'){h='piano';history.replaceState(null,'','#piano');}/* 드럼 놀이는 피아노 놀이로 바뀜(12-21) */const v=views.includes(h)?h:'home';
     for(const id of ['home',...views])$('#v-'+id).hidden=id!==v;
     document.body.classList.toggle('bfull',v==='battle');
     window.scrollTo(0,0);if(v==='ramen')drawPot();if(v==='battle')openBattle();ENTER[v]?.();gcCount(v);};

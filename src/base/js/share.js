@@ -1,7 +1,7 @@
   /* 친구에게 보내기: 게임마다 제목 줄 오른쪽에 버튼. solcat.my/#게임 링크와 (기록이 있으면) 자랑 문구를 보낸다.
      휴대폰은 기본 공유 창(카톡 등), 공유 창이 없으면 클립보드에 복사. 보낸 횟수는 GoatCounter 이벤트 share-게임 */
   const BRAG={
-    drum:()=>{const b=Object.values(S.drum.best||{});if(!b.length||!Math.max(...b))return 0;const p=Math.max(...b);return LT(`솔캣 드럼 놀이에서 ${p}%로 연주했어요!`,`I played Solcat Drum Fun with a ${p}% score!`);},
+    piano:()=>{const b=Object.values(S.piano.best||{});if(!b.length||!Math.max(...b))return 0;const p=Math.max(...b);return LT(`솔캣 피아노 놀이에서 ${p}%로 연주했어요!`,`I played Solcat Piano Fun with a ${p}% score!`);},
     basket:()=>S.basket.best&&LT(`솔캣 블록 바구니에서 ${S.basket.best}단계까지 모형을 다 모았어요!`,`I collected every block up to stage ${S.basket.best} in Solcat Block Baskets!`),
     camp:()=>S.camp.best&&LT(`솔캣 캠핑장 퍼즐을 ${S.camp.best}단계까지 풀었어요!`,`I solved ${S.camp.best} ${S.camp.best===1?'stage':'stages'} of Solcat Campsite!`),
     firefly:()=>S.firefly.best&&LT(`솔캣 반딧불 길에서 ${S.firefly.best}단계를 깼어요!`,`I cleared ${S.firefly.best} ${S.firefly.best===1?'stage':'stages'} in Solcat Firefly Path!`),

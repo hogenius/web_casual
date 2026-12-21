@@ -1,6 +1,0 @@
-#dmCv{width:100%;aspect-ratio:4/3;display:block;border:3px solid #1b1a17;border-radius:18px;touch-action:none;cursor:pointer;box-shadow:5px 5px 0 #1b1a17;background:#2b2350;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-.dmPad{display:flex;margin-top:14px;gap:10px}
-.dmPad button{flex:1;min-height:84px;border:3px solid #1b1a17;border-radius:50% 50% 18px 18px/34% 34% 18px 18px;font-family:Jua,sans-serif;font-size:24px;color:#1b1a17;box-shadow:4px 4px 0 #1b1a17;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:pointer}
-#dmB0{background:#ff6b6b}#dmB1{background:#ffd23f}#dmB2{background:#6fdc8c}#dmB3{background:#6fb8ff}
-.dmPad button.on{transform:translate(3px,3px);box-shadow:1px 1px 0 #1b1a17;filter:brightness(1.15)}
-@media(max-width:720px){#v-drum .stage{gap:12px}#v-drum .stage>.panel{padding:10px 14px;order:-1}#v-drum .chStat .big{font-size:30px}#v-drum .lead{margin-bottom:10px;font-size:15px}#v-drum .cmsg{min-height:1.5em;margin:6px 0}#v-drum .row .btn{padding-left:12px;padding-right:12px}}

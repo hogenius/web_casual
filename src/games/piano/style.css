@@ -1,0 +1,6 @@
+#pnCv{width:100%;aspect-ratio:4/3;display:block;border:3px solid #1b1a17;border-radius:18px;touch-action:none;cursor:pointer;box-shadow:5px 5px 0 #1b1a17;background:#2b2350;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.pnPad{display:flex;margin-top:14px;gap:10px}
+.pnPad button{flex:1;min-height:84px;border:3px solid #1b1a17;border-top-width:14px;border-radius:6px 6px 16px 16px;background:#fffdf6;box-shadow:4px 4px 0 #1b1a17;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:pointer}
+#pnB0{border-top-color:#ff6b6b}#pnB1{border-top-color:#ffd23f}#pnB2{border-top-color:#6fdc8c}#pnB3{border-top-color:#6fb8ff}
+.pnPad button.on{transform:translate(3px,3px);box-shadow:1px 1px 0 #1b1a17;background:#fff3a8}
+@media(max-width:720px){#v-piano .stage{gap:12px}#v-piano .stage>.panel{padding:10px 14px;order:-1}#v-piano .chStat .big{font-size:30px}#v-piano .lead{margin-bottom:10px;font-size:15px}#v-piano .cmsg{min-height:1.5em;margin:6px 0}#v-piano .row .btn{padding-left:12px;padding-right:12px}}
