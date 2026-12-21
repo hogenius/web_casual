@@ -6634,7 +6634,7 @@ function start(data){
   S.basket=S.basket||{best:0,lv:1};
   const vbCv=$('#vbCv'),vbX=vbCv.getContext('2d'),VBW=800,VBH=980,VBINK='#1b1a17';
   /* 단계표: [몇 단계부터, 블록 수, 바구니 작은 크기, 큰 크기, 받침 칸 수, 함정 바구니 수] */
-  const VBLV=[[1,200,6,12,5,2],[3,250,8,14,4,5],[6,300,10,16,4,8],[10,350,10,18,4,12],[15,400,12,20,4,16]];
+  const VBLV=[[1,1000,20,40,5,2],[3,1100,22,44,4,5],[6,1200,24,48,4,8],[10,1300,26,52,4,12],[15,1400,28,56,4,16]];
   /* 모형 속(겉 한 겹 아래)은 숨은 색 두 가지가 한 겹씩 번갈아 채워진다(모든 모형의 색과 헷갈리지 않는 보라·청록) */
   const VBHID=['#9b5de5','#00a6a6'];
   const VBGAP=.045,VBFLY=.28,VBMY=318,VBK=225;
@@ -6702,7 +6702,7 @@ function start(data){
   const VBDIR=[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]];
   /* 모형을 블록으로: 블록 수가 목표에 가장 가까운(목표의 1.1배 이하) 크기 N을 고른다 */
   const vbBuild=(mi,target)=>{const m=VBM[mi],U=(N,i)=>(i+.5)/N*2-1;let best=null;
-    for(let N=4;N<=22;N++){let k=0;for(let i=0;i<N;i++)for(let j=0;j<N;j++)for(let l=0;l<N;l++)if(m.f(U(N,i),U(N,j),U(N,l))>=0)k++;
+    for(let N=4;N<=28;N++){let k=0;for(let i=0;i<N;i++)for(let j=0;j<N;j++)for(let l=0;l<N;l++)if(m.f(U(N,i),U(N,j),U(N,l))>=0)k++;
       if(k&&k<=target*1.1&&(!best||Math.abs(k-target)<Math.abs(best.k-target)))best={N,k};}
     const N=best.N,id=new Int32Array(N*N*N).fill(-1),V=[];
     for(let i=0;i<N;i++)for(let j=0;j<N;j++)for(let l=0;l<N;l++){const p=[U(N,i),U(N,j),U(N,l)],c=m.f(...p);if(c>=0){id[i+N*(j+N*l)]=V.length;V.push({i,j,l,c,p});}}

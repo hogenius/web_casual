@@ -11,6 +11,9 @@ async T => {
   res.그리기ms = g(`(()=>{let mx=0,i0=0;for(const mi of [0,3,5,9]){S.basket.lv=15+mi;vbNew();const t0=new Date().getTime();for(let i=0;i<60;i++){vb.yaw+=.1;vbDraw();}mx=Math.max(mx,(new Date().getTime()-t0)/60);}return +mx.toFixed(2);})()`);
 
   /* 판: 단계마다 모형 10개 × 30판. 블록 수, 색 수, 바구니 크기, 한 바구니씩 올리면 다 풀리는지 */
+  /* 보이는 블록 고르기 한 번(vbRun 안의 vbSettle) 시간: 가장 큰 단계, 받침 칸마다 다른 색 바구니. 모형을 돌릴 때마다 다시 한다 */
+  res.고르기ms = g(`(()=>{let mx=0;for(const mi of [0,3,5,9]){S.basket.lv=15+mi;vbNew();const B=vb.g.B,cols=Object.keys(B.byC).map(Number);for(let r=0;r<6;r++){vb.yaw+=1;const cam=vbCam(),on=vb.on.slice(),tray=cols.slice(0,vb.cap).map(c=>({c,need:60})),memo=new Map(),t0=new Date().getTime();
+    vbSettle(B,on,tray,[],i=>{let v=memo.get(i);if(v===undefined){v=vbSeen(B,on,i,cam);memo.set(i,v);}return v;},true);mx=Math.max(mx,new Date().getTime()-t0);}}return +mx.toFixed(1);})()`);
   res.판 = g(`(()=>{const o={};for(const lv of VBLV){let bad=0,mn=1e9,mx=0,maxB=0,trap=0;for(let mi=0;mi<VBM.length;mi++)for(let r=0;r<30;r++){const p=vbGen(mi,lv),n=p.B.C.length;mn=Math.min(mn,n);mx=Math.max(mx,n);
     if(n>lv[1]*1.1||n<lv[1]*.6||new Set(p.B.C).size<3)bad++;const on=new Uint8Array(n).fill(1);for(const q of p.seq){if(q.n>lv[3])bad++;const t=[{c:q.c,need:q.n}];vbSettle(p.B,on,t);if(t[0])bad++;}
     if(on.some(v=>v))bad++;if(p.cols.flat().length!==p.seq.length||p.cap!==lv[4]||!vbCheck(p.B,p.seq,p.cols,p.cap))bad++;maxB=Math.max(maxB,p.seq.length);
