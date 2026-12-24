@@ -1,0 +1,15 @@
+<section id="v-tree" hidden>
+<div class="band wrap">
+<div class="top"><a class="back" href="#" data-en="← Playground">← 놀이터</a><h2 data-en="Solcat Tree Lights">솔캣 트리 불 켜기</h2></div>
+<p class="lead" data-en="Light shines down from the star on top. Tap a mirror to flip its tilt and bend the light. Light passes right through bulbs and turns them on. Light every bulb at the same time! Frozen mirrors can't be turned. Fewer flips earn more stars. Computers: arrow keys and space.">꼭대기 별에서 빛이 내려와요. 거울을 누르면 기울기가 바뀌어 빛이 꺾여요. 빛이 지나간 전구는 켜져요. 전구를 한꺼번에 모두 켜 봐요! 꽁꽁 언 거울은 돌릴 수 없어요. 적게 뒤집을수록 별을 많이 받아요. 컴퓨터는 방향키와 스페이스예요.</p>
+<div class="stage">
+<div class="chBox"><canvas id="xtCv"></canvas><div class="xtRow"><button id="xtHint" type="button"><svg viewBox="0 0 30 40" aria-hidden="true"><path d="M15 3a11 11 0 0 0-6 20v5h12v-5a11 11 0 0 0-6-20z" fill="#fff27a" stroke="#1b1a17" stroke-width="3.5" stroke-linejoin="round"/><path d="M10 33h10M12 38h6" stroke="#1b1a17" stroke-width="3.5" stroke-linecap="round"/></svg><span id="xtHintT"></span></button><button id="xtRetry" type="button"></button></div></div>
+<div class="panel">
+<div class="chStat"><span data-en="Stage">단계</span><span class="big" id="xtScore">1</span></div>
+<div class="chStat"><span id="xtBestLine" style="font-size:16px;color:var(--mute)"></span></div>
+<p class="cmsg" id="xtMsg" aria-live="polite"></p>
+<div class="row"><button class="btn ghost" id="xtReset" type="button" data-en="Back to stage 1">1단계부터</button><button class="btn ghost" id="xtPrev" type="button" data-en="Previous stage">이전 단계</button><button class="btn ghost" id="xtNext" type="button" data-en="Next stage">다음 단계</button><button class="btn ghost" type="button" data-snd></button></div>
+</div>
+</div>
+</div>
+</section>
