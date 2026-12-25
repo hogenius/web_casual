@@ -8,3 +8,4 @@
 #tdMsg{word-break:keep-all}
 /* PC: 바구니부터 방 바닥, 버튼까지 한 화면에 */
 @media(min-width:721px){#v-room .chBox{width:100%;max-width:max(420px,calc((100vh - 120px)*.755));margin:0 auto}}
+#v-room .chBox{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}

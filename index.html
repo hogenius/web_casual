@@ -124,6 +124,8 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--bl);outline-offset:
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line);box-shadow:none}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+/* 휴대폰에서 누를 때 판 전체가 번쩍 선택되는 것처럼 보이는 브라우저 표시를 끈다 */
+canvas{-webkit-tap-highlight-color:transparent}
 /* ramen */
 #potbox{background:#ffe8d2;border:3px solid #1b1a17;border-radius:18px;min-height:360px;position:relative;overflow:hidden}
 #potbox svg{position:absolute;inset:0;width:100%;height:100%}
@@ -731,6 +733,7 @@ body.bfull{overflow:hidden}
 #tdMsg{word-break:keep-all}
 /* PC: 바구니부터 방 바닥, 버튼까지 한 화면에 */
 @media(min-width:721px){#v-room .chBox{width:100%;max-width:max(420px,calc((100vh - 120px)*.755));margin:0 auto}}
+#v-room .chBox{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 @media(max-width:720px){.chStat .big{font-size:32px}#chCv{aspect-ratio:3/4}#v-chop .stage{gap:12px}#v-chop .stage>.panel{padding:12px 14px}#v-chop .lead{margin-bottom:10px}#v-chop .cmsg{min-height:1.5em;margin:6px 0}}
 /* 모바일: 엘리베이터를 가로 한 줄로 줄여 문제·숫자 패드가 한 화면에 들어오게 */
 @media(max-width:720px){

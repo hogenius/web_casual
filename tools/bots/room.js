@@ -49,6 +49,7 @@ async T => {
   for (const lv of [3, 4, 12]) { set(lv, 12); cv.scrollIntoView({ block: 'start' }); await T.shot('방' + lv); }
   const r = cv.getBoundingClientRect(), h = document.querySelector('#tdUndo').getBoundingClientRect(); res.물건px = +(r.width * g('TDLV[4][4]') / 800).toFixed(1); res.한화면 = h.bottom - r.top <= innerHeight && h.height >= 48 && res.물건px >= 36; res.높이 = [r.height, h.bottom - r.top, innerHeight];
   res.퍼짐 = g(`(()=>{let m=9;for(const [lv] of TDLV)for(let z=0;z<20;z++){const it=tdGen(lv).it,c=[0,0,0,0];it.forEach(a=>c[(a.x>400?1:0)+(a.y>690?2:0)]++);m=Math.min(m,Math.min(...c)/it.length);}return m;})()`);
-  res.ok = genOk && res.퍼짐 >= .1 && res.잘못눌림 === 0 && ['덮인것', '솔캣', '연출뒤에깸', '깸', '저장', '다음단계', '이전다음', '되돌리기', '와르르', '새방', '빨리눌러도', '키보드', '한화면'].every(k => res[k]);
+  const cs = getComputedStyle(cv); res.번쩍없음 = /rgba\(0, 0, 0, 0\)|transparent/.test(cs.webkitTapHighlightColor) && cs.userSelect === 'none' && getComputedStyle(cv.parentNode).userSelect === 'none';
+  res.ok = genOk && res.번쩍없음 && res.퍼짐 >= .1 && res.잘못눌림 === 0 && ['덮인것', '솔캣', '연출뒤에깸', '깸', '저장', '다음단계', '이전다음', '되돌리기', '와르르', '새방', '빨리눌러도', '키보드', '한화면'].every(k => res[k]);
   return res;
 }

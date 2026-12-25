@@ -90,3 +90,5 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--bl);outline-offset:
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line);box-shadow:none}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+/* 휴대폰에서 누를 때 판 전체가 번쩍 선택되는 것처럼 보이는 브라우저 표시를 끈다 */
+canvas{-webkit-tap-highlight-color:transparent}
