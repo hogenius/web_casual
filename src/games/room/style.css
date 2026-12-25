@@ -1,0 +1,10 @@
+#tdCv{width:100%;aspect-ratio:800/1060;display:block;border:3px solid #1b1a17;border-radius:18px;touch-action:manipulation;cursor:pointer;box-shadow:5px 5px 0 #1b1a17;background:#8fc7b5;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.tdRow{display:flex;gap:12px;margin-top:14px}
+.tdRow button{flex:1;min-height:58px;display:flex;align-items:center;justify-content:center;gap:10px;border:3px solid #1b1a17;border-radius:18px;font-family:Jua,sans-serif;font-size:20px;color:#1b1a17;background:#fff;box-shadow:4px 4px 0 #1b1a17;touch-action:manipulation;cursor:pointer}
+.tdRow button:active:not(:disabled){transform:translate(3px,3px);box-shadow:1px 1px 0 #1b1a17}
+#tdUndo{background:#fff27a}#tdUndo svg{width:28px;height:26px;pointer-events:none}#tdUndo:disabled{background:#d8d4c4;color:#5d594c;cursor:default}
+#tdRetry.go{background:#a6e87a}
+@media(max-width:720px){#v-room .stage{gap:12px}#v-room .stage>.panel{padding:10px 14px;order:-1}#v-room .chStat .big{font-size:30px}#v-room .lead{margin-bottom:10px;font-size:15px}#v-room .cmsg{min-height:3em;margin:6px 0}}
+#tdMsg{word-break:keep-all}
+/* PC: 바구니부터 방 바닥, 버튼까지 한 화면에 */
+@media(min-width:721px){#v-room .chBox{width:100%;max-width:max(420px,calc((100vh - 120px)*.755));margin:0 auto}}

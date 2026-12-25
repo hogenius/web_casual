@@ -40,6 +40,7 @@ src/games/<게임>/           card.html 홈 카드, view.html 화면, style.css 
 | `mult`, `needTotal` | 도토리 환생: `A.rebirths`(유지) 1번마다 생산·클릭 +100%(배율 1+횟수). 환생 조건 이번 판 누적 `A.total` ≥ 3,000×(횟수+1). 시장 버튼 게이지는 CSS 변수 `--p`. 초등학생 대상이라 밸런스는 후하게 |
 | `const views` | 해시 라우팅 대상 화면 목록 |
 | `vb` (`src/games/basket/`) | 3D 블록 바구니: 단계 표 `VBLV`, 모형 `VBM`(f(x,y,z)+dots), 블록 만들기 `vbBuild`, 겉 블록 `vbOpen`/`vbTake`, 가져가기 `vbSettle`, 판 만들기 `vbGen`(한 바구니씩 푸는 순서 `seq` → 4줄), 3D 그리기 `vbView`/`vbModel`. 단계는 `S.basket.lv`. 숫자는 `tools/specs/basket.md` |
+| `td` (`src/games/room/`) | 방 정리(겹친 물건 담기): 단계 표 `TDLV`, 물건 그림 `TDK`(Path2D 문자열), 판 만들기 `tdGen`(치우는 순서 먼저), 담기 규칙 `tdPut`, 집기 `tdPick`, 솔캣 옮기기 `tdHop`, 방 배경 `tdRoom`, 한 프레임 `tdStep`(날아가는 물건 `td.fly`가 끝난 뒤 `tdWin`). 기록 `S.room={lv,best,stars}`. 숫자는 `tools/specs/room.md` |
 | `xt` (`src/games/tree/`) | 트리 불 켜기(거울 퍼즐): 단계 표 `XTLV`, 트리 모양 `XTSH`, 빛길 `xtTrace`, 최소 뒤집기 찾기 `xtSolve`, 판 만들기 `xtGen`, 뒤집기 `xtFlip`, 한 프레임 `xtStep`(빛이 끝까지 닿은 뒤 `xtWin`). 기록 `S.tree={lv,best,stars}`. 숫자는 `tools/specs/tree.md` |
 | `pn` (`src/games/piano/`) | 피아노 놀이(12-21 드럼 놀이에서 바뀜, `#drum`은 `route`가 `#piano`로 넘김): 곡 표 `PNSONG`(가락 악보 `bars`, 마디별 화음 `ch`), 음표·반주 만들기 `pnMake`(음 높이로 건반 정하기), 전자 피아노 소리 `pnKey`, 누르기 `pnHit`, 박자 맞추기 `pnCalStart`/`pnCalEnd`(보정 `S.piano.ofs`), 한 프레임 `pnStep`. 곡별 최고 % `S.piano.best`. 숫자는 `tools/specs/piano.md` |
 | `cm` (`src/games/camp/`) | 캠핑장 퍼즐: 단계 표 `CMLV`, 판 만들기 `cmGen`(답 `cmQueens`, 구역 `cmGrow`, 답 세기 `cmCount`, 쉬운 생각 풀이 `cmLogic`), 규칙 검사 `cmCheck`, 도와주기 `cmBlocked`, 힌트 `cmHint`. 단계는 `S.camp.lv`에 저장. 숫자는 `tools/specs/camp.md` |

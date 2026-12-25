@@ -1,0 +1,15 @@
+<section id="v-room" hidden>
+<div class="band wrap">
+<div class="top"><a class="back" href="#" data-en="← Playground">← 놀이터</a><h2 data-en="Solcat Room Tidy">솔캣 방 정리</h2></div>
+<p class="lead" data-en="Solcat made a mess! Tap things to pick them up, starting from the top. Three of the same fill a basket. Things no basket wants go into Solcat's arms, and if all 5 spots fill up, crash! Pet Solcat to make room. Hold fewer things for more stars. Computers: arrow keys and space.">솔캣이 방을 어질렀어요! 위에 있는 물건부터 눌러서 집어요. 같은 물건 3개면 바구니가 가득 차요. 바구니에 안 맞는 물건은 솔캣 팔에 들어요. 5칸이 다 차면 와르르! 솔캣은 쓰다듬으면 비켜 줘요. 팔에 적게 들수록 별을 많이 받아요. 컴퓨터는 방향키와 스페이스예요.</p>
+<div class="stage">
+<div class="chBox"><canvas id="tdCv"></canvas><div class="tdRow"><button id="tdUndo" type="button"><svg viewBox="0 0 36 32" aria-hidden="true"><path d="M12 4L4 12l8 8M5 12h16a9 9 0 0 1 0 17h-7" fill="none" stroke="#1b1a17" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="tdUndoT"></span></button><button id="tdRetry" type="button"></button></div></div>
+<div class="panel">
+<div class="chStat"><span data-en="Stage">단계</span><span class="big" id="tdScore">1</span></div>
+<div class="chStat"><span id="tdBestLine" style="font-size:16px;color:var(--mute)"></span></div>
+<p class="cmsg" id="tdMsg" aria-live="polite"></p>
+<div class="row"><button class="btn ghost" id="tdReset" type="button" data-en="Back to stage 1">1단계부터</button><button class="btn ghost" id="tdPrev" type="button" data-en="Previous stage">이전 단계</button><button class="btn ghost" id="tdNext" type="button" data-en="Next stage">다음 단계</button><button class="btn ghost" id="tdFresh" type="button" data-en="New room">새 방으로</button><button class="btn ghost" type="button" data-snd></button></div>
+</div>
+</div>
+</div>
+</section>
