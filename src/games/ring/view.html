@@ -1,0 +1,15 @@
+<section id="v-ring" hidden>
+<div class="band wrap">
+<div class="top"><a class="back" href="#" data-en="← Playground">← 놀이터</a><h2 data-en="Solcat Ring Untangle">솔캣 고리 풀기</h2></div>
+<p class="lead" data-en="The rings are all tangled up! Tap a ring to turn it a quarter. If either ring's gap faces the other, that spot comes loose. A ring with nothing holding it pops off onto Solcat's tail. Star or heart pairs turn together, and frozen rings thaw when a neighbor pops off. Run out of turns and Solcat falls asleep! Computers: arrow keys and space.">고리들이 엉켜 있어요! 고리를 누르면 돌아가요. 둘 중 한 고리의 틈이 상대를 향하면 그 자리가 풀려요. 걸린 곳이 없는 고리는 쏙 빠져 솔캣 꼬리에 걸려요. 별이나 하트 짝은 같이 돌고, 언 고리는 옆 고리가 빠지면 녹아요. 횟수를 다 쓰면 솔캣이 잠들어요! 컴퓨터는 방향키와 스페이스예요.</p>
+<div class="stage">
+<div class="chBox"><canvas id="rgCv"></canvas><div class="rgRow"><button id="rgUndo" type="button"><svg viewBox="0 0 36 32" aria-hidden="true"><path d="M12 4L4 12l8 8M5 12h16a9 9 0 0 1 0 17h-7" fill="none" stroke="#1b1a17" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="rgUndoT"></span></button><button id="rgRetry" type="button"></button></div></div>
+<div class="panel">
+<div class="chStat"><span data-en="Stage">단계</span><span class="big" id="rgScore">1</span></div>
+<div class="chStat"><span id="rgBestLine" style="font-size:16px;color:var(--mute)"></span></div>
+<p class="cmsg" id="rgMsg" aria-live="polite"></p>
+<div class="row"><button class="btn ghost" id="rgReset" type="button" data-en="Back to stage 1">1단계부터</button><button class="btn ghost" id="rgPrev" type="button" data-en="Previous stage">이전 단계</button><button class="btn ghost" id="rgNext" type="button" data-en="Next stage">다음 단계</button><button class="btn ghost" id="rgFresh" type="button" data-en="New rings">새 판으로</button><button class="btn ghost" type="button" data-snd></button></div>
+</div>
+</div>
+</div>
+</section>

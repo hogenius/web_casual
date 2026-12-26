@@ -174,6 +174,15 @@ PAGES = {
   good=['떨어지는 물체의 속도와 거리를 보고 "언제 움직일지" 판단하는 타이밍 감각을 길러요.',
         '연타로 연료를 채우는 짧은 순간에 손가락 순발력도 쓸 수 있어요.'],
   tip='처음엔 연료를 조금만 넣고 천천히 감을 익혀 보세요. 운석이 로켓 바로 옆을 다 지나간 다음에 줄을 옮기세요. 다음 줄을 미리 보고 어느 칸이 비는지 생각해 두면 훨씬 오래 날 수 있어요.'),
+ 'ring': dict(
+  desc='서로 걸린 고리를 90도씩 돌려 틈을 맞추고 하나씩 빼내는 퍼즐. 솔캣이 잠들기 전에 모두 풀어요.',
+  how=['고리는 바로 옆 고리와 서로 걸려 있어요. 고리를 누르면 오른쪽으로 90도씩 돌아가요. 두 고리 중 하나의 틈이 상대를 향하면 그 자리가 풀려요.',
+       '걸린 자리가 하나도 없는 고리는 저절로 쏙 빠져서 솔캣 꼬리에 걸려요. 하나가 빠지면 옆 고리도 이어서 빠질 때가 있어요.',
+       '틈이 없는 동그란 고리는 돌릴 수 없어서 옆 고리들의 틈을 그쪽으로 맞춰야 해요. 별이나 하트가 있는 짝은 하나를 돌리면 둘이 같이 돌아요. 꽁꽁 언 고리는 옆 고리가 하나 빠지면 녹아요.',
+       '돌릴 수 있는 횟수를 다 쓰면 솔캣이 잠들어서 같은 판을 다시 해요. 되돌리기는 한 판에 3번 쓸 수 있고, 적게 돌릴수록 별이 많아요. 1단계는 고리 10개로 시작하고 12단계부터는 22개가 돼요. 시간 제한은 없고, 모든 판은 풀 수 있어요. 컴퓨터는 방향키로 고르고 스페이스로 돌려요.'],
+  good=['고리를 돌리면 틈이 어디로 갈지 머릿속으로 그려 보며 공간 감각을 길러요.',
+        '무엇을 먼저 빼야 다음 고리가 쉬워지는지 생각하며 순서를 정하는 힘을 길러요.'],
+  tip='옆에 고리가 하나뿐인 끝 쪽부터 살펴보세요. 틈 하나로 두 고리를 한꺼번에 풀 수 있는 자리도 있어요.'),
  'room': dict(
   desc='물건이 겹겹이 쌓인 방에서 위에 있는 것부터 집어, 같은 물건 3개씩 바구니에 담는 정리 퍼즐.',
   how=['바구니 세 개가 저마다 원하는 물건을 그림으로 보여 줘요. 방에서 그 물건을 찾아 누르면 바구니로 날아가요. 같은 물건 3개를 담으면 바구니가 치워지고 다음 바구니가 와요.',
@@ -439,7 +448,7 @@ PAGES = {
   tip='여러 개가 한 줄로 날아올 때 길게 한 번에 그으면 콤보 점수를 노릴 수 있어요.'),
 }
 
-ORDER = ['room', 'tree', 'piano', 'basket', 'camp', 'firefly', 'fishing', 'horn', 'snow', 'rocket', 'hammer', 'bus', 'elevator', 'riddle', 'proverb', 'idiom', 'juice', 'road', 'paint', 'burger', 'gate', 'plane', 'kick', 'find', 'block', 'stack', 'run', 'poop', 'pack', 'chop', 'word', 'clock', 'gugu', 'ramen', 'acorn', 'kitchen', 'battle', 'grill',
+ORDER = ['ring', 'room', 'tree', 'piano', 'basket', 'camp', 'firefly', 'fishing', 'horn', 'snow', 'rocket', 'hammer', 'bus', 'elevator', 'riddle', 'proverb', 'idiom', 'juice', 'road', 'paint', 'burger', 'gate', 'plane', 'kick', 'find', 'block', 'stack', 'run', 'poop', 'pack', 'chop', 'word', 'clock', 'gugu', 'ramen', 'acorn', 'kitchen', 'battle', 'grill',
          'bungeo', 'money', 'rope', 'lunch', 'pizza', 'time', 'fart']
 
 
