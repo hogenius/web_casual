@@ -1,4 +1,4 @@
-#rgCv{width:100%;aspect-ratio:800/1074;display:block;border:3px solid #1b1a17;border-radius:18px;touch-action:manipulation;cursor:pointer;box-shadow:5px 5px 0 #1b1a17;background:#d3ece4;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#rgCv{width:100%;aspect-ratio:800/1074;display:block;border:3px solid #1b1a17;border-radius:18px;touch-action:none;cursor:pointer;box-shadow:5px 5px 0 #1b1a17;background:#d3ece4;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .rgRow{display:flex;gap:12px;margin-top:14px}
 .rgRow button{flex:1;min-height:58px;display:flex;align-items:center;justify-content:center;gap:10px;border:3px solid #1b1a17;border-radius:18px;font-family:Jua,sans-serif;font-size:20px;color:#1b1a17;background:#fff;box-shadow:4px 4px 0 #1b1a17;touch-action:manipulation;cursor:pointer}
 .rgRow button:active:not(:disabled){transform:translate(3px,3px);box-shadow:1px 1px 0 #1b1a17}

@@ -41,12 +41,14 @@
       const rs=cells.map(a=>a[0]),cs=cells.map(a=>a[1]),r0=Math.min(...rs),r1=Math.max(...rs),c0=Math.min(...cs),c1=Math.max(...cs),p=Math.min(165,776/(c1-c0+1.4),914/(r1-r0+1.4));
       B.P=p;B.pos=cells.map(([r,c])=>[RGW/2+(c-(c0+c1)/2)*p,(RGTOP+RGH)/2+(r-(r0+r1)/2)*p]);B.col=col;B.par=s.c;B.path=s.path;return B;}};
   /* ---- 상태. hist = 되돌리기용 이전 상태 ---- */
-  const rg={B:null,s:null,hist:[],undo:RGUNDO,vs:0,tn:[],fly:[],tail:[],won:false,dead:false,lost:false,stars:0,clock:0,wt:0,shake:-1,sh:0,cur:-1,note:'',hop:0};
+  const rg={B:null,s:null,hist:[],undo:RGUNDO,vs:0,tn:[],fly:[],tail:[],won:false,dead:false,lost:false,stars:0,clock:0,wt:0,shake:-1,sh:0,cur:-1,note:'',nt:0,hop:0};
   const rgLim=()=>rg.B.par+RGMORE,rgLeft=()=>rgLim()-rg.s.c;
   const rgReset=()=>{const B=rg.B;rg.s={g:B.g0.slice(),on:2**B.n-1,c:0,p:null};rg.vs=rg.s.on;rg.hist=[];rg.undo=RGUNDO;rg.tn=B.g0.map(()=>0);rg.fly=[];rg.tail=[];rg.won=rg.dead=rg.lost=false;rg.stars=0;rg.wt=0;rg.cur=-1;rg.shake=-1;rg.note='';};
   const rgNew=()=>{rg.B=rgGen(S.ring.lv);rgReset();};
-  const rgTap=i=>{const B=rg.B,s=rg.s;if(rg.won||rg.dead||!(s.on>>i&1))return;
-    if(!rgCan(B,s.on,i)){rg.shake=i;rg.sh=.35;rg.note=B.g0[i]<0?'round':'ice';if(cAudio())tone(240,cAC.currentTime,.12,'sine',.14,190);rgPaint();return;}
+  const rgTap=i=>{const B=rg.B,s=rg.s;if(rg.won||rg.dead)return;
+    /* 이미 풀려서 곧 빠질 고리를 누르면 기다리지 않고 바로 빠진다 */
+    if(!(s.on>>i&1)){const f=rg.fly.find(f=>f.i===i);if(f&&f.t<0)f.t=-.001;return;}
+    if(!rgCan(B,s.on,i)){rg.shake=i;rg.sh=.35;rg.nt=1.8;rg.note=B.g0[i]<0?'round':'ice';if(cAudio())tone(240,cAC.currentTime,.12,'sine',.14,190);rgPaint();return;}
     const waves=[],n=rgTurn(B,s,i,waves),p=B.pair[i];rg.hist.push(s);rg.s=n;rg.note='';for(const a of p>=0&&s.on>>p&1?[i,p]:[i])rg.tn[a]+=Math.PI/2;sfx('flip');
     waves.forEach((w,k)=>w.forEach((a,z)=>rg.fly.push({i:a,t:-(RGTURN+.04+k*.16+z*.06)})));if(n.on&&n.c>=rgLim())rg.dead=true;rgPaint();};
   const rgUndo=()=>{if(rg.won||!rg.undo||!rg.hist.length)return;const o=rg.s,s=rg.hist.pop();rg.undo--;rg.s=s;for(let i=0;i<rg.B.n;i++)if(s.on>>i&1&&s.g[i]!==o.g[i])rg.tn[i]-=Math.PI/2;
@@ -81,6 +83,8 @@
   const rgStar=(x,cx,cy,r,fill)=>{x.beginPath();for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,q=k%2?r*.48:r;x.lineTo(cx+Math.cos(a)*q,cy+Math.sin(a)*q);}x.closePath();x.fillStyle=fill;x.fill();x.lineWidth=4;x.lineJoin='round';x.strokeStyle=RGINK;x.stroke();};
   const rgHeart=(x,cx,cy,r,fill)=>{x.beginPath();x.moveTo(cx,cy+r*.9);x.bezierCurveTo(cx-r*1.7,cy-r*.3,cx-r*.7,cy-r*1.3,cx,cy-r*.4);x.bezierCurveTo(cx+r*.7,cy-r*1.3,cx+r*1.7,cy-r*.3,cx,cy+r*.9);x.closePath();x.fillStyle=fill;x.fill();x.lineWidth=4;x.lineJoin='round';x.strokeStyle=RGINK;x.stroke();};
   const rgFlake=(x,cx,cy,r)=>{for(const [w,c] of [[10,'#fff'],[5,'#3f92c9']]){x.strokeStyle=c;x.lineWidth=w;x.lineCap='round';x.beginPath();for(let k=0;k<3;k++){const a=k*Math.PI/3+Math.PI/6,u=Math.cos(a)*r,v=Math.sin(a)*r;x.moveTo(cx-u,cy-v);x.lineTo(cx+u,cy+v);}x.stroke();}};
+  /* 자물쇠: 틈이 없어 못 돌리는 고리 */
+  const rgLock=(x,cx,cy,r)=>{x.strokeStyle=RGINK;x.lineCap='butt';x.lineJoin='round';x.lineWidth=6;x.beginPath();x.arc(cx,cy-r*.25,r*.55,Math.PI,0);x.lineTo(cx+r*.55,cy);x.moveTo(cx-r*.55,cy-r*.25);x.lineTo(cx-r*.55,cy);x.stroke();x.fillStyle='#c9cfd6';x.lineWidth=4;x.beginPath();x.roundRect(cx-r*.9,cy-r*.1,r*1.8,r*1.2,r*.25);x.fill();x.stroke();x.fillStyle=RGINK;x.beginPath();x.arc(cx,cy+r*.45,r*.2,0,7);x.fill();};
   /* 꼬리: 0(몸)~1(끝) */
   const rgTail=u=>[150+u*455,98-Math.sin(u*2.6)*16+Math.sin(rg.clock*2+u*4)*(rg.lost?0:4)*u];
   const rgSlot=k=>rgTail((k+1)/(rg.B.n+1));
@@ -99,9 +103,9 @@
     /* 남은 횟수 */
     const left=rgLeft(),hot=left<=3&&!rg.won&&rg.s.on;x.fillStyle=hot?'#ffb9a3':'#fff';x.strokeStyle=RGINK;x.lineWidth=5;x.beginPath();x.roundRect(638,14,148,118,22);x.fill();x.stroke();x.fillStyle=RGINK;x.textAlign='center';x.textBaseline='middle';x.font='28px Jua,sans-serif';x.fillText(LT('남은 횟수','Turns left'),712,42);x.font='62px Jua,sans-serif';x.fillText(left,712,96);
     /* 고리 가운데 표시 */
-    const at=i=>{const [X,Y]=B.pos[i];return [X+(i===rg.shake&&rg.sh>0?Math.sin(rg.sh*60)*6:0),Y];},vis=i=>rg.vs>>i&1;
+    const at=i=>{const [X,Y]=B.pos[i];return [X+(i===rg.shake&&rg.sh>0?Math.sin(rg.sh*60)*14:0),Y];},vis=i=>rg.vs>>i&1;
     B.ps.forEach((q,z)=>q.forEach(i=>{if(vis(i)&&q.every(vis)){const [X,Y]=at(i);(z?rgHeart:rgStar)(x,X,Y,P*(z?.13:.17),z?'#ff6f9f':'#ffd23f');}}));
-    for(let i=0;i<B.n;i++)if(vis(i)&&rgCold(B,rg.vs,i))rgFlake(x,...at(i),P*.15);
+    for(let i=0;i<B.n;i++)if(vis(i)){if(rgCold(B,rg.vs,i))rgFlake(x,...at(i),P*.15);else if(B.g0[i]<0)rgLock(x,...at(i),P*.16);}
     /* 고리: 번호 순으로 그리고, 만나는 두 점 가운데 하나는 앞 번호를 다시 위에 그려 서로 얽히게 */
     for(let i=0;i<B.n;i++)if(vis(i))rgRing(x,i,...at(i),1);
     for(let i=0;i<B.n;i++)if(vis(i))for(let d=0;d<4;d++){const j=B.nb[i][d];if(j<i||!vis(j))continue;const a=RGA[d]-RGAL,b=RGA[(d+2)%4]+RGAL;if(!rgHas(i,a)||!rgHas(j,b))continue;const [c,l]=rgCol(i);let u=a-.2,v=a+.2;
@@ -109,13 +113,15 @@
     if(rg.cur>=0&&vis(rg.cur)){const [X,Y]=at(rg.cur);x.lineCap='butt';for(const [c,w] of [['#fff',13],['#e63946',7]]){x.strokeStyle=c;x.lineWidth=w;x.beginPath();x.arc(X,Y,P*.36,0,7);x.stroke();}}
     /* 꼬리로 날아가는 고리 */
     rg.fly.forEach((f,k)=>{if(f.t<0)return;const t=Math.min(1,f.t/RGFLY),u=t*t*(3-2*t),[X,Y]=B.pos[f.i],[a,b]=rgSlot(Math.min(B.n-1,rg.tail.length+k)),z=(1+(27/(P*.6)-1)*u)*(1+Math.sin(Math.min(1,t*3)*Math.PI)*.12);rgRing(x,f.i,X+(a-X)*u,Y+(b-Y)*u-Math.sin(t*Math.PI)*50,z);});
+    /* 못 돌리는 고리를 눌렀을 때 그 고리 위에 까닭을 잠깐 보여 준다 (안내 글은 휴대폰에서 화면 밖일 수 있다) */
+    if(rg.nt>0&&rg.note&&vis(rg.shake)){const [X,Y]=B.pos[rg.shake],t=rg.note==='round'?LT('틈이 없어서 못 돌려요','No gap, so it can’t turn'):LT('얼어서 못 돌려요','Frozen, so it can’t turn');x.globalAlpha=Math.min(1,rg.nt/.3);x.font='34px Jua,sans-serif';const w=x.measureText(t).width+44,cx=Math.max(w/2+12,Math.min(RGW-w/2-12,X)),y=Math.max(RGTOP+8,Y-P*.3-62);x.fillStyle='#fff';x.strokeStyle=RGINK;x.lineWidth=5;x.beginPath();x.roundRect(cx-w/2,y,w,58,18);x.fill();x.stroke();x.fillStyle=RGINK;x.fillText(t,cx,y+31);x.globalAlpha=1;}
     const card=(a,h)=>{x.globalAlpha=a;x.fillStyle='rgba(25,45,50,.88)';x.beginPath();x.roundRect(130,440,540,h,28);x.fill();x.strokeStyle='#ffe45c';x.lineWidth=5;x.stroke();x.font='36px Jua,sans-serif';x.fillStyle='#fff';};
     if(rg.won&&rg.wt>RGWAIT){const w=rg.wt-RGWAIT;card(Math.min(1,w/.4),210);for(let i=0;i<3;i++)rgStar(x,290+i*110,520,44,i<rg.stars&&w>.3+i*.25?'#ffd23f':'#54706f');x.fillStyle='#fff';x.fillText(LT('누르면 다음 단계로 가요','Tap for the next stage'),400,612);}
     else if(rg.lost){card(Math.min(1,rg.wt/.3),170);x.font='50px Jua,sans-serif';x.fillText(LT('쿨쿨… 잠들었어요','Zzz… fast asleep'),400,496);x.font='32px Jua,sans-serif';x.fillText(LT('누르면 같은 판을 다시 해요','Tap to try the same rings again'),400,562);}
     x.globalAlpha=1;};
   /* ---- 한 프레임 ---- */
   let rgPrevT=0;
-  const rgStep=dt=>{rg.clock+=dt;rg.sh=Math.max(0,rg.sh-dt);rg.tn=rg.tn.map(a=>{const m=dt*Math.max(Math.PI/2/RGTURN,Math.abs(a)*8);return Math.abs(a)<=m?0:a-Math.sign(a)*m;});if(rg.won){rg.wt+=dt;return;}
+  const rgStep=dt=>{rg.clock+=dt;rg.sh=Math.max(0,rg.sh-dt);rg.nt=Math.max(0,rg.nt-dt);rg.tn=rg.tn.map(a=>{const m=dt*Math.max(Math.PI/2/RGTURN,Math.abs(a)*8);return Math.abs(a)<=m?0:a-Math.sign(a)*m;});if(rg.won){rg.wt+=dt;return;}
     for(const f of [...rg.fly]){const b=f.t;f.t+=dt;if(b<0&&f.t>=0){rg.vs&=~(1<<f.i);rgDing(rg.B.n-rgCount(rg.vs)-1);}if(f.t>=RGFLY){rg.fly.splice(rg.fly.indexOf(f),1);rg.tail.push(f.i);}}
     if(rg.fly.length||rg.tn.some(a=>a))return;if(rg.dead){if(!rg.lost){rg.lost=true;rg.wt=0;sfx('end');rgPaint();}rg.wt+=dt;}else if(!rg.s.on)rgWin();};
   const rgLoop=ts=>{requestAnimationFrame(rgLoop);if($('#v-ring').hidden||!rg.B){rgPrevT=0;return;}
@@ -125,9 +131,10 @@
   /* ---- 입력 ---- */
   const rgNextNew=()=>{rgNew();rgPaint();};
   const rgEnd=()=>{if(rg.won){if(rg.wt>RGWAIT+.4)rgNextNew();return true;}if(rg.dead){if(rg.lost&&rg.wt>.6){rgReset();rgPaint();}return true;}return false;};
-  /* 누른 곳에서 가장 가까운 남은 고리 */
-  const rgAt=(px,py)=>{let b=-1,bd=rg.B.P*.75;rg.B.pos.forEach(([X,Y],i)=>{const d=Math.hypot(px-X,py-Y);if(rg.s.on>>i&1&&d<bd){bd=d;b=i;}});return b;};
-  rgCv.addEventListener('pointerdown',e=>{e.preventDefault();cAudio();if(rgEnd())return;const b=rgCv.getBoundingClientRect(),i=rgAt((e.clientX-b.left)/b.width*RGW,(e.clientY-b.top)/b.height*RGH);rg.cur=-1;if(i>=0)rgTap(i);});
+  /* 누른 고리. 화면에 보이는 고리(vs)만 본다: 가운데 근처면 그 고리, 색 테두리 위면 그 테두리의 고리, 그 밖에는 가장 가까운 고리.
+     테두리는 옆 칸 안까지 들어가므로(반지름 .6칸) 중심 거리만 보면 옆 고리가 눌린다. 고리가 빠진 빈칸 가운데는 아무것도 안 눌린다(.7칸) */
+  const rgAt=(px,py)=>{const P=rg.B.P;let b=-1,bd=P*.7,e=-1,ed=P*.11;rg.B.pos.forEach(([X,Y],i)=>{if(!(rg.vs>>i&1))return;const d=Math.hypot(px-X,py-Y),k=Math.abs(d-P*.6);if(d<bd){bd=d;b=i;}if(k<ed&&rgHas(i,Math.atan2(py-Y,px-X))){ed=k;e=i;}});return bd<P*.3||e<0?b:e;};
+  rgCv.addEventListener('pointerdown',e=>{e.preventDefault();cAudio();if(rgEnd())return;const b=rgCv.getBoundingClientRect(),i=rgAt((e.clientX-b.left-rgCv.clientLeft)/rgCv.clientWidth*RGW,(e.clientY-b.top-rgCv.clientTop)/rgCv.clientHeight*RGH);rg.cur=-1;if(i>=0)rgTap(i);});
   rgCv.addEventListener('contextmenu',e=>e.preventDefault());
   /* 키보드: 누른 쪽에서 가장 가까운 남은 고리로 */
   window.addEventListener('keydown',e=>{if($('#v-ring').hidden||!rg.B||e.target.tagName==='INPUT')return;const k={ArrowDown:[0,1],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowLeft:[-1,0]}[e.key];

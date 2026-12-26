@@ -46,12 +46,27 @@ async T => {
   /* 중간에 아무렇게나 돌려도 막히지 않나 (횟수 제한 없이 답이 있나) */
   res.막힘 = g(`(()=>{let bad=0;for(const [lv] of RGLV)for(let z=0;z<25;z++){const B=rgGen(lv);let s={g:B.g0.slice(),on:2**B.n-1,c:0,p:null};for(let k=0;k<15&&s.on;k++){const a=[...Array(B.n).keys()].filter(i=>rgCan(B,s.on,i));if(!a.length){bad++;break;}s=rgTurn(B,s,a[rgRnd(a.length)]);}if(s.on&&!rgSolve(B,s))bad++;}return bad;})()`);
 
+  /* 보이는 대로 눌리나. 푸는 내내 .1초마다 화면에 보이는 고리마다: 가운데와 그 둘레(.28칸)는 그 고리, 색 테두리는 그 고리(두 테두리가 겹친 자리는 둘 중 하나).
+     고리가 빠진 빈칸 가운데는 아무것도 안 눌림 */
+  const hit = { 가운데: 0, 가운데틀림: 0, 테두리: 0, 테두리틀림: 0, 빈칸틀림: 0 };
+  for (const [lv] of g('RGLV')) for (let z = 0; z < 3; z++) { set(lv, 12); for (const m of g('rg.B.path')) { g(`rgTap(${m}),0`); for (let q = 0; q < 4; q++) { T.step(.1);
+    const r = g(`(()=>{const o=[0,0,0,0,0],P=rg.B.P,on=(i,x,y)=>{const [X,Y]=rg.B.pos[i];return rg.vs>>i&1&&Math.abs(Math.hypot(x-X,y-Y)-P*.6)<P*.11&&rgHas(i,Math.atan2(y-Y,x-X));};
+      for(let i=0;i<rg.B.n;i++){const [X,Y]=rg.B.pos[i];if(!(rg.vs>>i&1)){if(rgAt(X,Y)>=0)o[4]++;continue;}
+        for(let k=0;k<9;k++){const a=k*Math.PI/4+.2,d=k<8?P*.28:0;o[0]++;if(rgAt(X+Math.cos(a)*d,Y+Math.sin(a)*d)!==i)o[1]++;}
+        for(let k=0;k<24;k++){const a=k*Math.PI/12,x=X+Math.cos(a)*P*.6,y=Y+Math.sin(a)*P*.6;if(!rgHas(i,a))continue;const h=rgAt(x,y);o[2]++;if(h!==i&&!(h>=0&&on(h,x,y)))o[3]++;}}return o;})()`);
+    Object.keys(hit).forEach((k, j) => hit[k] += r[j]); } } }
+  res.누르기 = hit; res.보이는대로 = hit.가운데 > 1000 && hit.테두리 > 1000 && !hit.가운데틀림 && !hit.테두리틀림 && !hit.빈칸틀림;
+  /* 풀렸지만 아직 보이는 고리를 누르면 옆 고리는 안 돌고 바로 빠짐 */
+  let early = 0, wrong = 0; for (let z = 0; z < 10; z++) { set(4, 12); for (const m of g('rg.B.path')) { tap(m); const f = g('(rg.fly.filter(f=>f.t<0&&rg.vs>>f.i&1).pop()||{i:-1}).i'); if (f >= 0) { const c = g('rg.s.c'); tap(f); T.frame(); early++; if (g('rg.s.c') !== c || g(`rg.vs>>${f}&1`)) wrong++; } T.step(.9); } }
+  res.빠지는고리 = [early, wrong]; res.바로빠짐 = early > 20 && wrong === 0;
+  set(12, 12); tap(g('rg.B.g0.indexOf(-1)')); T.step(.2); top(); await T.shot('못도는고리'); tap(g('rg.B.ice.indexOf(1)')); T.step(.2); await T.shot('언고리'); T.step(2); res.까닭사라짐 = g('rg.nt') === 0;
+
   /* 키보드 */
   set(1, 12); let turned = 0; for (let n = 0; n < 24; n++) { T.key(['ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp'][n % 4]); if (n % 3 === 2) { if (n === 5) { top(); await T.shot('키보드'); } const c = g('rg.s.c'); T.key(' '); T.step(.3); if (g('rg.s.c') === c + 1) turned++; } } res.키보드 = turned >= 6;
 
   for (const lv of [2, 5, 9]) { set(lv, 12); top(); await T.shot('단계' + lv); }
   const r = cv.getBoundingClientRect(), h = document.querySelector('#rgUndo').getBoundingClientRect(); res.칸px = +(r.width * g('Math.min(...[...Array(20)].map(()=>rgGen(12).P))') / 800).toFixed(1); res.한화면 = h.bottom - r.top <= innerHeight && h.height >= 48 && res.칸px >= 60; res.높이 = [r.height, h.bottom - r.top, innerHeight];
   const cs = getComputedStyle(cv); res.번쩍없음 = /rgba\(0, 0, 0, 0\)|transparent/.test(cs.webkitTapHighlightColor) && cs.userSelect === 'none' && getComputedStyle(cv.parentNode).userSelect === 'none';
-  res.ok = genOk && res.잘못눌림 === 0 && res.막힘 === 0 && ['연출뒤에깸', '깸', '저장', '다음단계', '이전다음', '안돎', '짝', '녹음', '되돌리기', '잠들면다시', '처음부터', '새판', '날다가되돌리기', '키보드', '한화면', '번쩍없음'].every(k => res[k]);
+  res.ok = genOk && res.잘못눌림 === 0 && res.막힘 === 0 && ['연출뒤에깸', '깸', '저장', '다음단계', '이전다음', '안돎', '짝', '녹음', '되돌리기', '잠들면다시', '처음부터', '새판', '날다가되돌리기', '키보드', '한화면', '번쩍없음', '보이는대로', '바로빠짐', '까닭사라짐'].every(k => res[k]);
   return res;
 }
