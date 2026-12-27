@@ -1,59 +1,62 @@
   /* ===== 솔캣 피아노 놀이 =====
      캔버스 논리 크기 800×600. 기획과 숫자: tools/specs/piano.md
      곡 시각 pn.t(초)는 dt로 흐른다(0 = 첫 마디). 반주·딸깍은 0.1초 앞서 예약한다.
-     음표마다 가락의 음이 들어 있어서, 맞게 누르면 그 음이 전자 피아노 소리로 난다. 놓친 음은 비어서 들린다.
+     음표마다 가락의 음이 들어 있어서, 맞게 누르면 그 음이 전자 피아노 소리로 난다. 가락은 작게도 깔려서 놓쳐도 노래가 이어진다.
      박자 맞추기 보정 pn.ofs(초): 기기에서 소리가 늦게 들리는 만큼. 음표는 (음표 시각 + 보정)에 선에 닿게 그리고, 판정도 같은 기준이라 보이는 대로 맞는다 */
   S.piano=S.piano||{best:{}};S.piano.best=S.piano.best||{};
   const pnCv=$('#pnCv'),pnX=pnCv.getContext('2d'),PNW=800,PNH=600,PNLINE=470,PNFALL=1.6,PNINK='#1b1a17';
-  const PNGREAT=.08,PNGOOD=.15,PNGAP=.2,PNSTAR=[70,85,95],PNOFS=.25;
+  const PNGREAT=.08,PNGOOD=.15,PNSTAR=[70,85,95],PNOFS=.25;
   const PNC=['#ff6b6b','#ffd23f','#6fdc8c','#6fb8ff'],PNLX=[100,300,500,700];
-  /* 악보: 마디마다 8칸(8분음표) 또는 16칸(16분음표), 칸은 빈칸으로 나눈다. '.' 쉼, 'e5' 음 하나, 'c5+e4' 두 음 같이.
-     건반(줄)은 음 높이로 정한다: 곡 가락의 가장 낮은 음 ~ 높은 음을 네 칸으로 나눠 낮으면 왼쪽. 같은 건반이 0.2초 안에 또 오면 가까운 옆 건반으로 옮긴다.
-     ch: 마디마다 반주 화음. 곡은 모두 이 게임을 위해 새로 지었다 */
+  /* 악보: 마디마다 8칸(8분음표), 칸은 빈칸으로 나눈다. '.' 쉼, 'e5' 음 하나, 'e5+c5' 두 음 같이(높은 음이 가락).
+     ch: 마디마다 반주 화음, 'F/C'는 반 마디씩. rep: 되풀이 수.
+     가락은 모두 저작권이 끝난 옛 노래만 쓴다(출처는 tools/specs/piano.md). 노랫말은 넣지 않는다 */
+  const PNEASY=LT=>LT('쉬움','Easy'),PNMID=LT=>LT('보통','Normal'),PNHARD=LT=>LT('어려움','Hard');
   const PNSONG=[
-    {id:'walk',ko:'아침 산책',en:'Morning Walk',lv:LT=>LT('쉬움','Easy'),bpm:100,
-      ch:['C','Am','F','G','C','Am','F','G','F','G','C','Am','F','G','C','C'],
-      bars:['c5+e4 . e4 . g4 . c5 .','b4 . a4 . e4 . a4 .','a4 . c5 . f5 . c5 .','b4 . d5 . g4 . . .',
-        'e4 g4 c5 . b4 a4 g4 .','a4 c5 e5 . d5 c5 a4 .','f4 a4 c5 a4 g4 . f4 .','g4 b4 d5 . g5+b4 . . .',
-        'a5 . g5 f5 e5 . c5 .','d5 . b4 g4 b4 . d5 .','e5 d5 c5 g4 e4 . g4 .','a4 b4 c5 e5 a5+c5 . e5 .',
-        'f5 e5 c5 a4 c5 . d5 .','b4 g4 b4 d5 g5 . f5 .','e5 . g5 . c6+e5 . . .','c5+e4 . . . . . . .']},
-    {id:'market',ko:'생선 시장',en:'Fish Market',lv:LT=>LT('보통','Normal'),bpm:115,
-      ch:['F','C','Dm','Bb','F','C','Dm','Bb','F','C','Dm','Bb','F','C','Dm','Bb','Bb','C','F','F'],
-      bars:['c5 f5 . a5 . f5 c5 .','e5 c5 g5 e5 . c5 e5 .','d5 f5 a5 f5 . d5 f5 .','bb4 d5 f5 . d5 . c5 .',
-        'a4 c5 f5 a5 g5 f5 c5 .','e5 g5 c6 . g5 e5 c5 .','d5 f5 a5 f5 d5 . d5 f5','bb4+d4 . d5 f5 bb5 . f5 .',
-        'a5 c6 a5 g5 f5 . c5 .','g5 bb5 g5 f5 e5 . c5 .','f5 a5 f5 e5 d5 . a4 .','d5 c5 bb4 c5 d5 . f5 .',
-        'c5 a4 c5 f5 a5 f5 c5 f5','e5 c5 e5 g5 c6 g5 e5 g5','f5 d5 f5 a5 d6 a5 f5 a5','bb5+d5 . f5 . d5 . bb4 .',
-        'd5 f5 bb5 f5 a5 . g5 .','e5 g5 c6 g5 bb5 . g5 .','a5 g5 f5 c5 a4 c5 f5 .','f5+a4 . . . c6+f5 . . .']},
-    {id:'parade',ko:'별빛 퍼레이드',en:'Starlight Parade',lv:LT=>LT('어려움','Hard'),bpm:130,
-      ch:['Am','F','C','G','Am','F','C','G','Am','F','C','G','Am','F','C','G','Am','F','C','G','Am','F','G','Am'],
-      bars:['a4 c5 e5 a5 . e5 c5 e5','f5 . c5 a4 c5 f5 a5 .','g5 e5 c5 e5 g5 . c6 .','b5 . g5 d5 b4 d5 g5 .',
-        'a5+c5 . e5 . a5 . b5 c6','a5 . f5 . c6 . a5 .','g5 . e5 g5 c6 b5 a5 g5','d5 e5 f5 g5 a5 b5 c6 d6',
-        'a5 . e5 . c5 . e5 . a5 c6 b5 a5 e5 . . .','f5 . a5 . c6 . a5 . f5 g5 a5 g5 f5 . . .',
-        'e5 . g5 . c6 . g5 . e5 f5 g5 f5 e5 . . .','d5 . g5 . b5 . d6 . b5 a5 g5 a5 b5 . . .',
-        'c6+e5 . b5 a5 e5 . a5 .','c6 . a5 f5 c5 . f5 .','e5 g5 c6 g5 e5 g5 c6 e6','d6+g5 . b5 . g5 . d5 .',
-        'a4 c5 e5 a5 e5 c5 a4 c5 e5 a5 c6 a5 e5 . . .','f4 a4 c5 f5 c5 a4 f4 a4 c5 f5 a5 f5 c5 . . .',
-        'e4 g4 c5 e5 c5 g4 e4 g4 c5 e5 g5 e5 c5 . . .','d5 g5 b5 g5 d5 g5 b5 d6 b5 g5 d5 . g5 . . .',
-        'a5+c5 . e5 . a5 . c6 .','a5+f5 . c6 . a5 . f5 .','g5 a5 b5 c6 d6 . b5 . g5 . d5 . g5 . b5 .','a5+c5 . . . a4+e4 . . .']}];
+    {id:'airplane',ko:'비행기',en:'Mary’s Lamb',lv:PNEASY,bpm:100,rep:2,ch:['C','C','G','C','C','C','G','C'],
+      bars:['e5 . d5 . c5 . d5 .','e5 . e5 . e5 . . .','d5 . d5 . d5 . . .','e5 . g5 . g5 . . .',
+        'e5 . d5 . c5 . d5 .','e5 . e5 . e5 . . .','d5 . d5 . e5 . d5 .','c5 . . . . . . .']},
+    {id:'star',ko:'작은 별',en:'Little Star',lv:PNEASY,bpm:95,ch:['C','F/C','F/C','G/C','C/F','C/G','C/F','C/G','C','F/C','F/C','G/C'],
+      bars:['c5 . c5 . g5 . g5 .','a5 . a5 . g5 . . .','f5 . f5 . e5 . e5 .','d5 . d5 . c5 . . .',
+        'g5 . g5 . f5 . f5 .','e5 . e5 . d5 . . .','g5 . g5 . f5 . f5 .','e5 . e5 . d5 . . .',
+        'c5 . c5 . g5 . g5 .','a5 . a5 . g5 . . .','f5 . f5 . e5 . e5 .','d5 . d5 . c5 . . .']},
+    {id:'butterfly',ko:'나비야',en:'Lightly Row',lv:PNEASY,bpm:112,ch:['C','G','C','C','C','G','C','C','G','G','C','C','C','G','C','C'],
+      bars:['g5 . e5 . e5 . . .','f5 . d5 . d5 . . .','c5 . d5 . e5 . f5 .','g5 . g5 . g5 . . .',
+        'g5 . e5 . e5 . e5 .','f5 . d5 . d5 . . .','c5 . e5 . g5 . g5 .','e5 . e5 . e5 . . .',
+        'd5 . d5 . d5 . d5 .','d5 . e5 . f5 . . .','e5 . e5 . e5 . e5 .','e5 . f5 . g5 . . .',
+        'g5 . e5 . e5 . . .','f5 . d5 . d5 . . .','c5 . e5 . g5 . g5 .','e5 . e5 . e5 . . .']},
+    {id:'bridge',ko:'런던 다리',en:'London Bridge',lv:PNMID,bpm:112,rep:2,ch:['C','C','G','C','C','C','G','C'],
+      bars:['g5 . . a5 g5 . f5 .','e5 . f5 . g5+e5 . . .','d5 . e5 . f5+d5 . . .','e5 . f5 . g5+e5 . . .',
+        'g5 . . a5 g5 . f5 .','e5 . f5 . g5+e5 . . .','d5 . . . g5 . . .','e5 . c5 . . . . .']},
+    {id:'farm',ko:'맥도널드 할아버지',en:'Old MacDonald',lv:PNMID,bpm:120,ch:['C','F/C','C/G','C','C','F/C','C/G','C','C','C','C','C','C','F/C','C/G','C'],
+      bars:['c5 . c5 . c5 . g4 .','a4 . a4 . g4 . . .','e5+c5 . e5 . d5 . d5 .','c5 . . . . . g4 .',
+        'c5 . c5 . c5 . g4 .','a4 . a4 . g4 . . .','e5+c5 . e5 . d5 . d5 .','c5 . . . . . g4 g4',
+        'c5 . c5 . c5 . g4 g4','c5 . c5 . c5 . . .','c5 c5 c5 . c5 c5 c5 .','c5 c5 c5 c5 c5 . c5 .',
+        'c5 . c5 . c5 . g4 .','a4 . a4 . g4 . . .','e5+c5 . e5 . d5 . d5 .','c5 . . . . . . .']},
+    {id:'jingle',ko:'징글벨',en:'Jingle Bells',lv:PNHARD,bpm:144,
+      ch:['C','C','C','F','F','G','G','C','C','C','C','F','F','G','G','C','C','C','C','C','F','C','Dm','G','C','C','C','C','F','C','G','C'],
+      bars:['g4 . e5 . d5 . c5 .','g4 . . . . . . .','g4 . e5 . d5 . c5 .','a4 . . . . . . .','a4 . f5 . e5 . d5 .','b4 . . . . . . .','g5 . g5 . f5 . d5 .','e5+c5 . . . . . . .',
+        'g4 . e5 . d5 . c5 .','g4 . . . . . . .','g4 . e5 . d5 . c5 .','a4 . . . . . . .','a4 . f5 . e5 . d5 .','g5 . g5 . g5 . g5 .','a5 . g5 . f5 . d5 .','c5 . . . g5 . . .',
+        'e5 . e5 . e5+c5 . . .','e5 . e5 . e5+c5 . . .','e5 . g5 . c5 . . d5','e5+c5 . . . . . . .','f5 . f5 . f5 . f5 .','f5 . e5 . e5 . e5 .','e5 . d5 . d5 . e5 .','d5 . . . g5+d5 . . .',
+        'e5 . e5 . e5+c5 . . .','e5 . e5 . e5+c5 . . .','e5 . g5 . c5 . . d5','e5+c5 . . . . . . .','f5 . f5 . f5 . f5 .','f5 . e5 . e5 . e5 .','g5 . g5 . f5 . d5 .','c5 . . . . . . .']}];
   const PNCH={C:['c3','c4','e4','g4'],Am:['a2','a3','c4','e4'],F:['f2','f3','a3','c4'],G:['g2','g3','b3','d4'],Dm:['d3','d4','f4','a4'],Bb:['bb2','bb3','d4','f4']};
   const pnMidi=n=>{const m=n.match(/^([a-g])(b?)(\d)$/);return {c:0,d:2,e:4,f:5,g:7,a:9,b:11}[m[1]]-(m[2]?1:0)+12*(+m[3]+1);};
   const pnHz=n=>440*2**((pnMidi(n)-69)/12);
   const PNLANEHZ=['c4','e4','g4','c5'].map(pnHz);/* 박자 맞추기 때와 음표가 없을 때 건반 소리 */
   /* 곡 하나를 음표·반주 목록으로 */
-  const pnMake=s=>{const beat=60/s.bpm,bar=beat*4,ev=[],band=[];
-    s.bars.forEach((b,i)=>{const tk=b.split(' '),st=bar/tk.length;tk.forEach((c,j)=>{if(c!=='.')ev.push({t:i*bar+j*st,n:c.split('+').sort((x,y)=>pnMidi(x)-pnMidi(y))});});
-      const ch=PNCH[s.ch[i]];band.push({t:i*bar,k:'pad',f:ch.slice(1).map(pnHz),d:bar*.95});
-      for(let q=0;q<4;q+=s.bpm>120?1:2)band.push({t:i*bar+q*beat,k:'bass',f:pnHz(ch[0]),d:beat*(s.bpm>120?.95:1.9)});});
-    /* 건반 정하기: 가락(각 칸의 가장 높은 음)의 높이 범위를 넷으로 나눈 자리(want)에 가장 가까우면서, 같은 건반이 0.2초 안에 겹치지 않는 자리 */
-    const top=ev.map(e=>pnMidi(e.n[e.n.length-1])),lo=Math.min(...top),hi=Math.max(...top),want=m=>Math.max(0,Math.min(3,Math.floor((m-lo)/(hi-lo+1)*4)));
-    /* 고를 때 앞 음과 방향도 본다: 음이 올라가는데 건반이 왼쪽으로 가면 벌점 */
-    const last=[-9,-9,-9,-9],notes=[],T1=[[0],[1],[2],[3]],T2=[[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]];let pm=null,pl=0;
-    for(const e of ev){const d=e.n.map(n=>want(pnMidi(n))),m=pnMidi(e.n[0]);if(d.length===2&&d[0]===d[1]){if(d[1]<3)d[1]++;else d[0]--;}
-      let best=d,bs=1e9;for(const L of d.length===1?T1:T2){if(L.some(l=>e.t-last[l]<PNGAP-1e-9))continue;let sc=L.reduce((a,l,i)=>a+Math.abs(l-d[i]),0);
-        if(pm!==null&&m!==pm&&L[0]!==pl&&(m>pm)!==(L[0]>pl))sc+=3;if(sc<bs){bs=sc;best=L;}}
-      pm=m;pl=best[0];
-      const g=best.map((l,i)=>({t:e.t,l,f:pnHz(e.n[i]),s:0,mate:null}));best.forEach(l=>last[l]=e.t);
-      if(g.length>1){g[0].mate=g[1];g[1].mate=g[0];}notes.push(...g);}
-    const end=s.bars.length*bar,c0=PNCH[s.ch[s.ch.length-1]];band.push({t:end,k:'pad',f:c0.slice(1).map(pnHz),d:bar});band.push({t:end,k:'bass',f:pnHz(c0[0]),d:bar});
+  const pnMake=s=>{const beat=60/s.bpm,bar=beat*4,ev=[],band=[],B=[],C=[];for(let r=s.rep||1;r>0;r--){B.push(...s.bars);C.push(...s.ch);}
+    B.forEach((b,i)=>{const tk=b.split(' '),st=bar/tk.length;tk.forEach((c,j)=>{if(c!=='.')ev.push({t:i*bar+j*st,n:c.split('+').sort((x,y)=>pnMidi(x)-pnMidi(y))});});
+      const L=C[i].split('/'),at=q=>PNCH[L[Math.floor(q/4*L.length)]];L.forEach((_,k)=>band.push({t:i*bar+k*bar/L.length,k:'pad',f:at(k*4/L.length).slice(1).map(pnHz),d:bar/L.length*.95}));
+      for(let q=0;q<4;q+=s.bpm>120?1:2)band.push({t:i*bar+q*beat,k:'bass',f:pnHz(at(q)[0]),d:beat*(s.bpm>120?.95:1.9)});});
+    /* 건반 정하기: 같은 음은 곡 내내 같은 건반. 가락에 나오는 음을 낮은 것부터 늘어놓고 네 묶음으로 자르는 방법 가운데,
+       이어지는 서로 다른 두 음이 한 건반에 몰리는 일이 가장 적고(3점) 건반을 고루 쓰는 것을 고른다 */
+    const mel=ev.map(e=>pnMidi(e.n[e.n.length-1])),ps=[...new Set(mel)].sort((a,b)=>a-b),K=ps.length;let lane=null,bs=1e9;
+    for(let a=1;a<K-2;a++)for(let b=a+1;b<K-1;b++)for(let c=b+1;c<K;c++){const m=new Map(ps.map((p,i)=>[p,(i>=a)+(i>=b)+(i>=c)])),n=[0,0,0,0];let sc=0;
+      mel.forEach((p,i)=>{n[m.get(p)]++;if(i&&mel[i-1]!==p&&m.get(mel[i-1])===m.get(p))sc+=3;});for(const q of n)sc+=Math.abs(q-mel.length/4)*.2;if(sc<bs){bs=sc;lane=m;}}
+    const notes=[];ev.forEach((e,i)=>{const l=lane.get(mel[i]),a={t:e.t,l,f:pnHz(e.n[e.n.length-1]),s:0,mate:null};notes.push(a);
+      /* 가락을 작게 깔아 둔다: 놓쳐도 노래가 이어진다 */
+      band.push({t:e.t,k:'mel',f:a.f});
+      if(e.n.length>1){const z=lane.get(pnMidi(e.n[0])),b={t:e.t,l:Math.min(l-1,z===undefined?l-1:z),f:pnHz(e.n[0]),s:0,mate:a};a.mate=b;notes.push(b);}});
+    const end=B.length*bar,c0=PNCH.C;band.push({t:end,k:'pad',f:c0.slice(1).map(pnHz),d:bar});band.push({t:end,k:'bass',f:pnHz(c0[0]),d:bar});
     notes.sort((a,b)=>a.t-b.t||a.l-b.l);band.sort((a,b)=>a.t-b.t);return {notes,band,beat,end};};
   const pn={mode:'menu',song:0,t:0,notes:[],band:[],bi:0,beat:.6,end:0,got:0,max:0,great:0,good:0,miss:0,combo:0,clock:0,fx:[],flash:[0,0,0,0],bop:0,cal:null,next:-1,res:null,ofs:0};
   const PNDPR=()=>Math.min(3,window.devicePixelRatio||1);
@@ -72,7 +75,7 @@
     o.connect(g);g.connect(cAC.destination);o.start(t);o.stop(t+d+.05);};
   const pnClick=(t,hi)=>{tone(hi?1760:1320,t,.05,'square',.08);};
   const pnPlay=(e,when)=>{const t=cAC.currentTime+Math.max(0,when);
-    if(e.k==='pad')for(const f of e.f)pnTri(f,t,e.d,.05);else pnTri(e.f,t,e.d,.15);};
+    if(e.k==='mel')pnKey(e.f,when,.05);else if(e.k==='pad')for(const f of e.f)pnTri(f,t,e.d,.05);else pnTri(e.f,t,e.d,.15);};
   /* ---- 상태 ---- */
   const pnPct=()=>pn.max?Math.round(pn.got/pn.max*100):0;
   const pnStars=p=>PNSTAR.filter(v=>p>=v).length;
@@ -99,8 +102,8 @@
     pnKey(b.f);b.s=1;const gr=bd<=PNGREAT;pn.got+=gr?2:1;pn[gr?'great':'good']++;pn.combo++;
     pn.fx.push({l,t:0,gr});pnPaint();};
   const pnPress=l=>{if(pn.mode==='menu'||pn.mode==='end'){pnHitMenu(l);return;}pnHit(l);};
-  /* 노래 고르기 화면에서 건반 1~3 = 곡 고르기 */
-  const pnHitMenu=l=>{if(pn.mode==='end'&&pn.clock-pn.res.at<.8)return;if(pn.mode==='end'){pn.mode='menu';pnPaint();pnSay();return;}if(l<3)pnStart(l);};
+  /* 노래 고르기 화면에서 건반 1~4 = 앞의 네 곡 고르기 */
+  const pnHitMenu=l=>{if(pn.mode==='end'&&pn.clock-pn.res.at<.8)return;if(pn.mode==='end'){pn.mode='menu';pnPaint();pnSay();return;}if(l<4)pnStart(l);};
   const pnSay=()=>{const s=PNSONG[pn.song];$('#pnMsg').textContent=
     pn.mode==='cal'?LT('딸깍 소리에 맞춰 아무 건반이나 눌러요. 8번이에요.','Press any key along with the clicks. 8 clicks.')
     :pn.mode==='play'?LT('음표가 선에 닿을 때 같은 색 건반을 눌러요!','Press the matching key as each note touches the line!')
@@ -113,7 +116,7 @@
   LANGCB.push(()=>{pnPaint();pnSay();});
   /* ---- 그리기 ---- */
   const pnY=n=>PNLINE-(n.t+pn.ofs-pn.t)*(PNLINE-40)/PNFALL;
-  const pnCard=i=>({x:90,y:118+i*108,w:620,h:96});
+  const pnCard=i=>({x:36+i%2*370,y:98+Math.floor(i/2)*114,w:358,h:104});
   const pnTxt=(x,s,px,cx,cy,al,fill)=>{x.font=`${px}px Jua,sans-serif`;x.textAlign=al||'center';x.textBaseline='middle';x.lineWidth=px/6;x.lineJoin='round';x.strokeStyle=PNINK;x.strokeText(s,cx,cy);x.fillStyle=fill||'#fff';x.fillText(s,cx,cy);};
   const pnStar=(x,cx,cy,r,on)=>{x.beginPath();for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,rr=k%2?r*.45:r;x.lineTo(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr);}x.closePath();x.fillStyle=on?'#ffd23f':'rgba(255,255,255,.2)';x.fill();x.lineWidth=3;x.strokeStyle=PNINK;x.stroke();};
   const pnCat=(x,cx,cy,s)=>{x.save();x.translate(cx,cy-pn.bop*6*s);x.scale(s,s);x.lineJoin='round';x.lineWidth=4;x.strokeStyle=PNINK;x.fillStyle='#ffb347';
@@ -151,12 +154,12 @@
     else{x.fillStyle='rgba(20,15,45,.72)';x.fillRect(0,0,PNW,PNLINE-26);
       if(pn.mode==='end'){const r=pn.res,s=PNSONG[pn.song];pnCat(x,400,110,1.1);pnTxt(x,LT(s.ko,s.en),44,400,200);for(let i=0;i<3;i++)pnStar(x,320+i*80,278,34,i<r.st);pnTxt(x,r.p+'%',64,400,356,'center','#fff3a8');
         if(pn.clock-r.at>.8)pnTxt(x,LT('판을 누르면 노래 고르기로 가요','Tap the board to pick a song'),30,400,418);}
-      else{pnTxt(x,LT('노래를 골라요','Pick a song'),42,400,66);
+      else{pnTxt(x,LT('노래를 골라요','Pick a song'),42,400,54);
         PNSONG.forEach((s,i)=>{const c=pnCard(i),b=S.piano.best[s.id];x.fillStyle='#fff7e6';x.strokeStyle=PNINK;x.lineWidth=4;x.beginPath();x.roundRect(c.x,c.y,c.w,c.h,20);x.fill();x.stroke();
-          x.fillStyle=PNC[i];x.beginPath();x.arc(c.x+56,c.y+c.h/2,30,0,7);x.fill();x.stroke();pnTxt(x,String(i+1),34,c.x+56,c.y+c.h/2+2);
-          x.font='38px Jua,sans-serif';x.textAlign='left';x.textBaseline='middle';x.fillStyle=PNINK;x.fillText(LT(s.ko,s.en),c.x+104,c.y+34);
-          x.font='24px Jua,sans-serif';x.fillStyle='#6b6152';x.fillText(`${s.lv(LT)} · ${s.bpm} BPM`+(b!==undefined?` · ${LT('최고','best')} ${b}%`:''),c.x+104,c.y+70);
-          for(let k=0;k<3;k++)pnStar(x,c.x+c.w-130+k*44,c.y+c.h/2,18,b!==undefined&&k<pnStars(b));});}}};
+          x.fillStyle=PNC[i%4];x.beginPath();x.arc(c.x+38,c.y+c.h/2,24,0,7);x.fill();x.stroke();pnTxt(x,String(i+1),28,c.x+38,c.y+c.h/2+2);
+          x.font='32px Jua,sans-serif';x.textAlign='left';x.textBaseline='middle';x.fillStyle=PNINK;x.fillText(LT(s.ko,s.en),c.x+74,c.y+36);
+          x.font='24px Jua,sans-serif';x.fillStyle='#6b6152';x.fillText(s.lv(LT)+(b!==undefined?` · ${b}%`:''),c.x+74,c.y+74);
+          for(let k=0;k<3;k++)pnStar(x,c.x+c.w-94+k*35,c.y+73,15,b!==undefined&&k<pnStars(b));});}}};
   /* ---- 한 프레임 ---- */
   let pnPrev=0;
   const pnStep=dt=>{pn.clock+=dt;for(let l=0;l<4;l++)pn.flash[l]=Math.max(0,pn.flash[l]-dt);pn.bop=Math.max(0,pn.bop-dt*4);
@@ -185,7 +188,7 @@
   const PNKEY={d:0,D:0,ArrowLeft:0,f:1,F:1,ArrowDown:1,j:2,J:2,ArrowUp:2,k:3,K:3,ArrowRight:3};
   window.addEventListener('keydown',e=>{if($('#v-piano').hidden||e.target.tagName==='INPUT')return;
     if(e.key in PNKEY){e.preventDefault();if(e.repeat)return;pnBtn(PNKEY[e.key],true);pnHit(PNKEY[e.key]);}
-    else if(/^[123]$/.test(e.key)&&pn.mode!=='play'&&pn.mode!=='cal'){e.preventDefault();pn.mode='menu';pnStart(+e.key-1);}
+    else if(/^[1-6]$/.test(e.key)&&pn.mode!=='play'&&pn.mode!=='cal'){e.preventDefault();pn.mode='menu';pnStart(+e.key-1);}
     else if(e.key==='Escape')pnStop();});
   window.addEventListener('keyup',e=>{if(e.key in PNKEY)pnBtn(PNKEY[e.key],false);});
   $('#pnStop').onclick=()=>{pnStop();$('#pnStop').blur();};
