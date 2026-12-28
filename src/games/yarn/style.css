@@ -1,0 +1,11 @@
+#ynCv{width:100%;aspect-ratio:800/1074;display:block;border:3px solid #1b1a17;border-radius:18px;touch-action:none;cursor:pointer;box-shadow:5px 5px 0 #1b1a17;background:#ffe3ea;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.ynRow{display:flex;gap:12px;margin-top:14px}
+.ynRow button{flex:1;min-height:58px;display:flex;align-items:center;justify-content:center;gap:10px;border:3px solid #1b1a17;border-radius:18px;font-family:Jua,sans-serif;font-size:20px;color:#1b1a17;background:#fff;box-shadow:4px 4px 0 #1b1a17;touch-action:manipulation;cursor:pointer}
+.ynRow button:active:not(:disabled){transform:translate(3px,3px);box-shadow:1px 1px 0 #1b1a17}
+#ynUndo{background:#fff27a}#ynUndo svg{width:28px;height:26px;pointer-events:none}#ynUndo:disabled{background:#d8d4c4;color:#5d594c;cursor:default}
+#ynRetry.go{background:#a6e87a}
+@media(max-width:720px){#v-yarn .stage{gap:12px}#v-yarn .stage>.panel{padding:10px 14px;order:-1}#v-yarn .chStat .big{font-size:30px}#v-yarn .lead{margin-bottom:10px;font-size:15px}#v-yarn .cmsg{min-height:3em;margin:6px 0}}
+#ynMsg{word-break:keep-all}
+/* PC: 담요부터 버튼까지 한 화면에 */
+@media(min-width:721px){#v-yarn .chBox{width:100%;max-width:max(420px,calc((100vh - 120px)*.755));margin:0 auto}}
+#v-yarn .chBox{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}

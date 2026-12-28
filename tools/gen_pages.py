@@ -174,6 +174,15 @@ PAGES = {
   good=['떨어지는 물체의 속도와 거리를 보고 "언제 움직일지" 판단하는 타이밍 감각을 길러요.',
         '연타로 연료를 채우는 짧은 순간에 손가락 순발력도 쓸 수 있어요.'],
   tip='처음엔 연료를 조금만 넣고 천천히 감을 익혀 보세요. 운석이 로켓 바로 옆을 다 지나간 다음에 줄을 옮기세요. 다음 줄을 미리 보고 어느 칸이 비는지 생각해 두면 훨씬 오래 날 수 있어요.'),
+ 'yarn': dict(
+  desc='색실을 골라 실 끝에 닿은 같은 색 뜨개 조각을 한꺼번에 푸는 퍼즐. 정해진 횟수 안에 담요를 다 풀면 숨은 솔캣이 나와요.',
+  how=['여러 색 조각으로 뜬 그림 담요가 있어요. 오른쪽 아래에 풀린 실 끝이 있고, 거기서부터 풀기 시작해요.',
+       '아래에 있는 색실 공을 누르면, 풀린 자리에 닿은 그 색 조각이 모두 풀려요. 풀린 조각 뒤에 같은 색 조각이 이어져 있으면 그것도 한 번에 풀려요. 담요 조각을 바로 눌러도 돼요.',
+       '4단계부터는 단추가 달린 조각이 나와요. 두 겹이라서 한 번 풀면 단추와 같은 색으로 바뀌고, 그 색으로 한 번 더 풀어야 없어져요.',
+       '횟수를 다 쓰면 솔캣이 담요를 덮고 잠들어서 같은 담요를 다시 풀어요. 되돌리기는 한 판에 3번 쓸 수 있고, 횟수를 많이 남길수록 별이 많아요. 1단계는 조각 70개로 시작하고 12단계부터는 130개가 돼요. 시간 제한은 없고, 모든 담요는 풀 수 있어요. 컴퓨터는 숫자 키로도 색을 고를 수 있어요.'],
+  good=['지금 많이 풀리는 색과 다음에 길을 열어 줄 색을 견주어 보며 앞을 내다보는 힘을 길러요.',
+        '같은 색 조각이 어떻게 이어져 있는지 살피며 관찰력을 길러요.'],
+  tip='지금 가장 많이 풀리는 색이 늘 좋은 것은 아니에요. 담요 한가운데로 길을 내는 색을 먼저 고르면 다음에 고를 수 있는 조각이 많아져요.'),
  'ring': dict(
   desc='서로 걸린 고리를 90도씩 돌려 틈을 맞추고 하나씩 빼내는 퍼즐. 솔캣이 잠들기 전에 모두 풀어요.',
   how=['고리는 바로 옆 고리와 서로 걸려 있어요. 고리를 누르면 오른쪽으로 90도씩 돌아가요. 두 고리 중 하나의 틈이 상대를 향하면 그 자리가 풀려요.',
@@ -448,7 +457,7 @@ PAGES = {
   tip='여러 개가 한 줄로 날아올 때 길게 한 번에 그으면 콤보 점수를 노릴 수 있어요.'),
 }
 
-ORDER = ['ring', 'room', 'tree', 'piano', 'basket', 'camp', 'firefly', 'fishing', 'horn', 'snow', 'rocket', 'hammer', 'bus', 'elevator', 'riddle', 'proverb', 'idiom', 'juice', 'road', 'paint', 'burger', 'gate', 'plane', 'kick', 'find', 'block', 'stack', 'run', 'poop', 'pack', 'chop', 'word', 'clock', 'gugu', 'ramen', 'acorn', 'kitchen', 'battle', 'grill',
+ORDER = ['yarn', 'ring', 'room', 'tree', 'piano', 'basket', 'camp', 'firefly', 'fishing', 'horn', 'snow', 'rocket', 'hammer', 'bus', 'elevator', 'riddle', 'proverb', 'idiom', 'juice', 'road', 'paint', 'burger', 'gate', 'plane', 'kick', 'find', 'block', 'stack', 'run', 'poop', 'pack', 'chop', 'word', 'clock', 'gugu', 'ramen', 'acorn', 'kitchen', 'battle', 'grill',
          'bungeo', 'money', 'rope', 'lunch', 'pizza', 'time', 'fart']
 
 
