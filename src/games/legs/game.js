@@ -10,7 +10,7 @@
   const LGLV=[[1,8,1.2,3.4,.65,.38,0],[3,9,1.25,3.3,.7,.37,1],[6,10,1.4,3.1,.85,.35,2],[10,11,1.6,2.9,1,.33,2],[15,11,1.75,2.7,1.1,.32,3]];
   const LGA=6,LGD=.9,LGTRAY=1.18,LGWARN=.6,LGSPD=1.5,LGFALL=3,LGWAIT=.8,LGTILT=.95,LGDOWN=2.4;
   const lgRow=()=>LGLV.filter(r=>r[0]<=S.legs.lv).pop(),lgDist=()=>lgRow()[1]*LGSPD;
-  const lg={ph:'ready',leg:'go',t:0,x:0,a:0,v:0,u:0,ptr:null,px:0,py:0,ox:0,key:0,falls:0,juice:100,next:2,warn:0,dir:1,slip:0,gy:[],ok:false,ease:false,okT:0,walk:0,step:0,amp:0,clock:0,stars:0,fd:1,cx:0,mess:0,clk:0,ct:0,loose:[],drop:[],turn:0,note:null,nt:0,say:''};
+  const lg={ph:'ready',leg:'go',t:0,x:0,a:0,v:0,u:0,ptr:null,px:0,py:0,ox:0,key:0,falls:0,juice:100,next:2,warn:0,dir:1,slip:0,gy:[],ok:false,ease:false,okT:0,walk:0,step:0,amp:0,clock:0,stars:0,fd:1,cx:0,cry:'',mess:0,clk:0,ct:0,loose:[],drop:[],turn:0,note:null,nt:0,say:''};
   const lgSay=(ko,en,s=1.6)=>{lg.note=[ko,en];lg.nt=s;};
   /* 길 위의 귤: 가는 길, 오는 길마다 새로 놓는다. 시작과 끝 가까이에는 없다 */
   const lgOranges=()=>{const n=lgRow()[6];lg.gy=Array.from({length:n},(_,i)=>({p:.2+.62*(i+.2+Math.random()*.6)/n,s:Math.random()<.5?-1:1,hit:0}));};
@@ -50,7 +50,7 @@
     else if(!lg.ease&&(lg.next-=dt)<=0){lg.warn=LGWARN;lg.dir=Math.random()<.5?-1:1;lgZap();}
     lg.v+=(G*lg.a+LGA*lg.u-LGD*lg.v+(Math.random()-.5))*dt;lg.a+=lg.v*dt;
     lg.ok=Math.abs(lg.a)<gw;
-    if(lg.ok){lg.x=Math.min(1,lg.x+dt/L);lg.okT+=dt;lg.walk+=dt*6.3;if(lg.walk/Math.PI>lg.step+1){lg.step++;lgDing(lg.step);}}
+    if(lg.ok){lg.x=Math.min(1,lg.x+dt/L);lg.okT+=dt;lg.walk+=dt*6.3;if(lg.walk/Math.PI>lg.step+1){lg.step++;lgMeow();}}
     /* 첫 판 연습: 초록 칸에 1초 들어갈 때까지는 넘어지지 않는다 */
     if(lg.ease){if(Math.abs(lg.a)>.92){lg.a=Math.sign(lg.a)*.92;lg.v=0;}if(lg.okT>1){lg.ease=false;lg.next=2.4;}}
     for(const g of lg.gy)if(!g.hit&&lg.x>=g.p){g.hit=.001;lgPush(g.s,tf*.9);lgSay('앗, 귤이다!','Oops, a tangerine!',1);}
@@ -71,10 +71,19 @@
     const cr=lg.ph==='down'||lg.ph==='lost';lg.ct=Math.max(0,lg.ct-dt);if(!cr)lg.mess*=Math.exp(-dt*4);
     for(const o of lg.loose)if(cr)lgTumble(o,dt);else if(o.v){const k=Math.exp(-dt*5);for(let i=0;i<3;i++)o.o[i]*=k;o.r*=k;if(Math.hypot(...o.o)<.01){o.o=[0,0,0];o.r=0;o.v=null;}}
     for(const d of lg.drop){d.t+=dt;d.v[1]-=8*dt;d.x+=d.v[0]*dt;d.y=Math.max(.02,d.y+d.v[1]*dt);d.z+=d.y>.03?d.v[2]*dt:0;}lg.drop=lg.drop.filter(d=>d.t<1.2);};
-  /* ---- 소리: 걸을 때마다 오르골 한 음 ---- */
-  const LGNOTE=[523.25,659.25,783.99,659.25,587.33,698.46,880,698.46,659.25,783.99,1046.5,783.99,698.46,587.33,493.88,587.33];
+  /* ---- 소리: 걸을 때마다 고양이 울음 한 번 ---- */
   const lgBell=(f,t,v=.13)=>{for(const [m,a,d] of [[1,v,.22],[3,v*.16,.08],[5.4,v*.05,.04]]){const o=cAC.createOscillator(),g=cAC.createGain();o.frequency.value=f*m;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(a,t+.004);g.gain.setTargetAtTime(0,t+.004,d);o.connect(g);g.connect(cAC.destination);o.start(t);o.stop(t+d*7);}};
-  const lgDing=i=>{if(cAudio())lgBell(LGNOTE[i%LGNOTE.length],cAC.currentTime);};
+  /* 울음: [길이(초), [[시간 비율, 음높이 배, 입 모양 F1, F2, 크기], …]]. 톱니파를 입 모양 필터 두 개에 통과시킨다 */
+  const LGCRY={야옹:[.44,[[0,.8,300,2300,0],[.12,1,480,2150,.8],[.35,1.22,900,1550,1],[.65,1.05,620,950,.8],[.88,.82,380,780,.35],[1,.74,320,740,0]]],
+    냥:[.27,[[0,.9,260,1900,0],[.16,1,300,2150,.5],[.42,1.2,920,1750,1],[.72,1.1,700,1500,.65],[1,.98,320,1350,0]]],
+    웅냥:[.47,[[0,.66,300,720,0],[.12,.7,320,760,.55],[.36,.72,320,800,.5],[.46,.95,300,2050,.5],[.66,1.22,920,1750,1],[.84,1.1,680,1480,.6],[1,.98,320,1350,0]]],
+    먀:[.2,[[0,.95,280,1500,0],[.2,1.05,420,2000,.7],[.55,1.28,900,1700,1],[1,1.36,820,1600,0]]]};
+  /* 한 걸음에 한 번, 바로 앞과 다른 울음을 아무거나 */
+  const lgMeow=()=>{const L=Object.keys(LGCRY).filter(k=>k!==lg.cry);lg.cry=L[Math.floor(Math.random()*L.length)];if(!cAudio())return;
+    const [d,K]=LGCRY[lg.cry],c=cAC,t=c.currentTime+.01,f=580*(.93+Math.random()*.14),o=c.createOscillator(),g=c.createGain(),w=c.createOscillator(),wg=c.createGain();o.type='sawtooth';w.frequency.value=9;wg.gain.value=f*.01;w.connect(wg);wg.connect(o.frequency);
+    const fl=(type,q,a)=>{const b=c.createBiquadFilter(),e=c.createGain();b.type=type;b.Q.value=q;e.gain.value=a;o.connect(b);b.connect(e);e.connect(g);return b;},F=[[fl('bandpass',5,1),2],[fl('bandpass',7,.75),3]];fl('lowpass',1,.22).frequency.value=f*1.6;
+    K.forEach((q,i)=>{const at=t+q[0]*d,m=i?'linearRampToValueAtTime':'setValueAtTime';o.frequency[m](f*q[1],at);for(const [b,n] of F)b.frequency[m](q[n]*1.05,at);g.gain[m](q[4]*.42,at);});
+    g.connect(c.destination);for(const n of [o,w]){n.start(t);n.stop(t+d+.02);}};
   const lgZap=()=>{if(!cAudio())return;for(let i=0;i<5;i++)tone(i%2?740:622,cAC.currentTime+i*.05,.05,'triangle',.1);};
   const lgThud=()=>{if(!cAudio())return;const t=cAC.currentTime;tone(220,t,.28,'sine',.3,85);[659.25,523.25,392].forEach((f,i)=>lgBell(f,t+.22+i*.13,.09));};
   /* 물건이 바닥에 닿는 순간마다 한 소리: 상은 쿵, 냄비와 그릇은 댕그랑, 액자와 상자는 딱 */

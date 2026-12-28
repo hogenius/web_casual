@@ -26,8 +26,8 @@ async T => {
   res.삼디 = g('!!lgG&&!lgBad&&lgG.getError()===0'); top(); await T.shot('처음');
 
   /* 1단계를 진짜 손가락 움직임으로. 장면마다 그림을 남긴다 */
-  const got = {}; const r1 = await play('보통', async (i, s) => { for (const [n, ok] of [['연습', s.ph === 'go' && i > 80], ['가는길', s.ph === 'go' && s.x > .45], ['찌릿', s.w > .1 && s.w < .4], ['부엌', s.ph === 'kitchen' && g('lg.t') > 1.3], ['오는길', s.ph === 'back' && s.x > .5], ['대답', s.ph === 'rise' && g('lg.t') > .6], ['앉기', s.ph === 'sit' && g('lg.t') > 1]]) if (ok && !got[n]) { got[n] = 1; await T.shot(n); } });
-  res.첫판 = r1; T.step(2); await T.shot('성공'); const sv = JSON.parse(localStorage.getItem('ttanjit-lab')).legs;
+  const got = {}, cry = {}; let st = 0, same = 0, pc = ''; const r1 = await play('보통', async (i, s) => { const n0 = g('lg.step'); if (n0 !== st) { st = n0; const c = g('lg.cry'); cry[c] = (cry[c] || 0) + 1; if (c === pc) same++; pc = c; } for (const [n, ok] of [['연습', s.ph === 'go' && i > 80], ['가는길', s.ph === 'go' && s.x > .45], ['찌릿', s.w > .1 && s.w < .4], ['부엌', s.ph === 'kitchen' && g('lg.t') > 1.3], ['오는길', s.ph === 'back' && s.x > .5], ['대답', s.ph === 'rise' && g('lg.t') > .6], ['앉기', s.ph === 'sit' && g('lg.t') > 1]]) if (ok && !got[n]) { got[n] = 1; await T.shot(n); } });
+  res.첫판 = r1; res.울음 = cry; res.소리됨 = g('!!cAC'); T.step(2); await T.shot('성공'); const sv = JSON.parse(localStorage.getItem('ttanjit-lab')).legs;
   res.저장 = r1.ph === 'won' && sv.best === 1 && sv.lv === 2 && sv.stars[1] === (r1.식혜 >= 80 ? 3 : r1.식혜 >= 50 ? 2 : 1);
   T.tap('#lgCv'); res.다음단계 = g('lg.ph') === 'ready' && g('S.legs.lv') === 2; T.tap('#lgPrev'); const p1 = g('S.legs.lv') === 1 && document.querySelector('#lgPrev').disabled; T.tap('#lgNext'); res.이전다음 = p1 && g('S.legs.lv') === 2 && document.querySelector('#lgNext').disabled;
 
@@ -55,6 +55,6 @@ async T => {
   set(15, 20); g('lgPress(),0'); T.step(1.3); const t0 = new Date().getTime(); for (let i = 0; i < 60; i++) g('lgRender(),0'); g('lgG.finish(),0'); res.한장ms = (new Date().getTime() - t0) / 60; res.삼각형 = g('lgQ.reduce((a,q)=>a+q[0].n/3*(q[3]?2:1),0)'); res.부품 = g('lgQ.length');
   g("$('#v-legs').hidden=true,0"); const c0 = g('lg.clock'); T.step(.5); res.나가면멈춤 = g('lg.clock') === c0; g("$('#v-legs').hidden=false,0");
   set(15, 20); g('lgPress(),0'); T.step(1.2); g("lg.leg='back',lg.ph='back',lg.turn=1,lg.x=.35,lg.a=-.55,lg.v=0,lg.juice=62,lgOranges(),lgPaint(),0"); T.frame(); T.frame(); top(); await T.shot('기운채오는길');
-  const B = [res.삼디, res.다넘어짐, !res.바닥뚫음, res.제자리, res.화면에들어옴, res.저장, res.다음단계, res.이전다음, res.연습중안넘어짐, res.다시일어남, res.세번이면끝, res.같은단계다시, res.키보드, res.나가면멈춤, lvOk, !res.초록밖에서걸음, !res.예고짧음, res.삼각형 < 60000];
+  const B = [res.삼디, Object.keys(cry).length === 4 && !same, res.다넘어짐, !res.바닥뚫음, res.제자리, res.화면에들어옴, res.저장, res.다음단계, res.이전다음, res.연습중안넘어짐, res.다시일어남, res.세번이면끝, res.같은단계다시, res.키보드, res.나가면멈춤, lvOk, !res.초록밖에서걸음, !res.예고짧음, res.삼각형 < 60000];
   res.ok = B.every(Boolean); return res;
 }
