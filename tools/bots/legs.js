@@ -22,11 +22,11 @@ async T => {
     }
     pe('pointerup', .5); return { ph: g('lg.ph'), 식혜: Math.round(g('lg.juice')), 넘어짐: g('lg.falls'), 초: Math.round(h.length / 60), bad, warn };
   };
-  T.step(.3); { const b = cv.getBoundingClientRect(); res.폰높이 = Math.round(b.height); res.화면에들어옴 = b.height > 560 && b.height <= innerHeight - 60; }
+  T.step(2.4); { const b = cv.getBoundingClientRect(); res.폰높이 = Math.round(b.height); res.화면에들어옴 = b.height > 560 && b.height <= innerHeight - 60; }
   res.삼디 = g('!!lgG&&!lgBad&&lgG.getError()===0'); top(); await T.shot('처음');
 
   /* 1단계를 진짜 손가락 움직임으로. 장면마다 그림을 남긴다 */
-  const got = {}; const r1 = await play('보통', async (i, s) => { for (const [n, ok] of [['연습', s.ph === 'go' && i > 80], ['가는길', s.ph === 'go' && s.x > .45], ['찌릿', s.w > .1 && s.w < .4], ['부엌', s.ph === 'kitchen' && g('lg.t') > 1.3], ['오는길', s.ph === 'back' && s.x > .5], ['앉기', s.ph === 'sit' && g('lg.t') > 1]]) if (ok && !got[n]) { got[n] = 1; await T.shot(n); } });
+  const got = {}; const r1 = await play('보통', async (i, s) => { for (const [n, ok] of [['연습', s.ph === 'go' && i > 80], ['가는길', s.ph === 'go' && s.x > .45], ['찌릿', s.w > .1 && s.w < .4], ['부엌', s.ph === 'kitchen' && g('lg.t') > 1.3], ['오는길', s.ph === 'back' && s.x > .5], ['대답', s.ph === 'rise' && g('lg.t') > .6], ['앉기', s.ph === 'sit' && g('lg.t') > 1]]) if (ok && !got[n]) { got[n] = 1; await T.shot(n); } });
   res.첫판 = r1; T.step(2); await T.shot('성공'); const sv = JSON.parse(localStorage.getItem('ttanjit-lab')).legs;
   res.저장 = r1.ph === 'won' && sv.best === 1 && sv.lv === 2 && sv.stars[1] === (r1.식혜 >= 80 ? 3 : r1.식혜 >= 50 ? 2 : 1);
   T.tap('#lgCv'); res.다음단계 = g('lg.ph') === 'ready' && g('S.legs.lv') === 2; T.tap('#lgPrev'); const p1 = g('S.legs.lv') === 1 && document.querySelector('#lgPrev').disabled; T.tap('#lgNext'); res.이전다음 = p1 && g('S.legs.lv') === 2 && document.querySelector('#lgNext').disabled;
@@ -35,8 +35,9 @@ async T => {
   set(1, 0); g('lgPress(),0'); T.step(1.2); let minOk = 0; for (let i = 0; i < 600; i++) { T.frame(); if (g('lg.ease') && g('lg.falls') > 0) minOk++; } res.연습중안넘어짐 = minOk === 0;
 
   /* 넘어지기: 그 자리에서 다시 일어나고, 세 번째면 끝. 물건은 제자리로 돌아온다 */
-  set(3, 5); g('lgPress(),0'); T.step(1.2); g('lg.x=.4,lg.a=.99,lg.v=2,0'); T.frame(); T.step(.75); await T.shot('넘어짐'); T.step(1.2);
-  res.다시일어남 = g('lg.ph') === 'go' && Math.abs(g('lg.x') - .4) < .08 && g('lg.falls') === 1; let back = 0; for (let i = 0; i < 2; i++) { g('lg.a=.99,lg.v=2,0'); T.frame(); T.step(1.9); }
+  set(3, 5); g('lgPress(),0'); T.step(1.2); g('lg.x=.4,lg.a=.99,lg.v=2,0'); T.frame(); T.step(.5); await T.shot('와장창1'); T.step(.5); await T.shot('와장창2'); T.step(1.1);
+  res.다넘어짐 = g('lg.loose.length>30&&lg.loose.every(o=>o.v&&o.hit)'); res.바닥뚫음 = g('lg.loose.filter(o=>o.y+o.o[1]<-.02||Math.abs(o.x+o.o[0])>4).length'); T.step(.6);
+  res.다시일어남 = g('lg.ph') === 'go' && Math.abs(g('lg.x') - .4) < .08 && g('lg.falls') === 1; for (let i = 0; i < 2; i++) { g('lg.a=.99,lg.v=2,0'); T.frame(); T.step(2.6); if (!i) { T.step(1.5); res.제자리 = g('lg.loose.every(o=>Math.hypot(...o.o)<.05)'); } }
   res.세번이면끝 = g('lg.ph') === 'lost'; T.step(.8); await T.shot('끝'); T.tap('#lgCv'); res.같은단계다시 = g('lg.ph') === 'ready' && g('S.legs.lv') === 3 && g('lg.falls') === 0;
 
   /* 키보드만으로: 화살표로 시작하고, 기운 쪽 반대로 누르면 버틴다 */
@@ -54,6 +55,6 @@ async T => {
   set(15, 20); g('lgPress(),0'); T.step(1.3); const t0 = new Date().getTime(); for (let i = 0; i < 60; i++) g('lgRender(),0'); g('lgG.finish(),0'); res.한장ms = (new Date().getTime() - t0) / 60; res.삼각형 = g('lgQ.reduce((a,q)=>a+q[0].n/3*(q[3]?2:1),0)'); res.부품 = g('lgQ.length');
   g("$('#v-legs').hidden=true,0"); const c0 = g('lg.clock'); T.step(.5); res.나가면멈춤 = g('lg.clock') === c0; g("$('#v-legs').hidden=false,0");
   set(15, 20); g('lgPress(),0'); T.step(1.2); g("lg.leg='back',lg.ph='back',lg.turn=1,lg.x=.35,lg.a=-.55,lg.v=0,lg.juice=62,lgOranges(),lgPaint(),0"); T.frame(); T.frame(); top(); await T.shot('기운채오는길');
-  const B = [res.삼디, res.화면에들어옴, res.저장, res.다음단계, res.이전다음, res.연습중안넘어짐, res.다시일어남, res.세번이면끝, res.같은단계다시, res.키보드, res.나가면멈춤, lvOk, !res.초록밖에서걸음, !res.예고짧음, res.삼각형 < 60000];
+  const B = [res.삼디, res.다넘어짐, !res.바닥뚫음, res.제자리, res.화면에들어옴, res.저장, res.다음단계, res.이전다음, res.연습중안넘어짐, res.다시일어남, res.세번이면끝, res.같은단계다시, res.키보드, res.나가면멈춤, lvOk, !res.초록밖에서걸음, !res.예고짧음, res.삼각형 < 60000];
   res.ok = B.every(Boolean); return res;
 }
