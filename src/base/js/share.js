@@ -1,6 +1,7 @@
   /* 친구에게 보내기: 게임마다 제목 줄 오른쪽에 버튼. solcat.my/#게임 링크와 (기록이 있으면) 자랑 문구를 보낸다.
      휴대폰은 기본 공유 창(카톡 등), 공유 창이 없으면 클립보드에 복사. 보낸 횟수는 GoatCounter 이벤트 share-게임 */
   const BRAG={
+    legs:()=>S.legs.best&&LT(`솔캣 다리 저려에서 ${S.legs.best}단계까지 식혜를 날랐어요!`,`I carried the drink home through stage ${S.legs.best} in Solcat Sleepy Legs!`),
     yarn:()=>S.yarn.best&&LT(`솔캣 털실 풀기에서 ${S.yarn.best}단계까지 풀었어요!`,`I unraveled ${S.yarn.best} ${S.yarn.best===1?'blanket':'blankets'} in Solcat Yarn Unravel!`),
     ring:()=>S.ring.best&&LT(`솔캣 고리 풀기에서 ${S.ring.best}단계까지 풀었어요!`,`I untangled ${S.ring.best} ${S.ring.best===1?'stage':'stages'} in Solcat Ring Untangle!`),
     room:()=>S.room.best&&LT(`솔캣 방 정리에서 ${S.room.best}번째 방까지 치웠어요!`,`I tidied up ${S.room.best} ${S.room.best===1?'room':'rooms'} in Solcat Room Tidy!`),

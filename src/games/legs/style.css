@@ -1,0 +1,8 @@
+.lgWrap{position:relative;aspect-ratio:800/1074;border:3px solid #1b1a17;border-radius:18px;overflow:hidden;box-shadow:5px 5px 0 #1b1a17;background:#ffe3b0}
+#lgGl,#lgCv{position:absolute;inset:0;width:100%;height:100%;display:block}
+#lgCv{touch-action:none;cursor:ew-resize}
+#lgMsg{word-break:keep-all}
+@media(max-width:720px){#v-legs .stage{gap:12px}#v-legs .stage>.panel{padding:10px 14px;order:-1}#v-legs .chStat .big{font-size:30px}#v-legs .lead{margin-bottom:10px;font-size:15px}#v-legs .cmsg{min-height:3em;margin:6px 0}}
+/* PC: 화면 전체를 한눈에 */
+@media(min-width:721px){#v-legs .chBox{width:100%;max-width:max(420px,calc((100vh - 60px)*.745));margin:0 auto}}
+#v-legs .chBox{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}

@@ -174,6 +174,15 @@ PAGES = {
   good=['떨어지는 물체의 속도와 거리를 보고 "언제 움직일지" 판단하는 타이밍 감각을 길러요.',
         '연타로 연료를 채우는 짧은 순간에 손가락 순발력도 쓸 수 있어요.'],
   tip='처음엔 연료를 조금만 넣고 천천히 감을 익혀 보세요. 운석이 로켓 바로 옆을 다 지나간 다음에 줄을 옮기세요. 다음 줄을 미리 보고 어느 칸이 비는지 생각해 두면 훨씬 오래 날 수 있어요.'),
+ 'legs': dict(
+  desc='다리가 저린 솔캣의 균형을 잡아 주는 3D 놀이. 좌우로 밀어 똑바로 세우고, 부엌에서 식혜를 받아 흘리지 않고 돌아와요.',
+  how=['할머니 댁에서 오래 앉아 있던 솔캣이 일어나요. 화면을 누른 채 왼쪽이나 오른쪽으로 밀면 솔캣이 그쪽으로 몸을 기울여요. 기우는 쪽의 반대로 밀어 균형을 잡아 주세요.',
+       '아래 부채꼴 판의 바늘이 초록 칸에 있을 때만 솔캣이 앞으로 걸어요. 기울면 멈춰서 비틀거려요.',
+       '부엌에 가면 식혜 두 잔을 받아요. 돌아올 때는 더 잘 기울고, 많이 기울거나 갑자기 움직이면 식혜가 찰랑거리며 줄어들어요. 80% 넘게 남기면 별 3개예요.',
+       '노란 번개가 보이면 곧 다리가 찌릿해서 화살표 쪽으로 밀려요. 3단계부터는 길에 귤도 있어요. 넘어지면 폭신한 방석에 빠졌다가 다시 일어나고, 세 번 넘어지면 같은 단계를 다시 해요. 시간 제한은 없고, 컴퓨터는 왼쪽·오른쪽 화살표 키로도 할 수 있어요.'],
+  good=['기울어지는 것을 보고 알맞은 만큼만 손을 움직이는 조절력을 길러요.',
+        '번개와 귤을 미리 보고 준비하는 집중력을 길러요.'],
+  tip='크게 한 번 밀기보다 조금씩 자주 밀어요. 바늘이 가운데로 돌아오기 시작하면 손을 먼저 가운데로 옮겨야 반대쪽으로 넘어가지 않아요.'),
  'yarn': dict(
   desc='색실을 골라 실 끝에 닿은 같은 색 뜨개 조각을 한꺼번에 푸는 퍼즐. 정해진 횟수 안에 담요를 다 풀면 숨은 솔캣이 나와요.',
   how=['여러 색 조각으로 뜬 그림 담요가 있어요. 오른쪽 아래에 풀린 실 끝이 있고, 거기서부터 풀기 시작해요.',
@@ -457,7 +466,7 @@ PAGES = {
   tip='여러 개가 한 줄로 날아올 때 길게 한 번에 그으면 콤보 점수를 노릴 수 있어요.'),
 }
 
-ORDER = ['yarn', 'ring', 'room', 'tree', 'piano', 'basket', 'camp', 'firefly', 'fishing', 'horn', 'snow', 'rocket', 'hammer', 'bus', 'elevator', 'riddle', 'proverb', 'idiom', 'juice', 'road', 'paint', 'burger', 'gate', 'plane', 'kick', 'find', 'block', 'stack', 'run', 'poop', 'pack', 'chop', 'word', 'clock', 'gugu', 'ramen', 'acorn', 'kitchen', 'battle', 'grill',
+ORDER = ['legs', 'yarn', 'ring', 'room', 'tree', 'piano', 'basket', 'camp', 'firefly', 'fishing', 'horn', 'snow', 'rocket', 'hammer', 'bus', 'elevator', 'riddle', 'proverb', 'idiom', 'juice', 'road', 'paint', 'burger', 'gate', 'plane', 'kick', 'find', 'block', 'stack', 'run', 'poop', 'pack', 'chop', 'word', 'clock', 'gugu', 'ramen', 'acorn', 'kitchen', 'battle', 'grill',
          'bungeo', 'money', 'rope', 'lunch', 'pizza', 'time', 'fart']
 
 
