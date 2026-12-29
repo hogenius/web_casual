@@ -13,7 +13,7 @@ async T => {
   const hi = () => document.querySelector('#hiMsg').innerText, home = () => g("location.hash='',route(),0"), back = () => g("location.hash='hammer',route(),0");
   const one = s => s.replace(/\s+/g, ' ').trim(), said = () => { const [k, i] = g('hiNow'); return one(g(`HI['${k}'][${i}][0]`).replace('@', `"${g('wrNick(S.nick)')}"`)); };
   ok('맨 처음 인사', g("HI.first[0][0]") === '어서와! @ 재밌게 놀다가~' && g("HI.back[0][0]") === '또왔구나! @ 오랜만이야.');
-  home(); await T.shot('메인'); { const h = hi(), n0 = g('JSON.stringify(S.nick)'); T.tap('#hiBtn'); ok('이름 바꾸기', hi() !== h && g('JSON.stringify(S.nick)') !== n0 && g('hiNow[0]') === 'name' && one(hi()) === said() && JSON.stringify(JSON.parse(localStorage.getItem('ttanjit-lab')).nick) === g('JSON.stringify(S.nick)')); }
+  g("RANK.url='/__rank',wrBtns(),0"); home(); await T.shot('메인'); ok('메인 위 버튼이 한 줄에', (() => { const r = ['#hiBtn', '#hiRank', '#langBtn'].map(q => document.querySelector(q).getBoundingClientRect()); return r[1].width > 0 && r[0].right < r[1].left && r[1].right < r[2].left && Math.abs(r[0].top - r[2].top) < 3; })()); { const h = hi(), n0 = g('JSON.stringify(S.nick)'); T.tap('#hiBtn'); ok('이름 바꾸기', hi() !== h && g('JSON.stringify(S.nick)') !== n0 && g('hiNow[0]') === 'name' && one(hi()) === said() && JSON.stringify(JSON.parse(localStorage.getItem('ttanjit-lab')).nick) === g('JSON.stringify(S.nick)')); }
   ok('인사말이 로고 아래에 있음', document.querySelector('#hiMsg').getBoundingClientRect().top >= document.querySelector('#v-home h1').getBoundingClientRect().bottom); await T.shot('메인이름');
   /* 메인에 들어올 때마다 바뀌고 최근 30개는 안 나온다 */
   { const seen = []; let rep = 0; for (let i = 0; i < 60; i++) { home(); const k = g("hiNow.join('')"); if (seen.slice(-29).includes(k)) rep++; seen.push(k); } ok('가까이 겹치지 않음', rep === 0); res.본말 = new Set(seen).size; }
@@ -26,6 +26,7 @@ async T => {
         if (l.length !== 2 || t.split('@').length !== 2 || uniq.has(t) || box.scrollWidth > box.clientWidth + 1 || lines > 3 || (!en && /@[가-힣]/.test(t)) || (en && /[가-힣]/.test(t))) bad.push(k + i + ':' + lines + ':' + t); uniq.add(t); }); }
     g(`LANG='ko',S.nick=${JSON.stringify(was)},langApply(),0`); ok('모든 인사말 모양', bad.length === 0); res.인사말 = n / 2; res.세줄 = two; res.나쁜말 = bad.slice(0, 12); }
   g("LANG='en',hiNow=['winter',2],langApply(),0"); await T.shot('메인영어'); g("LANG='ko',hiNow=['winter',2],S.nick=[11,34,99],langApply(),0"); await T.shot('메인긴말'); back();
+  g("RANK.url='',wrBtns(),0"); ok('주소 없으면 메인 버튼 없음', !on('#hiRank'));
   ok('주소 없으면 버튼 없음', g("RANK.url") !== '' || !on('#wrRow-hammer button'));
   g("RANK.url='/__rank',RANK.school=true,wrBtns(),0");
   const n1 = play(40); ok('40마리', n1 >= 40); ok('바로는 안 뜸', !on('#wrOver-hammer button')); T.step(1.1); ok('올리기 버튼', on('#wrOver-hammer button')); await T.shot('끝');
@@ -49,6 +50,10 @@ async T => {
   T.tap('#rankDlg [data-tab="e"]'); await net(); T.frame(); await T.shot('학교순위'); ok('상위 10곳 + 우리 학교', document.querySelectorAll('.wrList li').length === 11 && document.querySelectorAll('.wrList .mine').length === 1 && !txt().includes('더 모이면')); T.tap('#rankDlg [data-tab="m"]'); ok('중학교는 비어 있음', txt().includes('아직 순위에 나온 학교가 없어요')); T.tap('#rankDlg [data-tab="me"]');
 
   go('renick'); go('roll'); const nn = document.querySelector('.wrNick').textContent; go('nickok'); await net(); T.frame(); ok('별명 바꾸기', txt().includes(nn)); go('close'); home(); ok('별명을 바꾸면 메인도 바뀜', hi().includes(nn)); { const n = await count(); for (let i = 0; i < 4; i++) T.tap('#hiBtn'); T.step(1.7); await net(); ok('메인에서 바꾸면 순위표도 바뀜(마지막 한 번만 보냄)', await count() === n + 1); } back(); T.tap('#wrRow-hammer button'); await net(); T.frame(); ok('순위표에 새 이름', document.querySelector('.wrList .mine').innerText.includes(g('wrNick(S.nick)')));
+  /* 메인의 랭킹 보기: 게임을 바꿔 가며 보고, 그 게임으로 간다 */
+  go('close'); home(); T.tap('#hiRank'); await net(); T.frame(); await T.shot('메인랭킹'); ok('메인에서 랭킹 보기', on('#rankDlg .wrGames') && document.querySelectorAll('.wrList .mine').length === 1);
+  T.tap('#rankDlg [data-game="rocket"]'); await net(); T.frame(); ok('다른 게임 순위', txt().includes('솔캣 로켓') && g('wrw.data.top.length') === 0); await T.shot('메인랭킹로켓');
+  T.tap('#rankDlg [data-game="hammer"]'); await net(); T.frame(); go('play'); g('route(),0'); ok('이 게임 하러 가기', location.hash === '#hammer' && !g('wrDlg.open') && on('#hmGo')); await T.shot('메인버튼'); T.tap('#wrRow-hammer button'); await net(); T.frame(); ok('게임 안에서는 가기 버튼 없음', !on('#rankDlg [data-do="play"]'));
   go('reschool'); go('noschool'); await net(); ok('학교 빼기', !g('!!S.rank.school') && txt().includes('안 골랐어요'));
   go('reschool'); go('m'); T.tap('#rankDlg [data-reg="3"]'); await net(); { const f = document.querySelector('#wrFind'); f.value = '중'; f.dispatchEvent(new Event('input')); } T.tap('#rankDlg .wrSch'); await net(); T.frame(); ok('학교 다시 고르기', g('S.rank.school.lv') === 'm' && txt().includes(g('S.rank.school.name'))); await T.shot('바꿈');
   ok('저장됨', JSON.parse(localStorage.getItem('ttanjit-lab')).rank.uid.length === 32);
