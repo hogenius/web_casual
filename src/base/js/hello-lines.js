@@ -72,7 +72,7 @@
 @ 털실이 어디로 굴러갔는지 봤어?|@, did you see where my yarn rolled?
 나 오늘 머리 빗었어! @ 어때?|I combed my hair today! @, how do I look?
 @ 네 이름 참 멋지다. 내가 지었거든!|@, what a great name. I made it myself!
-간지러워! @ 배는 만지지 마, 헤헤.|That tickles! @, not the belly, hehe.
+에취! 수염에 먼지가 붙었어. @ 웃지 마, 헤헤.|Achoo! Dust on my whiskers. @, don't laugh, hehe.
 @ 물 한 잔 마시고 시작하자. 꿀꺽!|@, have some water first. Gulp!
 허리 쭉 펴고! @ 바른 자세로 놀자.|Sit up straight! @, good posture first.
 @ 눈 깜빡깜빡! 눈도 쉬게 해 줘.|@, blink blink! Give your eyes a rest.
@@ -168,13 +168,13 @@
 @ 군고구마 냄새 나지 않아? 킁킁.|@, do you smell roasted sweet potatoes? Sniff.
 단풍이 물들었어! @ 내 털이랑 색이 똑같아.|The leaves turned orange! @, just like my fur.
 @ 바람이 선선해서 놀기 딱 좋다!|@, this cool breeze is perfect for playing!`,
-  winter:`추웠지? @ 이불 속으로 들어와!|Cold outside? @, come under the blanket!
+  winter:`추웠지? @ 따끈한 코코아 한 잔 어때?|Cold outside? @, how about some hot cocoa?
 @ 귤 까먹으면서 놀자! 손이 노래졌어.|@, let's eat tangerines! My paws turned yellow.
 붕어빵 사 왔어! @ 머리부터 먹어, 꼬리부터 먹어?|I got fish bread! @, head first or tail first?
 @ 장갑 두 짝 있어? 난 네 짝 필요해!|@, got two mittens? I need four!
 호호, 손 녹이고 시작하자! @ 준비됐지?|Warm up your hands first! @, ready?
 @ 눈사람 귀도 고양이 귀로 만들자!|@, let's give the snowman cat ears!
-따끈한 방바닥이 최고야. @ 옆에 누워!|A warm floor is the best. @, lie down here!`,
+따끈한 방바닥이 최고야. @ 발 시리지?|A warm floor is the best. @, are your toes cold?`,
   newyear:`새해 복 많이 받아! @ 올해도 잘 부탁해!|Happy New Year! @, let's have a great year!
 @ 새해 첫 놀이는 뭘로 할까?|@, what's your first toy of the year?
 해가 바뀌었어! @ 올해 소원은 뭐야?|A brand-new year! @, what's your wish?`,
