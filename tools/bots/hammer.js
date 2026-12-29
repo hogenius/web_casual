@@ -11,9 +11,21 @@ async T => {
 
   /* 메인 인사말 */
   const hi = () => document.querySelector('#hiMsg').innerText, home = () => g("location.hash='',route(),0"), back = () => g("location.hash='hammer',route(),0");
-  home(); ok('처음 온 날 인사', hi() === `어서와! "${g('wrNick(S.nick)')}" 재밌게 놀다가~`); await T.shot('메인');
-  { const h = hi(); let d = false; for (let i = 0; i < 5; i++) { T.tap('#hiBtn'); d ||= hi() !== h; } ok('이름 바꾸기', d && JSON.stringify(JSON.parse(localStorage.getItem('ttanjit-lab')).nick) === JSON.stringify(g('S.nick'))); }
-  g('hiBack=true,hiShow(),0'); ok('다시 온 날 인사', hi() === `또왔구나! "${g('wrNick(S.nick)')}" 오랜만이야.`); await T.shot('메인다시'); ok('인사말이 로고 아래에 있음', document.querySelector('#hiMsg').getBoundingClientRect().top >= document.querySelector('#v-home h1').getBoundingClientRect().bottom && getComputedStyle(document.querySelector('#hiMsg')).position === 'static'); g("hiBack=false,S.nick=[31,0,99],LANG='en',langApply(),0"); await T.shot('메인영어'); g("LANG='ko',langApply(),0"); back();
+  const one = s => s.replace(/\s+/g, ' ').trim(), said = () => { const [k, i] = g('hiNow'); return one(g(`HI['${k}'][${i}][0]`).replace('@', `"${g('wrNick(S.nick)')}"`)); };
+  ok('맨 처음 인사', g("HI.first[0][0]") === '어서와! @ 재밌게 놀다가~' && g("HI.back[0][0]") === '또왔구나! @ 오랜만이야.');
+  home(); await T.shot('메인'); { const h = hi(), n0 = g('JSON.stringify(S.nick)'); T.tap('#hiBtn'); ok('이름 바꾸기', hi() !== h && g('JSON.stringify(S.nick)') !== n0 && g('hiNow[0]') === 'name' && one(hi()) === said() && JSON.stringify(JSON.parse(localStorage.getItem('ttanjit-lab')).nick) === g('JSON.stringify(S.nick)')); }
+  ok('인사말이 로고 아래에 있음', document.querySelector('#hiMsg').getBoundingClientRect().top >= document.querySelector('#v-home h1').getBoundingClientRect().bottom); await T.shot('메인이름');
+  /* 메인에 들어올 때마다 바뀌고 최근 30개는 안 나온다 */
+  { const seen = []; let rep = 0; for (let i = 0; i < 60; i++) { home(); const k = g("hiNow.join('')"); if (seen.slice(-29).includes(k)) rep++; seen.push(k); } ok('가까이 겹치지 않음', rep === 0); res.본말 = new Set(seen).size; }
+  /* 날짜와 시각에 맞는 묶음 */
+  { const at = (...d) => g(`hiSets(new Date(${d.join(',')})).join(' ')`); ok('때에 맞는 말', at(2027, 0, 1, 8).includes('morning d5 winter newyear') && at(2027, 4, 5, 12).includes('noon d3 spring kids') && at(2027, 6, 4, 15).includes('afternoon d0 summer') && at(2026, 11, 25, 19).includes('evening d5 winter xmas') && at(2027, 9, 9, 23).includes('night d6 autumn hangul') && at(2027, 2, 10, 3).includes('night')); }
+  /* 모든 말을 가장 긴 이름으로 그려 본다: 넘치지 않고 세 줄 안, @ 하나, 조사 없음 */
+  { const H = g('HI'), was = g('S.nick'), bad = []; let n = 0, two = 0; const box = document.querySelector('#hiMsg'), uniq = new Set();
+    for (const en of [0, 1]) { g(`LANG='${en ? 'en' : 'ko'}',S.nick=${en ? '[39,10,99]' : '[11,34,99]'},0`);
+      for (const k in H) H[k].forEach((l, i) => { n++; g(`hiNow=['${k}',${i}],hiShow(),0`); const t = l[en] || '', inn = box.querySelector('.hiIn'), lines = Math.round(inn.getBoundingClientRect().height / parseFloat(getComputedStyle(box).lineHeight)); if (lines > 2) two++;
+        if (l.length !== 2 || t.split('@').length !== 2 || uniq.has(t) || box.scrollWidth > box.clientWidth + 1 || lines > 3 || (!en && /@[가-힣]/.test(t)) || (en && /[가-힣]/.test(t))) bad.push(k + i + ':' + lines + ':' + t); uniq.add(t); }); }
+    g(`LANG='ko',S.nick=${JSON.stringify(was)},langApply(),0`); ok('모든 인사말 모양', bad.length === 0); res.인사말 = n / 2; res.세줄 = two; res.나쁜말 = bad.slice(0, 12); }
+  g("LANG='en',hiNow=['winter',2],langApply(),0"); await T.shot('메인영어'); g("LANG='ko',hiNow=['winter',2],S.nick=[11,34,99],langApply(),0"); await T.shot('메인긴말'); back();
   ok('주소 없으면 버튼 없음', g("RANK.url") !== '' || !on('#wrRow-hammer button'));
   g("RANK.url='/__rank',RANK.school=true,wrBtns(),0");
   const n1 = play(40); ok('40마리', n1 >= 40); ok('바로는 안 뜸', !on('#wrOver-hammer button')); T.step(1.1); ok('올리기 버튼', on('#wrOver-hammer button')); await T.shot('끝');

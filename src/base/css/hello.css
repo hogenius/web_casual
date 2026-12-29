@@ -4,8 +4,10 @@
 #hiBtn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #1b1a17}
 .logo{clear:both}
 .logo #hiMsg{margin:4px 12px 0;padding:8px 18px;border:3px solid var(--line);border-radius:18px;background:var(--panel);color:var(--ink);font:clamp(17px,2.2vw,20px)/1.4 Jua,sans-serif;text-align:center;word-break:keep-all;text-wrap:balance}
-#hiMsg b{font-weight:400;color:light-dark(#b4470f,#ffb067);}#hiMsg b,#hiMsg span{white-space:nowrap}
+#hiMsg b{display:inline-block;font-weight:400}#hiMsg i{font-style:normal;color:light-dark(#b4470f,#ffb067)}
+/* 앞말, 이름, 뒷말이 한 덩어리씩 줄을 바꾼다 */.hiIn span{display:inline-block;text-wrap:balance}
 #hiMsg.hiPop{animation:hiPop .28s ease-out}
 @keyframes hiPop{40%{transform:scale(1.06)}}
-@media(max-width:760px){#hiBtn{position:relative;top:auto;left:auto;float:left;margin:-8px 0 6px;min-height:34px;padding:0 12px;font-size:15px}}
+/* 휴대폰은 늘 두 줄 자리를 잡아 말이 바뀌어도 아래 카드가 움직이지 않게 한다 */
+@media(max-width:760px){.logo #hiMsg{box-sizing:border-box;width:calc(100% - 24px);min-height:calc(2.8em + 22px);display:grid;place-items:center;padding-inline:10px}#hiBtn{position:relative;top:auto;left:auto;float:left;margin:-8px 0 6px;min-height:34px;padding:0 12px;font-size:15px}}
 @media(prefers-reduced-motion:reduce){#hiMsg.hiPop{animation:none}}
