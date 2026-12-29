@@ -40,7 +40,7 @@
     hm.foes.push({side,x:HX+side*(HW/2+50),v,ph:Math.random()*6});
     if(hm.n>=8&&Math.random()<.22)hm.foes.push({side,x:HX+side*(HW/2+50+44),v,ph:Math.random()*6});};
   const hmGap=()=>Math.max(.45,1.25-hm.n*.012)*(.7+Math.random()*.6)*(hm.foes.some(f=>f.boss)?1.5:1);
-  const hmDie=why=>{hm.on=false;hm.over=true;hm.dead=1;hm.why=why;hm.nb=hm.n>(S.hammer.best||0);if(hm.nb){S.hammer.best=hm.n;save();}
+  const hmDie=why=>{hm.on=false;hm.over=true;hm.dead=1;hm.why=why;hm.nb=hm.n>(S.hammer.best||0);if(hm.nb){S.hammer.best=hm.n;save();}rankEnd('hammer',hm.n,hm.t);
     hmEndSay();sfx('bad');setTimeout(()=>sfx(hm.nb?'perfect':'end'),350);
     if(hm.nb&&hm.n>0)toast(LT(`🔨 새 최고 기록! 너구리 ${hm.n}마리`,`🔨 New best! ${hm.n} raccoons`));hmPaint();};
   const hmSwing=side=>{if(!hm.on)return;hm.face=side;hm.sw={side,t:.16};
@@ -56,7 +56,7 @@
     if(k){const was=hm.n;hm.n+=k;sfx(k>1||hits.some(f=>f.boss)?'perfect':'pop');
       hmPop(HX+side*HR*.7,HGY()-170,k>1?LT(`뿅뿅! ${k}마리 한 번에!`,`Bonk! ${k} at once!`):LT('뿅!','Bonk!'));
       if(Math.floor(hm.n/25)>Math.floor(was/25))hm.bossDue=true;hmPaint();}};
-  const hmStart=()=>{if(hm.on)return;Object.assign(hm,{on:true,over:false,t:0,n:0,boss:0,foes:[],fly:[],pops:[],sw:null,face:1,next:1,dead:0,why:'',bossDue:false,nb:false});
+  const hmStart=()=>{if(hm.on)return;rankStart('hammer');Object.assign(hm,{on:true,over:false,t:0,n:0,boss:0,foes:[],fly:[],pops:[],sw:null,face:1,next:1,dead:0,why:'',bossDue:false,nb:false});
     $('#hmMsg').textContent=hmPlayMsg();sfx('start');hmPaint();if(innerWidth<=720)hmCv.parentNode.scrollIntoView({block:'center',behavior:'smooth'});};
   /* 마우스: 왼쪽 버튼=왼쪽, 오른쪽 버튼=오른쪽. 터치·펜: 누른 위치(판의 왼쪽 반/오른쪽 반) */
   hmCv.addEventListener('pointerdown',e=>{e.preventDefault();

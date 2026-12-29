@@ -1,0 +1,25 @@
+/* 이번 주 랭킹: 게임 아래 버튼과 순위 창 */
+.wrRow{margin-top:14px;text-align:center}
+.wrOver{position:relative;height:0;z-index:2}.wrOver .btn{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);white-space:nowrap;font-size:22px;min-height:56px;animation:wrPop .3s ease-out}.wrOver .btn:active{transform:translate(calc(-50% + 2px),2px)}
+@keyframes wrPop{from{opacity:0;transform:translate(-50%,14px)}}
+#rankDlg{width:min(94vw,480px);max-height:min(88svh,760px);overflow:auto;overscroll-behavior:contain;padding:18px;border:3px solid var(--line);border-radius:20px;background:var(--bg);color:var(--ink);word-break:keep-all}
+#rankDlg::backdrop{background:rgba(27,26,23,.55)}
+#rankDlg .btn{margin-top:4px}
+.wrHead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:8px}.wrHead h3{font-size:26px;margin:8px 0 0;outline:none}
+.wrX{flex:none;width:48px;height:48px;border:3px solid var(--line);border-radius:50%;background:transparent;font-size:20px;line-height:1}
+.wrHint{margin:8px 0;color:var(--mute);font-size:15px}.wrEmpty{margin:22px 0;text-align:center}.wrNote{margin:8px 0;padding:10px 14px;border-radius:12px;background:var(--ye);color:#1b1a17}
+.wrNick{margin:14px 0;padding:18px 10px;border:3px dashed var(--line);border-radius:16px;text-align:center;font:28px/1.2 Jua,sans-serif}
+.wrGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}.wrGrid.two{grid-template-columns:1fr 1fr}
+.wrGrid .btn{padding:0 6px}.wrReg{min-height:52px;padding:2px;border:3px solid var(--line);border-radius:14px;background:var(--panel);font:17px/1.15 Jua,sans-serif}
+.wrWide{width:100%}#rankDlg .btn.wrWide{margin-top:10px;padding-block:8px}
+#wrFind{width:100%;min-height:52px;padding:0 14px;border:3px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);font:18px "Gowun Dodum",sans-serif}
+.wrHits{min-height:210px;max-height:42svh;overflow:auto;margin:10px 0}
+.wrSch{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:50px;padding:8px 6px;border:0;border-bottom:2px solid color-mix(in srgb,var(--line) 18%,transparent);background:transparent;text-align:left}
+.wrSch b{font:18px/1.2 Jua,sans-serif}.wrSch span{flex:none;max-width:45%;color:var(--mute);font-size:14px;text-align:right}
+.wrTabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0}.wrTabs button{min-height:48px;padding:0 4px;border:3px solid var(--line);border-radius:14px;background:transparent;font:18px Jua,sans-serif}.wrTabs [aria-selected=true]{background:var(--ye);color:#1b1a17}
+.wrList{list-style:none;margin:10px 0;padding:0}.wrList li{display:flex;align-items:center;gap:10px;min-height:46px;padding:4px 10px;border-radius:12px}.wrList li:nth-child(even){background:var(--panel)}
+.wrList .mine{background:var(--ye)!important;color:#1b1a17}.wrList .mine small{color:#1b1a17}
+.wrNo{flex:none;min-width:32px;height:32px;padding:0 4px;border-radius:16px;display:grid;place-items:center;font:18px/1 Jua,sans-serif}.wrNo.n1,.wrNo.n2,.wrNo.n3{border:2px solid #1b1a17;color:#1b1a17}.wrNo.n1{background:#ffd23f}.wrNo.n2{background:#d9dde2}.wrNo.n3{background:#e8a36a}
+.wrNm{flex:1;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px}.wrNm b{font:18px/1.2 Jua,sans-serif}.wrNm small{color:var(--mute);font-size:14px}.wrSc{flex:none;font:19px Jua,sans-serif}
+.wrMine{margin-top:14px;padding-top:10px;border-top:2px solid color-mix(in srgb,var(--line) 25%,transparent)}.wrMine p{margin:0 0 4px}
+.wrLink{min-height:44px;margin-right:14px;padding:0;border:0;background:none;color:var(--ink);text-decoration:underline;text-underline-offset:4px;font-size:16px}

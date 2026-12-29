@@ -1,0 +1,35 @@
+# Cloudflare Worker 설정. 올리기: server 폴더에서 npx wrangler deploy
+name = "solcat-rank"
+main = "worker.js"
+compatibility_date = "2026-10-01"
+workers_dev = true
+preview_urls = false
+
+[[d1_databases]]
+binding = "DB"
+database_name = "solcat-rank"
+database_id = "7e88272a-ca5e-4c66-9d15-05fce2c63dba"
+
+# 1분에 받을 수 있는 요청 수. 넘으면 잠깐 막힌다 (Cloudflare 지점마다 따로 세는 어림값)
+[[ratelimits]]
+name = "LIM_ALL"
+namespace_id = "7101"
+simple = { limit = 600, period = 60 }
+
+[[ratelimits]]
+name = "LIM_WRITE"
+namespace_id = "7102"
+simple = { limit = 200, period = 60 }
+
+[[ratelimits]]
+name = "LIM_ME"
+namespace_id = "7103"
+simple = { limit = 15, period = 60 }
+
+[vars]
+# 학교 랭킹은 개인정보 상담(118) 답을 받은 뒤 "1"로. rank.js의 RANK.school도 같이 바꾼다
+SCHOOL = "0"
+
+# 정해진 시각에 하는 일 없음 (기록은 계속 보관). 이 줄을 빼면 예전 예약이 서버에 남으니 빈 목록으로 둔다
+[triggers]
+crons = []

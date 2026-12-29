@@ -38,14 +38,14 @@
   /* 시속: 화면 8px = 1m(높이와 같은 기준) → km/h = 속도/8×3.6. 출발 300 = 135km, 최고 1556 = 700km */
   const rkKmh=v=>Math.round(v*.45);
   const rkPop=(x,y,txt,c)=>rk.pops.push({x,y,txt,c:c||'#ffe066',l:1});
-  const rkStart=()=>{if(rk.ph==='fuel'||rk.ph==='fly')return;
+  const rkStart=()=>{if(rk.ph==='fuel'||rk.ph==='fly')return;rankStart('rocket');
     Object.assign(rk,{ph:'fuel',hp:3,inv:0,t:0,m:0,fish:0,lane:1,lx:1,fuel:0,cd:3,boost:0,sp:300,top:0,obs:[],pops:[],gap:0,lastFree:null,dead:0,nb:false,why:''});
     sfx('start');rkPaint();rkSay();if(innerWidth<=720)rkCv.parentNode.scrollIntoView({block:'end',behavior:'smooth'});};
   const rkFuel=()=>{if(rk.ph!=='fuel')return;rk.fuel=Math.min(100,rk.fuel+10);sfx(rk.fuel>=100?'bonus':'plop');};
   const rkLaunch=()=>{if(rk.ph!=='fuel')return;rk.ph='fly';rk.t=rk.fuel/10*(50/.45)/8;rk.boost=.8;rkFill();sfx('perfect');
     rkPop(QW/2,QH*.42,rk.fuel>=100?LT('연료 가득! 최고 속도로 출발!','Full tank! Top-speed start!'):LT(`연료 ${rk.fuel}%! 그만큼 빠르게 출발!`,`Fuel ${rk.fuel}%! Starting that much faster!`));rkPaint();rkSay();};
   const rkMove=d=>{if(rk.ph!=='fly')return;const n=Math.max(0,Math.min(2,rk.lane+d));if(n!==rk.lane){rk.lane=n;sfx('flip');}};
-  const rkDie=why=>{rk.ph='over';rk.why=why;rk.dead=1;const sc=Math.floor(rk.m);rk.nb=sc>(S.rocket.best||0);if(rk.nb){S.rocket.best=sc;save();}
+  const rkDie=why=>{rk.ph='over';rk.why=why;rk.dead=1;const sc=Math.floor(rk.m);rk.nb=sc>(S.rocket.best||0);if(rk.nb){S.rocket.best=sc;save();}rankEnd('rocket',sc,rk.t-rk.fuel/10*(50/.45)/8);
     sfx('bad');setTimeout(()=>sfx(rk.nb?'perfect':'end'),350);if(rk.nb&&sc>0)toast(LT(`🚀 새 최고 기록! ${sc.toLocaleString('ko-KR')}m`,`🚀 New best! ${sc.toLocaleString('en-US')} m`));rkPaint();rkSay();};
   /* 운석 한 줄: 막을 줄 1~2개(항상 하나는 비움). 빈 줄에 가끔 🐟 */
   const rkRock=()=>{const pts=[];for(let i=0;i<9;i++)pts.push(.78+Math.random()*.22);return {pts,rot:Math.random()*6,vr:(Math.random()-.5)*1.2,cr:[[-.3,-.2,.22],[.28,.15,.16],[-.05,.38,.12]]};};

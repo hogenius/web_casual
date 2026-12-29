@@ -43,10 +43,10 @@
     if(o.k==='puddle')return {l:o.x+14,r:o.x+d.w-14,t:G-6,b:G+4};return {l:o.x+6,r:o.x+d.w-6,t:G-d.h+6,b:G};};
   const rnHitT=(a,b)=>a.l<b.r&&a.r>b.l&&a.t<b.b&&a.b>b.t;
   const RNWHO={pot:['화분에','a flowerpot'],sign:['공사 표지판에','a work sign'],bike:['자전거에','a bike'],boxes:['상자 더미에','a stack of boxes'],puddle:['물웅덩이에','a puddle'],bird:['비둘기에','a pigeon']};
-  const rnDie=o=>{rn.on=false;rn.over=true;rn.dead=1;rn.vy=600;const sc=rnScore(),nb=sc>(S.run.best||0);if(nb){S.run.best=sc;save();}
+  const rnDie=o=>{rn.on=false;rn.over=true;rn.dead=1;rn.vy=600;const sc=rnScore(),nb=sc>(S.run.best||0);if(nb){S.run.best=sc;save();}rankEnd('run',sc,rn.t);
     rnEndInfo={nb,by:LT(RNWHO[o.k][0],RNWHO[o.k][1])};rnEndSay();sfx('bad');setTimeout(()=>sfx(nb?'perfect':'end'),350);
     if(nb&&sc>0)toast(LT(`🐈 새 최고 기록! ${sc.toLocaleString('ko-KR')}점`,`🐈 New best! ${sc.toLocaleString('en-US')}`));rnPaint();};
-  const rnStart=()=>{if(rn.on)return;Object.assign(rn,{on:true,over:false,t:0,dist:0,sp:420,fish:0,y:0,vy:0,obs:[],items:[],pops:[],nextAt:500,dead:0,tallSeen:false,bg:0});rnEndInfo=null;
+  const rnStart=()=>{if(rn.on)return;rankStart('run');Object.assign(rn,{on:true,over:false,t:0,dist:0,sp:420,fish:0,y:0,vy:0,obs:[],items:[],pops:[],nextAt:500,dead:0,tallSeen:false,bg:0});rnEndInfo=null;
     $('#rnMsg').textContent=rnPlayMsg();sfx('start');rnPaint();if(innerWidth<=720)rnCv.parentNode.scrollIntoView({block:'center',behavior:'smooth'});};
   rnCv.addEventListener('pointerdown',e=>{e.preventDefault();try{rnCv.setPointerCapture(e.pointerId);}catch(_){}
     rn.down={id:e.pointerId};if(!rn.on){if(!rn.over||rn.dead<=0)rnStart();return;}rnJump();});

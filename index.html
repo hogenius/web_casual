@@ -308,6 +308,31 @@ body.bfull{overflow:hidden}
 .toast{background:#1b1a17;color:#fff;border:2px solid var(--ye);border-radius:14px;padding:10px 16px;font-family:Jua,sans-serif;font-size:17px;line-height:1.3;text-align:center;word-break:keep-all;box-shadow:3px 3px 0 var(--ye);animation:toastIn .25s ease-out}
 .toast.out{opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s}
 @keyframes toastIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+/* 이번 주 랭킹: 게임 아래 버튼과 순위 창 */
+.wrRow{margin-top:14px;text-align:center}
+.wrOver{position:relative;height:0;z-index:2}.wrOver .btn{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);white-space:nowrap;font-size:22px;min-height:56px;animation:wrPop .3s ease-out}.wrOver .btn:active{transform:translate(calc(-50% + 2px),2px)}
+@keyframes wrPop{from{opacity:0;transform:translate(-50%,14px)}}
+#rankDlg{width:min(94vw,480px);max-height:min(88svh,760px);overflow:auto;overscroll-behavior:contain;padding:18px;border:3px solid var(--line);border-radius:20px;background:var(--bg);color:var(--ink);word-break:keep-all}
+#rankDlg::backdrop{background:rgba(27,26,23,.55)}
+#rankDlg .btn{margin-top:4px}
+.wrHead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:8px}.wrHead h3{font-size:26px;margin:8px 0 0;outline:none}
+.wrX{flex:none;width:48px;height:48px;border:3px solid var(--line);border-radius:50%;background:transparent;font-size:20px;line-height:1}
+.wrHint{margin:8px 0;color:var(--mute);font-size:15px}.wrEmpty{margin:22px 0;text-align:center}.wrNote{margin:8px 0;padding:10px 14px;border-radius:12px;background:var(--ye);color:#1b1a17}
+.wrNick{margin:14px 0;padding:18px 10px;border:3px dashed var(--line);border-radius:16px;text-align:center;font:28px/1.2 Jua,sans-serif}
+.wrGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}.wrGrid.two{grid-template-columns:1fr 1fr}
+.wrGrid .btn{padding:0 6px}.wrReg{min-height:52px;padding:2px;border:3px solid var(--line);border-radius:14px;background:var(--panel);font:17px/1.15 Jua,sans-serif}
+.wrWide{width:100%}#rankDlg .btn.wrWide{margin-top:10px;padding-block:8px}
+#wrFind{width:100%;min-height:52px;padding:0 14px;border:3px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);font:18px "Gowun Dodum",sans-serif}
+.wrHits{min-height:210px;max-height:42svh;overflow:auto;margin:10px 0}
+.wrSch{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:50px;padding:8px 6px;border:0;border-bottom:2px solid color-mix(in srgb,var(--line) 18%,transparent);background:transparent;text-align:left}
+.wrSch b{font:18px/1.2 Jua,sans-serif}.wrSch span{flex:none;max-width:45%;color:var(--mute);font-size:14px;text-align:right}
+.wrTabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0}.wrTabs button{min-height:48px;padding:0 4px;border:3px solid var(--line);border-radius:14px;background:transparent;font:18px Jua,sans-serif}.wrTabs [aria-selected=true]{background:var(--ye);color:#1b1a17}
+.wrList{list-style:none;margin:10px 0;padding:0}.wrList li{display:flex;align-items:center;gap:10px;min-height:46px;padding:4px 10px;border-radius:12px}.wrList li:nth-child(even){background:var(--panel)}
+.wrList .mine{background:var(--ye)!important;color:#1b1a17}.wrList .mine small{color:#1b1a17}
+.wrNo{flex:none;min-width:32px;height:32px;padding:0 4px;border-radius:16px;display:grid;place-items:center;font:18px/1 Jua,sans-serif}.wrNo.n1,.wrNo.n2,.wrNo.n3{border:2px solid #1b1a17;color:#1b1a17}.wrNo.n1{background:#ffd23f}.wrNo.n2{background:#d9dde2}.wrNo.n3{background:#e8a36a}
+.wrNm{flex:1;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px}.wrNm b{font:18px/1.2 Jua,sans-serif}.wrNm small{color:var(--mute);font-size:14px}.wrSc{flex:none;font:19px Jua,sans-serif}
+.wrMine{margin-top:14px;padding-top:10px;border-top:2px solid color-mix(in srgb,var(--line) 25%,transparent)}.wrMine p{margin:0 0 4px}
+.wrLink{min-height:44px;margin-right:14px;padding:0;border:0;background:none;color:var(--ink);text-decoration:underline;text-underline-offset:4px;font-size:16px}
 /* 모바일: 규칙 패널을 위로, 식판은 화면 위에 붙여(sticky) 음식을 고르는 동안 계속 보이게, 칸·버튼은 작게 */
 @media(max-width:720px){
   #v-lunch .stage>.panel{order:-1}
@@ -1016,9 +1041,9 @@ body.bfull{overflow:hidden}
 <div class="fbar" id="fbar" inert><p><a class="ftCoffee" href="https://buymeacoffee.com/hogenius" target="_blank" rel="noopener" data-en="☕ Enjoyed it? Buy us a coffee (for grown-ups)">☕ 재미있으셨다면 커피 한 잔 후원해 주세요(어른용)</a></p>
 <p data-en="© 2026 Solcat Playground · solcat.my">© 2026 솔캣 놀이터 · solcat.my</p></div>
 <footer class="foot">
-<p class="ftNew"><span class="ftBadge" data-en="News">새 소식</span> <span id="ftUpd" data-en="Dec 28 · New toy: Solcat Sleepy Legs, a 3D balancing game where a wobbly Solcat fetches a drink! Dec 28 · New toy: Solcat Yarn Unravel, where you pick a yarn color and unravel a knitted blanket to find Solcat! Dec 27 · Solcat Piano Fun now plays children's songs you know, from Little Star to Jingle Bells! Dec 26 · New toys: Solcat Ring Untangle, where you turn linked rings until they pop free, and Solcat Room Tidy, where you sort a messy room into baskets! (Dec 24 brought Solcat Tree Lights, Dec 21 brought Solcat Piano Fun, Dec 19 brought Solcat Block Baskets and Solcat Campsite, Dec 17 brought Solcat Firefly Path, Dec 16 brought Solcat Ice Fishing and the 10-Second Attack mode in Solcat Chop Chop, Dec 15 brought Solcat Iceberg Horn and Solcat Snow Roll, Dec 14 brought Solcat Rocket, Solcat Squeaky Hammer, Solcat Bus Stop and Solcat Elevator, Dec 13 brought Solcat Riddles, Proverb Line Match and Four-Character Idiom Puzzle, Dec 12 brought Solcat Juice Shop, and Dec 11 brought Solcat Road Link, Paint Mixing, Solcat Burger Shop, Number Gates, Paper Plane Landing, Solcat Penalty Kicks, Find Hidden Solcat, Block Fill, Box Tower, Solcat Dash, Solcat Poop Dodge and Parcel Packing, and every game got its own how-to-play page.)">12월 28일 · 다리가 저린 솔캣이 균형을 잡으며 식혜를 나르는 3D 놀이 '솔캣 다리 저려'가 생겼습니다. 12월 28일 · 색실을 골라 뜨개 담요를 주르륵 푸는 퍼즐 '솔캣 털실 풀기'가 생겼습니다. 12월 27일 · '솔캣 피아노 놀이'의 노래가 작은 별, 나비야, 징글벨 같은 귀에 익은 동요 여섯 곡으로 바뀌었습니다. 12월 26일 · 엉킨 고리를 돌려 하나씩 빼는 퍼즐 '솔캣 고리 풀기'와 어질러진 방의 물건을 바구니에 담는 '솔캣 방 정리'가 생겼습니다. (12월 24일에는 '솔캣 트리 불 켜기'가, 12월 21일에는 '솔캣 피아노 놀이'가, 12월 19일에는 '솔캣 블록 바구니'와 '솔캣 캠핑장'이, 12월 17일에는 '솔캣 반딧불 길'이, 12월 16일에는 '솔캣 얼음낚시'와 '솔캣 채소 썰기'의 10초 타임어택이, 12월 15일에는 '솔캣 빙하 나팔', '솔캣 눈덩이 굴리기', 12월 14일에는 '솔캣 로켓', '솔캣 뿅망치', '솔캣 버스 정류장', '솔캣 엘리베이터', 12월 13일에는 '솔캣 수수께끼', '속담 줄긋기', '사자성어 퍼즐', 12월 12일에는 '솔캣 주스 가게', 12월 11일에는 '솔캣 길 잇기', '색깔 섞기 물감', '솔캣 버거 가게', '숫자 문 통과', '종이비행기 착지', '솔캣 승부차기', '숨은 솔캣 찾기', '블록 채우기', '상자 탑 쌓기', '솔캣 달리기', '솔캣 똥 피하기', '택배 차곡차곡'이 생기고, 놀이마다 설명서 페이지가 생겼습니다.)</span></p>
-<p><span data-en="Toys:">장난감</span> <b id="ftCnt"></b><span data-en="">개</span><span data-en=" · No login · We never ask for personal information ·"> · 로그인 없음 · 개인정보를 받지 않습니다 ·</span> <a href="/privacy.html" data-en="Privacy policy">개인정보처리방침</a></p>
-<p><span data-en="Records are saved only in this browser ·">기록은 이 브라우저에만 저장됩니다 ·</span> <button class="ftClr" id="ftClr" type="button" data-en="Clear records">기록 지우기</button></p>
+<p class="ftNew"><span class="ftBadge" data-en="News">새 소식</span> <span id="ftUpd" data-en="Dec 29 · Weekly ranking is here! Send your score in Solcat Rocket, Solcat Dash and Solcat Squeaky Hammer. Dec 28 · New toy: Solcat Sleepy Legs, a 3D balancing game where a wobbly Solcat fetches a drink! Dec 28 · New toy: Solcat Yarn Unravel, where you pick a yarn color and unravel a knitted blanket to find Solcat! Dec 27 · Solcat Piano Fun now plays children's songs you know, from Little Star to Jingle Bells! Dec 26 · New toys: Solcat Ring Untangle, where you turn linked rings until they pop free, and Solcat Room Tidy, where you sort a messy room into baskets! (Dec 24 brought Solcat Tree Lights, Dec 21 brought Solcat Piano Fun, Dec 19 brought Solcat Block Baskets and Solcat Campsite, Dec 17 brought Solcat Firefly Path, Dec 16 brought Solcat Ice Fishing and the 10-Second Attack mode in Solcat Chop Chop, Dec 15 brought Solcat Iceberg Horn and Solcat Snow Roll, Dec 14 brought Solcat Rocket, Solcat Squeaky Hammer, Solcat Bus Stop and Solcat Elevator, Dec 13 brought Solcat Riddles, Proverb Line Match and Four-Character Idiom Puzzle, Dec 12 brought Solcat Juice Shop, and Dec 11 brought Solcat Road Link, Paint Mixing, Solcat Burger Shop, Number Gates, Paper Plane Landing, Solcat Penalty Kicks, Find Hidden Solcat, Block Fill, Box Tower, Solcat Dash, Solcat Poop Dodge and Parcel Packing, and every game got its own how-to-play page.)">12월 29일 · 이번 주 랭킹이 생겼습니다! '솔캣 로켓', '솔캣 달리기', '솔캣 뿅망치'에서 점수를 올려 보세요. 12월 28일 · 다리가 저린 솔캣이 균형을 잡으며 식혜를 나르는 3D 놀이 '솔캣 다리 저려'가 생겼습니다. 12월 28일 · 색실을 골라 뜨개 담요를 주르륵 푸는 퍼즐 '솔캣 털실 풀기'가 생겼습니다. 12월 27일 · '솔캣 피아노 놀이'의 노래가 작은 별, 나비야, 징글벨 같은 귀에 익은 동요 여섯 곡으로 바뀌었습니다. 12월 26일 · 엉킨 고리를 돌려 하나씩 빼는 퍼즐 '솔캣 고리 풀기'와 어질러진 방의 물건을 바구니에 담는 '솔캣 방 정리'가 생겼습니다. (12월 24일에는 '솔캣 트리 불 켜기'가, 12월 21일에는 '솔캣 피아노 놀이'가, 12월 19일에는 '솔캣 블록 바구니'와 '솔캣 캠핑장'이, 12월 17일에는 '솔캣 반딧불 길'이, 12월 16일에는 '솔캣 얼음낚시'와 '솔캣 채소 썰기'의 10초 타임어택이, 12월 15일에는 '솔캣 빙하 나팔', '솔캣 눈덩이 굴리기', 12월 14일에는 '솔캣 로켓', '솔캣 뿅망치', '솔캣 버스 정류장', '솔캣 엘리베이터', 12월 13일에는 '솔캣 수수께끼', '속담 줄긋기', '사자성어 퍼즐', 12월 12일에는 '솔캣 주스 가게', 12월 11일에는 '솔캣 길 잇기', '색깔 섞기 물감', '솔캣 버거 가게', '숫자 문 통과', '종이비행기 착지', '솔캣 승부차기', '숨은 솔캣 찾기', '블록 채우기', '상자 탑 쌓기', '솔캣 달리기', '솔캣 똥 피하기', '택배 차곡차곡'이 생기고, 놀이마다 설명서 페이지가 생겼습니다.)</span></p>
+<p><span data-en="Toys:">장난감</span> <b id="ftCnt"></b><span data-en="">개</span><span data-en=" · No login · We never ask for your name or contact details ·"> · 로그인 없음 · 이름이나 연락처를 묻지 않습니다 ·</span> <a href="/privacy.html" data-en="Privacy policy">개인정보처리방침</a></p>
+<p><span data-en="Records stay in this browser unless you send them to the ranking ·">기록은 랭킹에 올릴 때만 서버로 보내고, 그 외에는 이 브라우저에만 저장됩니다 ·</span> <button class="ftClr" id="ftClr" type="button" data-en="Clear records">기록 지우기</button></p>
 <p class="ftGuide"><span data-en="How to play:">놀이 설명서:</span> <a href="/legs/" data-en="Solcat Sleepy Legs">솔캣 다리 저려</a> · <a href="/yarn/" data-en="Solcat Yarn Unravel">솔캣 털실 풀기</a> · <a href="/ring/" data-en="Solcat Ring Untangle">솔캣 고리 풀기</a> · <a href="/room/" data-en="Solcat Room Tidy">솔캣 방 정리</a> · <a href="/tree/" data-en="Solcat Tree Lights">솔캣 트리 불 켜기</a> · <a href="/piano/" data-en="Solcat Piano Fun">솔캣 피아노 놀이</a> · <a href="/basket/" data-en="Solcat Block Baskets">솔캣 블록 바구니</a> · <a href="/camp/" data-en="Solcat Campsite">솔캣 캠핑장</a> · <a href="/firefly/" data-en="Solcat Firefly Path">솔캣 반딧불 길</a> · <a href="/fishing/" data-en="Solcat Ice Fishing">솔캣 얼음낚시</a> · <a href="/horn/" data-en="Solcat Iceberg Horn">솔캣 빙하 나팔</a> · <a href="/snow/" data-en="Solcat Snow Roll">솔캣 눈덩이 굴리기</a> · <a href="/rocket/" data-en="Solcat Rocket">솔캣 로켓</a> · <a href="/hammer/" data-en="Solcat Squeaky Hammer">솔캣 뿅망치</a> · <a href="/bus/" data-en="Solcat Bus Stop">솔캣 버스 정류장</a> · <a href="/elevator/" data-en="Solcat Elevator">솔캣 엘리베이터</a> · <a href="/riddle/" data-en="Solcat Riddles">솔캣 수수께끼</a> · <a href="/proverb/" data-en="Proverb Line Match">속담 줄긋기</a> · <a href="/idiom/" data-en="Four-Character Idiom Puzzle">사자성어 퍼즐</a> · <a href="/juice/" data-en="Solcat Juice Shop">솔캣 주스 가게</a> · <a href="/road/" data-en="Solcat Road Link">솔캣 길 잇기</a> · <a href="/paint/" data-en="Paint Mixing">색깔 섞기 물감</a> · <a href="/burger/" data-en="Solcat Burger Shop">솔캣 버거 가게</a> · <a href="/gate/" data-en="Number Gates">숫자 문 통과</a> · <a href="/plane/" data-en="Paper Plane Landing">종이비행기 착지</a> · <a href="/kick/" data-en="Solcat Penalty Kicks">솔캣 승부차기</a> · <a href="/find/" data-en="Find Hidden Solcat">숨은 솔캣 찾기</a> · <a href="/block/" data-en="Block Fill">블록 채우기</a> · <a href="/stack/" data-en="Box Tower">상자 탑 쌓기</a> · <a href="/run/" data-en="Solcat Dash">솔캣 달리기</a> · <a href="/poop/" data-en="Solcat Poop Dodge">솔캣 똥 피하기</a> · <a href="/pack/" data-en="Parcel Packing">택배 차곡차곡</a> · <a href="/chop/" data-en="Solcat Chop Chop">솔캣 채소 썰기</a> · <a href="/word/" data-en="Korean Spelling Puzzle">받아쓰기 낱말 퍼즐</a> · <a href="/clock/" data-en="Clock Reading">시계 맞히기</a> · <a href="/gugu/" data-en="Times Table Elevator">구구단 엘리베이터</a> · <a href="/ramen/" data-en="Ramen Water Pour">라면 물 맞추기</a> · <a href="/acorn/" data-en="Acorn Factory">도토리 공장</a> · <a href="/kitchen/" data-en="Kitchen Alchemy">부엌 연금술</a> · <a href="/battle/" data-en="Notebook Battle">공책 대전</a> · <a href="/grill/" data-en="Meat Grill">고기 굽기</a> · <a href="/bungeo/" data-en="Fish Bread Bakery">붕어빵 굽기</a> · <a href="/money/" data-en="Spend 10 Billion Won">용돈 100억 쓰기</a> · <a href="/rope/" data-en="World’s Longest Jump Rope">세상에서 제일 긴 줄넘기</a> · <a href="/lunch/" data-en="School Lunch Rules">급식 규칙 지키기</a> · <a href="/pizza/" data-en="Perfect Circle Pizza">완벽한 동그라미 피자</a> · <a href="/time/" data-en="Class Time Travel">우리 반 시간여행</a> · <a href="/fart/" data-en="Fart Station">방구 정거장</a></p>
 <p class="ftGuide"><a href="/about/" data-en="About">사이트 소개</a> · <a href="/news/" data-en="Updates">업데이트 기록</a> · <span data-en="By topic:">주제별 놀이:</span> <a href="/theme/math/" data-en="Numbers">수와 계산</a> · <a href="/theme/lang/" data-en="Korean words">국어와 낱말</a> · <a href="/theme/puzzle/" data-en="Puzzles">생각하는 퍼즐</a> · <a href="/theme/memory/" data-en="Memory">기억력과 관찰력</a> · <a href="/theme/quick/" data-en="Timing">순발력과 타이밍</a> · <a href="/theme/explore/" data-en="Explore">탐구와 상상</a></p>
 <p class="ftDad" data-en="Have fun playing, Sol! – Dad">솔이야 게임 재밌게 하렴 - 아빠가</p>
@@ -1931,7 +1956,7 @@ function start(data){
   $('#ftClr').onclick=e=>{const b=e.currentTarget;
     if(!b.classList.contains('warn')){b.classList.add('warn');b.textContent=LT('정말 지울까요? 도토리와 최고 기록이 모두 사라집니다. 한 번 더 누르면 지워집니다','Really clear? All acorns and best scores will be gone. Press again to clear');
       clearTimeout(ftClrT);ftClrT=setTimeout(()=>{b.classList.remove('warn');b.textContent=LT('기록 지우기','Clear records');},4000);return;}
-    try{localStorage.removeItem('ttanjit-lab')}catch(err){}S=fresh();location.reload();};
+    rankForget();try{localStorage.removeItem('ttanjit-lab')}catch(err){}S=fresh();location.reload();};
   const route=()=>{let h=location.hash.slice(1);if(h==='drum'){h='piano';history.replaceState(null,'','#piano');}/* 드럼 놀이는 피아노 놀이로 바뀜(12-21) */const v=views.includes(h)?h:'home';
     for(const id of ['home',...views])$('#v-'+id).hidden=id!==v;
     document.body.classList.toggle('bfull',v==='battle');
@@ -3578,10 +3603,10 @@ function start(data){
     if(o.k==='puddle')return {l:o.x+14,r:o.x+d.w-14,t:G-6,b:G+4};return {l:o.x+6,r:o.x+d.w-6,t:G-d.h+6,b:G};};
   const rnHitT=(a,b)=>a.l<b.r&&a.r>b.l&&a.t<b.b&&a.b>b.t;
   const RNWHO={pot:['화분에','a flowerpot'],sign:['공사 표지판에','a work sign'],bike:['자전거에','a bike'],boxes:['상자 더미에','a stack of boxes'],puddle:['물웅덩이에','a puddle'],bird:['비둘기에','a pigeon']};
-  const rnDie=o=>{rn.on=false;rn.over=true;rn.dead=1;rn.vy=600;const sc=rnScore(),nb=sc>(S.run.best||0);if(nb){S.run.best=sc;save();}
+  const rnDie=o=>{rn.on=false;rn.over=true;rn.dead=1;rn.vy=600;const sc=rnScore(),nb=sc>(S.run.best||0);if(nb){S.run.best=sc;save();}rankEnd('run',sc,rn.t);
     rnEndInfo={nb,by:LT(RNWHO[o.k][0],RNWHO[o.k][1])};rnEndSay();sfx('bad');setTimeout(()=>sfx(nb?'perfect':'end'),350);
     if(nb&&sc>0)toast(LT(`🐈 새 최고 기록! ${sc.toLocaleString('ko-KR')}점`,`🐈 New best! ${sc.toLocaleString('en-US')}`));rnPaint();};
-  const rnStart=()=>{if(rn.on)return;Object.assign(rn,{on:true,over:false,t:0,dist:0,sp:420,fish:0,y:0,vy:0,obs:[],items:[],pops:[],nextAt:500,dead:0,tallSeen:false,bg:0});rnEndInfo=null;
+  const rnStart=()=>{if(rn.on)return;rankStart('run');Object.assign(rn,{on:true,over:false,t:0,dist:0,sp:420,fish:0,y:0,vy:0,obs:[],items:[],pops:[],nextAt:500,dead:0,tallSeen:false,bg:0});rnEndInfo=null;
     $('#rnMsg').textContent=rnPlayMsg();sfx('start');rnPaint();if(innerWidth<=720)rnCv.parentNode.scrollIntoView({block:'center',behavior:'smooth'});};
   rnCv.addEventListener('pointerdown',e=>{e.preventDefault();try{rnCv.setPointerCapture(e.pointerId);}catch(_){}
     rn.down={id:e.pointerId};if(!rn.on){if(!rn.over||rn.dead<=0)rnStart();return;}rnJump();});
@@ -5410,14 +5435,14 @@ function start(data){
   /* 시속: 화면 8px = 1m(높이와 같은 기준) → km/h = 속도/8×3.6. 출발 300 = 135km, 최고 1556 = 700km */
   const rkKmh=v=>Math.round(v*.45);
   const rkPop=(x,y,txt,c)=>rk.pops.push({x,y,txt,c:c||'#ffe066',l:1});
-  const rkStart=()=>{if(rk.ph==='fuel'||rk.ph==='fly')return;
+  const rkStart=()=>{if(rk.ph==='fuel'||rk.ph==='fly')return;rankStart('rocket');
     Object.assign(rk,{ph:'fuel',hp:3,inv:0,t:0,m:0,fish:0,lane:1,lx:1,fuel:0,cd:3,boost:0,sp:300,top:0,obs:[],pops:[],gap:0,lastFree:null,dead:0,nb:false,why:''});
     sfx('start');rkPaint();rkSay();if(innerWidth<=720)rkCv.parentNode.scrollIntoView({block:'end',behavior:'smooth'});};
   const rkFuel=()=>{if(rk.ph!=='fuel')return;rk.fuel=Math.min(100,rk.fuel+10);sfx(rk.fuel>=100?'bonus':'plop');};
   const rkLaunch=()=>{if(rk.ph!=='fuel')return;rk.ph='fly';rk.t=rk.fuel/10*(50/.45)/8;rk.boost=.8;rkFill();sfx('perfect');
     rkPop(QW/2,QH*.42,rk.fuel>=100?LT('연료 가득! 최고 속도로 출발!','Full tank! Top-speed start!'):LT(`연료 ${rk.fuel}%! 그만큼 빠르게 출발!`,`Fuel ${rk.fuel}%! Starting that much faster!`));rkPaint();rkSay();};
   const rkMove=d=>{if(rk.ph!=='fly')return;const n=Math.max(0,Math.min(2,rk.lane+d));if(n!==rk.lane){rk.lane=n;sfx('flip');}};
-  const rkDie=why=>{rk.ph='over';rk.why=why;rk.dead=1;const sc=Math.floor(rk.m);rk.nb=sc>(S.rocket.best||0);if(rk.nb){S.rocket.best=sc;save();}
+  const rkDie=why=>{rk.ph='over';rk.why=why;rk.dead=1;const sc=Math.floor(rk.m);rk.nb=sc>(S.rocket.best||0);if(rk.nb){S.rocket.best=sc;save();}rankEnd('rocket',sc,rk.t-rk.fuel/10*(50/.45)/8);
     sfx('bad');setTimeout(()=>sfx(rk.nb?'perfect':'end'),350);if(rk.nb&&sc>0)toast(LT(`🚀 새 최고 기록! ${sc.toLocaleString('ko-KR')}m`,`🚀 New best! ${sc.toLocaleString('en-US')} m`));rkPaint();rkSay();};
   /* 운석 한 줄: 막을 줄 1~2개(항상 하나는 비움). 빈 줄에 가끔 🐟 */
   const rkRock=()=>{const pts=[];for(let i=0;i<9;i++)pts.push(.78+Math.random()*.22);return {pts,rot:Math.random()*6,vr:(Math.random()-.5)*1.2,cr:[[-.3,-.2,.22],[.28,.15,.16],[-.05,.38,.12]]};};
@@ -5575,7 +5600,7 @@ function start(data){
     hm.foes.push({side,x:HX+side*(HW/2+50),v,ph:Math.random()*6});
     if(hm.n>=8&&Math.random()<.22)hm.foes.push({side,x:HX+side*(HW/2+50+44),v,ph:Math.random()*6});};
   const hmGap=()=>Math.max(.45,1.25-hm.n*.012)*(.7+Math.random()*.6)*(hm.foes.some(f=>f.boss)?1.5:1);
-  const hmDie=why=>{hm.on=false;hm.over=true;hm.dead=1;hm.why=why;hm.nb=hm.n>(S.hammer.best||0);if(hm.nb){S.hammer.best=hm.n;save();}
+  const hmDie=why=>{hm.on=false;hm.over=true;hm.dead=1;hm.why=why;hm.nb=hm.n>(S.hammer.best||0);if(hm.nb){S.hammer.best=hm.n;save();}rankEnd('hammer',hm.n,hm.t);
     hmEndSay();sfx('bad');setTimeout(()=>sfx(hm.nb?'perfect':'end'),350);
     if(hm.nb&&hm.n>0)toast(LT(`🔨 새 최고 기록! 너구리 ${hm.n}마리`,`🔨 New best! ${hm.n} raccoons`));hmPaint();};
   const hmSwing=side=>{if(!hm.on)return;hm.face=side;hm.sw={side,t:.16};
@@ -5591,7 +5616,7 @@ function start(data){
     if(k){const was=hm.n;hm.n+=k;sfx(k>1||hits.some(f=>f.boss)?'perfect':'pop');
       hmPop(HX+side*HR*.7,HGY()-170,k>1?LT(`뿅뿅! ${k}마리 한 번에!`,`Bonk! ${k} at once!`):LT('뿅!','Bonk!'));
       if(Math.floor(hm.n/25)>Math.floor(was/25))hm.bossDue=true;hmPaint();}};
-  const hmStart=()=>{if(hm.on)return;Object.assign(hm,{on:true,over:false,t:0,n:0,boss:0,foes:[],fly:[],pops:[],sw:null,face:1,next:1,dead:0,why:'',bossDue:false,nb:false});
+  const hmStart=()=>{if(hm.on)return;rankStart('hammer');Object.assign(hm,{on:true,over:false,t:0,n:0,boss:0,foes:[],fly:[],pops:[],sw:null,face:1,next:1,dead:0,why:'',bossDue:false,nb:false});
     $('#hmMsg').textContent=hmPlayMsg();sfx('start');hmPaint();if(innerWidth<=720)hmCv.parentNode.scrollIntoView({block:'center',behavior:'smooth'});};
   /* 마우스: 왼쪽 버튼=왼쪽, 오른쪽 버튼=오른쪽. 터치·펜: 누른 위치(판의 왼쪽 반/오른쪽 반) */
   hmCv.addEventListener('pointerdown',e=>{e.preventDefault();
@@ -8166,6 +8191,123 @@ function start(data){
   $('#lgPrev').onclick=()=>{if(S.legs.lv>1)lgGo(S.legs.lv-1);$('#lgPrev').blur();};
   $('#lgNext').onclick=()=>{if(S.legs.lv<=S.legs.best)lgGo(S.legs.lv+1);$('#lgNext').blur();};
   ENTER.legs=()=>{lg.key=0;lg.ptr=null;lgStart();};
+  /* ===== 이번 주 랭킹 (개인·학교) =====
+     게임이 끝나면 rankEnd(게임, 점수, 플레이 초), 새로 시작하면 rankStart(게임)만 부르면 된다. 버튼과 순위 창은 여기서 만든다.
+     사용자가 "랭킹에 올리기"를 눌러야만 서버로 보낸다. 별명은 낱말 번호 [꾸밈말, 동물, 숫자]로 보내므로 직접 쓸 수 없다.
+     서버는 server/worker.js, 학교 목록은 schools/<번호>.json, 규칙은 tools/specs/ranking.md.
+     기록 S.rank={uid 번호표, nick, school:{id,lv,name,area}|null, asked 학교를 물어봤나} */
+  const RANK={url:'https://solcat-rank.solcat.workers.dev/',school:false};/* url이 비어 있으면 랭킹 버튼이 아예 안 보인다. school = 학교 랭킹 열기(서버의 SCHOOL도 같이) */
+  const WRGAME={rocket:n=>LT(n.toLocaleString('ko-KR')+'m',n.toLocaleString('en-US')+' m'),run:n=>LT(n.toLocaleString('ko-KR')+'점',n.toLocaleString('en-US')),hammer:n=>LT(n.toLocaleString('ko-KR')+'마리',n.toLocaleString('en-US'))};
+  const WRADJ='용감한 Brave,씩씩한 Sturdy,반짝이는 Sparkly,신나는 Merry,느긋한 Easygoing,재빠른 Quick,졸린 Sleepy,배고픈 Hungry,웃는 Smiling,노래하는 Singing,춤추는 Dancing,폴짝 뛰는 Hopping,포근한 Cozy,말랑한 Squishy,동글동글 Roly-poly,상냥한 Kind,똑똑한 Clever,궁금한 Curious,든든한 Trusty,튼튼한 Strong,조용한 Quiet,수줍은 Shy,멋진 Cool,귀여운 Cute,산뜻한 Fresh,달콤한 Sweet,새콤한 Zesty,시원한 Breezy,따뜻한 Warm,부지런한 Busy,행복한 Happy,즐거운 Cheerful,커다란 Big,조그만 Tiny,하늘색 Sky-blue,초록색 Green,노란색 Yellow,보라색 Purple,꿈꾸는 Dreamy,여행하는 Traveling'
+    .split(',').map(s=>{const i=s.lastIndexOf(' ');return [s.slice(0,i),s.slice(i+1)];});
+  const WRANI='고양이 Cat,강아지 Puppy,토끼 Rabbit,펭귄 Penguin,여우 Fox,너구리 Raccoon,다람쥐 Squirrel,햄스터 Hamster,고슴도치 Hedgehog,수달 Otter,해달 Sea Otter,물개 Seal,돌고래 Dolphin,고래 Whale,거북이 Turtle,개구리 Frog,오리 Duck,병아리 Chick,부엉이 Owl,참새 Sparrow,앵무새 Parrot,독수리 Eagle,사자 Lion,호랑이 Tiger,판다 Panda,코알라 Koala,캥거루 Kangaroo,기린 Giraffe,코끼리 Elephant,하마 Hippo,얼룩말 Zebra,사슴 Deer,알파카 Alpaca,양 Sheep,카피바라 Capybara,나무늘보 Sloth,문어 Octopus,꽃게 Crab,나비 Butterfly,무당벌레 Ladybug'
+    .split(',').map(s=>{const i=s.indexOf(' ');return [s.slice(0,i),s.slice(i+1)];});
+  /* 순서는 tools/make_schools.py의 REGION과 같아야 한다 */
+  const WRREG=[['서울','Seoul'],['부산','Busan'],['대구','Daegu'],['인천','Incheon'],['대전','Daejeon'],['울산','Ulsan'],['세종','Sejong'],['경기','Gyeonggi'],['강원','Gangwon'],['충북','Chungbuk'],['충남','Chungnam'],['전북','Jeonbuk'],['전남·광주','Jeonnam·Gwangju'],['경북','Gyeongbuk'],['경남','Gyeongnam'],['제주','Jeju']];
+  /* 시험(127.0.0.1)에서는 가짜 서버(/__rank)일 때만 켜서 진짜 서버로 보내지 않는다 */
+  const rankOn=()=>!!RANK.url&&(location.hostname==='solcat.my'||location.hostname==='127.0.0.1'&&RANK.url[0]==='/');
+  const wrNick=([a,b,n])=>LT(`${WRADJ[a]?.[0]} ${WRANI[b]?.[0]} ${n}`,`${WRADJ[a]?.[1]} ${WRANI[b]?.[1]} ${n}`);
+  const wrRoll=()=>{const r=n=>Math.floor(Math.random()*n);return [r(WRADJ.length),r(WRANI.length),1+r(99)];};
+  const wrEsc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+  /* wrw: 순위 창의 상태. step = nick 별명 뽑기, level 초·중, region 시·도, school 학교 이름, board 순위표, del 지우기 확인 */
+  const wrw={game:'',step:'board',tab:'me',nick:null,lv:'e',reg:0,list:null,find:'',data:null,err:'',busy:false,note:'',seq:0,send:false};
+  const wrEndOf={};/* 게임별로 아직 안 올린 마지막 점수 {score, ms} */
+  const wrDlg=document.createElement('dialog');wrDlg.id='rankDlg';wrDlg.setAttribute('aria-labelledby','rankTit');document.body.appendChild(wrDlg);
+  /* 창이 열려 있을 때 누른 키가 뒤의 게임을 움직이지 않게 막는다 */
+  wrDlg.addEventListener('keydown',e=>e.stopPropagation());wrDlg.addEventListener('click',e=>{if(e.target===wrDlg)wrDlg.close();});
+  const wrCall=async(q,keep)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),9000);
+    try{const r=await fetch(RANK.url,{method:'POST',body:JSON.stringify(q),signal:c.signal,keepalive:!!keep}),j=await r.json();if(!j.ok)throw new Error(j.why||'server');return j;}finally{clearTimeout(t);}};
+  const wrId=()=>[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,'0')).join('');
+  const wrMe=()=>({uid:S.rank.uid,nick:S.rank.nick,school:RANK.school&&S.rank.school?S.rank.school.id:null});
+  /* 순위 불러오기. send면 마지막 점수를 올리면서 같이 받는다 */
+  const wrLoad=async send=>{const g=wrw.game,e=wrEndOf[g],seq=++wrw.seq;wrw.step='board';wrw.busy=true;wrw.err='';wrw.send=!!(send&&e);wrw.data=null;wrShow();
+    try{const j=await wrCall(wrw.send?{t:'score',game:g,...wrMe(),score:e.score,ms:e.ms}:{t:'board',game:g,uid:S.rank?.uid});
+      if(wrw.send){if(wrEndOf[g]===e)delete wrEndOf[g];wrHeld(j.mine);sfx('perfect');}
+      if(seq!==wrw.seq)return;wrw.data=j;}
+    catch(x){if(seq!==wrw.seq)return;wrw.err=x.message==='score'||x.message==='time'?'score':x.message==='busy'?'busy':'net';if(wrw.err==='score')delete wrEndOf[g];}
+    wrw.busy=false;wrShow();wrBtns();};
+  /* 서버가 이번 주에는 학교를 못 바꾼다고 하면 원래 학교로 되돌린다 */
+  const wrHeld=m=>{if(m?.held){S.rank.school=wrw.was??null;save();wrw.note=LT('학교는 한 주에 한 번만 바꿀 수 있어요. 다음 주 월요일에 다시 바꿔 주세요.','You can change schools once a week. Try again next Monday.');}wrw.was=undefined;};
+  const wrOpen=(g,send)=>{wrw.game=g;wrw.note='';wrw.tab='me';wrw.want=!!send;
+    if(!wrDlg.open)wrDlg.showModal();
+    if(send&&!S.rank){wrw.nick=wrRoll();wrw.step='nick';wrw.edit=false;wrShow();}
+    else if(send&&RANK.school&&!S.rank.asked){wrw.step='level';wrw.edit=false;wrShow();}
+    else wrLoad(send);};
+  /* 별명이나 학교를 정한 뒤: 처음이면 다음 단계로, 고치는 중이면 서버에 알리고 순위표로 */
+  const wrSaved=async()=>{save();if(!wrw.edit){if(RANK.school&&!S.rank.asked){wrw.step='level';wrShow();}else wrLoad(wrw.want);return;}
+    wrw.step='board';wrw.busy=true;wrw.data=null;wrw.err='';wrShow();
+    try{wrHeld(await wrCall({t:'me',...wrMe()}));}catch(e){wrw.note=LT('지금은 서버에 알리지 못했어요. 다음에 점수를 올릴 때 바뀌어요.','Could not save it on the server now. It will change next time you send a score.');}
+    wrLoad(false);};
+  const wrPick=s=>{wrw.was=S.rank.school??null;S.rank.school=s;S.rank.asked=true;wrSaved();};
+  const wrRegion=async i=>{wrw.reg=i;wrw.step='school';wrw.list=null;wrw.find='';wrw.err='';wrShow();
+    try{const r=await fetch(`/schools/${i}.json`);if(!r.ok)throw 0;wrw.list=(await r.json())[wrw.lv];}catch(e){wrw.err='net';}
+    if(wrw.step==='school'&&wrw.reg===i)wrShow();};
+  const wrFound=()=>{const q=wrw.find.replace(/\s/g,'');const hit=q?wrw.list.filter(s=>s[1].includes(q)):[];
+    /* 이름이 그 글자로 시작하는 학교 먼저 */hit.sort((a,b)=>b[1].startsWith(q)-a[1].startsWith(q));
+    return !q?`<p class="wrEmpty">${LT('학교 이름을 써 보세요. 예: 솔빛','Type part of the school name in Korean.')}</p>`
+      :!hit.length?`<p class="wrEmpty">${LT('찾는 학교가 없어요. 이름이나 시·도를 다시 봐 주세요.','No school found. Check the name or region.')}</p>`
+      :hit.slice(0,30).map(s=>`<button type="button" class="wrSch" data-id="${s[0]}"><b>${wrEsc(s[1])}</b><span>${wrEsc(s[2])}</span></button>`).join('')+(hit.length>30?`<p class="wrEmpty">${LT(`${hit.length}곳이나 있어요. 이름을 더 써 보세요.`,`${hit.length} schools. Type more of the name.`)}</p>`:'');};
+  const wrWeek=w=>{const [y,m,d]=w.split('-').map(Number),e=new Date(Date.UTC(y,m-1,d+6));return LT(`${m}월 ${d}일 ~ ${e.getUTCMonth()+1}월 ${e.getUTCDate()}일`,`${m}/${d} – ${e.getUTCMonth()+1}/${e.getUTCDate()}`);};
+  const wrRow=(r,name,sub,unit)=>`<li class="${r.me?'mine':''}"><span class="wrNo n${r.rank}">${r.rank}</span><span class="wrNm"><b>${name}</b>${sub?`<small>${sub}</small>`:''}</span><span class="wrSc">${unit(r.score)}</span></li>`;
+  const wrBoard=()=>{const d=wrw.data,u=WRGAME[wrw.game];
+    if(wrw.busy)return `<p class="wrEmpty">${wrw.send?LT('점수를 올리고 있어요…','Sending your score…'):LT('순위를 불러오고 있어요…','Loading the ranking…')}</p>`;
+    if(wrw.err)return `<p class="wrEmpty">${wrw.err==='score'?LT('이 점수는 올릴 수 없어요. 한 판 더 하고 올려 주세요.','This score could not be sent. Play again and try once more.'):wrw.err==='busy'?LT('지금 랭킹에 사람이 몰렸어요. 1분 뒤에 다시 해 주세요.','The ranking is busy right now. Try again in a minute.'):LT('랭킹에 연결하지 못했어요. 인터넷을 확인하고 다시 해 주세요.','Could not reach the ranking. Check your internet and try again.')}</p><button type="button" class="btn" data-do="again">${wrw.err==='score'?LT('순위 보기','See ranking'):LT('다시 하기','Try again')}</button>`;
+    if(!d)return '';
+    const none=LT('아직 아무도 없어요. 첫 번째가 되어 봐요!','Nobody yet. Be the first!');let rows='',me='';
+    if(wrw.tab==='me'||!d.school){rows=d.top.map(r=>wrRow(r,wrNick(r.nick),r.me?LT('나','You'):'',u)).join('');
+      if(d.me&&!d.top.some(r=>r.me))me=`<ol class="wrList">${wrRow({...d.me,me:true},wrNick(S.rank.nick),LT('나','You'),u)}</ol>`;}
+    else{const l=d.school[wrw.tab],my=d.school.my;rows=l.map(r=>wrRow(r,wrEsc(r.name),wrEsc(r.area),u)).join('');
+      if(my&&my.lv===wrw.tab&&!l.some(r=>r.me))me=my.wait?`<p class="wrHint">${LT(`우리 학교는 ${my.wait}명이 더 올리면 순위에 나와요.`,`Your school appears after ${my.wait} more ${my.wait===1?'player':'players'}.`)}</p>`:`<ol class="wrList">${wrRow({...my,me:true},wrEsc(my.name),wrEsc(my.area),u)}</ol>`;
+      me+=`<p class="wrHint">${LT('학교마다 잘한 5명의 기록을 더해요. 3명이 모이면 순위에 나와요.','Each school adds up its 5 best players. Schools appear once 3 have played.')}</p>`;}
+    return (rows?`<ol class="wrList">${rows}</ol>`:`<p class="wrEmpty">${none}</p>`)+me;};
+  const wrShow=()=>{if(!wrDlg.open)return;const {step}=wrw,name=$('#v-'+wrw.game+' h2').textContent,b=(d,t,c='btn')=>`<button type="button" class="${c}" data-do="${d}">${t}</button>`;
+    let tit='',body='';
+    if(step==='nick'){tit=LT('랭킹에 쓸 별명','Your ranking nickname');
+      body=`<p class="wrNick" aria-live="polite">${wrNick(wrw.nick)}</p><p class="wrHint">${LT('별명은 뽑기로만 정해요. 진짜 이름은 쓰지 않아요.','Nicknames are picked at random. We never ask for your real name.')}</p><div class="wrGrid two">${b('roll',LT('🎲 다시 뽑기','🎲 Pick again'),'btn ghost')}${b('nickok',LT('이걸로 할래요','Use this one'))}</div>
+        ${wrw.edit?'':`<p class="wrHint">${LT('올리면 별명과 점수가 솔캣 놀이터 서버에 저장되고 순위표에 보여요. 순위표에서 언제든 지울 수 있어요.','Your nickname and score are stored on the Solcat server and shown in the ranking. You can delete them anytime in the ranking.')}</p>`}`;}
+    else if(step==='level'){tit=LT('학교 고르기','Pick your school');
+      body=`<p class="wrHint">${LT('학교를 고르면 우리 학교 순위에 내 점수가 더해져요. 학교도 서버에 저장되지만, 별명과 같이 보여 주지는 않아요.','Pick a school and your score counts for it. It is stored on the server too. Your nickname and school are never shown together.')}</p><div class="wrGrid two">${b('e',LT('초등학교','Elementary'))}${b('m',LT('중학교','Middle'))}</div>${b('noschool',LT('학교 안 고르기','No school'),'btn wrWide')}`;}
+    else if(step==='region'){tit=LT('어디에 있는 학교예요?','Where is your school?');body=`<div class="wrGrid">${WRREG.map((r,i)=>`<button type="button" class="wrReg" data-reg="${i}">${LT(r[0],r[1])}</button>`).join('')}</div>${b('level',LT('← 뒤로','← Back'),'btn ghost')}`;}
+    else if(step==='school'){tit=LT(`${WRREG[wrw.reg][0]} ${wrw.lv==='e'?'초등학교':'중학교'}`,`${WRREG[wrw.reg][1]} schools`);
+      body=wrw.err?`<p class="wrEmpty">${LT('학교 목록을 못 불러왔어요.','Could not load the school list.')}</p>${b('reload',LT('다시 하기','Try again'))}`:!wrw.list?`<p class="wrEmpty">${LT('학교 목록을 불러오고 있어요…','Loading schools…')}</p>`
+        :`<input id="wrFind" type="search" autocomplete="off" enterkeyhint="search" maxlength="20" aria-label="${LT('학교 이름','School name')}" placeholder="${LT('학교 이름','School name')}" value="${wrEsc(wrw.find)}"><div id="wrHits" class="wrHits">${wrFound()}</div>`;
+      body+=b('region',LT('← 뒤로','← Back'),'btn ghost');}
+    else if(step==='del'){tit=LT('내 랭킹 기록 지우기','Delete my ranking data');body=`<p class="wrHint">${LT('서버에 있는 내 별명, 학교, 랭킹 점수를 모두 지워요. 게임의 최고 기록은 그대로 있어요.','This deletes your nickname, school and ranking scores from the server. Your best scores in the games stay.')}</p><div class="row">${b('board',LT('그만두기','Cancel'),'btn ghost')}${b('delok',LT('지우기','Delete'))}</div>`;}
+    else{tit=LT('이번 주 랭킹','This Week');const sc=S.rank?.school,e=wrEndOf[wrw.game];
+      body=`${wrw.data?`<p class="wrHint">${name}<br>${wrWeek(wrw.data.week)}</p>`:''}
+        ${RANK.school?`<div class="wrTabs" role="tablist">${[['me',LT('개인','Players')],['e',LT('초등학교','Elementary')],['m',LT('중학교','Middle')]].map(([k,t])=>`<button type="button" role="tab" aria-selected="${wrw.tab===k}" data-tab="${k}">${t}</button>`).join('')}</div>`:''}
+        ${wrw.note?`<p class="wrNote">${wrw.note}</p>`:''}<div aria-live="polite">${wrBoard()}</div>
+        ${e&&!wrw.busy&&!wrw.err?b('send',LT(`방금 기록 ${WRGAME[wrw.game](e.score)} 올리기`,`Send ${WRGAME[wrw.game](e.score)}`),'btn wrWide'):''}
+        ${S.rank&&!wrw.busy?`<div class="wrMine"><p>${LT('내 별명','My nickname')}: <b>${wrNick(S.rank.nick)}</b>${RANK.school?`<br>${LT('내 학교','My school')}: <b>${sc?wrEsc(sc.name):LT('안 골랐어요','Not picked')}</b>`:''}</p>
+          ${b('renick',LT('별명 바꾸기','Change nickname'),'wrLink')}${RANK.school?b('reschool',LT('학교 바꾸기','Change school'),'wrLink'):''}${b('del',LT('내 기록 지우기','Delete my data'),'wrLink')}</div>`:''}`;}
+    wrDlg.innerHTML=`<div class="wrHead"><h3 id="rankTit" tabindex="-1">${tit}</h3><button type="button" class="wrX" data-do="close" aria-label="${LT('닫기','Close')}">✕</button></div>${body}`;
+    wrDlg.scrollTop=0;const f=$('#wrFind');if(f)f.oninput=()=>{wrw.find=f.value;$('#wrHits').innerHTML=wrFound();};(f||$('#rankTit')).focus();};
+  const WRDO={close:()=>wrDlg.close(),roll:()=>{wrw.nick=wrRoll();$('.wrNick').textContent=wrNick(wrw.nick);sfx('pop');},
+    nickok:()=>{S.rank=S.rank||{uid:wrId(),school:null,asked:false};S.rank.nick=wrw.nick;wrSaved();},
+    e:()=>{wrw.lv='e';wrw.step='region';wrShow();},m:()=>{wrw.lv='m';wrw.step='region';wrShow();},noschool:()=>wrPick(null),
+    level:()=>{wrw.step='level';wrShow();},region:()=>{wrw.step='region';wrw.err='';wrShow();},reload:()=>wrRegion(wrw.reg),
+    again:()=>wrLoad(wrw.err!=='score'&&wrw.send),send:()=>wrOpen(wrw.game,true),board:()=>wrLoad(false),
+    renick:()=>{wrw.edit=true;wrw.note='';wrw.nick=S.rank.nick;wrw.step='nick';wrShow();},reschool:()=>{wrw.edit=true;wrw.note='';wrw.step='level';wrShow();},
+    del:()=>{wrw.step='del';wrw.note='';wrShow();},
+    delok:async()=>{const uid=S.rank.uid;wrw.step='board';wrw.busy=true;wrw.data=null;wrShow();
+      try{await wrCall({t:'del',uid});delete S.rank;save();wrw.note=LT('모두 지웠어요.','All deleted.');}catch(e){wrw.note=LT('지우지 못했어요. 인터넷을 확인하고 다시 해 주세요.','Could not delete. Check your internet and try again.');}
+      wrLoad(false);}};
+  wrDlg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+    if(d.do)WRDO[d.do]();else if(d.tab){wrw.tab=d.tab;wrShow();}else if(d.reg)wrRegion(+d.reg);
+    else if(d.id){const s=wrw.list.find(x=>x[0]===+d.id);if(s)wrPick({id:s[0],lv:wrw.lv,name:s[1],area:s[2]});}});
+  /* 게임 화면의 버튼 두 개: 판 위에 뜨는 "랭킹에 올리기"(끝난 뒤에만), 판 아래 "이번 주 랭킹" */
+  const wrBtns=()=>{for(const g in WRGAME){$('#wrRow-'+g).hidden=!rankOn();$('#wrOver-'+g).hidden=!wrEndOf[g];
+    $('#wrOver-'+g+' button').textContent=LT('🏆 랭킹에 올리기','🏆 Send to ranking');$('#wrRow-'+g+' button').textContent=LT('🏆 이번 주 랭킹','🏆 This week’s ranking');}};
+  for(const g in WRGAME){const v=$('#v-'+g),o=document.createElement('div'),r=document.createElement('div');
+    o.className='wrOver';o.id='wrOver-'+g;o.innerHTML='<button class="btn" type="button"></button>';o.firstChild.onclick=()=>wrOpen(g,true);v.querySelector('canvas').after(o);
+    r.className='wrRow';r.id='wrRow-'+g;r.innerHTML='<button class="btn ghost" type="button"></button>';r.firstChild.onclick=()=>wrOpen(g,false);v.querySelector('.stage').after(r);}
+  let wrT=0;
+  const rankStart=g=>{clearTimeout(wrT);delete wrEndOf[g];wrBtns();};
+  /* 끝나는 순간 연달아 누르던 손가락이 버튼을 잘못 누르지 않게 1초 뒤에 보여 준다 */
+  const rankEnd=(g,score,sec)=>{if(!rankOn()||score<1)return;const e={score:Math.floor(score),ms:Math.max(1,Math.ceil(sec*1000))};clearTimeout(wrT);wrT=setTimeout(()=>{wrEndOf[g]=e;wrBtns();},1000);};
+  /* 맨 아래 "기록 지우기"를 누르면 번호표가 사라져 나중에 지울 수 없으니 서버 기록도 같이 지운다 */
+  const rankForget=()=>{if(rankOn()&&S.rank)wrCall({t:'del',uid:S.rank.uid},true).catch(()=>{});};
+  wrBtns();LANGCB.push(()=>{wrBtns();wrShow();});
   /* 친구에게 보내기: 게임마다 제목 줄 오른쪽에 버튼. solcat.my/#게임 링크와 (기록이 있으면) 자랑 문구를 보낸다.
      휴대폰은 기본 공유 창(카톡 등), 공유 창이 없으면 클립보드에 복사. 보낸 횟수는 GoatCounter 이벤트 share-게임 */
   const BRAG={

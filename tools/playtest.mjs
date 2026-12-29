@@ -40,8 +40,21 @@ const VIEWS = [...src.match(/const views=\[([^\]]*)\]/)[1].matchAll(/'([^']+)'/g
 const END = /(\n {2}route\(\);\r?\n\}\r?\nwindow\.claude\?\.hot)/;
 if (!END.test(src)) die('index.html 끝의 route(); 자리를 못 찾음 (playtest.mjs의 END 확인)');
 const served = src.replace(END, '\n  window.__ev=s=>eval(s);$1');
+/* /__rank: 진짜 랭킹 서버 코드(server/worker.js)를 메모리 저장소로 돌린다. 요청마다 시계가 10분씩 간다. /__rank/down 은 고장 난 서버 */
+const rank = async (q, r, p) => {
+  if (p === '/__rank/down') { r.statusCode = 500; return r.end('x'); }
+  if (!rank.env) {
+    const [{default: w}, {fakeD1}] = [await import('../server/worker.js'), await import('./fake_d1.mjs')];
+    let now = Date.UTC(2026, 11, 30, 3); rank.w = w; rank.n = 0; rank.env = {DB: fakeD1(), SCHOOL: '1', TEST: 1, now: () => now += 6e5};
+  }
+  rank.n++; let body = ''; for await (const c of q) body += c;
+  const a = await rank.w.fetch(new Request('http://x/', {method: 'POST', headers: {origin: 'http://127.0.0.1'}, body}), rank.env);
+  r.statusCode = a.status; r.end(await a.text());
+};
 const server = http.createServer((q, r) => {
   const p = decodeURIComponent(new URL(q.url, 'http://x').pathname);
+  if (p === '/__rank/count') return r.end(String(rank.n || 0));
+  if (p.startsWith('/__rank')) return void rank(q, r, p);
   if (p === '/' || p === '/index.html') { r.setHeader('content-type', 'text/html; charset=utf-8'); return r.end(served); }
   const f = path.join(ROOT, p);
   if (!f.startsWith(ROOT + path.sep) || !fs.existsSync(f) || !fs.statSync(f).isFile()) { r.statusCode = 404; return r.end(); }

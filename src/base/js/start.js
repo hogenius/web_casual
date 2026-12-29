@@ -71,7 +71,7 @@ function start(data){
   $('#ftClr').onclick=e=>{const b=e.currentTarget;
     if(!b.classList.contains('warn')){b.classList.add('warn');b.textContent=LT('정말 지울까요? 도토리와 최고 기록이 모두 사라집니다. 한 번 더 누르면 지워집니다','Really clear? All acorns and best scores will be gone. Press again to clear');
       clearTimeout(ftClrT);ftClrT=setTimeout(()=>{b.classList.remove('warn');b.textContent=LT('기록 지우기','Clear records');},4000);return;}
-    try{localStorage.removeItem('ttanjit-lab')}catch(err){}S=fresh();location.reload();};
+    rankForget();try{localStorage.removeItem('ttanjit-lab')}catch(err){}S=fresh();location.reload();};
   const route=()=>{let h=location.hash.slice(1);if(h==='drum'){h='piano';history.replaceState(null,'','#piano');}/* 드럼 놀이는 피아노 놀이로 바뀜(12-21) */const v=views.includes(h)?h:'home';
     for(const id of ['home',...views])$('#v-'+id).hidden=id!==v;
     document.body.classList.toggle('bfull',v==='battle');
