@@ -64,5 +64,12 @@ async T => {
   /* 다른 두 게임도 점수와 시간을 제대로 넘기나 */
   g("RANK.url='/__rank',S.rank={uid:'c'.repeat(32),nick:[1,2,3],school:null,asked:true},0");
   for (const [k, st] of [['run', "rnStart(),rn.t=30,rn.dist=30000,rnDie({k:'pot'}),0"], ['rocket', "rkStart(),rk.fuel=100,rkLaunch(),rk.t+=30,rk.m=3000,rkDie('met'),0"]]) { g(st); T.step(1.1); const e = g('wrEndOf.' + k); g(`wrOpen('${k}',true),0`); await net(); ok(k, e && Math.abs(e.ms - 30000) < 200 && g('wrw.data.me.score') === e.score); go('close'); }
+
+  /* 남이 먼저 쓰는 별명: 처음 올릴 때, 별명을 바꿀 때, 메인에서 바꿀 때 */
+  const own = (c, k) => fetch('/__rank', {method: 'POST', body: JSON.stringify({t: 'me', uid: c.repeat(32), nick: k})}).then(r => r.json()), mine = () => document.querySelector('.wrNick').textContent;
+  back(); g("delete S.rank,S.nick=[11,34,99],0"); await own('d', [11, 34, 99]); play(3); T.step(1.1); const sc0 = g('wrEndOf.hammer.score'); T.tap('#wrOver-hammer button'); go('nickok'); go('noschool'); await net(); T.frame(); await T.shot('별명겹침');
+  ok('겹치면 다시 뽑아 물음', txt().includes('다른 친구가 먼저 쓰고') && mine() !== g('wrNick([11,34,99])') && g('wrEndOf.hammer.score') === sc0); const n2 = mine(); go('nickok'); await net(); T.frame(); ok('새 별명으로 올라감', g('wrw.data.me.score') === sc0 && document.querySelector('.wrList .mine').innerText.includes(n2) && g('wrNick(S.nick)') === n2 && !g('!!wrEndOf.hammer'));
+  go('renick'); ok('새로 열면 겹침 안내 없음', !txt().includes('먼저 쓰고')); go('roll'); await own('e', g('wrw.nick')); go('nickok'); await net(); T.frame(); ok('바꿀 때 겹치면 옛 별명 그대로', txt().includes('다른 친구가 먼저 쓰고') && g('wrNick(S.nick)') === n2); g("LANG='en',langApply(),0"); await T.shot('별명겹침영어'); g("LANG='ko',langApply(),0"); go('close');
+  home(); T.tap('#hiBtn'); const n3 = g('JSON.stringify(S.nick)'); await own('f', JSON.parse(n3)); T.step(1.7); await net(); ok('메인에서 겹치면 다시 뽑음', g('JSON.stringify(S.nick)') !== n3 && g('JSON.stringify(S.rank.nick)===JSON.stringify(S.nick)') && one(hi()) === said()); back(); T.tap('#wrRow-hammer button'); await net(); T.frame(); ok('순위표도 그 이름', document.querySelector('.wrList .mine').innerText.includes(g('wrNick(S.nick)'))); go('close');
   return {ok: B.every(Boolean), ...res, 못한것: Object.keys(res).filter(k => !res[k])};
 }

@@ -22,9 +22,11 @@
   let hiT=0,hiFirst=!!hiNow;
   ENTER.home=()=>{if(hiFirst)hiFirst=false;else hiPick(hiSets(new Date()));hiSaw();hiShow();};
   const setNick=n=>{S.nick=n;if(S.rank)S.rank.nick=n;save();hiShow();};
+  /* 남이 먼저 쓰는 이름이면 다시 뽑아 보낸다. 그사이 또 눌렀으면 그쪽에 맡긴다 */
+  const hiSend=async(left=5)=>{if(!S.rank)return;const n=S.nick;try{await wrCall({t:'me',...wrMe()});}catch(e){if(e.message==='taken'&&left>0&&S.rank&&S.nick===n){setNick(wrRoll());return hiSend(left-1);}}};
   $('#hiBtn').onclick=()=>{hiPick(['name']);hiSaw();setNick(wrRoll());sfx('pop');
     const m=$('#hiMsg');m.classList.remove('hiPop');void m.offsetWidth;m.classList.add('hiPop');
     /* 이미 랭킹에 올린 사람이면 순위표의 이름도 바꾼다. 연달아 누르면 마지막 것만 보낸다 */
-    clearTimeout(hiT);if(rankOn()&&S.rank)hiT=setTimeout(()=>{if(S.rank)wrCall({t:'me',...wrMe()}).catch(()=>{});},1500);};
+    clearTimeout(hiT);if(rankOn()&&S.rank)hiT=setTimeout(hiSend,1500);};
   if(!hiNow)hiPick(hiSets(new Date()));
   hiShow();LANGCB.push(hiShow);

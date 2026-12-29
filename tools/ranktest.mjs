@@ -28,6 +28,13 @@ is('막기 다른 사이트', (await raw('{}', 'https://evil.example')).status, 
 is('막기 깨진 글', (await raw('{{')).status, 400); is('막기 긴 글', (await raw('x'.repeat(601))).status, 400); is('막기 GET', (await raw('', 'https://solcat.my', 'GET')).status, 405);
 is('막힌 것은 저장 안 됨', env.DB.raw.prepare('SELECT COUNT(*) n FROM player WHERE uid=?').get(uid(99)).n, 0);
 
+/* 별명은 한 사람만 */
+const who = i => env.DB.raw.prepare('SELECT nick FROM player WHERE uid=?').get(uid(i))?.nick, me = (i, k) => call({t: 'me', uid: uid(i), nick: nick(k)});
+r = await score(500, 70, {nick: nick(2)}); is('남이 쓰는 별명으로 못 올림', [r.ok, r.why], [false, 'taken']); is('거절하면 점수도 안 남음', [who(500), env.DB.raw.prepare('SELECT COUNT(*) n FROM score WHERE uid=?').get(uid(500)).n], [undefined, 0]);
+r = await score(500, 70, {nick: nick(501)}); is('다른 별명이면 올라감', [r.ok, r.me.score], [true, 70]); now += 61000; is('내 별명은 계속 씀', [(await score(500, 71, {nick: nick(501)})).ok, (await me(500, 501)).ok], [true, true]);
+r = await me(500, 2); is('남이 쓰는 별명으로 못 바꿈', [r.why, who(500)], ['taken', '21.21.7']); await me(500, 502); is('바꾸면 옛 별명이 풀림', [(await me(503, 501)).ok, who(503)], [true, '21.21.7']);
+await call({t: 'del', uid: uid(500)}); is('지우면 별명이 풀림', (await me(504, 502)).ok); r = await Promise.all(Array.from({length: 20}, (_, i) => me(600 + i, 700))); is('한꺼번에 와도 한 명만', [r.filter(x => x.ok).length, r.filter(x => x.why === 'taken').length], [1, 19]);
+
 /* 학교: 합계만 쌓는다 */
 const cheer = (sc, s, o = {}) => call({t: 'cheer', game: 'run', school: sc, score: s, ms: 6e5, ...o}), look = (sc, game = 'run') => call({t: 'school', game, school: sc});
 for (let i = 0; i < 9; i++) r = await cheer(E[0], 100); is('9판까지는 숨김', [r.e, r.my], [[], {lv: 'e', wait: 1}]);
@@ -42,7 +49,7 @@ r = await cheer(M[1], 20000, {ms: 9e5}); is('한 판에 더하는 점수는 5분
 await Promise.all(Array.from({length: 50}, () => cheer(M[2], 7))); is('한꺼번에 더해도 안 빠짐', (await look(M[2])).my.score, 350);
 const sums = () => env.DB.raw.prepare('SELECT SUM(total) t,SUM(plays) p FROM school').get(), was = JSON.stringify(sums());
 for (const [w, o] of Object.entries({없는학교: {school: 1}, 학교없음: {school: null}, 글자학교: {school: String(E[0])}, 불가능한점수: {score: 999999}, 음수: {score: -5}, 번호표를같이보냄: {uid: uid(1)}, 별명을같이보냄: {nick: nick(1)}, 없는게임: {game: 'x'}})) is('학교 막기 ' + w, (await cheer(E[0], 10, o)).ok, false);
-await score(200, 60, {school: E[0]}); await call({t: 'me', uid: uid(200), nick: nick(3), school: E[0]}); is('막힌 것과 개인 요청은 학교에 안 더해짐', JSON.stringify(sums()), was);
+await score(200, 60, {school: E[0]}); await call({t: 'me', uid: uid(200), nick: nick(203), school: E[0]}); is('막힌 것과 개인 요청은 학교에 안 더해짐', JSON.stringify(sums()), was);
 const cols = t => env.DB.raw.prepare(`SELECT name FROM pragma_table_info('${t}')`).all().map(x => x.name);
 is('사람 줄에 학교 칸이 없음', [cols('player'), cols('score')], [['uid', 'nick', 'seen'], ['week', 'game', 'uid', 'score', 'at']]); is('학교 줄에 사람이나 시각 칸이 없음', cols('school'), ['week', 'game', 'school', 'lv', 'total', 'plays']);
 is('개인 순위표에 학교가 없음', Object.keys(await call({t: 'board', game: 'hammer'})).sort(), ['me', 'ok', 'top', 'week']);
@@ -66,7 +73,7 @@ for (const k of ['LIM_ALL', 'LIM_WRITE', 'LIM_ME']) delete env[k];
 env.LIM_SCH = lim(60); for (let i = 0; i < 61; i++) r = await cheer(E[5], 5); is('한곳에서 한 학교에 1분 60번까지', [r.ok, r.why], [false, 'busy']); is('다른 학교는 그대로 됨', (await cheer(E[6], 5)).ok); delete env.LIM_SCH;
 
 /* 빠르기: 한 게임에 3,000명 */
-const ins = env.DB.raw; ins.exec('BEGIN'); for (let i = 0; i < 3000; i++) { const s = S[i % 700], w = weekOf(now); ins.prepare('INSERT INTO player VALUES(?,?,?)').run('f' + uid(i).slice(1), '1.1.1', w); ins.prepare('INSERT INTO school VALUES(?,?,?,?,?,?)').run(w, 'rocket', +S[i][0], S[i][1], i + 1, 20); ins.prepare('INSERT INTO score VALUES(?,?,?,?,?)').run(w, 'rocket', 'f' + uid(i).slice(1), i + 1, now); } ins.exec('COMMIT');
+const ins = env.DB.raw; ins.exec('BEGIN'); for (let i = 0; i < 3000; i++) { const s = S[i % 700], w = weekOf(now); ins.prepare('INSERT INTO player VALUES(?,?,?)').run('f' + uid(i).slice(1), 'x' + i, w); ins.prepare('INSERT INTO school VALUES(?,?,?,?,?,?)').run(w, 'rocket', +S[i][0], S[i][1], i + 1, 20); ins.prepare('INSERT INTO score VALUES(?,?,?,?,?)').run(w, 'rocket', 'f' + uid(i).slice(1), i + 1, now); } ins.exec('COMMIT');
 const t0 = performance.now(); r = await call({t: 'board', game: 'rocket', uid: 'f' + uid(5).slice(1)}); console.log(`3,000명일 때 순위표 ${(performance.now() - t0).toFixed(1)}ms`); is('3,000명 순위', r.me.rank, 2995);
 const t1 = performance.now(); r = await look(+S[5][0], 'rocket'); console.log(`학교 3,000곳일 때 학교 순위표 ${(performance.now() - t1).toFixed(1)}ms`); is('학교 3,000곳 순위', r.e.length, 10);
 console.log(`랭킹 서버 시험 ${n}개 중 실패 ${bad}개`); process.exit(bad ? 1 : 0);

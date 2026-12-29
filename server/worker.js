@@ -8,6 +8,7 @@
      cheer  {game, school, score, ms}     학교 합계에 한 판 점수를 더하고 학교 순위표 받기
    누가 어느 학교인지 남기지 않는다: 학교는 합계만 쌓고, 학교 요청에는 번호표와 별명을 받지 않으며 개인 요청에는 학교를 받지 않는다.
    별명은 글자가 아니라 낱말 번호 [꾸밈말, 동물, 숫자]로만 받는다. 그래서 나쁜 말이나 이름이 올라올 수 없다.
+   별명은 한 사람만 쓴다: 먼저 올린 사람이 주인이고, 남이 쓰는 별명이면 아무것도 저장하지 않고 taken으로 거절한다. 별명을 바꾸거나 del 하면 풀린다.
    지난 주 기록은 지우지 않고 계속 보관한다. 지우는 길은 del(본인이 누름)뿐 */
 import SCHOOLS from './schools.js';
 
@@ -44,7 +45,10 @@ async function profile(db, q, week) {
   okUid(q.uid);
   need(Array.isArray(q.nick) && q.nick.length === 3 && q.nick.every((v, i) => int(v, i === 2 ? 1 : 0, i === 2 ? NICK[2] : NICK[i] - 1)), 'nick');
   const nick = q.nick.join('.');
-  await db.prepare('INSERT INTO player(uid,nick,seen) VALUES(?1,?2,?3) ON CONFLICT(uid) DO UPDATE SET nick=?2,seen=?3 WHERE nick<>?2 OR seen<>?3').bind(q.uid, nick, week).run();
+  /* 겹침은 저장소의 유일 규칙(onenick)이 막는다. 먼저 찾아보고 쓰면 둘이 한꺼번에 올릴 때 뚫린다 */
+  try {
+    await db.prepare('INSERT INTO player(uid,nick,seen) VALUES(?1,?2,?3) ON CONFLICT(uid) DO UPDATE SET nick=?2,seen=?3 WHERE nick<>?2 OR seen<>?3').bind(q.uid, nick, week).run();
+  } catch (e) { need(!/UNIQUE constraint failed: player\.nick/.test(e.message), 'taken'); throw e; }
 }
 
 async function board(db, game, week, uid) {

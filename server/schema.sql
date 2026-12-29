@@ -18,3 +18,5 @@ CREATE TABLE IF NOT EXISTS school(
 CREATE INDEX IF NOT EXISTS topschool ON school(week, game, lv, total DESC, school);
 CREATE INDEX IF NOT EXISTS top ON score(week, game, score DESC, at);
 CREATE INDEX IF NOT EXISTS mine ON score(uid);
+-- 랭킹 별명은 한 사람만 쓴다 (먼저 올린 사람이 주인)
+CREATE UNIQUE INDEX IF NOT EXISTS onenick ON player(nick);
