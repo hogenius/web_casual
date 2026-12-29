@@ -26,9 +26,15 @@ name = "LIM_ME"
 namespace_id = "7103"
 simple = { limit = 15, period = 60 }
 
+# 한곳(IP)에서 한 학교에 더하기
+[[ratelimits]]
+name = "LIM_SCH"
+namespace_id = "7104"
+simple = { limit = 60, period = 60 }
+
 [vars]
-# 학교 랭킹은 개인정보 상담(118) 답을 받은 뒤 "1"로. rank.js의 RANK.school도 같이 바꾼다
-SCHOOL = "0"
+# 학교 랭킹 켜기 "1", 끄기 "0". rank.js의 RANK.school도 같이 바꾼다
+SCHOOL = "1"
 
 # 정해진 시각에 하는 일 없음 (기록은 계속 보관). 이 줄을 빼면 예전 예약이 서버에 남으니 빈 목록으로 둔다
 [triggers]

@@ -47,13 +47,14 @@ const rank = async (q, r, p) => {
     const [{default: w}, {fakeD1}] = [await import('../server/worker.js'), await import('./fake_d1.mjs')];
     let now = Date.UTC(2026, 11, 30, 3); rank.w = w; rank.n = 0; rank.env = {DB: fakeD1(), SCHOOL: '1', TEST: 1, now: () => now += 6e5};
   }
-  rank.n++; let body = ''; for await (const c of q) body += c;
+  rank.n++; let body = ''; for await (const c of q) body += c; try { (rank.log ??= []).push(JSON.parse(body)); } catch { }
   const a = await rank.w.fetch(new Request('http://x/', {method: 'POST', headers: {origin: 'http://127.0.0.1'}, body}), rank.env);
   r.statusCode = a.status; r.end(await a.text());
 };
 const server = http.createServer((q, r) => {
   const p = decodeURIComponent(new URL(q.url, 'http://x').pathname);
   if (p === '/__rank/count') return r.end(String(rank.n || 0));
+  if (p === '/__rank/log') return r.end(JSON.stringify(rank.log || []));
   if (p.startsWith('/__rank')) return void rank(q, r, p);
   if (p === '/' || p === '/index.html') { r.setHeader('content-type', 'text/html; charset=utf-8'); return r.end(served); }
   const f = path.join(ROOT, p);
