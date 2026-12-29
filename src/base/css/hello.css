@@ -1,0 +1,11 @@
+/* 메인 인사말과 이름 바꾸기 버튼 */
+#hiBtn{position:absolute;top:clamp(12px,2vw,24px);left:max(3vw,16px);min-height:40px;padding:0 16px;border:3px solid #1b1a17;border-radius:999px;background:#ffd23f;color:#1b1a17;font-family:Jua,sans-serif;font-size:17px;box-shadow:3px 3px 0 #1b1a17;cursor:pointer}
+#hiBtn::after{content:"";position:absolute;inset:-8px}
+#hiBtn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #1b1a17}
+.logo{clear:both}
+.logo #hiMsg{margin:4px 12px 0;padding:8px 18px;border:3px solid var(--line);border-radius:18px;background:var(--panel);color:var(--ink);font:clamp(17px,2.2vw,20px)/1.4 Jua,sans-serif;text-align:center;word-break:keep-all;text-wrap:balance}
+#hiMsg b{font-weight:400;color:light-dark(#b4470f,#ffb067);}#hiMsg b,#hiMsg span{white-space:nowrap}
+#hiMsg.hiPop{animation:hiPop .28s ease-out}
+@keyframes hiPop{40%{transform:scale(1.06)}}
+@media(max-width:760px){#hiBtn{position:relative;top:auto;left:auto;float:left;margin:-8px 0 6px;min-height:34px;padding:0 12px;font-size:15px}}
+@media(prefers-reduced-motion:reduce){#hiMsg.hiPop{animation:none}}

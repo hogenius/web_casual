@@ -3,6 +3,7 @@
      사용자가 "랭킹에 올리기"를 눌러야만 서버로 보낸다. 별명은 낱말 번호 [꾸밈말, 동물, 숫자]로 보내므로 직접 쓸 수 없다.
      학교는 이 기기에만 기억하고, 점수를 올릴 때 번호표 없이 따로 보내 학교 합계에만 더한다(cheer). 그래서 서버는 누가 어느 학교인지 모른다. 번호표와 학교를 한 요청에 같이 넣지 않는다.
      서버는 server/worker.js, 학교 목록은 schools/<번호>.json, 규칙은 tools/specs/ranking.md.
+     별명은 메인 인사말의 이름과 같다(S.nick, hello.js의 setNick으로만 바꾼다).
      기록 S.rank={uid 번호표, nick, school:{id,lv,name,area}|null, asked 학교를 물어봤나} */
   const RANK={url:'https://solcat-rank.solcat.workers.dev/',school:true};/* url이 비어 있으면 랭킹 버튼이 아예 안 보인다. school = 학교 랭킹 열기(서버의 SCHOOL도 같이) */
   const WRGAME={rocket:n=>LT(n.toLocaleString('ko-KR')+'m',n.toLocaleString('en-US')+' m'),run:n=>LT(n.toLocaleString('ko-KR')+'점',n.toLocaleString('en-US')),hammer:n=>LT(n.toLocaleString('ko-KR')+'마리',n.toLocaleString('en-US'))};
@@ -41,7 +42,7 @@
     if(seq===wrw.seq&&wrw.sch===sch&&wrw.step==='board')wrShow();};
   const wrOpen=(g,send)=>{wrw.game=g;wrw.note='';wrw.tab='me';wrw.want=!!send;
     if(!wrDlg.open)wrDlg.showModal();
-    if(send&&!S.rank){wrw.nick=wrRoll();wrw.step='nick';wrw.edit=false;wrShow();}
+    if(send&&!S.rank){wrw.nick=S.nick;wrw.step='nick';wrw.edit=false;wrShow();}
     else if(send&&RANK.school&&!S.rank.asked){wrw.step='level';wrw.edit=false;wrShow();}
     else wrLoad(send);};
   /* 별명을 정한 뒤: 처음이면 다음 단계로, 고치는 중이면 서버에 알리고 순위표로 */
@@ -102,7 +103,7 @@
     wrDlg.innerHTML=`<div class="wrHead"><h3 id="rankTit" tabindex="-1">${tit}</h3><button type="button" class="wrX" data-do="close" aria-label="${LT('닫기','Close')}">✕</button></div>${body}`;
     wrDlg.scrollTop=0;const f=$('#wrFind');if(f)f.oninput=()=>{wrw.find=f.value;$('#wrHits').innerHTML=wrFound();};(f||$('#rankTit')).focus();};
   const WRDO={close:()=>wrDlg.close(),roll:()=>{wrw.nick=wrRoll();$('.wrNick').textContent=wrNick(wrw.nick);sfx('pop');},
-    nickok:()=>{S.rank=S.rank||{uid:wrId(),school:null,asked:false};S.rank.nick=wrw.nick;wrSaved();},
+    nickok:()=>{S.rank=S.rank||{uid:wrId(),school:null,asked:false};setNick(wrw.nick);wrSaved();},
     e:()=>{wrw.lv='e';wrw.step='region';wrShow();},m:()=>{wrw.lv='m';wrw.step='region';wrShow();},noschool:()=>wrPick(null),
     level:()=>{wrw.step='level';wrShow();},region:()=>{wrw.step='region';wrw.err='';wrShow();},reload:()=>wrRegion(wrw.reg),
     schagain:()=>{wrSchool(wrw.game);wrShow();},again:()=>wrLoad(wrw.err!=='score'&&wrw.send),send:()=>wrOpen(wrw.game,true),board:()=>wrLoad(false),
