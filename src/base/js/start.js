@@ -71,7 +71,7 @@ function start(data){
   const route=()=>{let h=location.hash.slice(1);if(h==='drum'){h='piano';history.replaceState(null,'','#piano');}/* 드럼 놀이는 피아노 놀이로 바뀜(12-21) */const v=views.includes(h)||h==='ranking'&&rankOn()?h:'home';
     for(const id of ['home','ranking',...views])$('#v-'+id).hidden=id!==v;wrPage(v);
     document.body.classList.toggle('bfull',v==='battle');
-    window.scrollTo(0,0);if(v==='ramen')drawPot();if(v==='battle')openBattle();ENTER[v]?.();gcCount(v);};
+    window.scrollTo(0,0);if(v==='ramen')drawPot();if(v==='battle')openBattle();ENTER[v]?.();pcShow(v);gcCount(v);};
   /* 돈·거리용 한글 숫자: 1234567890 → 12억 3,456만 7,890 */
   const won=n=>{n=Math.floor(n);if(!n)return '0';if(LANG==='en')return n.toLocaleString('en-US');const U=['','만','억','조'],s=[];
     for(let i=3;i>=0;i--){const g=Math.floor(n/10**(4*i))%1e4;if(g)s.push(g.toLocaleString('ko-KR')+U[i]);}return s.join(' ');};

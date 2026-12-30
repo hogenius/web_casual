@@ -172,7 +172,7 @@
   /* ---- 입력 ---- */
   const ynNextNew=()=>{ynNew();ynPaint();};
   const ynEnd=()=>{if(yn.won){if(yn.wt>YNWAIT+.4)ynNextNew();return true;}if(yn.dead){if(yn.lost&&yn.wt>.6){ynReset();ynPaint();}return true;}return false;};
-  ynCv.addEventListener('pointerdown',e=>{e.preventDefault();cAudio();if(ynEnd())return;const b=ynCv.getBoundingClientRect(),x=(e.clientX-b.left-ynCv.clientLeft)/ynCv.clientWidth*YNW,y=(e.clientY-b.top-ynCv.clientTop)/ynCv.clientHeight*YNH;
+  ynCv.addEventListener('pointerdown',e=>{e.preventDefault();cAudio();if(ynEnd())return;const b=pcR(ynCv),x=(e.clientX/pcFit.z-b.left-ynCv.clientLeft)/ynCv.clientWidth*YNW,y=(e.clientY/pcFit.z-b.top-ynCv.clientTop)/ynCv.clientHeight*YNH;
     if(y>=YNTOP+YNR*YNQ){let k=0;for(let i=1;i<yn.B.nc;i++)if(Math.abs(ynBx(i)-x)<Math.abs(ynBx(k)-x))k=i;if(Math.abs(ynBx(k)-x)<80)ynPick(k);return;}
     const c=Math.floor((x-YNL)/YNQ),r=Math.floor((y-YNTOP)/YNQ);if(c>=0&&c<YNC&&r>=0&&r<YNR)ynTapCell(r*YNC+c);});
   ynCv.addEventListener('contextmenu',e=>e.preventDefault());

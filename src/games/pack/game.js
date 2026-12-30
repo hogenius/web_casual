@@ -49,7 +49,7 @@
     tray.hidden=pk.done;$('#pkNext').hidden=!pk.done;$('#pkHint').hidden=pk.done;$('#pkReset').hidden=pk.done;pkPaintInfo();};
   /* 칸 크기: 짐칸+운전석이 화면 너비에 들어가고, 짐칸 높이가 화면의 42%(휴대폰 34%)를 넘지 않게. 아래 상자 칸은 0.7배(휴대폰 0.62배) */
   const pkFit=()=>{const aw=$('#pkRoad').clientWidth-12;if(aw<=0)return;
-    pk.c=Math.max(26,Math.min(58,Math.floor(aw/(pk.W+1.9)),Math.floor(innerHeight*(innerWidth<=720?.34:.42)/pk.H)));pk.t=Math.max(20,Math.round(pk.c*(innerWidth<=720?.62:.7)));pkRender();};
+    pk.c=Math.max(26,Math.min(58,Math.floor(aw/(pk.W+1.9)),Math.floor(innerHeight/pcFit.z*(innerWidth<=720?.34:.42)/pk.H)));pk.t=Math.max(20,Math.round(pk.c*(innerWidth<=720?.62:.7)));pkRender();};
   window.addEventListener('resize',()=>{if(!$('#v-pack').hidden)pkFit();});
   const pkHello=()=>{$('#pkMsg').textContent=pk.lv===1?LT('상자를 끌어서 짐칸에 넣어 보세요. 톡 누르면 돌아가요.','Drag a box into the truck. Tap it to turn it.')
     :LT(`트럭 ${pk.lv}번이 왔어요. 상자 ${pk.pieces.length}개를 실어요!`,`Truck ${pk.lv} is here. Load ${pk.pieces.length} boxes!`);};
@@ -60,7 +60,7 @@
   const pkDepart=()=>{const tr=$('#pkTruck'),road=$('#pkRoad'),lv=pk.lv;road.scrollIntoView({block:'nearest',behavior:'smooth'});
     setTimeout(()=>{if(pk.lv!==lv||!pk.done)return;tr.classList.remove('come');tr.classList.add('go');
       if(cAudio()){const a=cAC.currentTime;tone(70,a,.6,'sawtooth',.05,90);tone(90,a+.6,1.6,'sawtooth',.045,240);}
-      for(let i=0;i<7;i++)setTimeout(()=>{if(pk.lv!==lv||!pk.done)return;const rr=road.getBoundingClientRect(),br=tr.getBoundingClientRect();
+      for(let i=0;i<7;i++)setTimeout(()=>{if(pk.lv!==lv||!pk.done)return;const rr=pcR(road),br=pcR(tr);
         if(br.left>rr.right)return;const s=document.createElement('span');s.className='pkPuff';s.textContent='💨';s.setAttribute('aria-hidden','true');
         s.style.left=(br.left-rr.left-30)+'px';s.style.top=(br.bottom-rr.top-pk.c*.9)+'px';road.appendChild(s);setTimeout(()=>s.remove(),1000);},i*230);},400);};
   const pkCheck=()=>{if(pk.done||pk.pieces.some(p=>p.x==null))return;/* 넓이 합 = 짐칸 넓이, 겹침 없음 → 다 실으면 꽉 찬 것 */
@@ -75,9 +75,9 @@
   /* 끌기: 6px 넘게 움직이면 끌기 시작. 잡은 칸이 손가락 밑에 오도록 실제 크기 상자를 띄우고, 손가락이면 조금 위로 띄워 가리지 않게.
      놓을 때 상자 왼쪽 위가 가장 가까운 칸에 맞는다 */
   let pkD=null;const pkPv=$('#pkPrevw');
-  const pkSpot=d=>{const bed=$('#pkBed'),r=bed.getBoundingClientRect(),c=pk.c;
-    return [Math.round((d.left-r.left-bed.clientLeft)/c),Math.round((d.top-r.top-bed.clientTop)/c)];};
-  const pkPlace=(d,e)=>{d.left=e.clientX-d.gx*pk.c;d.top=e.clientY-d.gy*pk.c-d.lift;d.ghost.style.left=d.left+'px';d.ghost.style.top=d.top+'px';
+  const pkSpot=d=>{const bed=$('#pkBed'),r=bed.getBoundingClientRect(),c=pk.c*pcFit.z;
+    return [Math.round((d.left-r.left-bed.clientLeft*pcFit.z)/c),Math.round((d.top-r.top-bed.clientTop*pcFit.z)/c)];};
+  const pkPlace=(d,e)=>{const px=pk.c*pcFit.z;d.left=e.clientX-d.gx*px;d.top=e.clientY-d.gy*px-d.lift;d.ghost.style.left=d.left+'px';d.ghost.style.top=d.top+'px';
     const [x,y]=pkSpot(d),cells=pkCells(d.p),occ=pkOcc(d.p),inBed=cells.some(([a,b])=>x+a>=0&&y+b>=0&&x+a<pk.W&&y+b<pk.H);
     if(!inBed){pkPv.hidden=true;return;}const c=pk.c;pkPv.hidden=false;pkPv.classList.toggle('no',!pkFits(d.p,x,y,occ));
     pkPv.innerHTML=cells.map(([a,b])=>`<i style="left:${(x+a)*c}px;top:${(y+b)*c}px;width:${c}px;height:${c}px"></i>`).join('');};
@@ -86,7 +86,7 @@
     pkD={p,el,x0:e.clientX,y0:e.clientY,gx:(e.clientX-r.left)/r.width*w,gy:(e.clientY-r.top)/r.height*h,drag:false,lift:e.pointerType==='touch'?pk.c*.8:0,id:e.pointerId};});
   window.addEventListener('pointermove',e=>{const d=pkD;if(!d||e.pointerId!==d.id)return;
     if(!d.drag){if(Math.hypot(e.clientX-d.x0,e.clientY-d.y0)<6)return;d.drag=true;d.el.classList.add('lift');
-      d.ghost=pkMake(d.p,pk.c);d.ghost.classList.add('pkGhost');document.body.appendChild(d.ghost);sfx('pop');}
+      d.ghost=pkMake(d.p,pk.c*pcFit.z);d.ghost.classList.add('pkGhost');document.body.appendChild(d.ghost);sfx('pop');}
     e.preventDefault();pkPlace(d,e);},{passive:false});
   const pkEnd=(e,cancel)=>{const d=pkD;if(!d||e.pointerId!==d.id)return;pkD=null;pkPv.hidden=true;
     if(!d.drag){if(!cancel)pkTap(d.p);return;}d.ghost.remove();d.el.classList.remove('lift');if(cancel){pkRender();return;}

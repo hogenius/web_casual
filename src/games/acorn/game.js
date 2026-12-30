@@ -45,8 +45,8 @@
     const rb=$('#aReset');rb.disabled=!ok;if(!rb.dataset.c)rb.textContent=ok?LT(`환생 (×${mult()+1})`,`Rebirth (×${mult()+1})`):LT('환생','Rebirth');};
   let rebornMsg=0;
   $('#tap').addEventListener('click',e=>{const p=clickPow();A.n+=p;A.total+=p;paint();
-    const r=$('#tap').getBoundingClientRect(),s=document.createElement('span');s.className='pop';s.textContent='+'+aFR(p);
-    s.style.left=((e.clientX||r.left+r.width/2)-r.left-12)+'px';s.style.top=((e.clientY||r.top+r.height/2)-r.top-20)+'px';
+    const r=$('#tap').getBoundingClientRect(),z=pcFit.z,s=document.createElement('span');s.className='pop';s.textContent='+'+aFR(p);
+    s.style.left=(((e.clientX||r.left+r.width/2)-r.left)/z-12)+'px';s.style.top=(((e.clientY||r.top+r.height/2)-r.top)/z-20)+'px';
     $('#tap').appendChild(s);setTimeout(()=>s.remove(),800);
     rainBurst(e.clientX||r.left+r.width/2,e.clientY||r.top+r.height/2,p);});
 

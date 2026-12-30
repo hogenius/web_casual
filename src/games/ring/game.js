@@ -134,7 +134,7 @@
   /* 누른 고리. 화면에 보이는 고리(vs)만 본다: 가운데 근처면 그 고리, 색 테두리 위면 그 테두리의 고리, 그 밖에는 가장 가까운 고리.
      테두리는 옆 칸 안까지 들어가므로(반지름 .6칸) 중심 거리만 보면 옆 고리가 눌린다. 고리가 빠진 빈칸 가운데는 아무것도 안 눌린다(.7칸) */
   const rgAt=(px,py)=>{const P=rg.B.P;let b=-1,bd=P*.7,e=-1,ed=P*.11;rg.B.pos.forEach(([X,Y],i)=>{if(!(rg.vs>>i&1))return;const d=Math.hypot(px-X,py-Y),k=Math.abs(d-P*.6);if(d<bd){bd=d;b=i;}if(k<ed&&rgHas(i,Math.atan2(py-Y,px-X))){ed=k;e=i;}});return bd<P*.3||e<0?b:e;};
-  rgCv.addEventListener('pointerdown',e=>{e.preventDefault();cAudio();if(rgEnd())return;const b=rgCv.getBoundingClientRect(),i=rgAt((e.clientX-b.left-rgCv.clientLeft)/rgCv.clientWidth*RGW,(e.clientY-b.top-rgCv.clientTop)/rgCv.clientHeight*RGH);rg.cur=-1;if(i>=0)rgTap(i);});
+  rgCv.addEventListener('pointerdown',e=>{e.preventDefault();cAudio();if(rgEnd())return;const b=pcR(rgCv),i=rgAt((e.clientX/pcFit.z-b.left-rgCv.clientLeft)/rgCv.clientWidth*RGW,(e.clientY/pcFit.z-b.top-rgCv.clientTop)/rgCv.clientHeight*RGH);rg.cur=-1;if(i>=0)rgTap(i);});
   rgCv.addEventListener('contextmenu',e=>e.preventDefault());
   /* 키보드: 누른 쪽에서 가장 가까운 남은 고리로 */
   window.addEventListener('keydown',e=>{if($('#v-ring').hidden||!rg.B||e.target.tagName==='INPUT')return;const k={ArrowDown:[0,1],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowLeft:[-1,0]}[e.key];

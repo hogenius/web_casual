@@ -55,9 +55,9 @@
     lot.innerHTML=bs.cars.map(car=>{const c=BS_COL[car.color],L=BS_CAR[car.type].len,d=BS_DIR[car.dir],h=d[3];
       return `<div class="bsCar${h?'':' v'}" data-id="${car.id}" style="left:${car.x*C+pad}px;top:${car.y*C+pad}px;width:${(h?L:1)*C-pad*2}px;height:${(h?1:L)*C-pad*2}px;background:${c[0]};color:${c[3]};border-bottom:${C<28?2:4}px solid ${c[1]};font-size:${fs}px">${d[2]}<b>${BS_CAR[car.type].cap}</b></div>`;}).join('');};
   /* 화면 위에 복제본을 띄워 움직이는 연출용(로직은 setTimeout으로 진행) */
-  const bsGhost=(el,r)=>{const g=el.cloneNode(true);g.removeAttribute('id');Object.assign(g.style,{position:'fixed',left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',margin:'0',zIndex:60,pointerEvents:'none',transition:'none'});document.body.appendChild(g);return g;};
+  const bsGhost=(el,r)=>{const g=el.cloneNode(true);g.removeAttribute('id');Object.assign(g.style,{position:'fixed',zoom:pcFit.z,left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',margin:'0',zIndex:60,pointerEvents:'none',transition:'none'});document.body.appendChild(g);return g;};
   /* 부웅: 화살표 방향으로 주차장 밖까지 나간 뒤 정류장 칸으로 쇽 들어간다 */
-  const bsDrive=(car,el,ei)=>{const tok=bs.tok,r=el.getBoundingClientRect(),lr=$('#bsLot').getBoundingClientRect(),sr=$('#bsSlots').children[ei].getBoundingClientRect(),m=16,d=car.dir,h=BS_DIR[d][3];
+  const bsDrive=(car,el,ei)=>{const tok=bs.tok,r=pcR(el),lr=pcR($('#bsLot')),sr=pcR($('#bsSlots').children[ei]),m=16,d=car.dir,h=BS_DIR[d][3];
     const ex=d==='right'?lr.right-r.left+m:d==='left'?lr.left-r.right-m:0,ey=d==='down'?lr.bottom-r.top+m:d==='up'?lr.top-r.bottom-m:0;
     const fx=sr.left+sr.width/2-r.left-r.width/2,fy=sr.top+sr.height/2-r.top-r.height/2,sc=h?Math.min(sr.width/r.height,sr.height/r.width):Math.min(sr.width/r.width,sr.height/r.height);
     const g=bsGhost(el,r);g.animate([{transform:'none',easing:'ease-in'},{transform:`translate(${ex}px,${ey}px)`,offset:.5,easing:'ease-out'},{transform:`translate(${fx}px,${fy}px) rotate(${h?90:0}deg) scale(${sc*.9})`}],{duration:720,fill:'forwards'});
@@ -96,8 +96,8 @@
       if(!bs.queue.length){bs.busy=false;bsCheck();return;}
       const f=bs.queue[0];let ti=-1,bn=-1;bs.slots.forEach((c,i)=>{if(c&&!c.drive&&c.color===f&&c.n<BS_CAR[c.type].cap&&c.n>bn){bn=c.n;ti=i;}});
       if(ti<0){bs.busy=false;bsPaint();bsCheck();return;}
-      const car=bs.slots[ti],pe=$('#bsQ .bsP'),pr=pe&&pe.getBoundingClientRect();bs.queue.shift();car.n++;bs.combo++;if(bs.combo%3===1)sfx('pop');bsQ();bsSlots();bsPaint();const be=$('#bsBus'+ti);be?.classList.add('bsHit');
-      if(pe&&be){const g=bsGhost(pe,pr),br=be.getBoundingClientRect();g.animate([{transform:'none',opacity:1},{transform:`translate(${(br.left+br.width/2-pr.left-pr.width/2)*.5}px,${(br.top-pr.top)*.5-26}px) scale(1.2)`,opacity:1,offset:.45},{transform:`translate(${br.left+br.width/2-pr.left-pr.width/2}px,${br.top+br.height/2-pr.top-pr.height/2}px) scale(.4)`,opacity:.2}],{duration:300,easing:'ease-in',fill:'forwards'});setTimeout(()=>g.remove(),320);}
+      const car=bs.slots[ti],pe=$('#bsQ .bsP'),pr=pe&&pcR(pe);bs.queue.shift();car.n++;bs.combo++;if(bs.combo%3===1)sfx('pop');bsQ();bsSlots();bsPaint();const be=$('#bsBus'+ti);be?.classList.add('bsHit');
+      if(pe&&be){const g=bsGhost(pe,pr),br=pcR(be);g.animate([{transform:'none',opacity:1},{transform:`translate(${(br.left+br.width/2-pr.left-pr.width/2)*.5}px,${(br.top-pr.top)*.5-26}px) scale(1.2)`,opacity:1,offset:.45},{transform:`translate(${br.left+br.width/2-pr.left-pr.width/2}px,${br.top+br.height/2-pr.top-pr.height/2}px) scale(.4)`,opacity:.2}],{duration:300,easing:'ease-in',fill:'forwards'});setTimeout(()=>g.remove(),320);}
       if(car.n>=BS_CAR[car.type].cap)setTimeout(()=>{if(tok!==bs.tok)return;sfx('good');$('#bsBus'+ti)?.classList.add('bsGo');
         setTimeout(()=>{if(tok!==bs.tok)return;bs.slots[ti]=null;bsSlots();step();},430);},140);
       else setTimeout(step,150);};

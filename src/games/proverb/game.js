@@ -75,7 +75,7 @@
     return out;};
   const pvBoard=$('#pvBoard');
   const pvEl=(sd,i)=>$(`#pv${sd} [data-i="${i}"]`);
-  const pvDot=el=>{const b=pvBoard.getBoundingClientRect(),r=el.getBoundingClientRect();
+  const pvDot=el=>{const b=pcR(pvBoard),r=pcR(el);
     return {x:el.dataset.s==='L'?r.right-b.left+3:r.left-b.left-3,y:r.top-b.top+r.height/2};};
   const pvCurve=(a,b)=>{const dx=(b.x-a.x)/2;return `M${a.x.toFixed(1)} ${a.y.toFixed(1)}C${(a.x+dx).toFixed(1)} ${a.y.toFixed(1)} ${(b.x-dx).toFixed(1)} ${b.y.toFixed(1)} ${b.x.toFixed(1)} ${b.y.toFixed(1)}`;};
   const pvPath=(a,b,c,ex='')=>`<path d="${pvCurve(a,b)}" fill="none" stroke="${c}" stroke-width="6" stroke-linecap="round"${ex}/>`;
@@ -125,7 +125,7 @@
     if(!prev||prev.dataset.s===it.dataset.s)pvSel(it);});
   pvBoard.addEventListener('pointermove',e=>{const d=pv.drag;if(!d||e.pointerId!==d.id)return;
     if(!d.moved&&Math.hypot(e.clientX-d.x0,e.clientY-d.y0)>8){d.moved=true;pvSel(d.el);}
-    if(d.moved){const b=pvBoard.getBoundingClientRect();d.x=e.clientX-b.left;d.y=e.clientY-b.top;pvDraw();}});
+    if(d.moved){const b=pcR(pvBoard);d.x=e.clientX/pcFit.z-b.left;d.y=e.clientY/pcFit.z-b.top;pvDraw();}});
   pvBoard.addEventListener('pointerup',e=>{const d=pv.drag;if(!d||e.pointerId!==d.id)return;pv.drag=null;
     if(d.moved){const t=document.elementFromPoint(e.clientX,e.clientY)?.closest('.pvItem');
       if(t&&t.dataset.s!==d.el.dataset.s&&!t.classList.contains('done'))pvTry(d.el,t);else pvDraw();return;}

@@ -827,6 +827,14 @@ body.bfull{overflow:hidden}
   .ggPad button{min-height:50px;font-size:24px}
   #ggStart{min-height:44px}
 }
+/* PC에서 화면에 맞게 키운 게임(base/js/pc-fit.js): 여백을 줄이고, 설명은 옆 칸으로 가거나 한 줄로 길게 */
+.pcFit .band{padding:14px 24px 12px}.pcFit .top{margin-bottom:12px}.pcFit .lead{max-width:none;margin:0 0 12px}.pcFit .panel>.lead{margin:18px 0 0;padding-top:14px;border-top:2px dashed color-mix(in srgb,var(--line) 25%,transparent);font-size:16px}
+/* 세로로 긴 판은 낮은 노트북 화면에서도 한눈에 들어오게 너비를 줄인다(빼는 값 = 위 여백 + 판 아래 버튼) */
+.pcFit .stage>.chBox{width:100%;margin-inline:auto}
+#v-fishing.pcFit .chBox{max-width:max(400px,calc((100vh - 198px)*.952))}#v-firefly.pcFit .chBox{max-width:max(400px,calc((100vh - 178px)*.952))}
+#v-camp.pcFit .chBox{max-width:max(400px,calc((100vh - 172px)*.909))}#v-tree.pcFit .chBox{max-width:max(400px,calc((100vh - 172px)*.87))}#v-basket.pcFit .chBox{max-width:max(400px,calc((100vh - 170px)*.817))}
+#v-room.pcFit .chBox,#v-ring.pcFit .chBox,#v-yarn.pcFit .chBox{max-width:max(400px,calc((100vh - 172px)*.755))}#v-legs.pcFit .chBox{max-width:max(400px,calc((100vh - 96px)*.745))}
+.pcFit #rkCv{width:min(100%,calc((100svh - 88px)*9/16))}
 @media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.grid{gap:14px}.card{aspect-ratio:auto;height:clamp(128px,34vw,170px)}.card .cap{flex-basis:50%;padding-left:14px}.card h2{font-size:21px}.card p{font-size:13px;-webkit-line-clamp:2}}
 @media(max-width:720px){.stage{grid-template-columns:minmax(0,1fr)}}
@@ -1978,7 +1986,7 @@ function start(data){
   const route=()=>{let h=location.hash.slice(1);if(h==='drum'){h='piano';history.replaceState(null,'','#piano');}/* 드럼 놀이는 피아노 놀이로 바뀜(12-21) */const v=views.includes(h)||h==='ranking'&&rankOn()?h:'home';
     for(const id of ['home','ranking',...views])$('#v-'+id).hidden=id!==v;wrPage(v);
     document.body.classList.toggle('bfull',v==='battle');
-    window.scrollTo(0,0);if(v==='ramen')drawPot();if(v==='battle')openBattle();ENTER[v]?.();gcCount(v);};
+    window.scrollTo(0,0);if(v==='ramen')drawPot();if(v==='battle')openBattle();ENTER[v]?.();pcShow(v);gcCount(v);};
   /* 돈·거리용 한글 숫자: 1234567890 → 12억 3,456만 7,890 */
   const won=n=>{n=Math.floor(n);if(!n)return '0';if(LANG==='en')return n.toLocaleString('en-US');const U=['','만','억','조'],s=[];
     for(let i=3;i>=0;i--){const g=Math.floor(n/10**(4*i))%1e4;if(g)s.push(g.toLocaleString('ko-KR')+U[i]);}return s.join(' ');};
@@ -2091,8 +2099,8 @@ function start(data){
     const rb=$('#aReset');rb.disabled=!ok;if(!rb.dataset.c)rb.textContent=ok?LT(`환생 (×${mult()+1})`,`Rebirth (×${mult()+1})`):LT('환생','Rebirth');};
   let rebornMsg=0;
   $('#tap').addEventListener('click',e=>{const p=clickPow();A.n+=p;A.total+=p;paint();
-    const r=$('#tap').getBoundingClientRect(),s=document.createElement('span');s.className='pop';s.textContent='+'+aFR(p);
-    s.style.left=((e.clientX||r.left+r.width/2)-r.left-12)+'px';s.style.top=((e.clientY||r.top+r.height/2)-r.top-20)+'px';
+    const r=$('#tap').getBoundingClientRect(),z=pcFit.z,s=document.createElement('span');s.className='pop';s.textContent='+'+aFR(p);
+    s.style.left=(((e.clientX||r.left+r.width/2)-r.left)/z-12)+'px';s.style.top=(((e.clientY||r.top+r.height/2)-r.top)/z-20)+'px';
     $('#tap').appendChild(s);setTimeout(()=>s.remove(),800);
     rainBurst(e.clientX||r.left+r.width/2,e.clientY||r.top+r.height/2,p);});
 
@@ -5112,7 +5120,7 @@ function start(data){
     return out;};
   const pvBoard=$('#pvBoard');
   const pvEl=(sd,i)=>$(`#pv${sd} [data-i="${i}"]`);
-  const pvDot=el=>{const b=pvBoard.getBoundingClientRect(),r=el.getBoundingClientRect();
+  const pvDot=el=>{const b=pcR(pvBoard),r=pcR(el);
     return {x:el.dataset.s==='L'?r.right-b.left+3:r.left-b.left-3,y:r.top-b.top+r.height/2};};
   const pvCurve=(a,b)=>{const dx=(b.x-a.x)/2;return `M${a.x.toFixed(1)} ${a.y.toFixed(1)}C${(a.x+dx).toFixed(1)} ${a.y.toFixed(1)} ${(b.x-dx).toFixed(1)} ${b.y.toFixed(1)} ${b.x.toFixed(1)} ${b.y.toFixed(1)}`;};
   const pvPath=(a,b,c,ex='')=>`<path d="${pvCurve(a,b)}" fill="none" stroke="${c}" stroke-width="6" stroke-linecap="round"${ex}/>`;
@@ -5162,7 +5170,7 @@ function start(data){
     if(!prev||prev.dataset.s===it.dataset.s)pvSel(it);});
   pvBoard.addEventListener('pointermove',e=>{const d=pv.drag;if(!d||e.pointerId!==d.id)return;
     if(!d.moved&&Math.hypot(e.clientX-d.x0,e.clientY-d.y0)>8){d.moved=true;pvSel(d.el);}
-    if(d.moved){const b=pvBoard.getBoundingClientRect();d.x=e.clientX-b.left;d.y=e.clientY-b.top;pvDraw();}});
+    if(d.moved){const b=pcR(pvBoard);d.x=e.clientX/pcFit.z-b.left;d.y=e.clientY/pcFit.z-b.top;pvDraw();}});
   pvBoard.addEventListener('pointerup',e=>{const d=pv.drag;if(!d||e.pointerId!==d.id)return;pv.drag=null;
     if(d.moved){const t=document.elementFromPoint(e.clientX,e.clientY)?.closest('.pvItem');
       if(t&&t.dataset.s!==d.el.dataset.s&&!t.classList.contains('done'))pvTry(d.el,t);else pvDraw();return;}
@@ -5351,9 +5359,9 @@ function start(data){
     lot.innerHTML=bs.cars.map(car=>{const c=BS_COL[car.color],L=BS_CAR[car.type].len,d=BS_DIR[car.dir],h=d[3];
       return `<div class="bsCar${h?'':' v'}" data-id="${car.id}" style="left:${car.x*C+pad}px;top:${car.y*C+pad}px;width:${(h?L:1)*C-pad*2}px;height:${(h?1:L)*C-pad*2}px;background:${c[0]};color:${c[3]};border-bottom:${C<28?2:4}px solid ${c[1]};font-size:${fs}px">${d[2]}<b>${BS_CAR[car.type].cap}</b></div>`;}).join('');};
   /* 화면 위에 복제본을 띄워 움직이는 연출용(로직은 setTimeout으로 진행) */
-  const bsGhost=(el,r)=>{const g=el.cloneNode(true);g.removeAttribute('id');Object.assign(g.style,{position:'fixed',left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',margin:'0',zIndex:60,pointerEvents:'none',transition:'none'});document.body.appendChild(g);return g;};
+  const bsGhost=(el,r)=>{const g=el.cloneNode(true);g.removeAttribute('id');Object.assign(g.style,{position:'fixed',zoom:pcFit.z,left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',margin:'0',zIndex:60,pointerEvents:'none',transition:'none'});document.body.appendChild(g);return g;};
   /* 부웅: 화살표 방향으로 주차장 밖까지 나간 뒤 정류장 칸으로 쇽 들어간다 */
-  const bsDrive=(car,el,ei)=>{const tok=bs.tok,r=el.getBoundingClientRect(),lr=$('#bsLot').getBoundingClientRect(),sr=$('#bsSlots').children[ei].getBoundingClientRect(),m=16,d=car.dir,h=BS_DIR[d][3];
+  const bsDrive=(car,el,ei)=>{const tok=bs.tok,r=pcR(el),lr=pcR($('#bsLot')),sr=pcR($('#bsSlots').children[ei]),m=16,d=car.dir,h=BS_DIR[d][3];
     const ex=d==='right'?lr.right-r.left+m:d==='left'?lr.left-r.right-m:0,ey=d==='down'?lr.bottom-r.top+m:d==='up'?lr.top-r.bottom-m:0;
     const fx=sr.left+sr.width/2-r.left-r.width/2,fy=sr.top+sr.height/2-r.top-r.height/2,sc=h?Math.min(sr.width/r.height,sr.height/r.width):Math.min(sr.width/r.width,sr.height/r.height);
     const g=bsGhost(el,r);g.animate([{transform:'none',easing:'ease-in'},{transform:`translate(${ex}px,${ey}px)`,offset:.5,easing:'ease-out'},{transform:`translate(${fx}px,${fy}px) rotate(${h?90:0}deg) scale(${sc*.9})`}],{duration:720,fill:'forwards'});
@@ -5392,8 +5400,8 @@ function start(data){
       if(!bs.queue.length){bs.busy=false;bsCheck();return;}
       const f=bs.queue[0];let ti=-1,bn=-1;bs.slots.forEach((c,i)=>{if(c&&!c.drive&&c.color===f&&c.n<BS_CAR[c.type].cap&&c.n>bn){bn=c.n;ti=i;}});
       if(ti<0){bs.busy=false;bsPaint();bsCheck();return;}
-      const car=bs.slots[ti],pe=$('#bsQ .bsP'),pr=pe&&pe.getBoundingClientRect();bs.queue.shift();car.n++;bs.combo++;if(bs.combo%3===1)sfx('pop');bsQ();bsSlots();bsPaint();const be=$('#bsBus'+ti);be?.classList.add('bsHit');
-      if(pe&&be){const g=bsGhost(pe,pr),br=be.getBoundingClientRect();g.animate([{transform:'none',opacity:1},{transform:`translate(${(br.left+br.width/2-pr.left-pr.width/2)*.5}px,${(br.top-pr.top)*.5-26}px) scale(1.2)`,opacity:1,offset:.45},{transform:`translate(${br.left+br.width/2-pr.left-pr.width/2}px,${br.top+br.height/2-pr.top-pr.height/2}px) scale(.4)`,opacity:.2}],{duration:300,easing:'ease-in',fill:'forwards'});setTimeout(()=>g.remove(),320);}
+      const car=bs.slots[ti],pe=$('#bsQ .bsP'),pr=pe&&pcR(pe);bs.queue.shift();car.n++;bs.combo++;if(bs.combo%3===1)sfx('pop');bsQ();bsSlots();bsPaint();const be=$('#bsBus'+ti);be?.classList.add('bsHit');
+      if(pe&&be){const g=bsGhost(pe,pr),br=pcR(be);g.animate([{transform:'none',opacity:1},{transform:`translate(${(br.left+br.width/2-pr.left-pr.width/2)*.5}px,${(br.top-pr.top)*.5-26}px) scale(1.2)`,opacity:1,offset:.45},{transform:`translate(${br.left+br.width/2-pr.left-pr.width/2}px,${br.top+br.height/2-pr.top-pr.height/2}px) scale(.4)`,opacity:.2}],{duration:300,easing:'ease-in',fill:'forwards'});setTimeout(()=>g.remove(),320);}
       if(car.n>=BS_CAR[car.type].cap)setTimeout(()=>{if(tok!==bs.tok)return;sfx('good');$('#bsBus'+ti)?.classList.add('bsGo');
         setTimeout(()=>{if(tok!==bs.tok)return;bs.slots[ti]=null;bsSlots();step();},430);},140);
       else setTimeout(step,150);};
@@ -5892,7 +5900,7 @@ function start(data){
     tray.hidden=pk.done;$('#pkNext').hidden=!pk.done;$('#pkHint').hidden=pk.done;$('#pkReset').hidden=pk.done;pkPaintInfo();};
   /* 칸 크기: 짐칸+운전석이 화면 너비에 들어가고, 짐칸 높이가 화면의 42%(휴대폰 34%)를 넘지 않게. 아래 상자 칸은 0.7배(휴대폰 0.62배) */
   const pkFit=()=>{const aw=$('#pkRoad').clientWidth-12;if(aw<=0)return;
-    pk.c=Math.max(26,Math.min(58,Math.floor(aw/(pk.W+1.9)),Math.floor(innerHeight*(innerWidth<=720?.34:.42)/pk.H)));pk.t=Math.max(20,Math.round(pk.c*(innerWidth<=720?.62:.7)));pkRender();};
+    pk.c=Math.max(26,Math.min(58,Math.floor(aw/(pk.W+1.9)),Math.floor(innerHeight/pcFit.z*(innerWidth<=720?.34:.42)/pk.H)));pk.t=Math.max(20,Math.round(pk.c*(innerWidth<=720?.62:.7)));pkRender();};
   window.addEventListener('resize',()=>{if(!$('#v-pack').hidden)pkFit();});
   const pkHello=()=>{$('#pkMsg').textContent=pk.lv===1?LT('상자를 끌어서 짐칸에 넣어 보세요. 톡 누르면 돌아가요.','Drag a box into the truck. Tap it to turn it.')
     :LT(`트럭 ${pk.lv}번이 왔어요. 상자 ${pk.pieces.length}개를 실어요!`,`Truck ${pk.lv} is here. Load ${pk.pieces.length} boxes!`);};
@@ -5903,7 +5911,7 @@ function start(data){
   const pkDepart=()=>{const tr=$('#pkTruck'),road=$('#pkRoad'),lv=pk.lv;road.scrollIntoView({block:'nearest',behavior:'smooth'});
     setTimeout(()=>{if(pk.lv!==lv||!pk.done)return;tr.classList.remove('come');tr.classList.add('go');
       if(cAudio()){const a=cAC.currentTime;tone(70,a,.6,'sawtooth',.05,90);tone(90,a+.6,1.6,'sawtooth',.045,240);}
-      for(let i=0;i<7;i++)setTimeout(()=>{if(pk.lv!==lv||!pk.done)return;const rr=road.getBoundingClientRect(),br=tr.getBoundingClientRect();
+      for(let i=0;i<7;i++)setTimeout(()=>{if(pk.lv!==lv||!pk.done)return;const rr=pcR(road),br=pcR(tr);
         if(br.left>rr.right)return;const s=document.createElement('span');s.className='pkPuff';s.textContent='💨';s.setAttribute('aria-hidden','true');
         s.style.left=(br.left-rr.left-30)+'px';s.style.top=(br.bottom-rr.top-pk.c*.9)+'px';road.appendChild(s);setTimeout(()=>s.remove(),1000);},i*230);},400);};
   const pkCheck=()=>{if(pk.done||pk.pieces.some(p=>p.x==null))return;/* 넓이 합 = 짐칸 넓이, 겹침 없음 → 다 실으면 꽉 찬 것 */
@@ -5918,9 +5926,9 @@ function start(data){
   /* 끌기: 6px 넘게 움직이면 끌기 시작. 잡은 칸이 손가락 밑에 오도록 실제 크기 상자를 띄우고, 손가락이면 조금 위로 띄워 가리지 않게.
      놓을 때 상자 왼쪽 위가 가장 가까운 칸에 맞는다 */
   let pkD=null;const pkPv=$('#pkPrevw');
-  const pkSpot=d=>{const bed=$('#pkBed'),r=bed.getBoundingClientRect(),c=pk.c;
-    return [Math.round((d.left-r.left-bed.clientLeft)/c),Math.round((d.top-r.top-bed.clientTop)/c)];};
-  const pkPlace=(d,e)=>{d.left=e.clientX-d.gx*pk.c;d.top=e.clientY-d.gy*pk.c-d.lift;d.ghost.style.left=d.left+'px';d.ghost.style.top=d.top+'px';
+  const pkSpot=d=>{const bed=$('#pkBed'),r=bed.getBoundingClientRect(),c=pk.c*pcFit.z;
+    return [Math.round((d.left-r.left-bed.clientLeft*pcFit.z)/c),Math.round((d.top-r.top-bed.clientTop*pcFit.z)/c)];};
+  const pkPlace=(d,e)=>{const px=pk.c*pcFit.z;d.left=e.clientX-d.gx*px;d.top=e.clientY-d.gy*px-d.lift;d.ghost.style.left=d.left+'px';d.ghost.style.top=d.top+'px';
     const [x,y]=pkSpot(d),cells=pkCells(d.p),occ=pkOcc(d.p),inBed=cells.some(([a,b])=>x+a>=0&&y+b>=0&&x+a<pk.W&&y+b<pk.H);
     if(!inBed){pkPv.hidden=true;return;}const c=pk.c;pkPv.hidden=false;pkPv.classList.toggle('no',!pkFits(d.p,x,y,occ));
     pkPv.innerHTML=cells.map(([a,b])=>`<i style="left:${(x+a)*c}px;top:${(y+b)*c}px;width:${c}px;height:${c}px"></i>`).join('');};
@@ -5929,7 +5937,7 @@ function start(data){
     pkD={p,el,x0:e.clientX,y0:e.clientY,gx:(e.clientX-r.left)/r.width*w,gy:(e.clientY-r.top)/r.height*h,drag:false,lift:e.pointerType==='touch'?pk.c*.8:0,id:e.pointerId};});
   window.addEventListener('pointermove',e=>{const d=pkD;if(!d||e.pointerId!==d.id)return;
     if(!d.drag){if(Math.hypot(e.clientX-d.x0,e.clientY-d.y0)<6)return;d.drag=true;d.el.classList.add('lift');
-      d.ghost=pkMake(d.p,pk.c);d.ghost.classList.add('pkGhost');document.body.appendChild(d.ghost);sfx('pop');}
+      d.ghost=pkMake(d.p,pk.c*pcFit.z);d.ghost.classList.add('pkGhost');document.body.appendChild(d.ghost);sfx('pop');}
     e.preventDefault();pkPlace(d,e);},{passive:false});
   const pkEnd=(e,cancel)=>{const d=pkD;if(!d||e.pointerId!==d.id)return;pkD=null;pkPv.hidden=true;
     if(!d.drag){if(!cancel)pkTap(d.p);return;}d.ghost.remove();d.el.classList.remove('lift');if(cancel){pkRender();return;}
@@ -7754,7 +7762,7 @@ function start(data){
   /* 누른 고리. 화면에 보이는 고리(vs)만 본다: 가운데 근처면 그 고리, 색 테두리 위면 그 테두리의 고리, 그 밖에는 가장 가까운 고리.
      테두리는 옆 칸 안까지 들어가므로(반지름 .6칸) 중심 거리만 보면 옆 고리가 눌린다. 고리가 빠진 빈칸 가운데는 아무것도 안 눌린다(.7칸) */
   const rgAt=(px,py)=>{const P=rg.B.P;let b=-1,bd=P*.7,e=-1,ed=P*.11;rg.B.pos.forEach(([X,Y],i)=>{if(!(rg.vs>>i&1))return;const d=Math.hypot(px-X,py-Y),k=Math.abs(d-P*.6);if(d<bd){bd=d;b=i;}if(k<ed&&rgHas(i,Math.atan2(py-Y,px-X))){ed=k;e=i;}});return bd<P*.3||e<0?b:e;};
-  rgCv.addEventListener('pointerdown',e=>{e.preventDefault();cAudio();if(rgEnd())return;const b=rgCv.getBoundingClientRect(),i=rgAt((e.clientX-b.left-rgCv.clientLeft)/rgCv.clientWidth*RGW,(e.clientY-b.top-rgCv.clientTop)/rgCv.clientHeight*RGH);rg.cur=-1;if(i>=0)rgTap(i);});
+  rgCv.addEventListener('pointerdown',e=>{e.preventDefault();cAudio();if(rgEnd())return;const b=pcR(rgCv),i=rgAt((e.clientX/pcFit.z-b.left-rgCv.clientLeft)/rgCv.clientWidth*RGW,(e.clientY/pcFit.z-b.top-rgCv.clientTop)/rgCv.clientHeight*RGH);rg.cur=-1;if(i>=0)rgTap(i);});
   rgCv.addEventListener('contextmenu',e=>e.preventDefault());
   /* 키보드: 누른 쪽에서 가장 가까운 남은 고리로 */
   window.addEventListener('keydown',e=>{if($('#v-ring').hidden||!rg.B||e.target.tagName==='INPUT')return;const k={ArrowDown:[0,1],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowLeft:[-1,0]}[e.key];
@@ -7941,7 +7949,7 @@ function start(data){
   /* ---- 입력 ---- */
   const ynNextNew=()=>{ynNew();ynPaint();};
   const ynEnd=()=>{if(yn.won){if(yn.wt>YNWAIT+.4)ynNextNew();return true;}if(yn.dead){if(yn.lost&&yn.wt>.6){ynReset();ynPaint();}return true;}return false;};
-  ynCv.addEventListener('pointerdown',e=>{e.preventDefault();cAudio();if(ynEnd())return;const b=ynCv.getBoundingClientRect(),x=(e.clientX-b.left-ynCv.clientLeft)/ynCv.clientWidth*YNW,y=(e.clientY-b.top-ynCv.clientTop)/ynCv.clientHeight*YNH;
+  ynCv.addEventListener('pointerdown',e=>{e.preventDefault();cAudio();if(ynEnd())return;const b=pcR(ynCv),x=(e.clientX/pcFit.z-b.left-ynCv.clientLeft)/ynCv.clientWidth*YNW,y=(e.clientY/pcFit.z-b.top-ynCv.clientTop)/ynCv.clientHeight*YNH;
     if(y>=YNTOP+YNR*YNQ){let k=0;for(let i=1;i<yn.B.nc;i++)if(Math.abs(ynBx(i)-x)<Math.abs(ynBx(k)-x))k=i;if(Math.abs(ynBx(k)-x)<80)ynPick(k);return;}
     const c=Math.floor((x-YNL)/YNQ),r=Math.floor((y-YNTOP)/YNQ);if(c>=0&&c<YNC&&r>=0&&r<YNR)ynTapCell(r*YNC+c);});
   ynCv.addEventListener('contextmenu',e=>e.preventDefault());
@@ -8209,6 +8217,35 @@ function start(data){
   $('#lgPrev').onclick=()=>{if(S.legs.lv>1)lgGo(S.legs.lv-1);$('#lgPrev').blur();};
   $('#lgNext').onclick=()=>{if(S.legs.lv<=S.legs.best)lgGo(S.legs.lv+1);$('#lgNext').blur();};
   ENTER.legs=()=>{lg.key=0;lg.ptr=null;lgStart();};
+  /* ===== PC에서 화면에 맞게 키우기 =====
+     마우스를 쓰는 넓은 화면(가로 1000px 이상)에서만 게임 화면을 통째로 확대(CSS zoom)해 한눈에 들어오게 한다. 휴대폰과 태블릿은 그대로.
+     설명 글은 옆 칸에 자리가 있으면 그리로 옮겨 판 위의 높이를 줄인다. 이미 화면보다 긴 게임은 확대하지 않고 여백과 설명만 줄인다.
+     게임 코드가 지킬 것: 누른 자리는 getBoundingClientRect의 비율로 셈한다. style의 px에 넣을 값은 pcR(요소)와 /pcFit.z를 쓴다(둘 다 확대 전 단위). */
+  const pcFit={z:1,view:'home',moved:new Map()};
+  const PCSKIP=['home','ranking','battle','money','rope'];/* 목록이거나 스스로 화면을 채우는 곳 */
+  const pcR=el=>{const r=el.getBoundingClientRect(),z=pcFit.z;return {left:r.left/z,top:r.top/z,right:r.right/z,bottom:r.bottom/z,width:r.width/z,height:r.height/z};};
+  const pcLead=(s,on)=>{const m=pcFit.moved.get(s);
+    if(on&&!m){const l=s.querySelector('.band>.lead'),p=s.querySelector('.stage>.panel:last-child');if(!l||!p)return false;const mark=document.createComment('lead');l.before(mark);p.append(l);pcFit.moved.set(s,{l,mark});}
+    else if(!on&&m){m.mark.replaceWith(m.l);pcFit.moved.delete(s);}
+    return true;};
+  const pcSize=()=>{const v=pcFit.view,s=$('#v-'+v),was=pcFit.z;s.style.zoom='';s.classList.remove('pcFit');pcLead(s,false);pcFit.z=1;
+    if(!PCSKIP.includes(v)&&innerWidth>=1000&&matchMedia('(pointer:fine)').matches){
+      const b=s.querySelector('.band'),room=innerHeight-4;s.classList.add('pcFit');
+      const h=b.offsetHeight;if(pcLead(s,true)&&b.offsetHeight>h-8)pcLead(s,false);
+      let z=Math.min(2,(innerWidth-20)/1290,room/b.offsetHeight);
+      /* 판 크기가 화면 높이를 따라가는 게임은 확대하면 다시 길어지므로 몇 번 맞춰 본다 */
+      for(let i=0;i<4&&z>1.02;i++){s.style.zoom=pcFit.z=z;const now=b.getBoundingClientRect().height;if(now<=room+2)break;z*=room/now;}
+      if(z<=1.02){s.style.zoom='';pcFit.z=1;}}
+    return pcFit.z!==was;};
+  /* 게임마다 판을 다시 재는 resize 처리보다 먼저 돈다 */
+  window.addEventListener('resize',e=>{if(e.isTrusted)pcSize();},true);
+  const pcShow=v=>{if(v)pcFit.view=v;pcSize();if(!PCSKIP.includes(pcFit.view))window.dispatchEvent(new Event('resize'));};
+  /* 놀다가 문제나 버튼이 늘어 화면을 넘치면 그만큼 줄인다. 다시 키우지는 않아서 크기가 들쭉날쭉하지 않다 */
+  const pcGrow=new ResizeObserver(()=>{const s=$('#v-'+pcFit.view),b=s.querySelector('.band');if(pcFit.z<=1||!b||s.hidden)return;
+    const now=b.getBoundingClientRect().height,room=innerHeight-4;if(now<=room+2)return;
+    const z=pcFit.z*room/now;pcFit.z=z>1.02?z:1;s.style.zoom=pcFit.z>1?pcFit.z:'';window.dispatchEvent(new Event('resize'));});
+  for(const v of views){const b=$('#v-'+v+' .band');if(b&&!PCSKIP.includes(v))pcGrow.observe(b);}
+  document.fonts?.ready.then(()=>pcShow());LANGCB.push(()=>pcShow());
   /* ===== 이번 주 랭킹 (개인·학교) =====
      게임이 끝나면 rankEnd(게임, 점수, 플레이 초), 새로 시작하면 rankStart(게임)만 부르면 된다. 버튼과 순위 창은 여기서 만든다.
      사용자가 "랭킹에 올리기"를 눌러야만 서버로 보낸다. 별명은 낱말 번호 [꾸밈말, 동물, 숫자]로 보내므로 직접 쓸 수 없다.

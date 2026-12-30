@@ -1,3 +1,11 @@
+/* PC에서 화면에 맞게 키운 게임(base/js/pc-fit.js): 여백을 줄이고, 설명은 옆 칸으로 가거나 한 줄로 길게 */
+.pcFit .band{padding:14px 24px 12px}.pcFit .top{margin-bottom:12px}.pcFit .lead{max-width:none;margin:0 0 12px}.pcFit .panel>.lead{margin:18px 0 0;padding-top:14px;border-top:2px dashed color-mix(in srgb,var(--line) 25%,transparent);font-size:16px}
+/* 세로로 긴 판은 낮은 노트북 화면에서도 한눈에 들어오게 너비를 줄인다(빼는 값 = 위 여백 + 판 아래 버튼) */
+.pcFit .stage>.chBox{width:100%;margin-inline:auto}
+#v-fishing.pcFit .chBox{max-width:max(400px,calc((100vh - 198px)*.952))}#v-firefly.pcFit .chBox{max-width:max(400px,calc((100vh - 178px)*.952))}
+#v-camp.pcFit .chBox{max-width:max(400px,calc((100vh - 172px)*.909))}#v-tree.pcFit .chBox{max-width:max(400px,calc((100vh - 172px)*.87))}#v-basket.pcFit .chBox{max-width:max(400px,calc((100vh - 170px)*.817))}
+#v-room.pcFit .chBox,#v-ring.pcFit .chBox,#v-yarn.pcFit .chBox{max-width:max(400px,calc((100vh - 172px)*.755))}#v-legs.pcFit .chBox{max-width:max(400px,calc((100vh - 96px)*.745))}
+.pcFit #rkCv{width:min(100%,calc((100svh - 88px)*9/16))}
 @media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.grid{gap:14px}.card{aspect-ratio:auto;height:clamp(128px,34vw,170px)}.card .cap{flex-basis:50%;padding-left:14px}.card h2{font-size:21px}.card p{font-size:13px;-webkit-line-clamp:2}}
 @media(max-width:720px){.stage{grid-template-columns:minmax(0,1fr)}}
