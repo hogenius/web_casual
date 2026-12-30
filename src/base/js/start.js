@@ -31,14 +31,13 @@ function start(data){
     LANGCB.forEach(f=>{try{f();}catch(e){console.error(e);}});};
   document.querySelectorAll('.langBtn').forEach(b=>b.onclick=()=>{LANG=LANG==='en'?'ko':'en';try{localStorage.setItem('solcat-lang',LANG);}catch(e){}langApply();});
   /* 홈 고정 바: 큰 로고가 화면 위로 사라지면 작은 로고+언어 버튼 바가 내려오고,
-     맨 아래 푸터가 보이기 전까지는 후원 버튼과 저작권 두 줄이 아래에 붙어 있다 */
-  {const hb=$('#hbar'),fb=$('#fbar'),bar=(el,on)=>{el.classList.toggle('on',on);el.inert=!on;};
-   new IntersectionObserver(([e])=>bar(hb,!e.isIntersecting&&e.boundingClientRect.top<0)).observe($('#v-home .logo'));
-   new IntersectionObserver(([e])=>bar(fb,!e.isIntersecting&&e.boundingClientRect.top>0)).observe($('#v-home .foot'));}
+     아래에는 메인·랭킹 탭(#tabs)이 늘 붙어 있다 */
+  {const hb=$('#hbar'),bar=(el,on)=>{el.classList.toggle('on',on);el.inert=!on;};
+   new IntersectionObserver(([e])=>bar(hb,!e.isIntersecting&&e.boundingClientRect.top<0)).observe($('#v-home .logo'));}
   langApply();
   $('#ftCnt').textContent=document.querySelectorAll('#v-home .card').length;
   /* 카드 정렬과 표시
-     - 각 카드 data-date = 출시일(YYYY-MM-DD). 그림 오른쪽 아래에 출시일, 오늘(이 기기 날짜) 나온 게임은 왼쪽 위에 NEW.
+     - 각 카드 data-date = 출시일(YYYY-MM-DD). 순서를 정하는 데만 쓰고 화면에는 날짜를 보여 주지 않는다. 오늘(이 기기 날짜) 나온 게임은 왼쪽 위에 NEW.
      - 순서: 오늘 나온 게임(NEW) → 인기 게임 3개(🔥) → 나머지는 출시일 최신순. 출시일이 같으면 나중에 만든 것 먼저.
      - 🔥: 오늘 나온 게임을 뺀 조회 수 상위 3개(GoatCounter 공개 카운터 /#게임), 조회 수 순. 조회 합계 30 미만이면 🔥 없이 모두 출시일순.
        조회 수는 6시간 저장, 새로 받은 숫자는 다음 방문부터 적용(보는 중에 카드가 움직이지 않게, 처음 받을 때만 바로). */
@@ -46,10 +45,7 @@ function start(data){
      key=a=>a.getAttribute('href').slice(1),orig=new Map(cards.map((a,i)=>[key(a),i]));
    const d0=new Date(),today=`${d0.getFullYear()}-${String(d0.getMonth()+1).padStart(2,'0')}-${String(d0.getDate()).padStart(2,'0')}`;
    const isNew=a=>a.dataset.date===today;
-   const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-   const badges=()=>cards.forEach(a=>{const art=a.querySelector('.art'),[y,m,d]=(a.dataset.date||'').split('-').map(Number);
-     art.querySelector('.rel')?.remove();a.querySelector('.newb')?.remove();if(!m)return;
-     art.insertAdjacentHTML('beforeend',`<span class="rel">${LT(`${m}월 ${d}일 출시`,`Out ${MON[m-1]} ${d}`)}</span>`);
+   const badges=()=>cards.forEach(a=>{a.querySelector('.newb')?.remove();
      if(isNew(a))a.querySelector('.cap').insertAdjacentHTML('afterbegin','<span class="newb">NEW</span>');});
    let cnt=null;
    const apply=()=>{const sum=cnt?Object.values(cnt).reduce((a,b)=>a+b,0):0,pop=sum>=30;
@@ -72,8 +68,8 @@ function start(data){
     if(!b.classList.contains('warn')){b.classList.add('warn');b.textContent=LT('정말 지울까요? 도토리와 최고 기록이 모두 사라집니다. 한 번 더 누르면 지워집니다','Really clear? All acorns and best scores will be gone. Press again to clear');
       clearTimeout(ftClrT);ftClrT=setTimeout(()=>{b.classList.remove('warn');b.textContent=LT('기록 지우기','Clear records');},4000);return;}
     rankForget();try{localStorage.removeItem('ttanjit-lab')}catch(err){}S=fresh();location.reload();};
-  const route=()=>{let h=location.hash.slice(1);if(h==='drum'){h='piano';history.replaceState(null,'','#piano');}/* 드럼 놀이는 피아노 놀이로 바뀜(12-21) */const v=views.includes(h)?h:'home';
-    for(const id of ['home',...views])$('#v-'+id).hidden=id!==v;
+  const route=()=>{let h=location.hash.slice(1);if(h==='drum'){h='piano';history.replaceState(null,'','#piano');}/* 드럼 놀이는 피아노 놀이로 바뀜(12-21) */const v=views.includes(h)||h==='ranking'&&rankOn()?h:'home';
+    for(const id of ['home','ranking',...views])$('#v-'+id).hidden=id!==v;wrPage(v);
     document.body.classList.toggle('bfull',v==='battle');
     window.scrollTo(0,0);if(v==='ramen')drawPot();if(v==='battle')openBattle();ENTER[v]?.();gcCount(v);};
   /* 돈·거리용 한글 숫자: 1234567890 → 12억 3,456만 7,890 */

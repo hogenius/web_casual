@@ -87,7 +87,7 @@ def check_register(doc):
     guide = {v: (en, ko) for v, en, ko in re.findall(r'<a href="/([^/"]+)/" data-en="([^"]*)">(.*?)</a>', guide.group(0))} if guide else {}
     brag = set(re.findall(r'^\s+(?:const BRAG=\{)?(\w+):\(\)=>', SRC.split('const BRAG={', 1)[-1].split('const shareGame', 1)[0], re.M))
     sitemap = read('sitemap.xml')
-    places = {'views 목록': views, '홈 카드': cards, '화면 <section id="v-…">': [v for v in doc.views if v != 'home'],
+    places = {'views 목록': views, '홈 카드': cards, '화면 <section id="v-…">': [v for v in doc.views if v not in ('home', 'ranking')],
               '푸터 놀이 설명서': list(guide), 'gen_pages.py PAGES': list(gp.PAGES), 'gen_pages.py ORDER': gp.ORDER}
     every = list(dict.fromkeys(v for p in places.values() for v in p))
     for name, p in places.items():

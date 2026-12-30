@@ -2,7 +2,8 @@
 async T => {
   const g = s => T.ev(s), res = {}, B = [], ok = (n, v) => { res[n] = v; B.push(!!v); };
   const net = async () => { for (let i = 0; i < 3000; i++) { await fetch('/__rank/count').then(r => r.text()); if (i > 3 && !g("wrw.busy||wrw.sch?.busy||(wrw.step==='school'&&!wrw.list&&!wrw.err)")) return; } };
-  const count = () => fetch('/__rank/count').then(r => r.text()).then(Number);
+  /* 메인 카드의 1위 조회(first)는 아무 정보도 안 담으므로 빼고 센다. 정말 비었는지는 아래에서 따로 본다 */
+  const count = () => fetch('/__rank/log').then(r => r.json()).then(l => l.filter(x => x.t !== 'first').length);
   const txt = () => document.querySelector('#rankDlg').innerText, on = s => { const e = document.querySelector(s); return !!e && e.offsetWidth > 0; };
   const go = d => T.tap(`#rankDlg [data-do="${d}"]`);
   const play = n => { T.tap('#hmGo'); let i = 0;
@@ -49,11 +50,20 @@ async T => {
   go('close'); T.tap('#wrRow-hammer button'); await net(); T.frame(); await T.shot('밀려남'); ok('상위 10명 + 나', document.querySelectorAll('.wrList li').length === 11 && g('wrw.data.me.rank') === 13);
   T.tap('#rankDlg [data-tab="e"]'); await net(); T.frame(); await T.shot('학교순위'); ok('상위 10곳 + 우리 학교', document.querySelectorAll('.wrList li').length === 11 && document.querySelectorAll('.wrList .mine').length === 1 && !txt().includes('더 모이면')); T.tap('#rankDlg [data-tab="m"]'); ok('중학교는 비어 있음', txt().includes('아직 순위에 나온 학교가 없어요')); T.tap('#rankDlg [data-tab="me"]');
 
-  go('renick'); go('roll'); const nn = document.querySelector('.wrNick').textContent; go('nickok'); await net(); T.frame(); ok('별명 바꾸기', txt().includes(nn)); go('close'); home(); ok('별명을 바꾸면 메인도 바뀜', hi().includes(nn)); { const n = await count(); for (let i = 0; i < 4; i++) T.tap('#hiBtn'); T.step(1.7); await net(); ok('메인에서 바꾸면 순위표도 바뀜(마지막 한 번만 보냄)', await count() === n + 1); } back(); T.tap('#wrRow-hammer button'); await net(); T.frame(); ok('순위표에 새 이름', document.querySelector('.wrList .mine').innerText.includes(g('wrNick(S.nick)')));
+  go('renick'); go('roll'); const nn = document.querySelector('.wrNick').textContent; go('nickok'); await net(); T.frame(); ok('별명 바꾸기', txt().includes(nn)); go('close'); home(); ok('별명을 바꾸면 메인도 바뀜', hi().includes(nn)); { const mes = () => fetch('/__rank/log').then(r => r.json()).then(l => l.filter(x => x.t === 'me').length), n = await mes(); for (let i = 0; i < 4; i++) T.tap('#hiBtn'); T.step(1.7); await net(); ok('메인에서 바꾸면 순위표도 바뀜(마지막 한 번만 보냄)', await mes() === n + 1); } back(); T.tap('#wrRow-hammer button'); await net(); T.frame(); ok('순위표에 새 이름', document.querySelector('.wrList .mine').innerText.includes(g('wrNick(S.nick)')));
   /* 메인의 랭킹 보기: 게임을 바꿔 가며 보고, 그 게임으로 간다 */
-  go('close'); home(); T.tap('#hiRank'); await net(); T.frame(); await T.shot('메인랭킹'); ok('메인에서 랭킹 보기', on('#rankDlg .wrGames') && document.querySelectorAll('.wrList .mine').length === 1);
+  go('close');
+  /* 메인 카드의 1위: 개인과 학교 한 줄씩, 응답 그대로, 보낼 때 아무 정보도 없음, 날짜 글자 없음 */
+  const chips = q => [...document.querySelectorAll(`.card[href="#${q}"] .t1`)].map(e => e.innerText.replace(/\s+/g, ' '));
+  g('wrf.at=0,0'); home(); await net(); T.frame(); { const f = g('wrf.d.hammer'), c = chips('hammer'); document.querySelector('.card[href="#hammer"]').scrollIntoView({block: 'center'}); await T.shot('메인1위');
+    ok('카드에 개인·학교 1위', c.length === 2 && c[0].includes(g('wrNick(wrf.d.hammer.p.nick)')) && c[0].includes(g(`WRGAME.hammer(${f.p.score})`)) && c[1].includes(g(`WRGAME.hammer(${f.s.score})`)));
+    ok('1위가 없는 게임은 그대로', chips('rocket').length === 0 && !document.querySelector('.card[href="#rocket"].ranked')); ok('출시일 글자 없음', !/출시/.test(document.querySelector('#v-home .grid').innerText) && document.querySelectorAll('#v-home .card[data-date]').length === document.querySelectorAll('#v-home .card').length);
+    ok('1위를 부를 때 정보를 안 보냄', (await fetch('/__rank/log').then(r => r.json())).filter(x => x.t === 'first').every(x => Object.keys(x).length === 1)); }
+  /* 아래 탭 */
+  const cur = () => document.querySelector('.tabs [aria-current]')?.id; ok('메인에 탭', on('#tabs') && cur() === 'tabHome' && !document.querySelector('.ftCoffee'));
+  T.tap('#hiRank'); g('route(),0'); await net(); T.frame(); await T.shot('메인랭킹'); ok('랭킹 탭 화면', cur() === 'tabRank' && !on('#v-home') && !document.querySelector('#rankDlg').matches(':modal') && !on('#rankDlg .wrX')); ok('메인에서 랭킹 보기', on('#rankDlg .wrGames') && document.querySelectorAll('.wrList .mine').length === 1);
   T.tap('#rankDlg [data-game="rocket"]'); await net(); T.frame(); ok('다른 게임 순위', txt().includes('솔캣 로켓') && g('wrw.data.top.length') === 0); await T.shot('메인랭킹로켓');
-  T.tap('#rankDlg [data-game="hammer"]'); await net(); T.frame(); go('play'); g('route(),0'); ok('이 게임 하러 가기', location.hash === '#hammer' && !g('wrDlg.open') && on('#hmGo')); await T.shot('메인버튼'); T.tap('#wrRow-hammer button'); await net(); T.frame(); ok('게임 안에서는 가기 버튼 없음', !on('#rankDlg [data-do="play"]'));
+  T.tap('#rankDlg [data-game="hammer"]'); await net(); T.frame(); go('play'); g('route(),0'); ok('이 게임 하러 가기', location.hash === '#hammer' && !g('wrDlg.open') && on('#hmGo')); ok('게임에는 탭 없음', !on('#tabs')); await T.shot('메인버튼'); T.tap('#wrRow-hammer button'); await net(); T.frame(); ok('게임 안에서는 가기 버튼 없음', !on('#rankDlg [data-do="play"]') && document.querySelector('#rankDlg').matches(':modal')); go('close'); g("location.hash='ranking',route(),0"); await net(); home(); T.frame(); ok('메인으로 돌아오면 순위 창이 닫힘', !g('wrDlg.open') && cur() === 'tabHome'); back(); T.tap('#wrRow-hammer button'); await net(); T.frame();
   go('reschool'); go('noschool'); await net(); ok('학교 빼기', !g('!!S.rank.school') && txt().includes('안 골랐어요'));
   go('reschool'); go('m'); T.tap('#rankDlg [data-reg="3"]'); await net(); { const f = document.querySelector('#wrFind'); f.value = '중'; f.dispatchEvent(new Event('input')); } T.tap('#rankDlg .wrSch'); await net(); T.frame(); ok('학교 다시 고르기', g('S.rank.school.lv') === 'm' && txt().includes(g('S.rank.school.name'))); await T.shot('바꿈');
   ok('저장됨', JSON.parse(localStorage.getItem('ttanjit-lab')).rank.uid.length === 32);

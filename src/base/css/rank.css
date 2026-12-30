@@ -1,10 +1,16 @@
 /* 이번 주 랭킹: 게임 아래 버튼과 순위 창 */
+/* 메인 카드 왼쪽 아래의 개인 1위·학교 1위. 자리를 내려고 소개 글을 줄이고 글 칸을 넓힌다 */
+.card.ranked .cap{flex-basis:52%;gap:4px}.card.ranked p{-webkit-line-clamp:2;flex:none}.card.ranked.two p,.card.ranked.tagged p{-webkit-line-clamp:1}
+@media(max-width:1200px){.card.ranked .cap{flex-basis:60%}:lang(en) .card.ranked.two p{display:none}}
+.top1{display:grid;gap:3px;margin-top:auto}.t1{display:flex;align-items:center;gap:4px;padding:1px 8px 1px 5px;border:2px solid #1b1a17;border-radius:999px;background:#fff3c4;font:13px/1.5 Jua,sans-serif}
+.t1 b{flex:1;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.t1 i{flex:none;font-style:normal;color:#b3261e}.t1.mine{background:var(--ye)}
 .wrRow{margin-top:14px;text-align:center}
 .wrOver{position:relative;height:0;z-index:2}.wrOver .btn{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);white-space:nowrap;font-size:22px;min-height:56px;animation:wrPop .3s ease-out}.wrOver .btn:active{transform:translate(calc(-50% + 2px),2px)}
 @keyframes wrPop{from{opacity:0;transform:translate(-50%,14px)}}
 #rankDlg{width:min(94vw,480px);max-height:min(88svh,760px);overflow:auto;overscroll-behavior:contain;padding:18px;border:3px solid var(--line);border-radius:20px;background:var(--bg);color:var(--ink);word-break:keep-all}
 #rankDlg::backdrop{background:rgba(27,26,23,.55)}
 #rankDlg .btn{margin-top:4px}
+#v-ranking #rankDlg{position:static;width:100%;max-width:620px;max-height:none;margin:0 auto}#v-ranking .wrX{display:none}#v-ranking .band{padding-top:20px}
 .wrHead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:8px}.wrHead h3{font-size:26px;margin:8px 0 0;outline:none}
 .wrX{flex:none;width:48px;height:48px;border:3px solid var(--line);border-radius:50%;background:transparent;font-size:20px;line-height:1}
 .wrHint{margin:8px 0;color:var(--mute);font-size:15px}.wrEmpty{margin:22px 0;text-align:center}.wrNote{margin:8px 0;padding:10px 14px;border-radius:12px;background:var(--ye);color:#1b1a17}

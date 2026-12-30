@@ -24,7 +24,7 @@
   const wrEndOf={};/* 게임별로 아직 안 올린 마지막 점수 {score, ms} */
   const wrDlg=document.createElement('dialog');wrDlg.id='rankDlg';wrDlg.setAttribute('aria-labelledby','rankTit');document.body.appendChild(wrDlg);
   /* 창이 열려 있을 때 누른 키가 뒤의 게임을 움직이지 않게 막는다 */
-  wrDlg.addEventListener('keydown',e=>e.stopPropagation());wrDlg.addEventListener('click',e=>{if(e.target===wrDlg)wrDlg.close();});
+  wrDlg.addEventListener('keydown',e=>e.stopPropagation());wrDlg.addEventListener('click',e=>{if(e.target===wrDlg&&wrDlg.matches(':modal'))wrDlg.close();});
   const wrCall=async(q,keep)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),9000);
     try{const r=await fetch(RANK.url,{method:'POST',body:JSON.stringify(q),signal:c.signal,keepalive:!!keep}),j=await r.json();if(!j.ok)throw new Error(j.why||'server');return j;}finally{clearTimeout(t);}};
   const wrId=()=>[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,'0')).join('');
@@ -32,7 +32,7 @@
   /* 순위 불러오기. send면 마지막 점수를 올리면서 같이 받는다 */
   const wrLoad=async send=>{const g=wrw.game,e=wrEndOf[g],seq=++wrw.seq;wrw.step='board';wrw.busy=true;wrw.err='';wrw.send=!!(send&&e);wrw.data=wrw.sch=null;wrShow();
     try{const j=await wrCall(wrw.send?{t:'score',game:g,...wrMe(),score:e.score,ms:e.ms}:{t:'board',game:g,uid:S.rank?.uid});
-      if(send&&e){if(wrEndOf[g]===e)delete wrEndOf[g];sfx('perfect');if(RANK.school&&S.rank?.school)wrSchool(g,e,seq);}
+      if(send&&e){if(wrEndOf[g]===e)delete wrEndOf[g];wrf.at=0;sfx('perfect');if(RANK.school&&S.rank?.school)wrSchool(g,e,seq);}
       if(seq!==wrw.seq)return;wrw.data=j;}
     catch(x){if(seq!==wrw.seq)return;if(x.message==='taken'){wrw.edit=false;wrw.want=true;wrTaken(S.rank.nick);return;}wrw.err=x.message==='score'||x.message==='time'?'score':x.message==='busy'?'busy':'net';if(wrw.err==='score')delete wrEndOf[g];}
     wrw.busy=false;if(RANK.school&&wrw.tab!=='me'&&!wrw.err&&!wrw.sch)wrSchool(g);wrShow();wrBtns();};
@@ -51,7 +51,7 @@
   /* 별명을 정한 뒤: 처음이면 다음 단계로, 고치는 중이면 서버가 받아 준 다음에 바꾸고 순위표로 */
   const wrSaved=async()=>{const n=wrw.nick;wrw.took=null;if(!wrw.edit){setNick(n);if(RANK.school&&!S.rank.asked){wrw.step='level';wrShow();}else wrLoad(wrw.want);return;}
     wrw.step='board';wrw.busy=true;wrw.data=null;wrw.err='';wrShow();
-    try{await wrCall({t:'me',uid:S.rank.uid,nick:n});}catch(e){if(e.message==='taken')return wrTaken(n);wrw.note=LT('지금은 서버에 알리지 못했어요. 다음에 점수를 올릴 때 바뀌어요.','Could not save it on the server now. It will change next time you send a score.');}
+    try{await wrCall({t:'me',uid:S.rank.uid,nick:n});wrf.at=0;}catch(e){if(e.message==='taken')return wrTaken(n);wrw.note=LT('지금은 서버에 알리지 못했어요. 다음에 점수를 올릴 때 바뀌어요.','Could not save it on the server now. It will change next time you send a score.');}
     setNick(n);wrLoad(false);};
   /* 학교는 이 기기에만 적는다 */
   const wrPick=s=>{S.rank.school=s;S.rank.asked=true;save();wrLoad(!wrw.edit&&wrw.want);};
@@ -106,7 +106,7 @@
           ${b('renick',LT('별명 바꾸기','Change nickname'),'wrLink')}${RANK.school?b('reschool',LT('학교 바꾸기','Change school'),'wrLink'):''}${b('del',LT('내 기록 지우기','Delete my data'),'wrLink')}</div>`:''}`;}
     wrDlg.innerHTML=`<div class="wrHead"><h3 id="rankTit" tabindex="-1">${tit}</h3><button type="button" class="wrX" data-do="close" aria-label="${LT('닫기','Close')}">✕</button></div>${body}`;
     wrDlg.scrollTop=0;const f=$('#wrFind');if(f)f.oninput=()=>{wrw.find=f.value;$('#wrHits').innerHTML=wrFound();};(f||$('#rankTit')).focus();};
-  const WRDO={close:()=>wrDlg.close(),play:()=>{wrDlg.close();location.hash=wrw.game;},roll:()=>{wrw.nick=wrRoll();$('.wrNick').textContent=wrNick(wrw.nick);sfx('pop');},
+  const WRDO={close:()=>wrDlg.close(),play:()=>{if(wrDlg.matches(':modal'))wrDlg.close();location.hash=wrw.game;},roll:()=>{wrw.nick=wrRoll();$('.wrNick').textContent=wrNick(wrw.nick);sfx('pop');},
     nickok:()=>{S.rank=S.rank||{uid:wrId(),school:null,asked:false};wrSaved();},
     e:()=>{wrw.lv='e';wrw.step='region';wrShow();},m:()=>{wrw.lv='m';wrw.step='region';wrShow();},noschool:()=>wrPick(null),
     level:()=>{wrw.step='level';wrShow();},region:()=>{wrw.step='region';wrw.err='';wrShow();},reload:()=>wrRegion(wrw.reg),
@@ -114,7 +114,7 @@
     renick:()=>{wrw.edit=true;wrw.note='';wrw.took=null;wrw.nick=S.rank.nick;wrw.step='nick';wrShow();},reschool:()=>{wrw.edit=true;wrw.note='';wrw.step='level';wrShow();},
     del:()=>{wrw.step='del';wrw.note='';wrShow();},
     delok:async()=>{const uid=S.rank.uid;wrw.step='board';wrw.busy=true;wrw.data=null;wrShow();
-      try{await wrCall({t:'del',uid});delete S.rank;save();wrw.note=LT('모두 지웠어요.','All deleted.');}catch(e){wrw.note=LT('지우지 못했어요. 인터넷을 확인하고 다시 해 주세요.','Could not delete. Check your internet and try again.');}
+      try{await wrCall({t:'del',uid});wrf.at=0;delete S.rank;save();wrw.note=LT('모두 지웠어요.','All deleted.');}catch(e){wrw.note=LT('지우지 못했어요. 인터넷을 확인하고 다시 해 주세요.','Could not delete. Check your internet and try again.');}
       wrLoad(false);}};
   wrDlg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
     if(d.do)WRDO[d.do]();else if(d.game){if(d.game!==wrw.game){wrw.game=d.game;wrw.note='';wrLoad(false);}}else if(d.tab){wrw.tab=d.tab;if(d.tab!=='me'&&!wrw.busy&&!wrw.err&&(!wrw.sch||wrw.sch.err))wrSchool(wrw.game);wrShow();}else if(d.reg)wrRegion(+d.reg);
@@ -125,11 +125,24 @@
   for(const g in WRGAME){const v=$('#v-'+g),o=document.createElement('div'),r=document.createElement('div');
     o.className='wrOver';o.id='wrOver-'+g;o.innerHTML='<button class="btn" type="button"></button>';o.firstChild.onclick=()=>wrOpen(g,true);v.querySelector('canvas').after(o);
     r.className='wrRow';r.id='wrRow-'+g;r.innerHTML='<button class="btn ghost" type="button"></button>';r.firstChild.onclick=()=>wrOpen(g,false);v.querySelector('.stage').after(r);}
+  /* 메인 카드 왼쪽 아래에 이번 주 개인 1위와 학교 1위. 메인에 들어올 때 부르되 1분 안에는 다시 부르지 않는다(점수를 올렸으면 바로). 못 받으면 아무것도 안 보인다. 보내는 정보는 없다 */
+  const wrf={at:0,d:null};/* at 0 = 다시 받아야 함 */
+  const wrTop=()=>{for(const g in WRGAME){const a=$(`#v-home .card[href="#${g}"]`),d=rankOn()&&wrf.d?.[g],me=S.rank,sc=me?.school;a.querySelector('.top1')?.remove();
+    const row=(ic,lab,name,n,mine)=>`<span class="t1${mine?' mine':''}"><span role="img" aria-label="${lab}" title="${lab}">${ic}</span><b>${name}</b><i>${WRGAME[g](n)}</i></span>`;
+    const h=d?(d.p?row('👑',LT('이번 주 개인 1위','Top player this week'),wrNick(d.p.nick),d.p.score,me&&d.p.nick.join()===me.nick.join()):'')
+      +(RANK.school&&d.s?row('🏫',LT('이번 주 학교 1위','Top school this week'),wrEsc(d.s.name.replace(/등학교$|학교$/,'')),d.s.score,sc&&d.s.name===sc.name&&d.s.area===sc.area):''):'';
+    a.classList.toggle('ranked',!!h);a.classList.toggle('two',!!(d&&d.p&&d.s&&RANK.school));if(h)a.querySelector('.cap').insertAdjacentHTML('beforeend',`<span class="top1">${h}</span>`);}};
+  const wrFirst=async()=>{if(!rankOn()||Date.now()-wrf.at<6e4)return;wrf.at=Date.now();try{wrf.d=(await wrCall({t:'first'})).first;}catch(e){wrf.at=0;}wrTop();};
+  /* 순위 창에서 점수·별명·기록이 바뀌었으면 닫을 때 메인 카드도 새로 받는다 */
+  wrDlg.addEventListener('close',()=>{if(!wrf.at&&!$('#v-home').hidden)wrFirst();});
   let wrT=0;
   const rankStart=g=>{clearTimeout(wrT);delete wrEndOf[g];wrBtns();};
   /* 끝나는 순간 연달아 누르던 손가락이 버튼을 잘못 누르지 않게 1초 뒤에 보여 준다 */
   const rankEnd=(g,score,sec)=>{if(!rankOn()||score<1)return;const e={score:Math.floor(score),ms:Math.max(1,Math.ceil(sec*1000))};clearTimeout(wrT);wrT=setTimeout(()=>{wrEndOf[g]=e;wrBtns();},1000);};
   /* 맨 아래 "기록 지우기"를 누르면 번호표가 사라져 나중에 지울 수 없으니 서버 기록도 같이 지운다 */
   const rankForget=()=>{if(rankOn()&&S.rank)wrCall({t:'del',uid:S.rank.uid},true).catch(()=>{});};
-  $('#hiRank').onclick=()=>wrOpen(wrw.game||'rocket',false);
-  wrBtns();LANGCB.push(()=>{wrBtns();wrShow();});
+  $('#hiRank').onclick=()=>{location.hash='ranking';};
+  /* 랭킹 탭: 게임에서 뜨는 순위 창을 #v-ranking 안에 넣어 화면처럼 쓴다. 다른 화면으로 가면 닫고 제자리로 돌려놓는다 */
+  const wrTabs=v=>{$('#tabs').hidden=!rankOn()||v!=='home'&&v!=='ranking';for(const [q,k] of [['#tabHome','home'],['#tabRank','ranking']])v===k?$(q).setAttribute('aria-current','page'):$(q).removeAttribute('aria-current');};
+  const wrPage=v=>{wrTabs(v);const box=$('#v-ranking .band'),in_=wrDlg.parentNode===box;if(v==='ranking'){if(wrDlg.open)wrDlg.close();box.append(wrDlg);wrDlg.show();wrOpen(wrw.game||'rocket',false);}else if(in_){wrDlg.close();document.body.append(wrDlg);}};
+  wrBtns();LANGCB.push(()=>{wrBtns();wrShow();wrTop();});

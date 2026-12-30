@@ -44,11 +44,12 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--bl);outline-offset:
 .hlogo svg{width:.9em;height:.9em}
 .hbar .langBtn{position:absolute;top:50%;right:max(5vw,16px);transform:translateY(-50%);margin:0;display:inline-block;min-height:34px;padding:0 12px;font-size:15px}
 .hbar .langBtn:active{transform:translate(2px,calc(-50% + 2px))}
-.fbar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--bg);border-top:2px solid var(--line);text-align:center;color:var(--mute);font-size:13px;line-height:1.5;padding:8px 12px calc(6px + env(safe-area-inset-bottom));transform:translateY(110%);transition:transform .22s ease;box-shadow:0 -2px 10px rgba(0,0,0,.12)}
-.fbar.on{transform:none}
-.fbar p{margin:2px 0}
-.fbar .ftCoffee{padding:5px 14px;font-size:14px}
-@media(prefers-reduced-motion:reduce){.hbar,.fbar{transition:none}}
+/* 메인과 랭킹 화면 아래에 늘 붙어 있는 탭. 게임 화면에는 없다 */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;justify-content:center;gap:10px;padding:8px 14px calc(8px + env(safe-area-inset-bottom));background:var(--bg);border-top:2px solid var(--line);box-shadow:0 -2px 10px rgba(0,0,0,.12)}
+.tabs a{flex:1;max-width:220px;min-height:48px;display:flex;align-items:center;justify-content:center;gap:8px;border:3px solid transparent;border-radius:16px;color:var(--mute);font:20px/1 Jua,sans-serif;text-decoration:none}.tabs b{font-weight:400}
+.tabs [aria-current]{background:var(--ye);border-color:#1b1a17;color:#1b1a17}
+#v-home,#v-ranking{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
+@media(prefers-reduced-motion:reduce){.hbar{transition:none}}
 
 @media(max-width:760px){#langBtn{position:static;display:block;margin:-8px 0 6px auto;min-height:34px;padding:0 12px;font-size:15px}}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:clamp(24px,4vw,44px)}
@@ -57,7 +58,6 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--bl);outline-offset:
 .card:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #1b1a17}
 .card .cap{order:1;flex:0 0 44%;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:10px 6px 10px 18px;min-width:0}
 .card .art{order:2;flex:1;display:block;border-left:3px solid #1b1a17;min-width:0;position:relative}
-.card .rel{position:absolute;right:8px;bottom:8px;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.88);border:2px solid #1b1a17;font-family:Jua,sans-serif;font-size:12px;color:#1b1a17;line-height:1.4}
 .card .newb{align-self:flex-start;padding:1px 9px;border-radius:999px;background:#ff3b5c;color:#fff;border:2px solid #1b1a17;font-family:Jua,sans-serif;font-size:15px;box-shadow:2px 2px 0 #1b1a17;animation:newPulse 1.6s ease-in-out infinite}
 @keyframes newPulse{50%{transform:scale(1.08)}}
 @media(prefers-reduced-motion:reduce){.card .newb{animation:none}}
@@ -74,7 +74,6 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--bl);outline-offset:
 .foot .ftGuide{font-size:13px;max-width:900px;margin:10px auto}.foot .ftGuide a{color:inherit}
 .foot .ftDad{margin:12px 0;font-family:Jua,sans-serif;font-size:20px;color:var(--ink)}
 .ftClr.warn{color:light-dark(#c92a2a,#ff8787);font-weight:700}
-.ftCoffee{display:inline-block;padding:8px 16px;border:2px solid var(--ink);border-radius:999px;background:#ffdd00;color:#1b1a17;font-weight:700;text-decoration:none;min-height:32px}.ftCoffee:hover{transform:translateY(-1px)}
 .top{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .shareBtn{margin-left:auto;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border:3px solid #1b1a17;border-radius:999px;background:#7ee0a1;color:#1b1a17;font-family:Jua,sans-serif;font-size:17px;box-shadow:3px 3px 0 #1b1a17;cursor:pointer}
 .btl .shareBtn{min-height:36px;padding:0 12px;font-size:14px;margin-left:8px}

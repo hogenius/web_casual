@@ -1,5 +1,6 @@
 /* 솔캣 놀이터 이번 주 랭킹 서버 (Cloudflare Worker + D1). 규칙은 tools/specs/ranking.md
    POST / 하나로 받는다. 본문은 JSON, 종류 t:
+     first  {}                            게임마다 이번 주 개인 1위와 학교 1위 (메인 카드용)
      board  {game, uid?}                  개인 순위표 보기
      score  {game, uid, nick, score, ms}  점수 올리고 개인 순위표 받기
      me     {uid, nick}                   별명 바꾸기
@@ -77,6 +78,19 @@ async function schools(db, game, week, id) {
   return out;
 }
 
+/* 게임마다 1위 한 줄씩. 학교는 초등·중학교 가운데 합계가 더 큰 곳, 순위표와 같이 MIN판이 모인 곳만 */
+async function firsts(db, week, sch) {
+  const out = {}, ks = Object.keys(GAMES);
+  const rs = await db.batch(ks.flatMap(g => [
+    db.prepare('SELECT s.score,p.nick FROM score s JOIN player p ON p.uid=s.uid WHERE s.week=? AND s.game=? ORDER BY s.score DESC,s.at LIMIT 1').bind(week, g),
+    ...['e', 'm'].map(lv => db.prepare('SELECT school,total FROM school WHERE week=? AND game=? AND lv=? AND plays>=? ORDER BY total DESC,school LIMIT 1').bind(week, g, lv, MIN))]));
+  ks.forEach((g, i) => {
+    const [p, e, m] = rs.slice(i * 3, i * 3 + 3).map(r => r.results[0]), s = sch ? (m && (!e || m.total > e.total) ? m : e) : null;
+    out[g] = {p: p ? {nick: p.nick.split('.').map(Number), score: p.score} : null, s: s ? {name: school(s.school)?.name ?? '', area: school(s.school)?.area ?? '', score: s.total} : null};
+  });
+  return {week, first: out};
+}
+
 async function handle(q, env, now) {
   const db = env.DB, week = weekOf(now);
   if (q.t === 'del') {
@@ -85,6 +99,7 @@ async function handle(q, env, now) {
     return {ok: true};
   }
   if (q.t === 'me') { await profile(db, q, week); return {ok: true}; }
+  if (q.t === 'first') return {ok: true, ...await firsts(db, week, env.SCHOOL === '1')};
   need(Object.hasOwn(GAMES, q.game), 'game');
   if (q.t === 'board') return {ok: true, ...await board(db, q.game, week, typeof q.uid === 'string' ? q.uid : null)};
   const real = () => need(int(q.score, 1, 1e7) && int(q.ms, 1, 36e5) && q.score <= GAMES[q.game] * q.ms / 1000 + 40, 'score');
@@ -126,7 +141,7 @@ export default {
       need(text.length <= 600, 'size');
       let q; try { q = JSON.parse(text); } catch { throw new Bad('json'); }
       need(q && typeof q === 'object', 'json');
-      if (q.t !== 'board' && q.t !== 'school') {
+      if (!['board', 'school', 'first'].includes(q.t)) {
         await limit(env.LIM_WRITE, ip);
         /* 학교에 더하기는 번호표가 없으니 한곳에서 한 학교로 보내는 수를 센다 */
         if (q.t === 'cheer') await limit(env.LIM_SCH, ip + ' ' + String(q.school).slice(0, 8)); else await limit(env.LIM_ME, String(q.uid).slice(0, 32));

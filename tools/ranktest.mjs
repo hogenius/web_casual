@@ -53,7 +53,10 @@ await score(200, 60, {school: E[0]}); await call({t: 'me', uid: uid(200), nick: 
 const cols = t => env.DB.raw.prepare(`SELECT name FROM pragma_table_info('${t}')`).all().map(x => x.name);
 is('사람 줄에 학교 칸이 없음', [cols('player'), cols('score')], [['uid', 'nick', 'seen'], ['week', 'game', 'uid', 'score', 'at']]); is('학교 줄에 사람이나 시각 칸이 없음', cols('school'), ['week', 'game', 'school', 'lv', 'total', 'plays']);
 is('개인 순위표에 학교가 없음', Object.keys(await call({t: 'board', game: 'hammer'})).sort(), ['me', 'ok', 'top', 'week']);
-env.SCHOOL = '0'; is('끄면 안 됨', [(await cheer(E[0], 10)).why, (await look(E[0])).why], ['off', 'off']); env.SCHOOL = '1';
+r = await call({t: 'first'}); { const b = await call({t: 'board', game: 'hammer'}), s = await look(null); is('게임마다 개인 1위', [r.first.hammer.p, r.first.rocket], [{nick: b.top[0].nick, score: b.top[0].score}, {p: null, s: null}]);
+  is('학교 1위는 초·중 가운데 큰 곳', r.first.run.s, (({name, area, score}) => ({name, area, score}))(s.m[0].score > s.e[0].score ? s.m[0] : s.e[0])); is('1위 응답에 번호표가 없음', !/uid|0{8}/.test(JSON.stringify(r))); }
+for (let i = 0; i < 9; i++) await cheer(E[7], 10, {game: 'rocket'}); is('10판 전에는 학교 1위도 숨김', (await call({t: 'first'})).first.rocket.s, null);
+env.SCHOOL = '0'; is('학교를 끄면 학교 1위도 없음', (await call({t: 'first'})).first.run.s, null); is('끄면 안 됨', [(await cheer(E[0], 10)).why, (await look(E[0])).why], ['off', 'off']); env.SCHOOL = '1';
 await call({t: 'del', uid: uid(1)}); is('내 기록 지우기', ['player', 'score'].map(t => env.DB.raw.prepare(`SELECT COUNT(*) n FROM ${t} WHERE uid=?`).get(uid(1)).n), [0, 0]);
 now += 7 * 864e5; r = await call({t: 'board', game: 'hammer', uid: uid(2)}); is('다음 주는 새로 시작', [r.top, r.me, r.week], [[], null, '2027-01-04']);
 is('학교도 다음 주는 새로 시작', (await look(E[0])).my, {lv: 'e', wait: 10});
