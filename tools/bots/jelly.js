@@ -14,6 +14,8 @@ async T => {
   let a = X(); T.tap('#jlL'); ok('왼쪽 버튼', X() === a - 1); T.tap('#jlR'); ok('오른쪽 버튼', X() === a);
   T.key('ArrowLeft'); ok('왼쪽 키', X() === a - 1); T.key('ArrowRight'); ok('오른쪽 키', X() === a);
   let c = C(); T.tap('#jlT'); ok('돌리기 버튼', C() !== c); c = C(); T.key('ArrowUp'); ok('돌리기 키', C() !== c); c = C(); T.tap('#jlCv', .5, .5); ok('톡 눌러 돌리기', C() !== c);
+  /* ㄴ 모양(왼쪽 위·왼쪽 아래·오른쪽 아래)을 시계 반대로 돌리면 모서리가 왼쪽 아래에서 오른쪽 아래로 간다 */
+  ev('Object.assign(jl.p,{c:[[0,0],[0,1],[1,1]],x:4,y:0}),1'); T.tap('#jlT'); ok('시계 반대 방향', ev('[...jl.p.c].map(String).sort().join(" ")') === '0,1 1,0 1,1');
   a = X(); cv('pointerdown', .5, .5); cv('pointermove', .6, .5); cv('pointermove', .7, .5); cv('pointerup', .7, .5); ok('끌어 옮기기', X() > a); c = C(); ok('끌 때 안 돌아감', C() === c);
   a = ev('jl.p.y'); T.key('ArrowDown'); ok('아래 키', ev('jl.p.y') === a + 1);
   let n = ev('jl.num'); cv('pointerdown', .5, .4); T.frame(); cv('pointermove', .5, .6); cv('pointerup', .5, .6); play(); ok('휙 내리기', ev('jl.num') === n + 1);

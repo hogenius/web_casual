@@ -18,7 +18,7 @@
     hold:null,drag:null,eat:null,fallT:0,moved:null,wob:null,pops:[],endT:-9999,nb:false};
   /* --- 규칙 (판을 받아 판을 돌려주는 함수들) --- */
   const jlSize=c=>[Math.max(...c.map(q=>q[0]))+1,Math.max(...c.map(q=>q[1]))+1];
-  const jlRot=c=>{const h=jlSize(c)[1];return c.map(([x,y])=>[h-1-y,x]);};
+  const jlRot=c=>{const w=jlSize(c)[0];return c.map(([x,y])=>[y,w-1-x]);};/* 시계 반대 방향 */
   const jlFits=(g,c,x,y)=>c.every(([a,b])=>{const X=x+a,Y=y+b;return X>=0&&X<JLN&&Y<JLN&&(Y<0||!g[Y*JLN+X]);});
   const jlLumps=g=>{const ids=Array(100).fill(0);let n=0;
     for(let k=0;k<100;k++){if(!g[k]||ids[k])continue;n++;const st=[k];ids[k]=n;
