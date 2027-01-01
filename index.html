@@ -1626,7 +1626,7 @@ body.bfull{overflow:hidden}
 <section id="v-block" hidden>
 <div class="band wrap">
 <div class="top"><a class="back" href="#" data-en="← Playground">← 놀이터</a><h2 data-en="Block Fill">블록 채우기</h2></div>
-<p class="lead" data-en="Drag one of the three blocks below onto the 8×8 board. Fill a whole row or column and it disappears for points. Clear lines in a row for a combo! When there’s no room for the blocks left, the game ends.">아래 블록 3개 중 하나를 끌어서 8×8 판에 놓아요. 가로나 세로 한 줄을 꽉 채우면 줄이 사라지고 점수를 받아요. 계속 줄을 지우면 연속 점수! 남은 블록을 놓을 자리가 없으면 끝나요.</p>
+<p class="lead" data-en="Drag a block below onto the board. Tap it to turn it. Fill a whole row or column to clear it! When nothing fits, the game ends.">아래 블록을 끌어서 판에 놓아요. 톡 누르면 돌아가요. 가로나 세로 한 줄을 꽉 채우면 사라져요! 놓을 자리가 없으면 끝나요.</p>
 <div class="stage">
 <div class="chBox"><canvas id="bkCv"></canvas></div>
 <div class="panel">
@@ -3956,7 +3956,8 @@ function start(data){
 
   /* ===== 블록 채우기 =====
      8×8 판에 아래 블록 3개를 하나씩 끌어다 놓는다. 가로나 세로 한 줄이 꽉 차면 그 줄이 사라진다(가로·세로 동시도 됨).
-     3개를 다 놓으면 새로 3개가 나온다. 남은 블록 중 놓을 자리가 있는 게 하나도 없으면 끝.
+     아래 블록을 끌지 않고 톡 누르면 시계 반대 방향으로 한 번 돈다.
+     3개를 다 놓으면 새로 3개가 나온다. 남은 블록을 돌려 봐도 놓을 자리가 하나도 없으면 끝.
      점수: 놓은 칸 수 + 줄 보너스 10×n(n+1)/2 (1줄 10, 2줄 30, 3줄 60, 4줄 100 …) × 연속(줄을 지운 놓기가 이어지면 ×2, ×3 …, 못 지우면 끊김).
      판을 싹 비우면 +300. 새 블록 3개를 뽑을 때 판에 놓을 수 있는 게 하나도 없으면, 놓을 수 있는 모양으로 하나를 바꿔 준다.
      손가락으로 끌 때는 블록이 손가락 위로 떠서 가려지지 않게 한다(마우스는 커서 가운데). */
@@ -3988,11 +3989,13 @@ function start(data){
   const bk={g:[],tray:[],score:0,combo:0,lines:0,over:false,endT:0,drag:null,fx:[],pops:[],sure:0};
   const bkFits=(c,gx,gy)=>c.every(([x,y])=>{const a=gx+x,b=gy+y;return a>=0&&b>=0&&a<BN&&b<BN&&!bk.g[b*BN+a];});
   const bkAny=c=>{for(let y=0;y<BN;y++)for(let x=0;x<BN;x++)if(bkFits(c,x,y))return true;return false;};
+  const bkTurn=c=>{const w=bkDim(c)[0];return c.map(([x,y])=>[y,w-1-x]);};/* 시계 반대 방향 */
+  const bkAnyT=c=>{for(let i=0;i<4;i++){if(bkAny(c))return true;c=bkTurn(c);}return false;};/* 돌려서라도 놓을 수 있나 */
   const bkRnd=a=>a[Math.floor(Math.random()*a.length)];
   const bkDeal=()=>{const o=Math.floor(Math.random()*BKCOL.length);bk.tray=[0,1,2].map(i=>({c:bkRnd(BKSH),col:BKCOL[(o+i*2)%BKCOL.length]}));
-    if(!bk.tray.some(p=>bkAny(p.c))){const ok=BKSH.filter(bkAny);if(ok.length)bkRnd(bk.tray).c=bkRnd(ok);}};
+    if(!bk.tray.some(p=>bkAnyT(p.c))){const ok=BKSH.filter(bkAny);if(ok.length)bkRnd(bk.tray).c=bkRnd(ok);}};
   let bkEndInfo=null;
-  const bkHello=()=>{$('#bkMsg').textContent=LT('아래 블록을 끌어서 판에 놓아요. 한 줄을 꽉 채우면 사라져요!','Drag a block from below onto the board. Fill a whole line to clear it!');};
+  const bkHello=()=>{$('#bkMsg').textContent=LT('끌어서 놓고, 톡 누르면 돌아가요!','Drag a block onto the board. Tap it to turn it!');};
   const bkEndSay=()=>{if(!bkEndInfo)return;$('#bkMsg').textContent=LT(`더 놓을 자리가 없어요. ${bk.score}점, 지운 줄 ${bk.lines}개.`,`No room left. ${bk.score} pts, ${bk.lines} lines cleared.`)
       +(bkEndInfo.nb?LT(' 새 최고 기록!',' New best!'):'');};
   const bkPaint=()=>{$('#bkScore').textContent=bk.score;$('#bkLines').textContent=LT(`🧹 지운 줄 ${bk.lines}개`,`🧹 Lines ${bk.lines}`);
@@ -4019,7 +4022,7 @@ function start(data){
     else{bk.combo=0;sfx('place');}
     bk.score+=pts;
     if(bk.tray.every(v=>!v))bkDeal();
-    if(!bk.tray.some(q=>q&&bkAny(q.c)))bkEnd();
+    if(!bk.tray.some(q=>q&&bkAnyT(q.c)))bkEnd();else if(!bk.tray.some(q=>q&&bkAny(q.c)))$('#bkMsg').textContent=LT('아래 블록을 톡 눌러 돌리면 놓을 자리가 있어요!','Tap a block below to turn it. Then it will fit!');else bkHello();
     bkPaint();};
   /* 끌기 */
   const bkPt=e=>{const r=bkCv.getBoundingClientRect();return [(e.clientX-r.left)*BW/r.width,(e.clientY-r.top)*BH/r.height];};
@@ -4030,9 +4033,11 @@ function start(data){
     if(bk.over){if(performance.now()-bk.endT>900)bkNewGame();return;}
     const [x,y]=bkPt(e);if(y<BTY-12)return;const i=Math.max(0,Math.min(2,Math.floor(x/(BW/3)))),p=bk.tray[i];if(!p)return;
     try{bkCv.setPointerCapture(e.pointerId);}catch(_){}
-    const h=bkDim(p.c)[1];bk.drag={i,x,y,id:e.pointerId,lift:e.pointerType==='mouse'?-h*BC/2:64};sfx('pop');});
-  bkCv.addEventListener('pointermove',e=>{const d=bk.drag;if(!d||e.pointerId!==d.id)return;e.preventDefault();[d.x,d.y]=bkPt(e);});
-  bkCv.addEventListener('pointerup',e=>{const d=bk.drag;if(!d||e.pointerId!==d.id)return;[d.x,d.y]=bkPt(e);const s=bkSnap(d);bk.drag=null;if(s)bkPlace(d.i,s[0],s[1]);});
+    const h=bkDim(p.c)[1];bk.drag={i,x,y,sx:x,sy:y,on:false,id:e.pointerId,lift:e.pointerType==='mouse'?-h*BC/2:64};sfx('pop');});
+  bkCv.addEventListener('pointermove',e=>{const d=bk.drag;if(!d||e.pointerId!==d.id)return;e.preventDefault();[d.x,d.y]=bkPt(e);if(Math.hypot(d.x-d.sx,d.y-d.sy)>12)d.on=true;});
+  bkCv.addEventListener('pointerup',e=>{const d=bk.drag;if(!d||e.pointerId!==d.id)return;[d.x,d.y]=bkPt(e);bk.drag=null;
+    if(!d.on&&Math.hypot(d.x-d.sx,d.y-d.sy)<=12){const q=bk.tray[d.i];q.c=bkTurn(q.c);return;}
+    const s=bkSnap(d);if(s)bkPlace(d.i,s[0],s[1]);});
   bkCv.addEventListener('pointercancel',e=>{if(bk.drag&&e.pointerId===bk.drag.id)bk.drag=null;});
   bkCv.addEventListener('contextmenu',e=>e.preventDefault());
   $('#bkNew').onclick=()=>{if(bk.over||!bk.score||bk.sure>performance.now()){bkNewGame();sfx('start');return;}
@@ -4044,7 +4049,7 @@ function start(data){
   const bkFit=()=>{const r=bkCv.getBoundingClientRect();if(!r.width)return;const d=Math.min(3,window.devicePixelRatio||1);
     bkCv.width=Math.round(r.width*d);bkCv.height=Math.round(r.height*d);bkX.setTransform(bkCv.width/BW,0,0,bkCv.height/BH,0,0);};
   window.addEventListener('resize',bkFit);
-  const bkDraw=()=>{const x=bkX,d=bk.drag,p=d&&bk.tray[d.i],s=d&&bkSnap(d);
+  const bkDraw=()=>{const x=bkX,d=bk.drag?.on?bk.drag:null,p=d&&bk.tray[d.i],s=d&&bkSnap(d);
     x.fillStyle='#ffe9a8';x.fillRect(0,0,BW,BH);
     x.fillStyle='#fff6e0';x.fillRect(BX-6,BY-6,BN*BC+12,BN*BC+12);x.strokeStyle='#1b1a17';x.lineWidth=4;x.strokeRect(BX-6,BY-6,BN*BC+12,BN*BC+12);
     /* 놓을 자리 미리 보기: 그림자 + 이번에 지워질 줄은 블록 색으로 */
@@ -4060,7 +4065,7 @@ function start(data){
       x.globalAlpha=1-q;bkCell(x,px,py,z,q<.25?'#fff':f.col);x.globalAlpha=1;}
     /* 블록 칸 */
     x.fillStyle='#fff3cf';x.fillRect(BX-6,BTY,BN*BC+12,BH-BTY-12);x.strokeStyle='#1b1a17';x.lineWidth=3;x.strokeRect(BX-6,BTY,BN*BC+12,BH-BTY-12);
-    for(let i=0;i<3;i++){const q=bk.tray[i];if(!q||(d&&d.i===i))continue;const [cx,cy]=bkSlot(i),[w,h]=bkDim(q.c),ok=!bk.over&&bkAny(q.c);
+    for(let i=0;i<3;i++){const q=bk.tray[i];if(!q||(d&&d.i===i))continue;const [cx,cy]=bkSlot(i),[w,h]=bkDim(q.c),ok=!bk.over&&bkAnyT(q.c);
       x.globalAlpha=ok?1:.35;for(const [a,b] of q.c)bkCell(x,cx-w*BTC/2+a*BTC,cy-6-h*BTC/2+b*BTC,BTC,q.col);x.globalAlpha=1;}
     if(d){const [l,t]=bkTL(d);x.globalAlpha=.95;for(const [a,b] of p.c)bkCell(x,l+a*BC,t+b*BC,BC,p.col);x.globalAlpha=1;}
     x.textAlign='center';x.textBaseline='middle';
