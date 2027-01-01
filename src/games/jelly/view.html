@@ -1,0 +1,17 @@
+<section id="v-jelly" hidden>
+<div class="band wrap">
+<div class="top"><a class="back" href="#" data-en="← Playground">← 놀이터</a><h2 data-en="Solcat Jelly Stack">솔캣 젤리 쌓기</h2></div>
+<p class="lead" data-en="Slide to move the jelly, tap to turn it, flick down to drop it. Fill a row and Solcat eats it! (Computer: arrow keys, Space to drop, C for a Yum Chance)">판을 좌우로 끌면 옮기고, 톡 누르면 돌리고, 아래로 휙 밀면 바로 내려요. 한 줄이 꽉 차면 솔캣이 먹어요! (컴퓨터: 방향키, 스페이스는 내리기, C는 냠냠 찬스)</p>
+<div class="stage">
+<div class="chBox"><canvas id="jlCv"></canvas>
+<div class="jlPad"><button id="jlL" type="button">◀</button><button id="jlT" type="button">↻</button><button id="jlR" type="button">▶</button><button id="jlD" type="button">⬇</button></div>
+<button class="jlYum" id="jlYum" type="button"></button></div>
+<div class="panel">
+<div class="chStat"><span data-en="Score">점수</span><span class="big" id="jlScore">0</span></div>
+<div class="chStat"><span id="jlLines"></span><span id="jlBest" style="font-size:16px;color:var(--mute)"></span></div>
+<p class="cmsg" id="jlMsg" aria-live="polite"></p>
+<div class="row"><button class="btn" id="jlGo" type="button"></button><button class="btn ghost" type="button" data-snd></button></div>
+</div>
+</div>
+</div>
+</section>

@@ -1,0 +1,8 @@
+#jlCv{width:100%;aspect-ratio:480/540;display:block;border:3px solid #1b1a17;border-radius:18px;touch-action:none;box-shadow:5px 5px 0 #1b1a17;background:#ffe0ec;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.jlPad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.jlPad button,.jlYum{min-height:58px;border:3px solid #1b1a17;border-radius:16px;font-family:Jua,sans-serif;font-size:26px;color:#1b1a17;background:#fff3cf;box-shadow:3px 3px 0 #1b1a17;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+#jlT{background:#bfe8ff}#jlD{background:var(--ye)}
+.jlPad button.on{transform:translate(2px,2px);box-shadow:1px 1px 0 #1b1a17}
+.jlYum{width:100%;min-height:50px;margin-top:10px;font-size:20px;background:#ff9eb5;touch-action:manipulation}.jlYum:disabled{background:#e6e1d6;color:#6b665c;box-shadow:none}
+#v-jelly.pcFit .chBox{max-width:max(400px,calc((100vh - 232px)*.889))}
+@media(max-width:720px){#v-jelly .stage{gap:12px}#v-jelly .stage>.panel{padding:10px 14px;order:-1}#v-jelly .chStat .big{font-size:30px}#v-jelly .lead{margin-bottom:10px;font-size:15px}#v-jelly .cmsg{min-height:1.5em;margin:6px 0}}

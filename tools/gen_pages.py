@@ -176,6 +176,15 @@ PAGES = {
   good=['떨어지는 물체의 속도와 거리를 보고 "언제 움직일지" 판단하는 타이밍 감각을 길러요.',
         '연타로 연료를 채우는 짧은 순간에 손가락 순발력도 쓸 수 있어요.'],
   tip='처음엔 연료를 조금만 넣고 천천히 감을 익혀 보세요. 운석이 로켓 바로 옆을 다 지나간 다음에 줄을 옮기세요. 다음 줄을 미리 보고 어느 칸이 비는지 생각해 두면 훨씬 오래 날 수 있어요.'),
+ 'jelly': dict(
+  desc='말랑한 젤리를 돌려 유리그릇에 쌓는 퍼즐. 가로줄이 꽉 차면 솔캣이 먹고, 같은 색끼리 붙은 젤리가 떨어지며 연쇄가 생겨요.',
+  how=['그릇 위에서 젤리가 하나씩 내려와요. 화면을 좌우로 끌면 옮기고, 톡 누르면 돌리고, 아래로 휙 밀면 바로 내려가요. 판 아래 버튼으로도 할 수 있어요.',
+       '가로 열 칸이 꽉 차면 솔캣이 그 줄을 냠냠 먹어요. 색은 달라도 괜찮아요. 한 번에 여러 줄을 채우면 점수가 더 커요.',
+       '같은 색 젤리는 닿으면 한 덩어리로 붙어요. 줄이 사라져 받침이 없어진 덩어리는 통째로 아래로 떨어지고, 그래서 또 한 줄이 차면 연쇄 점수를 받아요.',
+       '줄을 8개 먹을 때마다 냠냠 찬스가 하나 생겨요. 쓰면 맨 아래 두 줄을 먹어 줘요. 줄을 많이 먹을수록 젤리가 커지고 빨리 내려와요. 새 젤리가 들어올 자리가 없으면 끝나요. 컴퓨터는 방향키로 옮기고 돌리고, 스페이스로 바로 내리고, C로 냠냠 찬스를 써요.'],
+  good=['모양을 머릿속으로 돌려 보며 공간을 그려 보는 힘을 길러요.',
+        '다음에 올 젤리까지 보고 자리를 남겨 두며 미리 계획하는 힘을 길러요.'],
+  tip='빈칸을 덮지 않게 바닥부터 평평하게 쌓아요. 같은 색을 나란히 붙여 두면 줄이 사라질 때 함께 떨어져서 연쇄가 잘 생겨요.'),
  'legs': dict(
   desc='다리가 저린 솔캣의 균형을 잡아 주는 3D 놀이. 좌우로 밀어 똑바로 세우고, 부엌에서 식혜를 받아 흘리지 않고 돌아와요.',
   how=['할머니가 식혜를 가져오라고 하셔서, 오래 앉아 있던 솔캣이 일어나요. 화면을 누른 채 왼쪽이나 오른쪽으로 밀면 솔캣이 그쪽으로 몸을 기울여요. 기우는 쪽의 반대로 밀어 균형을 잡아 주세요.',
@@ -468,7 +477,7 @@ PAGES = {
   tip='여러 개가 한 줄로 날아올 때 길게 한 번에 그으면 콤보 점수를 노릴 수 있어요.'),
 }
 
-ORDER = ['legs', 'yarn', 'ring', 'room', 'tree', 'piano', 'basket', 'camp', 'firefly', 'fishing', 'horn', 'snow', 'rocket', 'hammer', 'bus', 'elevator', 'riddle', 'proverb', 'idiom', 'juice', 'road', 'paint', 'burger', 'gate', 'plane', 'kick', 'find', 'block', 'stack', 'run', 'poop', 'pack', 'chop', 'word', 'clock', 'gugu', 'ramen', 'acorn', 'kitchen', 'battle', 'grill',
+ORDER = ['jelly', 'legs', 'yarn', 'ring', 'room', 'tree', 'piano', 'basket', 'camp', 'firefly', 'fishing', 'horn', 'snow', 'rocket', 'hammer', 'bus', 'elevator', 'riddle', 'proverb', 'idiom', 'juice', 'road', 'paint', 'burger', 'gate', 'plane', 'kick', 'find', 'block', 'stack', 'run', 'poop', 'pack', 'chop', 'word', 'clock', 'gugu', 'ramen', 'acorn', 'kitchen', 'battle', 'grill',
          'bungeo', 'money', 'rope', 'lunch', 'pizza', 'time', 'fart']
 
 
