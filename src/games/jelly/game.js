@@ -1,5 +1,5 @@
   /* ===== 솔캣 젤리 쌓기 =====
-     떨어지는 젤리(2~5칸 한 덩어리)를 옮기고 돌려 10×10 유리그릇에 쌓는다. 가로줄이 꽉 차면 솔캣이 먹는다.
+     떨어지는 젤리(네 칸 한 덩어리)를 옮기고 돌려 10×10 유리그릇에 쌓는다. 가로줄이 꽉 차면 솔캣이 먹는다.
      같은 색은 닿으면 한 덩어리로 붙고, 줄이 사라지면 받침을 잃은 덩어리가 덩어리째 떨어져 연쇄가 생긴다.
      판 jl.g[y*10+x] = 0(빈칸) 또는 색 번호+1. 차례 jl.ph: play(내려오는 중) → eat(먹는 중) → fall(떨어지는 중) → play … over(끝)
      숫자는 tools/specs/jelly.md */
@@ -8,13 +8,9 @@
   const JLCOL=['#ff7f9f','#ffd23f','#6cc6f5','#8fd96b','#b99cff'];
   const JLPT=[0,100,250,450,700],JLLOCK=.45,JLEAT=.45,JLFALL=.05;
   const jlTick=()=>Math.max(.22,.75-.06*Math.floor(jl.lines/10));
-  /* 모양: 줄 수가 min을 넘으면 나오고, w만큼 자주 나온다 */
-  const JLSH=[
-    {min:0,w:3,c:[[0,0],[1,0]]},{min:0,w:3,c:[[0,0],[1,0],[2,0]]},{min:0,w:4,c:[[0,0],[0,1],[1,1]]},
-    {min:5,w:3,c:[[0,0],[1,0],[0,1],[1,1]]},{min:5,w:3,c:[[0,0],[0,1],[1,1],[2,1]]},{min:5,w:3,c:[[2,0],[0,1],[1,1],[2,1]]},
-    {min:15,w:1.5,c:[[0,0],[1,0],[0,1],[1,1],[2,1]]},{min:15,w:1.5,c:[[1,0],[2,0],[0,1],[1,1],[2,1]]},
-    {min:15,w:1,c:[[0,0],[2,0],[0,1],[1,1],[2,1]]},{min:15,w:1,c:[[0,0],[0,1],[0,2],[1,2],[2,2]]}];
-  const jl={g:Array(100).fill(0),ids:null,ph:'idle',p:null,next:null,score:0,lines:0,chain:0,yum:0,tick:0,lock:0,resets:0,low:0,num:0,
+  /* 모양: 네 칸을 이은 일곱 가지가 고루 나온다(2027-01-01 사용자 요청). 색은 모양과 상관없이 섞인다 */
+  const JLSH=[[[0,0],[1,0],[2,0],[3,0]],[[0,0],[1,0],[0,1],[1,1]],[[1,0],[0,1],[1,1],[2,1]],[[0,0],[0,1],[1,1],[2,1]],[[2,0],[0,1],[1,1],[2,1]],[[1,0],[2,0],[0,1],[1,1]],[[0,0],[1,0],[1,1],[2,1]]];
+  const jl={g:Array(100).fill(0),ids:null,ph:'idle',p:null,next:null,score:0,lines:0,chain:0,yum:0,tick:0,lock:0,resets:0,low:0,num:0,last:-1,
     hold:null,drag:null,eat:null,fallT:0,moved:null,wob:null,pops:[],endT:-9999,nb:false};
   /* --- 규칙 (판을 받아 판을 돌려주는 함수들) --- */
   const jlSize=c=>[Math.max(...c.map(q=>q[0]))+1,Math.max(...c.map(q=>q[1]))+1];
@@ -32,8 +28,8 @@
     return mv.size?mv:null;};
   const jlFullRows=g=>{const r=[];for(let y=0;y<JLN;y++)if(g.slice(y*JLN,y*JLN+JLN).every(v=>v))r.push(y);return r;};
   /* --- 진행 --- */
-  const jlDeal=()=>{const a=JLSH.filter(s=>jl.lines>=s.min);let r=Math.random()*a.reduce((n,s)=>n+s.w,0),s=a[0];for(const q of a){s=q;r-=q.w;if(r<=0)break;}
-    let c=s.c;for(let i=Math.floor(Math.random()*4);i>0;i--)c=jlRot(c);return {c,col:1+Math.floor(Math.random()*(jl.lines>=20?5:4))};};
+  const jlDeal=()=>{let i;do i=Math.floor(Math.random()*7);while(i===jl.last);jl.last=i;/* 같은 모양이 잇달아 나오지 않게 */
+    return {c:JLSH[i],col:1+Math.floor(Math.random()*(jl.lines>=20?5:4))};};
   const jlNext=()=>{const p=jl.next;jl.next=jlDeal();const [w,h]=jlSize(p.c);p.x=Math.floor((JLN-w)/2);p.y=1-h;p.vx=p.x;p.vy=p.y-.6;
     Object.assign(jl,{p,ph:'play',tick:0,lock:0,resets:0,low:p.y,num:jl.num+1});if(!jlFits(jl.g,p.c,p.x,p.y))jlEnd();};
   const jlGround=()=>!jlFits(jl.g,jl.p.c,jl.p.x,jl.p.y+1);
@@ -67,7 +63,7 @@
     const y=$('#jlYum'),left=8-jl.lines%8;y.disabled=!jlOn()||!jl.yum;y.textContent=jl.yum?LT(`😋 냠냠 찬스 ${jl.yum}개 · 아래 두 줄 먹기`,`😋 Yum Chance ×${jl.yum} · eat 2 bottom rows`):LT(`냠냠 찬스까지 ${left}줄`,`${left} more ${left===1?'row':'rows'} to a Yum Chance`);
     $('#jlMsg').textContent=jl.ph==='over'?LT(`솔캣이 배불러요! ${jl.score}점, 먹은 줄 ${jl.lines}개.`,`Solcat is full! ${jl.score} pts, ${jl.lines} rows.`)+(jl.nb?LT(' 새 최고 기록!',' New best!'):'')
       :LT('같은 색끼리 붙이면 연쇄가 생겨요.','Same colors stick together and cause chains.');
-    for(const [id,ko,en] of [['L','왼쪽으로','Move left'],['T','돌리기','Turn'],['R','오른쪽으로','Move right'],['D','바로 내리기','Drop']])$('#jl'+id).setAttribute('aria-label',LT(ko,en));
+    for(const [id,ko,en] of [['L','왼쪽으로','Move left'],['T','돌리기','Turn'],['R','오른쪽으로','Move right'],['D','아래로 (꾹 누르면 쭉)','Move down (hold to keep going)']])$('#jl'+id).setAttribute('aria-label',LT(ko,en));
     jlCv.setAttribute('aria-label',LT('솔캣이 젤리를 먹는 유리그릇','Glass bowl of jellies for Solcat'));};
   LANGCB.push(jlPaint);
   /* --- 조작 --- */
@@ -83,8 +79,8 @@
     if(!d.ax){if(ms<450)jlTurn();}else if(d.ax==='v'&&ms<320&&y-d.sy>44)jlDrop();});
   jlCv.addEventListener('pointercancel',()=>{jl.drag=null;});
   jlCv.addEventListener('contextmenu',e=>e.preventDefault());
-  for(const [id,f,rep] of [['#jlL',()=>jlMove(-1),1],['#jlR',()=>jlMove(1),1],['#jlT',jlTurn],['#jlD',jlDrop]]){const b=$(id);
-    b.addEventListener('pointerdown',e=>{e.preventDefault();b.classList.add('on');if(jlWake())return;f();if(rep)jl.hold={f,t:.22};});
+  for(const [id,f,rep] of [['#jlL',()=>jlMove(-1),.06],['#jlR',()=>jlMove(1),.06],['#jlT',jlTurn],['#jlD',jlDown,.035]]){const b=$(id);
+    b.addEventListener('pointerdown',e=>{e.preventDefault();b.classList.add('on');if(jlWake())return;f();if(rep)jl.hold={f,t:.22,rep,num:f===jlDown?jl.num:0};});
     for(const k of ['pointerup','pointercancel','pointerleave'])b.addEventListener(k,()=>{b.classList.remove('on');if(rep)jl.hold=null;});
     /* 키보드로 버튼을 고른 사람: 누른 자리가 없는 click만 받는다 */
     b.addEventListener('click',e=>{if(e.detail===0&&!e.pointerType&&!e.clientX&&!jlWake())f();});
@@ -160,7 +156,9 @@
     if(jl.ph==='eat'){jl.eat.t+=dt;if(jl.eat.t>=JLEAT){jl.eat=null;jl.ph='fall';jl.ids=jlLumps(jl.g);jl.moved=jlFallStep(jl.g,jl.ids);jl.fallT=0;if(!jl.moved)jlCheck();}return;}
     if(jl.ph==='fall'){jl.fallT+=dt;if(jl.fallT<JLFALL)return;jl.fallT=0;jl.moved=jlFallStep(jl.g,jl.ids);if(!jl.moved){sfx('place');jlCheck();}return;}
     if(jl.ph!=='play')return;
-    if(jl.hold&&(jl.hold.t-=dt)<=0){jl.hold.t=.06;jl.hold.f();}
+    /* 꾹 누르기: 내리기는 누른 그 젤리에만. 새 젤리는 다시 눌러야 내려간다 */
+    if(jl.hold?.num&&jl.hold.num!==jl.num)jl.hold=null;
+    if(jl.hold&&(jl.hold.t-=dt)<=0){jl.hold.t=jl.hold.rep;jl.hold.f();}
     if(jlGround()){jl.tick=0;if((jl.lock+=dt)>=JLLOCK){jlLock();return;}}
     else{if((jl.tick+=dt)>=jlTick())jlDown();}
     const p=jl.p;p.vx+=(p.x-p.vx)*Math.min(1,dt*28);p.vy+=(p.y-p.vy)*Math.min(1,dt*22);if(p.spin>0)p.spin-=dt*6;};

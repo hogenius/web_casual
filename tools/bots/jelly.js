@@ -19,19 +19,23 @@ async T => {
   a = X(); cv('pointerdown', .5, .5); cv('pointermove', .6, .5); cv('pointermove', .7, .5); cv('pointerup', .7, .5); ok('끌어 옮기기', X() > a); c = C(); ok('끌 때 안 돌아감', C() === c);
   a = ev('jl.p.y'); T.key('ArrowDown'); ok('아래 키', ev('jl.p.y') === a + 1);
   let n = ev('jl.num'); cv('pointerdown', .5, .4); T.frame(); cv('pointermove', .5, .6); cv('pointerup', .5, .6); play(); ok('휙 내리기', ev('jl.num') === n + 1);
-  n = ev('jl.num'); T.tap('#jlD'); play(); ok('내리기 버튼', ev('jl.num') === n + 1); n = ev('jl.num'); T.key(' '); play(); ok('스페이스', ev('jl.num') === n + 1);
+  /* 내리기 버튼: 한 번 = 한 칸, 꾹 = 바닥까지 쭉, 다음 젤리는 안 밀어 내림 */
+  const btn = t => ev(`(()=>{jlD_=document.querySelector('#jlD');jlD_.dispatchEvent(new PointerEvent('${t}',{bubbles:true,cancelable:true,pointerId:7,pointerType:'touch'}));return 1;})()`.replaceAll('jlD_=', 'const jlD_='));
+  ev('jl.g.fill(0),Object.assign(jl.p,{c:[[0,0],[1,0]],x:4,y:0}),jl.low=0,jl.tick=0,1'); T.tap('#jlD'); ok('내리기 한 칸', ev('jl.p.y') === 1); T.step(.3); ok('떼면 멈춤', ev('jl.p.y') === 1);
+  n = ev('jl.num'); btn('pointerdown'); T.step(.6); ok('꾹 누르면 바닥까지', ev('jl.num') === n && ev('jl.p.y') === 9);
+  until(() => ev('jl.num') > n && ev('jl.ph') === 'play'); T.step(.5); ok('다음 젤리는 그대로', ev('jl.num') === n + 1 && ev('jl.p.y') <= 1); btn('pointerup'); n = ev('jl.num'); T.key(' '); play(); ok('스페이스', ev('jl.num') === n + 1);
   n = ev('jl.num'); ok('가만두면 저절로 쌓임', until(() => ev('jl.num') > n, 15));
 
   /* 규칙: 한 줄 = 100점 */
-  ev('jl.score=jl.lines=jl.yum=0,1'); put(['1111111100'], [[0, 0], [1, 0]], 2, 8); T.tap('#jlD'); ok('먹는 중', ev('jl.ph') === 'eat'); play();
+  ev('jl.score=jl.lines=jl.yum=0,1'); put(['1111111100'], [[0, 0], [1, 0]], 2, 8); T.key(' '); ok('먹는 중', ev('jl.ph') === 'eat'); play();
   ok('한 줄 100점', ev('jl.score') === 100 && ev('jl.lines') === 1 && ev('jl.g.every(v=>!v)'));
   /* 연쇄: 줄이 사라지면 오른쪽에 걸려 있던 덩어리가 떨어져 아랫줄 빈칸을 채운다 */
   ev('jl.score=jl.lines=0,1'); put(['0000000030', '1111111100', '2222222202'], [[0, 0], [1, 0]], 4, 8);
-  ev('jl.g[78]=0;jl.g[79]=0;1'); put(['0000000003', '4444444403', '2222222220'], [[0, 0]], 1, 8); T.tap('#jlD');
+  ev('jl.g[78]=0;jl.g[79]=0;1'); put(['0000000003', '4444444403', '2222222220'], [[0, 0]], 1, 8); T.key(' ');
   T.step(.2); await T.shot('먹는중'); play();
   const ch = [ev('jl.score'), ev('jl.lines'), ev('jl.chain')]; ok('연쇄 100+200점 ' + ch, ch[0] === 300 && ch[1] === 2 && ch[2] === 2);
   /* 냠냠 찬스: 8줄째에 생기고 아래 두 줄을 먹는다. 내려오던 젤리는 그대로 */
-  ev('jl.lines=7;jl.yum=0;1'); put(['1111111100'], [[0, 0], [1, 0]], 2, 8); T.tap('#jlD'); play(); ok('8줄째 찬스', ev('jl.yum') === 1);
+  ev('jl.lines=7;jl.yum=0;1'); put(['1111111100'], [[0, 0], [1, 0]], 2, 8); T.key(' '); play(); ok('8줄째 찬스', ev('jl.yum') === 1);
   put(['1000000000', '1200000000', '2210000000'], [[0, 0], [1, 0]], 3, 4); n = ev('jl.num'); T.tap('#jlYum'); play();
   ok('찬스가 두 줄 먹음', ev('jl.yum') === 0 && ev('jl.g.filter(v=>v).length') === 1 && ev('jl.g[90]') === 1 && ev('jl.num') === n);
 
