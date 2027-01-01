@@ -15,15 +15,16 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--bl);outline-offset:
 .band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 [hidden]{display:none!important}
-/* 크리스마스 시즌(12/1~1/1) 홈 꾸미기: 눈, 전구 줄, 산타 모자, 카드 위 눈 */
+/* 겨울 시즌(12/1~1/7) 홈 꾸미기: 눈, 전구 줄, 산타 모자, 카드 위 눈. 1월에는 새해 인사(.newy)로 바뀌고 산타 모자는 벗는다 */
 .xmLights,.xmMsg,#xmSnow{display:none}
-.xmas{--xmhat:inline}
+.xmas:not(.newy){--xmhat:inline}
 .xmas .xmLights{display:block;width:min(560px,92%);height:auto;margin:4px auto 0;overflow:visible}
 .xmLights path{fill:none;stroke:var(--ink);stroke-width:2.5}
 .xmLights .b{stroke:#1b1a17;stroke-width:2;animation:xmBlink 1.6s ease-in-out infinite}
 .xmLights .b:nth-of-type(2n){animation-delay:-.8s}.xmLights .b:nth-of-type(3n){animation-delay:-.4s}
 @keyframes xmBlink{0%,100%{opacity:1}50%{opacity:.35}}
-.xmas .xmMsg{display:block;margin:2px 0 0;font-family:Jua,sans-serif;font-size:clamp(17px,2.4vw,21px);color:light-dark(#c0392b,#ff8a8a);text-align:center}
+.xmas:not(.newy) .xmMsg:not(.nyMsg),.xmas.newy .nyMsg{display:block}
+.xmas .xmMsg{margin:2px 0 0;font-family:Jua,sans-serif;font-size:clamp(17px,2.4vw,21px);color:light-dark(#c0392b,#ff8a8a);text-align:center}
 .xmas #xmSnow{display:block;position:fixed;inset:0;z-index:40;pointer-events:none;overflow:hidden}
 #xmSnow i{position:absolute;top:-24px;font-style:normal;line-height:1;color:light-dark(#8fc3f2,#fff);text-shadow:0 0 2px light-dark(rgba(60,110,170,.35),rgba(255,255,255,.4));animation:xmFall linear infinite}
 @keyframes xmFall{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(var(--sw),52vh) rotate(180deg)}100%{transform:translate(0,106vh) rotate(360deg)}}

@@ -25,7 +25,7 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="/icon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<script>(()=>{const d=new Date(),m=d.getMonth(),t=d.getDate();if(m===11||(m===0&&t===1))document.documentElement.classList.add('xmas');})();</script>
+<script>(()=>{const d=new Date(),m=d.getMonth(),t=d.getDate();if(m===11||(m===0&&t<8))document.documentElement.classList.add('xmas');if(m===0)document.documentElement.classList.add('newy');})();</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"솔캣 놀이터","alternateName":"Solcat Playground","url":"https://solcat.my/","inLanguage":["ko","en"],"description":"맥락 없이 재밌는 웹 장난감 모음. 로그인 없이 휴대폰에서 바로 놀아요."}</script>
 <title>솔캣 놀이터</title>
 <meta name="claude:search" content="솔캣 놀이터는 맥락 없이 재밌는 웹 장난감을 모아 둔 미니게임 포털이다. 라면 물을 눈금에 맞춰 붓는 타이밍 게임, 다람쥐를 고용해 도토리를 모으는 클리커, 재료 두 개를 섞어 한식 요리를 발견하는 조합 게임, 공책 위에 문구 병사를 그어 소환하면 자동으로 싸우는 전투 샌드박스, 아래 면만 익는 고기를 때맞춰 뒤집는 고기 굽기, 손님 주문에 맞춰 팥·슈크림 붕어빵을 굽는 게임, 100억 원으로 물건을 사 보는 큰 숫자 체험, 줄넘기 줄을 개미 키부터 태양까지 늘려 보는 크기 비교, 늘어나는 규칙에 맞춰 급식 식판을 채우는 퍼즐, 손으로 그린 피자 도우가 얼마나 동그란지 재는 게임, 공룡부터 지금까지 한국사 연표를 옆으로 넘겨 보는 시간여행, 누를 때마다 다른 방구 소리가 나는 도감 수집 장난감이 있다. 컬러풀한 일러스트 카드 그리드에서 게임을 골라 바로 플레이한다.">
@@ -49,15 +49,16 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--bl);outline-offset:
 .band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 [hidden]{display:none!important}
-/* 크리스마스 시즌(12/1~1/1) 홈 꾸미기: 눈, 전구 줄, 산타 모자, 카드 위 눈 */
+/* 겨울 시즌(12/1~1/7) 홈 꾸미기: 눈, 전구 줄, 산타 모자, 카드 위 눈. 1월에는 새해 인사(.newy)로 바뀌고 산타 모자는 벗는다 */
 .xmLights,.xmMsg,#xmSnow{display:none}
-.xmas{--xmhat:inline}
+.xmas:not(.newy){--xmhat:inline}
 .xmas .xmLights{display:block;width:min(560px,92%);height:auto;margin:4px auto 0;overflow:visible}
 .xmLights path{fill:none;stroke:var(--ink);stroke-width:2.5}
 .xmLights .b{stroke:#1b1a17;stroke-width:2;animation:xmBlink 1.6s ease-in-out infinite}
 .xmLights .b:nth-of-type(2n){animation-delay:-.8s}.xmLights .b:nth-of-type(3n){animation-delay:-.4s}
 @keyframes xmBlink{0%,100%{opacity:1}50%{opacity:.35}}
-.xmas .xmMsg{display:block;margin:2px 0 0;font-family:Jua,sans-serif;font-size:clamp(17px,2.4vw,21px);color:light-dark(#c0392b,#ff8a8a);text-align:center}
+.xmas:not(.newy) .xmMsg:not(.nyMsg),.xmas.newy .nyMsg{display:block}
+.xmas .xmMsg{margin:2px 0 0;font-family:Jua,sans-serif;font-size:clamp(17px,2.4vw,21px);color:light-dark(#c0392b,#ff8a8a);text-align:center}
 .xmas #xmSnow{display:block;position:fixed;inset:0;z-index:40;pointer-events:none;overflow:hidden}
 #xmSnow i{position:absolute;top:-24px;font-style:normal;line-height:1;color:light-dark(#8fc3f2,#fff);text-shadow:0 0 2px light-dark(rgba(60,110,170,.35),rgba(255,255,255,.4));animation:xmFall linear infinite}
 @keyframes xmFall{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(var(--sw),52vh) rotate(180deg)}100%{transform:translate(0,106vh) rotate(360deg)}}
@@ -887,7 +888,7 @@ body.bfull{overflow:hidden}
 <div class="hbar" id="hbar" inert><div class="hbarIn"><a class="hlogo" href="#" data-en="Solcat&lt;svg aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#logo&quot;/&gt;&lt;/svg&gt;Playground">솔캣<svg aria-hidden="true"><use href="#logo"/></svg>놀이터</a><button class="langBtn" type="button" aria-label="Change language / 언어 바꾸기">EN</button></div></div>
 <div class="hiBar"><button id="hiBtn" type="button">🎲 이름 바꾸기</button><button id="hiRank" type="button" hidden></button></div>
 <button class="langBtn" id="langBtn" type="button" aria-label="Change language / 언어 바꾸기">EN</button>
-<div class="logo"><h1 data-en="Solcat&lt;svg aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#logo&quot;/&gt;&lt;/svg&gt;Playground">솔캣<svg aria-hidden="true"><use href="#logo"/></svg>놀이터</h1><p data-en="Silly little web toys, no context needed">맥락 없이 재밌는 웹 장난감</p><p id="hiMsg" aria-live="polite"></p><p class="xmMsg" data-en="🎄 Merry Christmas and Happy New Year! 🎁">🎄 메리 크리스마스, 즐거운 연말 보내요! 🎁</p><svg class="xmLights" id="xmLights" viewBox="0 0 560 44" aria-hidden="true"></svg></div><div id="xmSnow" aria-hidden="true"></div>
+<div class="logo"><h1 data-en="Solcat&lt;svg aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#logo&quot;/&gt;&lt;/svg&gt;Playground">솔캣<svg aria-hidden="true"><use href="#logo"/></svg>놀이터</h1><p data-en="Silly little web toys, no context needed">맥락 없이 재밌는 웹 장난감</p><p id="hiMsg" aria-live="polite"></p><p class="xmMsg" data-en="🎄 Merry Christmas and Happy New Year! 🎁">🎄 메리 크리스마스, 즐거운 연말 보내요! 🎁</p><p class="xmMsg nyMsg" data-en="🌅 Happy New Year! 🎉">🌅 새해 복 많이 받으세요! 🎉</p><svg class="xmLights" id="xmLights" viewBox="0 0 560 44" aria-hidden="true"></svg></div><div id="xmSnow" aria-hidden="true"></div>
 <div class="grid">
 <a class="card" href="#ramen" data-date="2026-12-09">
 <span class="art" style="background:#ff7a1a"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="270" cy="34" r="60" fill="#ff9a4d"/><path d="M160 0 Q166 60 160 104" stroke="#9fd4ff" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M78 92 h164 v62 q0 30 -30 30 h-104 q-30 0 -30 -30z" fill="#d4d8de" stroke="#1b1a17" stroke-width="5"/><rect x="83" y="112" width="154" height="44" fill="#7cc4ff"/><path d="M83 128 h154" stroke="#ffd23f" stroke-width="4" stroke-dasharray="10 6"/><path d="M78 92 h164" stroke="#1b1a17" stroke-width="8" stroke-linecap="round"/><rect x="40" y="104" width="38" height="12" rx="6" fill="#1b1a17"/><rect x="242" y="104" width="38" height="12" rx="6" fill="#1b1a17"/><path d="M98 100 q8 -12 16 0 q8 12 16 0 q8 -12 16 0" stroke="#fff" stroke-width="4" fill="none" opacity=".7"/></svg></span>
