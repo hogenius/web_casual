@@ -30,6 +30,8 @@ async T => {
   g("RANK.url='',wrBtns(),0"); ok('주소 없으면 메인 버튼 없음', !on('#hiRank'));
   ok('주소 없으면 버튼 없음', g("RANK.url") !== '' || !on('#wrRow-hammer button'));
   g("RANK.url='/__rank',RANK.school=true,wrBtns(),0");
+  ok('안내와 끄기', document.querySelector('#wrRow-hammer .wrAuto').innerText.includes(g('wrNick(S.nick)'))); T.tap('#wrRow-hammer .wrLink'); ok('끔', g('S.rankOff===true') && document.querySelector('#wrRow-hammer .wrAuto').innerText.includes('않아요'));
+  /* 꺼 둔 사람: 버튼을 눌러야만 올라간다 */
   const n1 = play(40); ok('40마리', n1 >= 40); ok('바로는 안 뜸', !on('#wrOver-hammer button')); T.step(1.1); ok('올리기 버튼', on('#wrOver-hammer button')); await T.shot('끝');
   ok('안 누르면 보내지 않음', await count() === 0 && !g('!!S.rank'));
 
@@ -81,5 +83,15 @@ async T => {
   ok('겹치면 다시 뽑아 물음', txt().includes('다른 친구가 먼저 쓰고') && mine() !== g('wrNick([11,34,99])') && g('wrEndOf.hammer.score') === sc0); const n2 = mine(); go('nickok'); await net(); T.frame(); ok('새 별명으로 올라감', g('wrw.data.me.score') === sc0 && document.querySelector('.wrList .mine').innerText.includes(n2) && g('wrNick(S.nick)') === n2 && !g('!!wrEndOf.hammer'));
   go('renick'); ok('새로 열면 겹침 안내 없음', !txt().includes('먼저 쓰고')); go('roll'); await own('e', g('wrw.nick')); go('nickok'); await net(); T.frame(); ok('바꿀 때 겹치면 옛 별명 그대로', txt().includes('다른 친구가 먼저 쓰고') && g('wrNick(S.nick)') === n2); g("LANG='en',langApply(),0"); await T.shot('별명겹침영어'); g("LANG='ko',langApply(),0"); go('close');
   home(); T.tap('#hiBtn'); const n3 = g('JSON.stringify(S.nick)'); await own('f', JSON.parse(n3)); T.step(1.7); await net(); ok('메인에서 겹치면 다시 뽑음', g('JSON.stringify(S.nick)') !== n3 && g('JSON.stringify(S.rank.nick)===JSON.stringify(S.nick)') && one(hi()) === said()); back(); T.tap('#wrRow-hammer button'); await net(); T.frame(); ok('순위표도 그 이름', document.querySelector('.wrList .mine').innerText.includes(g('wrNick(S.nick)'))); go('close');
+  /* 저절로 올리기(기본값) */
+  const log = () => fetch('/__rank/log').then(r => r.json()).then(l => l.filter(x => x.t !== 'first')), sent = async () => { for (let i = 0; i < 300 && (g('!!wrDone.hammer?.busy') || i < 4); i++) await fetch('/__rank/count').then(r => r.text()); T.frame(); }, over = () => document.querySelector('#wrOver-hammer button').innerText;
+  g("delete S.rank,S.rankOff=false,S.nick=[21,22,33],wrLast=null,wrBtns(),0"); await own('b', [21, 22, 33]); let c0 = (await log()).length; play(4); const s1 = g('hm.n'); await sent();
+  ok('끝나자마자 안 가림', !on('#wrOver-hammer button')); T.step(1.1); { const L = (await log()).slice(c0), rk = g('wrDone.hammer.rank'); ok('누르지 않아도 올라감', L.length === 2 && L[0].t === 'score' && L[1].score === s1 && L.every(q => !('school' in q)) && rk > 0 && over().includes(rk + '위')); ok('겹친 이름은 저절로 새로 뽑음', g('wrNick(S.nick)') !== g('wrNick([21,22,33])') && L[1].nick.join() === g('S.nick.join()')); } await T.shot('저절로');
+  T.tap('#wrOver-hammer button'); await net(); T.frame(); ok('누르면 순위표', document.querySelectorAll('.wrList .mine').length === 1 && on('#rankDlg [data-do="reschool"]')); await T.shot('저절로순위');
+  c0 = (await log()).length; go('reschool'); go('e'); T.tap('#rankDlg [data-reg="0"]'); await net(); { const f = document.querySelector('#wrFind'); f.value = '서울'; f.dispatchEvent(new Event('input')); } T.tap('#rankDlg .wrSch'); await net(); T.frame();
+  { const L = (await log()).slice(c0).filter(x => x.t === 'cheer'); ok('학교를 고르면 방금 판을 한 번 더함', L.length === 1 && L[0].score === s1 && !('uid' in L[0]) && txt().includes('더했어요')); } go('close');
+  c0 = (await log()).length; play(3); await sent(); await net(); { const L = (await log()).slice(c0); ok('다음 판부터 학교도 저절로', L.map(x => x.t).join() === 'score,cheer' && !('school' in L[0]) && !('uid' in L[1])); }
+  g("RANK.url='/__rank/down',0"); play(3); await sent(); T.step(1.1); ok('못 올리면 다시 올리기', over().includes('다시 올리기')); g("RANK.url='/__rank',0"); T.tap('#wrOver-hammer button'); await sent(); ok('다시 올림', over().includes('위') && !g('!!wrEndOf.hammer'));
+  T.tap('#wrRow-hammer button'); await net(); T.frame(); go('del'); go('delok'); await net(); go('close'); ok('지우면 같이 꺼짐', g('S.rankOff===true') && !g('!!S.rank')); c0 = (await log()).length; play(3); T.step(1.1); await net(); ok('끄면 안 올라감', (await log()).length === c0 && over().includes('랭킹에 올리기')); T.tap('#wrRow-hammer .wrLink'); ok('다시 켜기', g('S.rankOff===false') && JSON.parse(localStorage.getItem('ttanjit-lab')).rankOff === false);
   return {ok: B.every(Boolean), ...res, 못한것: Object.keys(res).filter(k => !res[k])};
 }

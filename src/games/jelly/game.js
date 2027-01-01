@@ -97,26 +97,7 @@
   const jlFit=()=>{const r=jlCv.getBoundingClientRect();if(!r.width)return;const d=Math.min(3,window.devicePixelRatio||1);
     jlCv.width=Math.round(r.width*d);jlCv.height=Math.round(r.height*d);jlX.setTransform(jlCv.width/JLW,0,0,jlCv.height/JLH,0,0);};
   window.addEventListener('resize',jlFit);
-  /* 젤리 한 덩어리: cells=[[칸x,칸y]], (ox,oy)=왼쪽 위, s=칸 크기. 칸 경계 없이 하나로 이어 그린다. face: 1 눈 뜸, 2 잠듦 */
-  const jlBlob=(x,cells,ox,oy,s,col,face,sq=0)=>{const has=new Set(cells.map(([a,b])=>a+','+b)),H=(a,b)=>has.has(a+','+b);
-    x.save();
-    if(sq){const bx=ox+(Math.min(...cells.map(c=>c[0]))+Math.max(...cells.map(c=>c[0]))+1)*s/2,by=oy+(Math.max(...cells.map(c=>c[1]))+1)*s;x.translate(bx,by);x.scale(1+sq*.6,1-sq);x.translate(-bx,-by);}
-    const shape=(e,r)=>{x.beginPath();for(const [a,b] of cells){const px=ox+a*s,py=oy+b*s,R=H(a+1,b),D=H(a,b+1);x.roundRect(px+e,py+e,s-2*e,s-2*e,r);
-      if(R)x.rect(px+s/2,py+e,s,s-2*e);if(D)x.rect(px+e,py+s/2,s-2*e,s);if(R&&D&&H(a+1,b+1))x.rect(px+s/2,py+s/2,s,s);}x.fill();};
-    x.fillStyle='#1b1a17';shape(s*.02,s*.32);x.fillStyle=JLCOL[col-1];shape(s*.09,s*.27);
-    /* 색마다 다른 속 무늬(색을 구별하기 어려운 사람도 알 수 있게) */
-    x.fillStyle=x.strokeStyle='rgba(255,255,255,.55)';x.lineWidth=s*.07;
-    for(const [a,b] of cells){const cx=ox+(a+.5)*s,cy=oy+(b+.64)*s,r=s*.11;x.beginPath();
-      if(col===1)x.arc(cx,cy,r,0,7);else if(col===2){x.moveTo(cx,cy-r*1.3);x.lineTo(cx+r*1.3,cy);x.lineTo(cx,cy+r*1.3);x.lineTo(cx-r*1.3,cy);}
-      else if(col===3){x.arc(cx,cy,r,0,7);x.stroke();continue;}else if(col===4){x.moveTo(cx,cy-r*1.2);x.lineTo(cx+r*1.3,cy+r);x.lineTo(cx-r*1.3,cy+r);}
-      else{x.rect(cx-r*1.3,cy-r*.4,r*2.6,r*.8);x.rect(cx-r*.4,cy-r*1.3,r*.8,r*2.6);}x.fill();}
-    x.fillStyle='rgba(255,255,255,.7)';for(const [a,b] of cells)if(!H(a,b-1)){const l=H(a-1,b)&&!H(a-1,b-1)?0:s*.24,r=H(a+1,b)&&!H(a+1,b-1)?0:s*.24;x.fillRect(ox+a*s+l,oy+b*s+s*.17,s-l-r,s*.09);}
-    if(face){/* 얼굴은 위쪽 가운데 칸 하나에 */
-      const mid=cells.reduce((m,c)=>m+c[0],0)/cells.length,[a,b]=[...cells].sort((p,q)=>Math.abs(p[0]-mid)-Math.abs(q[0]-mid)||p[1]-q[1])[0],cx=ox+(a+.5)*s,cy=oy+(b+.5)*s;
-      x.fillStyle=JLCOL[col-1];x.fillRect(cx-s*.24,cy-s*.1,s*.48,s*.42);x.fillStyle=x.strokeStyle='#1b1a17';x.lineWidth=s*.055;x.lineCap='round';
-      for(const d of [-1,1]){x.beginPath();if(face===1){x.arc(cx+d*s*.18,cy,s*.065,0,7);x.fill();}else{x.arc(cx+d*s*.18,cy-s*.02,s*.085,.3,2.84);x.stroke();}}
-      x.beginPath();x.arc(cx,cy+s*.07,s*.08,.4,2.74);x.stroke();}
-    x.restore();};
+  const jlBlob=(x,cells,ox,oy,s,col,face,sq)=>jyBlob(x,cells,ox,oy,s,JLCOL[col-1],col,face,sq);
   const jlCat=(x,t)=>{const mouth=jl.ph==='eat'?.5+.5*Math.abs(Math.sin(t*14)):0,ov=jl.ph==='over';x.save();x.translate(64,58);if(ov)x.rotate(-.22);else x.translate(0,Math.sin(t*2)*1.5);
     x.strokeStyle='#1b1a17';x.lineWidth=4;x.lineJoin=x.lineCap='round';x.fillStyle='#ffb347';
     for(const d of [-1,1]){x.beginPath();x.moveTo(d*36,-10);x.lineTo(d*37,-44);x.lineTo(d*12,-31);x.closePath();x.fill();x.stroke();}

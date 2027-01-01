@@ -30,3 +30,4 @@
 .wrNm{flex:1;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px}.wrNm b{font:18px/1.2 Jua,sans-serif}.wrNm small{color:var(--mute);font-size:14px}.wrSc{flex:none;font:19px Jua,sans-serif}
 .wrMine{margin-top:14px;padding-top:10px;border-top:2px solid color-mix(in srgb,var(--line) 25%,transparent)}.wrMine p{margin:0 0 4px}
 .wrLink{min-height:44px;margin-right:14px;padding:0;border:0;background:none;color:var(--ink);text-decoration:underline;text-underline-offset:4px;font-size:16px}
+.wrAuto{margin:8px 0 0;font-size:14px;color:var(--mute)}.wrAuto .wrLink{font-size:14px;min-height:40px;padding:6px 8px}

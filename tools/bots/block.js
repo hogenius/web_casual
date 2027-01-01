@@ -16,6 +16,10 @@ async T => {
   ev(`bk.g=bk.g.map((_,k)=>{const x=k%8,y=k>>3;return (x+y)%7===3||(x===0&&y<2)?null:BKCOL[1];}),bk.g[5]=null,bk.tray=[{c:[[0,0]],col:BKCOL[0]},{c:[[0,0],[1,0]],col:BKCOL[2]},null],1`);
   ok('시험판 준비', ev('!bkAny(bk.tray[1].c)&&bkAnyT(bk.tray[1].c)')); drag(0, 5, 0);
   ok('돌리면 되니 안 끝남', !ev('bk.over') && ev('!!bk.tray[1]')); tap(1); ok('돌린 뒤 놓을 수 있음', ev('bkAny(bk.tray[1].c)'));
+  /* 사진: 여러 젤리가 놓인 판에서 한 줄이 꽉 차기 직전 */
+  ev(`bkNewGame(),[[[[0,0],[1,0],[2,0]],0,7,0],[[[0,0],[0,1],[1,1]],0,5,1],[[[0,0],[1,0],[0,1],[1,1]],3,6,2],[[[1,0],[0,1],[1,1],[2,1]],5,6,3],[[[0,0],[1,0],[2,0],[3,0]],2,5,4],[[[0,0],[0,1],[0,2]],7,3,5],[[[0,0],[1,0]],3,2,6]].forEach(([c,x,y,col])=>{bk.tray=[{c,col:BKCOL[col]},{c:[[0,0]],col:BKCOL[0]},null];bkPlace(0,x,y);}),bk.tray=[{c:[[0,0],[0,1],[1,1]],col:BKCOL[4]},{c:[[0,0],[1,0]],col:BKCOL[2]},{c:[[0,0],[1,0],[2,0],[0,1],[1,1],[2,1],[0,2],[1,2],[2,2]],col:BKCOL[5]}],bk.g[39]=null,bk.g[38]=null,1`);
+  ev(`[0,1,2,3,4,5].forEach(i=>{bk.g[32+i]=BKCOL[i%2];bk.id[32+i]=90+i%2;}),scrollTo(0,bkCv.getBoundingClientRect().top+scrollY-90),1`); T.step(2);
+  { const [x, y] = slot(1); P('pointerdown', x, y); P('pointermove', 24 + 7 * 54, 16 + 5 * 54 + 64); T.step(.1); await T.shot('놓기직전'); P('pointerup', 24 + 7 * 54, 16 + 5 * 54 + 64); T.step(.12); ok('꽉 찬 줄 지움', ev('bk.lines') >= 1); await T.shot('지우는중'); }
   /* 끝까지: 돌리기까지 써서 아무 데나 놓는다 */
   ev('bkNewGame(),1'); let n = 0;
   while (!ev('bk.over') && n++ < 400) {
