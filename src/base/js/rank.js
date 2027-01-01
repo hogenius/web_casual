@@ -1,6 +1,6 @@
   /* ===== 이번 주 랭킹 (개인·학교) =====
      게임이 끝나면 rankEnd(게임, 점수, 플레이 초), 새로 시작하면 rankStart(게임)만 부르면 된다. 버튼과 순위 창은 여기서 만든다.
-     게임이 끝나면 점수가 저절로 올라간다(wrAuto, 2027-01-01 사용자 결정). 판 아래에 그렇다는 말과 "끄기"를 늘 보여 주고, 끄면(S.rankOff) 예전처럼 "랭킹에 올리기"를 눌러야만 보낸다.
+     게임이 끝나면 점수가 저절로 올라간다(wrAuto, 2027-01-01 사용자 결정). 판 아래에 그렇다는 말과 스위치를 늘 보여 주고, 끄면(S.rankOff) 예전처럼 "랭킹에 올리기"를 눌러야만 보낸다.
      내 기록을 지우면 다시 올라가지 않게 같이 꺼진다. 별명은 낱말 번호 [꾸밈말, 동물, 숫자]로 보내므로 직접 쓸 수 없다.
      학교는 이 기기에만 기억하고, 점수를 올릴 때 번호표 없이 따로 보내 학교 합계에만 더한다(cheer). 그래서 서버는 누가 어느 학교인지 모른다. 번호표와 학교를 한 요청에 같이 넣지 않는다.
      서버는 server/worker.js, 학교 목록은 schools/<번호>.json, 규칙은 tools/specs/ranking.md.
@@ -127,12 +127,12 @@
   /* 게임 화면: 끝난 뒤 판 위에 뜨는 버튼(내 순위, 못 올렸으면 다시 올리기, 꺼 두었으면 랭킹에 올리기), 판 아래 "이번 주 랭킹"과 저절로 올리기 안내 */
   const wrBtns=()=>{$('#hiRank').hidden=!rankOn();$('#hiRank').textContent=LT('🏆 랭킹 보기','🏆 Ranking');for(const g in WRGAME){$('#wrRow-'+g).hidden=!rankOn();const d=wrDone[g];$('#wrOver-'+g).hidden=d?!d.on:!wrEndOf[g];
     $('#wrOver-'+g+' button').textContent=!d?LT('🏆 랭킹에 올리기','🏆 Send to ranking'):d.busy?LT('🏆 올리고 있어요…','🏆 Sending…'):d.err?LT('🏆 다시 올리기','🏆 Try again'):d.rank?LT(`🏆 이번 주 ${d.rank}위!`,`🏆 #${d.rank} this week!`):LT('🏆 순위 보기','🏆 See ranking');
-    $('#wrRow-'+g+' span').textContent=S.rankOff?LT('점수가 저절로 올라가지 않아요.','Scores are not sent automatically.'):LT(`점수가 "${S.nick?wrNick(S.nick):''}" 이름으로 랭킹에 저절로 올라가요.`,`Scores go to the ranking automatically as "${S.nick?wrNick(S.nick):''}".`);
-    $('#wrRow-'+g+' .wrLink').textContent=S.rankOff?LT('켜기','Turn on'):LT('끄기','Turn off');$('#wrRow-'+g+' button').textContent=LT('🏆 이번 주 랭킹','🏆 This week’s ranking');}};
+    $('#wrRow-'+g+' .wrTxt').textContent=S.rankOff?LT('점수가 저절로 올라가지 않아요.','Scores are not sent automatically.'):LT(`점수가 "${S.nick?wrNick(S.nick):''}" 이름으로 랭킹에 저절로 올라가요.`,`Scores go to the ranking automatically as "${S.nick?wrNick(S.nick):''}".`);
+    swSet($('#wrRow-'+g+' .wrSw'),LT('점수 저절로 올리기','Send scores automatically'),!S.rankOff);$('#wrRow-'+g+' button').textContent=LT('🏆 이번 주 랭킹','🏆 This week’s ranking');}};
   for(const g in WRGAME){const v=$('#v-'+g),o=document.createElement('div'),r=document.createElement('div');
     o.className='wrOver';o.id='wrOver-'+g;o.innerHTML='<button class="btn" type="button"></button>';o.firstChild.onclick=()=>{const d=wrDone[g];if(!d)wrOpen(g,true);else if(d.err)wrAuto(g,d);else wrOpen(g,false);};v.querySelector('canvas').after(o);
-    r.className='wrRow';r.id='wrRow-'+g;r.innerHTML='<button class="btn ghost" type="button"></button><p class="wrAuto"><span></span> <button class="wrLink" type="button"></button></p>';r.firstChild.onclick=()=>wrOpen(g,false);
-    r.querySelector('.wrLink').onclick=()=>{S.rankOff=!S.rankOff;save();wrBtns();};v.querySelector('.stage').after(r);}
+    r.className='wrRow';r.id='wrRow-'+g;r.innerHTML='<button class="btn ghost" type="button"></button><div class="wrAuto"><button class="wrSw" type="button"></button><p class="wrTxt"></p></div>';r.firstChild.onclick=()=>wrOpen(g,false);
+    r.querySelector('.wrSw').onclick=()=>{S.rankOff=!S.rankOff;save();wrBtns();};v.querySelector('.stage').after(r);}
   /* 메인 카드 왼쪽 아래에 이번 주 개인 1위와 학교 1위. 메인에 들어올 때 부르되 1분 안에는 다시 부르지 않는다(점수를 올렸으면 바로). 못 받으면 아무것도 안 보인다. 보내는 정보는 없다 */
   const wrf={at:0,d:null};/* at 0 = 다시 받아야 함 */
   const wrTop=()=>{for(const g in WRGAME){const a=$(`#v-home .card[href="#${g}"]`),d=rankOn()&&wrf.d?.[g],me=S.rank,sc=me?.school;a.querySelector('.top1')?.remove();

@@ -56,7 +56,7 @@
   const cmPaint=()=>{$('#cmScore').textContent=S.camp.lv;$('#cmBestLine').textContent=S.camp.best?LT(`최고 ${S.camp.best}단계까지 깼어요`,`Best: ${S.camp.best} cleared`):'';
     $('#cmGo').textContent=cm.won?LT('다음 단계','Next stage'):LT('다른 판으로','Another board');$('#cmGo').classList.toggle('ghost',!cm.won);
     $('#cmHintT').textContent=LT(`힌트 (${cm.hint}번)`,`Hint (${cm.hint})`);$('#cmHint').disabled=cm.won||!cm.hint;
-    $('#cmHelp').textContent=S.camp.help?LT('도와주기 켜짐','Helper on'):LT('도와주기 꺼짐','Helper off');$('#cmHelp').setAttribute('aria-pressed',String(!!S.camp.help));
+    swSet($('#cmHelp'),LT('도와주기','Helper'),S.camp.help);
     cmCv.setAttribute('aria-label',LT(`${cm.n}×${cm.n} 캠핑장 퍼즐 판`,`${cm.n} by ${cm.n} campsite puzzle board`));};
   LANGCB.push(()=>{cmPaint();cmSay();});
   /* ---- 판 상태 ---- */

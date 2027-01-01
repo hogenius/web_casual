@@ -42,7 +42,7 @@
       f.type='highpass';f.frequency.value=2800;gn.gain.value=0;s.connect(f);f.connect(gn);gn.connect(cAC.destination);s.start();sizzle=gn;}
     if(sizzle&&Math.abs(v-sizLast)>.002){sizzle.gain.setTargetAtTime(v,cAC.currentTime,.12);sizLast=v;}
     if(v>0&&Math.random()<dt*heat*.9)burst(cAC.currentTime,.03,3500+Math.random()*3000,.04);};
-  const sndBtns=()=>{for(const b of document.querySelectorAll('[data-snd]')){b.textContent=sndOn()?LT('소리 켜짐','Sound on'):LT('소리 꺼짐','Sound off');b.setAttribute('aria-pressed',String(sndOn()));}};
+  const sndBtns=()=>{for(const b of document.querySelectorAll('[data-snd]'))swSet(b,LT('소리','Sound'),sndOn());};
   for(const b of document.querySelectorAll('[data-snd]'))b.onclick=()=>{S.cookSnd=!sndOn();save();sndBtns();if(sndOn())cAudio();};
   sndBtns();LANGCB.push(sndBtns);
 

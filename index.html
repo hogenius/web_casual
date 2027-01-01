@@ -169,6 +169,13 @@ canvas{-webkit-tap-highlight-color:transparent}
 .meter i{display:block;height:100%;background:var(--pk)}
 /* battle */
 .tm{min-height:44px;padding:0 16px;border:2px solid var(--line);border-radius:999px;background:var(--bg);font-size:15px}
+.sw.sw{display:inline-flex;align-items:center;justify-content:center;gap:10px;white-space:nowrap}
+.sw.sw:not(.bb):not(#cmHelp){min-height:48px;padding:0 6px;border:0;background:none;box-shadow:none;color:var(--ink);font-family:Jua,sans-serif;font-size:18px}
+.sw>i{flex:none;position:relative;width:58px;height:34px;border-radius:99px;background:#c8c8c8;transition:background .18s}
+.sw>i::after{content:"";position:absolute;left:3px;top:3px;width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.35);transition:transform .18s}
+.sw[aria-checked=true]>i{background:#5fd35a}.sw[aria-checked=true]>i::after{transform:translateX(24px)}
+.bb.sw{gap:7px;padding-right:6px}.bb.sw>i{width:42px;height:24px}.bb.sw>i::after{left:2px;top:2px;width:20px;height:20px}.bb.sw[aria-checked=true]>i::after{transform:translateX(18px)}
+@media(prefers-reduced-motion:reduce){.sw>i,.sw>i::after{transition:none}}
 body.bfull{overflow:hidden}
 #bbox{position:fixed;inset:0;z-index:40;overflow:hidden;background:#fdfcf6;color:#1b1a17}
 #bbox>canvas{position:absolute;inset:0;width:100%;height:100%}
@@ -339,7 +346,7 @@ body.bfull{overflow:hidden}
 .wrNm{flex:1;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px}.wrNm b{font:18px/1.2 Jua,sans-serif}.wrNm small{color:var(--mute);font-size:14px}.wrSc{flex:none;font:19px Jua,sans-serif}
 .wrMine{margin-top:14px;padding-top:10px;border-top:2px solid color-mix(in srgb,var(--line) 25%,transparent)}.wrMine p{margin:0 0 4px}
 .wrLink{min-height:44px;margin-right:14px;padding:0;border:0;background:none;color:var(--ink);text-decoration:underline;text-underline-offset:4px;font-size:16px}
-.wrAuto{margin:8px 0 0;font-size:14px;color:var(--mute)}.wrAuto .wrLink{font-size:14px;min-height:40px;padding:6px 8px}
+.wrAuto{margin:8px 0 0;font-size:14px;color:var(--mute)}.wrTxt{margin:0}
 /* 메인 인사말과 이름 바꾸기 버튼 */
 .hiBar{position:absolute;top:clamp(12px,2vw,24px);left:max(3vw,16px);display:flex;gap:10px}
 .hiBar button{position:relative;min-height:40px;padding:0 16px;border:3px solid #1b1a17;border-radius:999px;background:#ffd23f;color:#1b1a17;font-family:Jua,sans-serif;font-size:17px;white-space:nowrap;box-shadow:3px 3px 0 #1b1a17;cursor:pointer}
@@ -748,7 +755,7 @@ body.bfull{overflow:hidden}
 .cmRow button{flex:1;min-height:58px;display:flex;align-items:center;justify-content:center;gap:10px;border:3px solid #1b1a17;border-radius:18px;font-family:Jua,sans-serif;font-size:20px;color:#1b1a17;box-shadow:4px 4px 0 #1b1a17;touch-action:manipulation;cursor:pointer}
 .cmRow button:active:not(:disabled){transform:translate(3px,3px);box-shadow:1px 1px 0 #1b1a17}
 #cmHint{background:#fff27a}#cmHint svg{width:24px;height:32px;pointer-events:none}#cmHint:disabled{background:#d8d4c4;color:#5d594c;cursor:default}
-#cmHelp{background:#fff}#cmHelp[aria-pressed=true]{background:#a6e87a}
+#cmHelp{background:#fff}
 @media(max-width:720px){#v-camp .stage{gap:12px}#v-camp .stage>.panel{padding:10px 14px;order:-1}#v-camp .chStat .big{font-size:30px}#v-camp .lead{margin-bottom:10px;font-size:15px}#v-camp .cmsg{min-height:3em;margin:6px 0}}
 #vbCv{width:100%;aspect-ratio:800/980;display:block;border:3px solid #1b1a17;border-radius:18px;touch-action:none;cursor:pointer;box-shadow:5px 5px 0 #1b1a17;background:#fdf6e3;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .vbRow{display:flex;gap:12px;margin-top:14px}
@@ -1147,7 +1154,7 @@ body.bfull{overflow:hidden}
 <div id="bbox">
 <canvas id="bbg" aria-hidden="true"></canvas><canvas id="btr" aria-hidden="true"></canvas><canvas id="bcv" aria-label="전장. 병사를 고르고 드래그해서 배치. 종류가 다른 병사끼리 싸워요. 팀 대전을 켜면 왼쪽은 파랑, 오른쪽은 빨강 편이에요"></canvas>
 <div class="bhud btl"><a class="bb" href="#" data-en="← Playground">← 놀이터</a><h2 data-en="Notebook Wars">공책 대전</h2></div>
-<div class="bhud btr"><button class="bb" id="bMode" aria-pressed="false">팀 대전: 꺼짐</button><button class="bb" id="bDemo" data-en="Demo Battle">예시 전투</button><button class="bb" id="bClr" data-en="New Page">새 공책</button><button class="bb" id="bRun">일시정지</button><button class="bb" id="bSnd" aria-pressed="false">소리 꺼짐</button></div>
+<div class="bhud btr"><button class="bb" id="bMode"></button><button class="bb" id="bDemo" data-en="Demo Battle">예시 전투</button><button class="bb" id="bClr" data-en="New Page">새 공책</button><button class="bb" id="bRun">일시정지</button><button class="bb" id="bSnd"></button></div>
 <div class="bhud score" id="bScore" hidden><span style="color:#2453d6"><span data-en="Blue">파랑</span> <b id="bs0">0</b></span><div class="sbar"><i id="bb0" style="background:#2453d6;width:50%"></i><i id="bb1" style="background:#e0332e;width:50%"></i></div><span style="color:#e0332e"><b id="bs1">0</b> <span data-en="Red">빨강</span></span></div>
 <div class="bhud" id="bCnt"></div>
 <button class="bhud btn" id="bStart" hidden data-en="Start!">시작!</button>
@@ -1173,7 +1180,7 @@ body.bfull{overflow:hidden}
 <div class="row" style="justify-content:space-between"><span data-en="Score">점수</span><span class="big" id="grillScore" style="color:var(--or)">0</span></div>
 <p class="cmsg" id="grillMsg">시작을 누르면 60초 동안 구워요.</p>
 <p style="margin:0 0 12px"><span data-en="Next:">다음 재료:</span> <b class="jua" id="grillNext" style="font-size:20px"></b></p>
-<div class="row"><button class="btn" id="grillGo">시작</button><button class="tm" data-snd aria-pressed="true">소리 켜짐</button><span id="grillBest" style="color:var(--mute);font-size:14px"></span></div>
+<div class="row"><button class="btn" id="grillGo">시작</button><button class="tm" data-snd></button><span id="grillBest" style="color:var(--mute);font-size:14px"></span></div>
 </div>
 </div>
 </div>
@@ -1191,7 +1198,7 @@ body.bfull{overflow:hidden}
 <p class="cmsg" id="bungeoMsg">시작을 누르면 손님이 와요.</p>
 <div class="order" id="bungeoOrder"></div>
 <div class="row" style="margin:0 0 12px"><span data-en="Filling">넣을 속</span><button class="tm" id="bfRed" aria-pressed="true" data-en="Red bean">팥</button><button class="tm" id="bfCream" aria-pressed="false" data-en="Custard">슈크림</button></div>
-<div class="row"><button class="btn" id="bungeoGo">시작</button><button class="tm" data-snd aria-pressed="true">소리 켜짐</button><span id="bungeoBest" style="color:var(--mute);font-size:14px"></span></div>
+<div class="row"><button class="btn" id="bungeoGo">시작</button><button class="tm" data-snd></button><span id="bungeoBest" style="color:var(--mute);font-size:14px"></span></div>
 </div>
 </div>
 </div>
@@ -1211,7 +1218,7 @@ body.bfull{overflow:hidden}
 <ul id="mList"></ul>
 <div class="row" style="justify-content:space-between;font-family:Jua,sans-serif;font-size:20px"><span data-en="Total">합계</span><span id="mSum">0원</span></div>
 <p class="cmsg" id="mMsg"></p>
-<div class="row"><button class="btn ghost" id="mReset" data-en="Refund all">전부 환불</button><button class="tm" data-snd aria-pressed="true">소리 켜짐</button></div>
+<div class="row"><button class="btn ghost" id="mReset" data-en="Refund all">전부 환불</button><button class="tm" data-snd></button></div>
 </div>
 </div>
 </section>
@@ -1279,7 +1286,7 @@ body.bfull{overflow:hidden}
 <div class="panel">
 <div class="row" style="justify-content:space-between"><h3 style="margin:0;font-size:24px" data-en="Fart Collection">방구 도감</h3><span class="jua" id="fFound" style="font-size:20px">0 / 13</span></div>
 <div class="fDex" id="fDex"></div>
-<div class="row"><button class="tm" data-snd aria-pressed="true">소리 켜짐</button></div>
+<div class="row"><button class="tm" data-snd></button></div>
 </div>
 </div>
 </div>
@@ -1919,6 +1926,9 @@ if(location.hostname==='solcat.my'){const s=document.createElement('script');s.a
 <script>
 {
 const $=s=>document.querySelector(s);
+/* 켜고 끄는 버튼은 모두 이 스위치로 그린다: 이름 + 초록(켜짐)/회색(꺼짐) 알약. "켜짐/꺼짐" 글자는 쓰지 않는다. 모양은 base/css/toggle.css의 .sw */
+const swSet=(b,label,on)=>{if(!b.classList.contains('sw')){b.classList.add('sw');b.setAttribute('role','switch');b.removeAttribute('aria-pressed');b.innerHTML='<span></span><i aria-hidden="true"></i>';}
+  b.firstChild.textContent=label;b.setAttribute('aria-checked',String(!!on));};
 const BASE=['물','불','쌀','밀가루','계란','배추','고춧가루','소금'];
 const RECIPES=[['물','불','끓는 물'],['쌀','물','불린 쌀'],['불린 쌀','불','밥'],['밥','불','누룽지'],['누룽지','끓는 물','숭늉'],['밀가루','물','반죽'],['반죽','끓는 물','수제비'],['반죽','불','빵'],['반죽','계란','면'],['면','끓는 물','국수'],['국수','고춧가루','비빔국수'],['배추','소금','절인 배추'],['절인 배추','고춧가루','김치'],['고춧가루','소금','양념'],['양념','배추','겉절이'],['김치','끓는 물','김치찌개'],['김치','밥','김치밥'],['김치밥','불','김치볶음밥'],['김치볶음밥','계란 프라이','완벽한 김치볶음밥'],['계란','불','계란 프라이'],['계란','끓는 물','삶은 계란'],['삶은 계란','소금','찜질방 세트'],['밥','계란 프라이','계란밥'],['밥','소금','주먹밥'],['주먹밥','김치','김치주먹밥'],['빵','계란 프라이','토스트'],['면','김치찌개','김치찌개 라면']];
 const KEY=(a,b)=>[a,b].sort().join('|');
@@ -2451,9 +2461,9 @@ function start(data){
     for(const b of document.querySelectorAll('#v-battle .ub'))b.setAttribute('aria-pressed',String(b.dataset.k===B.kind));
     const s=UT[B.kind],tr=TR[B.kind];$('#bInfo').textContent=tr?`${tr.name}: ${tr.d}`:LT(`${s.name}: ${s.d} 체력 ${s.hp} · ${s.heal?'치료 '+s.heal:'공격 '+s.dmg} · 사거리 ${s.range<20?'근접':s.range}`,`${s.name}: ${s.d} HP ${s.hp} · ${s.heal?'Heal '+s.heal:'Attack '+s.dmg} · Range ${s.range<20?'Melee':s.range}`);};
   for(const id of ['#bUnits','#bTerr'])$(id).addEventListener('click',e=>{const b=e.target.closest('.ub');if(!b)return;B.kind=b.dataset.k;icons();});
-  const modeTxt=()=>B.mode?LT('팀 대전: 켜짐','Team Battle: ON'):LT('팀 대전: 꺼짐','Team Battle: OFF');
+  const swDraw=()=>{swSet($('#bMode'),LT('팀 대전','Team Battle'),B.mode);swSet($('#bSnd'),LT('소리','Sound'),B.snd);};
   const setMode=m=>{B.mode=m;B.started=false;B.win='';B.fought=false;for(const u of B.u){u.t=u.x<B.W/2?0:1;u.tg=null;}
-    const b=$('#bMode');b.textContent=modeTxt();b.setAttribute('aria-pressed',String(!!m));
+    swDraw();
     $('#bScore').hidden=!m;$('#bStart').hidden=!m;lastCnt='';lastC=[-1,-1];};
   const hideEnd=()=>{B.st=null;$('#bEnd').hidden=true;$('#bStats').hidden=true;};
   const unstart=()=>{hideEnd();if(B.mode){B.started=false;$('#bStart').hidden=false;}};
@@ -2505,10 +2515,10 @@ function start(data){
   $('#bDemo').onclick=()=>{demo();unstart();};
   $('#bClr').onclick=()=>{B.u=[];B.p=[];B.fx=[];B.bm=[];T.g.fill(0);T.dirty=true;B.win='';B.fought=false;paper();unstart();};
   $('#bSnd').onclick=function(){B.snd=!B.snd;if(B.snd&&!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)();}catch(_){B.snd=false;}}
-    this.textContent=B.snd?LT('소리 켜짐','Sound On'):LT('소리 꺼짐','Sound Off');this.setAttribute('aria-pressed',String(B.snd));};
+    swDraw();};
   const bLang=()=>{cv.setAttribute('aria-label',LT('전장. 병사를 고르고 드래그해서 배치. 종류가 다른 병사끼리 싸워요. 팀 대전을 켜면 왼쪽은 파랑, 오른쪽은 빨강 편이에요','Battlefield. Pick a soldier and drag to place them. Different kinds fight each other. With Team Battle on, the left side is Blue and the right side is Red'));
-    $('#bStX').setAttribute('aria-label',LT('닫기','Close'));$('#bMode').textContent=modeTxt();
-    $('#bRun').textContent=B.run?LT('일시정지','Pause'):LT('계속','Resume');$('#bSnd').textContent=B.snd?LT('소리 켜짐','Sound On'):LT('소리 꺼짐','Sound Off');
+    $('#bStX').setAttribute('aria-label',LT('닫기','Close'));swDraw();
+    $('#bRun').textContent=B.run?LT('일시정지','Pause'):LT('계속','Resume');
     for(const b of document.querySelectorAll('#v-battle .ub'))b.querySelector('span').textContent=(UT[b.dataset.k]||TR[b.dataset.k]).name;
     lastCnt='';if(B.st&&B.st.end!=null&&!$('#bEnd').hidden)showEnd();icons();};
   bLang();LANGCB.push(bLang);
@@ -2562,7 +2572,7 @@ function start(data){
       f.type='highpass';f.frequency.value=2800;gn.gain.value=0;s.connect(f);f.connect(gn);gn.connect(cAC.destination);s.start();sizzle=gn;}
     if(sizzle&&Math.abs(v-sizLast)>.002){sizzle.gain.setTargetAtTime(v,cAC.currentTime,.12);sizLast=v;}
     if(v>0&&Math.random()<dt*heat*.9)burst(cAC.currentTime,.03,3500+Math.random()*3000,.04);};
-  const sndBtns=()=>{for(const b of document.querySelectorAll('[data-snd]')){b.textContent=sndOn()?LT('소리 켜짐','Sound on'):LT('소리 꺼짐','Sound off');b.setAttribute('aria-pressed',String(sndOn()));}};
+  const sndBtns=()=>{for(const b of document.querySelectorAll('[data-snd]'))swSet(b,LT('소리','Sound'),sndOn());};
   for(const b of document.querySelectorAll('[data-snd]'))b.onclick=()=>{S.cookSnd=!sndOn();save();sndBtns();if(sndOn())cAudio();};
   sndBtns();LANGCB.push(sndBtns);
 
@@ -6820,7 +6830,7 @@ function start(data){
   const cmPaint=()=>{$('#cmScore').textContent=S.camp.lv;$('#cmBestLine').textContent=S.camp.best?LT(`최고 ${S.camp.best}단계까지 깼어요`,`Best: ${S.camp.best} cleared`):'';
     $('#cmGo').textContent=cm.won?LT('다음 단계','Next stage'):LT('다른 판으로','Another board');$('#cmGo').classList.toggle('ghost',!cm.won);
     $('#cmHintT').textContent=LT(`힌트 (${cm.hint}번)`,`Hint (${cm.hint})`);$('#cmHint').disabled=cm.won||!cm.hint;
-    $('#cmHelp').textContent=S.camp.help?LT('도와주기 켜짐','Helper on'):LT('도와주기 꺼짐','Helper off');$('#cmHelp').setAttribute('aria-pressed',String(!!S.camp.help));
+    swSet($('#cmHelp'),LT('도와주기','Helper'),S.camp.help);
     cmCv.setAttribute('aria-label',LT(`${cm.n}×${cm.n} 캠핑장 퍼즐 판`,`${cm.n} by ${cm.n} campsite puzzle board`));};
   LANGCB.push(()=>{cmPaint();cmSay();});
   /* ---- 판 상태 ---- */
@@ -8461,7 +8471,7 @@ function start(data){
   document.fonts?.ready.then(()=>pcShow());LANGCB.push(()=>pcShow());
   /* ===== 이번 주 랭킹 (개인·학교) =====
      게임이 끝나면 rankEnd(게임, 점수, 플레이 초), 새로 시작하면 rankStart(게임)만 부르면 된다. 버튼과 순위 창은 여기서 만든다.
-     게임이 끝나면 점수가 저절로 올라간다(wrAuto, 2027-01-01 사용자 결정). 판 아래에 그렇다는 말과 "끄기"를 늘 보여 주고, 끄면(S.rankOff) 예전처럼 "랭킹에 올리기"를 눌러야만 보낸다.
+     게임이 끝나면 점수가 저절로 올라간다(wrAuto, 2027-01-01 사용자 결정). 판 아래에 그렇다는 말과 스위치를 늘 보여 주고, 끄면(S.rankOff) 예전처럼 "랭킹에 올리기"를 눌러야만 보낸다.
      내 기록을 지우면 다시 올라가지 않게 같이 꺼진다. 별명은 낱말 번호 [꾸밈말, 동물, 숫자]로 보내므로 직접 쓸 수 없다.
      학교는 이 기기에만 기억하고, 점수를 올릴 때 번호표 없이 따로 보내 학교 합계에만 더한다(cheer). 그래서 서버는 누가 어느 학교인지 모른다. 번호표와 학교를 한 요청에 같이 넣지 않는다.
      서버는 server/worker.js, 학교 목록은 schools/<번호>.json, 규칙은 tools/specs/ranking.md.
@@ -8588,12 +8598,12 @@ function start(data){
   /* 게임 화면: 끝난 뒤 판 위에 뜨는 버튼(내 순위, 못 올렸으면 다시 올리기, 꺼 두었으면 랭킹에 올리기), 판 아래 "이번 주 랭킹"과 저절로 올리기 안내 */
   const wrBtns=()=>{$('#hiRank').hidden=!rankOn();$('#hiRank').textContent=LT('🏆 랭킹 보기','🏆 Ranking');for(const g in WRGAME){$('#wrRow-'+g).hidden=!rankOn();const d=wrDone[g];$('#wrOver-'+g).hidden=d?!d.on:!wrEndOf[g];
     $('#wrOver-'+g+' button').textContent=!d?LT('🏆 랭킹에 올리기','🏆 Send to ranking'):d.busy?LT('🏆 올리고 있어요…','🏆 Sending…'):d.err?LT('🏆 다시 올리기','🏆 Try again'):d.rank?LT(`🏆 이번 주 ${d.rank}위!`,`🏆 #${d.rank} this week!`):LT('🏆 순위 보기','🏆 See ranking');
-    $('#wrRow-'+g+' span').textContent=S.rankOff?LT('점수가 저절로 올라가지 않아요.','Scores are not sent automatically.'):LT(`점수가 "${S.nick?wrNick(S.nick):''}" 이름으로 랭킹에 저절로 올라가요.`,`Scores go to the ranking automatically as "${S.nick?wrNick(S.nick):''}".`);
-    $('#wrRow-'+g+' .wrLink').textContent=S.rankOff?LT('켜기','Turn on'):LT('끄기','Turn off');$('#wrRow-'+g+' button').textContent=LT('🏆 이번 주 랭킹','🏆 This week’s ranking');}};
+    $('#wrRow-'+g+' .wrTxt').textContent=S.rankOff?LT('점수가 저절로 올라가지 않아요.','Scores are not sent automatically.'):LT(`점수가 "${S.nick?wrNick(S.nick):''}" 이름으로 랭킹에 저절로 올라가요.`,`Scores go to the ranking automatically as "${S.nick?wrNick(S.nick):''}".`);
+    swSet($('#wrRow-'+g+' .wrSw'),LT('점수 저절로 올리기','Send scores automatically'),!S.rankOff);$('#wrRow-'+g+' button').textContent=LT('🏆 이번 주 랭킹','🏆 This week’s ranking');}};
   for(const g in WRGAME){const v=$('#v-'+g),o=document.createElement('div'),r=document.createElement('div');
     o.className='wrOver';o.id='wrOver-'+g;o.innerHTML='<button class="btn" type="button"></button>';o.firstChild.onclick=()=>{const d=wrDone[g];if(!d)wrOpen(g,true);else if(d.err)wrAuto(g,d);else wrOpen(g,false);};v.querySelector('canvas').after(o);
-    r.className='wrRow';r.id='wrRow-'+g;r.innerHTML='<button class="btn ghost" type="button"></button><p class="wrAuto"><span></span> <button class="wrLink" type="button"></button></p>';r.firstChild.onclick=()=>wrOpen(g,false);
-    r.querySelector('.wrLink').onclick=()=>{S.rankOff=!S.rankOff;save();wrBtns();};v.querySelector('.stage').after(r);}
+    r.className='wrRow';r.id='wrRow-'+g;r.innerHTML='<button class="btn ghost" type="button"></button><div class="wrAuto"><button class="wrSw" type="button"></button><p class="wrTxt"></p></div>';r.firstChild.onclick=()=>wrOpen(g,false);
+    r.querySelector('.wrSw').onclick=()=>{S.rankOff=!S.rankOff;save();wrBtns();};v.querySelector('.stage').after(r);}
   /* 메인 카드 왼쪽 아래에 이번 주 개인 1위와 학교 1위. 메인에 들어올 때 부르되 1분 안에는 다시 부르지 않는다(점수를 올렸으면 바로). 못 받으면 아무것도 안 보인다. 보내는 정보는 없다 */
   const wrf={at:0,d:null};/* at 0 = 다시 받아야 함 */
   const wrTop=()=>{for(const g in WRGAME){const a=$(`#v-home .card[href="#${g}"]`),d=rankOn()&&wrf.d?.[g],me=S.rank,sc=me?.school;a.querySelector('.top1')?.remove();

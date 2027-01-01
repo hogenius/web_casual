@@ -30,7 +30,10 @@ async T => {
   g("RANK.url='',wrBtns(),0"); ok('주소 없으면 메인 버튼 없음', !on('#hiRank'));
   ok('주소 없으면 버튼 없음', g("RANK.url") !== '' || !on('#wrRow-hammer button'));
   g("RANK.url='/__rank',RANK.school=true,wrBtns(),0");
-  ok('안내와 끄기', document.querySelector('#wrRow-hammer .wrAuto').innerText.includes(g('wrNick(S.nick)'))); T.tap('#wrRow-hammer .wrLink'); ok('끔', g('S.rankOff===true') && document.querySelector('#wrRow-hammer .wrAuto').innerText.includes('않아요'));
+  /* 켜고 끄는 버튼은 모두 스위치: 누르면 바뀌고 다시 누르면 돌아온다 */
+  { const sw = [...document.querySelectorAll('[data-snd],#bMode,#bSnd,#cmHelp,.wrSw')], st = b => b.getAttribute('aria-checked'), bad = sw.filter(b => { const a = st(b); b.click(); const c = st(b); b.click(); return b.getAttribute('role') !== 'switch' || !['true', 'false'].includes(a) || a === c || st(b) !== a || /켜짐|꺼짐/.test(b.textContent); });
+    res['스위치'] = sw.length; ok('스위치 모두 바뀜', sw.length > 40 && !bad.length); ok('켜짐·꺼짐 글자 버튼 없음', ![...document.querySelectorAll('button')].some(b => /(켜짐|꺼짐)$/.test(b.textContent.trim()))); }
+  ok('안내와 끄기', document.querySelector('#wrRow-hammer .wrAuto').innerText.includes(g('wrNick(S.nick)'))); T.tap('#wrRow-hammer .wrSw'); ok('끔', g('S.rankOff===true') && document.querySelector('#wrRow-hammer .wrAuto').innerText.includes('않아요'));
   /* 꺼 둔 사람: 버튼을 눌러야만 올라간다 */
   const n1 = play(40); ok('40마리', n1 >= 40); ok('바로는 안 뜸', !on('#wrOver-hammer button')); T.step(1.1); ok('올리기 버튼', on('#wrOver-hammer button')); await T.shot('끝');
   ok('안 누르면 보내지 않음', await count() === 0 && !g('!!S.rank'));
@@ -92,6 +95,6 @@ async T => {
   { const L = (await log()).slice(c0).filter(x => x.t === 'cheer'); ok('학교를 고르면 방금 판을 한 번 더함', L.length === 1 && L[0].score === s1 && !('uid' in L[0]) && txt().includes('더했어요')); } go('close');
   c0 = (await log()).length; play(3); await sent(); await net(); { const L = (await log()).slice(c0); ok('다음 판부터 학교도 저절로', L.map(x => x.t).join() === 'score,cheer' && !('school' in L[0]) && !('uid' in L[1])); }
   g("RANK.url='/__rank/down',0"); play(3); await sent(); T.step(1.1); ok('못 올리면 다시 올리기', over().includes('다시 올리기')); g("RANK.url='/__rank',0"); T.tap('#wrOver-hammer button'); await sent(); ok('다시 올림', over().includes('위') && !g('!!wrEndOf.hammer'));
-  T.tap('#wrRow-hammer button'); await net(); T.frame(); go('del'); go('delok'); await net(); go('close'); ok('지우면 같이 꺼짐', g('S.rankOff===true') && !g('!!S.rank')); c0 = (await log()).length; play(3); T.step(1.1); await net(); ok('끄면 안 올라감', (await log()).length === c0 && over().includes('랭킹에 올리기')); T.tap('#wrRow-hammer .wrLink'); ok('다시 켜기', g('S.rankOff===false') && JSON.parse(localStorage.getItem('ttanjit-lab')).rankOff === false);
+  T.tap('#wrRow-hammer button'); await net(); T.frame(); go('del'); go('delok'); await net(); go('close'); ok('지우면 같이 꺼짐', g('S.rankOff===true') && !g('!!S.rank')); c0 = (await log()).length; play(3); T.step(1.1); await net(); ok('끄면 안 올라감', (await log()).length === c0 && over().includes('랭킹에 올리기')); T.tap('#wrRow-hammer .wrSw'); ok('다시 켜기', g('S.rankOff===false') && JSON.parse(localStorage.getItem('ttanjit-lab')).rankOff === false);
   return {ok: B.every(Boolean), ...res, 못한것: Object.keys(res).filter(k => !res[k])};
 }

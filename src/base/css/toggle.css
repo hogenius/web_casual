@@ -1,1 +1,8 @@
 .tm{min-height:44px;padding:0 16px;border:2px solid var(--line);border-radius:999px;background:var(--bg);font-size:15px}
+.sw.sw{display:inline-flex;align-items:center;justify-content:center;gap:10px;white-space:nowrap}
+.sw.sw:not(.bb):not(#cmHelp){min-height:48px;padding:0 6px;border:0;background:none;box-shadow:none;color:var(--ink);font-family:Jua,sans-serif;font-size:18px}
+.sw>i{flex:none;position:relative;width:58px;height:34px;border-radius:99px;background:#c8c8c8;transition:background .18s}
+.sw>i::after{content:"";position:absolute;left:3px;top:3px;width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.35);transition:transform .18s}
+.sw[aria-checked=true]>i{background:#5fd35a}.sw[aria-checked=true]>i::after{transform:translateX(24px)}
+.bb.sw{gap:7px;padding-right:6px}.bb.sw>i{width:42px;height:24px}.bb.sw>i::after{left:2px;top:2px;width:20px;height:20px}.bb.sw[aria-checked=true]>i::after{transform:translateX(18px)}
+@media(prefers-reduced-motion:reduce){.sw>i,.sw>i::after{transition:none}}

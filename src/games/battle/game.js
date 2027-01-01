@@ -258,9 +258,9 @@
     for(const b of document.querySelectorAll('#v-battle .ub'))b.setAttribute('aria-pressed',String(b.dataset.k===B.kind));
     const s=UT[B.kind],tr=TR[B.kind];$('#bInfo').textContent=tr?`${tr.name}: ${tr.d}`:LT(`${s.name}: ${s.d} 체력 ${s.hp} · ${s.heal?'치료 '+s.heal:'공격 '+s.dmg} · 사거리 ${s.range<20?'근접':s.range}`,`${s.name}: ${s.d} HP ${s.hp} · ${s.heal?'Heal '+s.heal:'Attack '+s.dmg} · Range ${s.range<20?'Melee':s.range}`);};
   for(const id of ['#bUnits','#bTerr'])$(id).addEventListener('click',e=>{const b=e.target.closest('.ub');if(!b)return;B.kind=b.dataset.k;icons();});
-  const modeTxt=()=>B.mode?LT('팀 대전: 켜짐','Team Battle: ON'):LT('팀 대전: 꺼짐','Team Battle: OFF');
+  const swDraw=()=>{swSet($('#bMode'),LT('팀 대전','Team Battle'),B.mode);swSet($('#bSnd'),LT('소리','Sound'),B.snd);};
   const setMode=m=>{B.mode=m;B.started=false;B.win='';B.fought=false;for(const u of B.u){u.t=u.x<B.W/2?0:1;u.tg=null;}
-    const b=$('#bMode');b.textContent=modeTxt();b.setAttribute('aria-pressed',String(!!m));
+    swDraw();
     $('#bScore').hidden=!m;$('#bStart').hidden=!m;lastCnt='';lastC=[-1,-1];};
   const hideEnd=()=>{B.st=null;$('#bEnd').hidden=true;$('#bStats').hidden=true;};
   const unstart=()=>{hideEnd();if(B.mode){B.started=false;$('#bStart').hidden=false;}};
@@ -312,10 +312,10 @@
   $('#bDemo').onclick=()=>{demo();unstart();};
   $('#bClr').onclick=()=>{B.u=[];B.p=[];B.fx=[];B.bm=[];T.g.fill(0);T.dirty=true;B.win='';B.fought=false;paper();unstart();};
   $('#bSnd').onclick=function(){B.snd=!B.snd;if(B.snd&&!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)();}catch(_){B.snd=false;}}
-    this.textContent=B.snd?LT('소리 켜짐','Sound On'):LT('소리 꺼짐','Sound Off');this.setAttribute('aria-pressed',String(B.snd));};
+    swDraw();};
   const bLang=()=>{cv.setAttribute('aria-label',LT('전장. 병사를 고르고 드래그해서 배치. 종류가 다른 병사끼리 싸워요. 팀 대전을 켜면 왼쪽은 파랑, 오른쪽은 빨강 편이에요','Battlefield. Pick a soldier and drag to place them. Different kinds fight each other. With Team Battle on, the left side is Blue and the right side is Red'));
-    $('#bStX').setAttribute('aria-label',LT('닫기','Close'));$('#bMode').textContent=modeTxt();
-    $('#bRun').textContent=B.run?LT('일시정지','Pause'):LT('계속','Resume');$('#bSnd').textContent=B.snd?LT('소리 켜짐','Sound On'):LT('소리 꺼짐','Sound Off');
+    $('#bStX').setAttribute('aria-label',LT('닫기','Close'));swDraw();
+    $('#bRun').textContent=B.run?LT('일시정지','Pause'):LT('계속','Resume');
     for(const b of document.querySelectorAll('#v-battle .ub'))b.querySelector('span').textContent=(UT[b.dataset.k]||TR[b.dataset.k]).name;
     lastCnt='';if(B.st&&B.st.end!=null&&!$('#bEnd').hidden)showEnd();icons();};
   bLang();LANGCB.push(bLang);
