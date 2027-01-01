@@ -39,12 +39,13 @@ async T => {
       if (r[2] > 0) boss[r[1]] = r[2];
       const key = r[2] > 7 ? '대장' + r[3] : f > 30 * 60 && r[1] === 1 ? '무리' : ''; if (key && shots[key] && !seen.has(key)) { seen.add(key); T.frame(); await T.shot(key); }
     }
-    return {하늘: ev('sq.sky'), 점수: ev('sq.score'), 초: Math.round(f / 60), 하트: ev('sq.hp'), 세기: ev('sq.lv'), 비: max, 대장초: boss};
+    return {초당: ev('Math.round(sq.score/sq.all)'), 하늘: ev('sq.sky'), 점수: ev('sq.score'), 초: Math.round(f / 60), 하트: ev('sq.hp'), 세기: ev('sq.lv'), 비: max, 대장초: boss};
   };
   const good = []; for (let i = 0; i < 4; i++) good.push(await game(true, 420, i ? {} : {무리: 1, 대장0: 1, 대장1: 1, 대장2: 1}));
   const human = []; for (let i = 0; i < 12; i++) human.push(await game(2, 420));
   const still = []; for (let i = 0; i < 4; i++) still.push(await game(false, 120));
   ok('가만히 있으면 첫 대장 전에 끝', still.filter(g => g.초 < 60).length >= 3); ok('피하는 봇은 첫 대장을 넘김', good.filter(g => g.하늘 >= 2).length >= 3);
+  ok('초당 점수가 서버 한도(200)의 절반 아래', good.every(g => g.초당 > 0 && g.초당 < 100));
   T.step(1); await T.shot('끝'); ok('최고 기록 저장', JSON.parse(localStorage.getItem('ttanjit-lab')).squad.best === ev('S.squad.best') && ev('S.squad.best') > 0);
 
   /* 여섯째 하늘에서도 대장의 비 사이에 길이 있나: 맞는 점 하나가 비를 피해 계속 갈 수 있는지 칸으로 나눠 찾는다(손 빠르기 260/초) */
@@ -59,5 +60,11 @@ async T => {
   /* 빗방울 120개일 때 한 장면 그리는 시간. 가짜 시계라서 진짜 시각은 이벤트에서 얻는다 */
   const ms = ev(`(()=>{const now=()=>new Event('x').timeStamp;sq.rain=[];for(let i=0;i<120;i++)sqDrop(Math.random()*360,Math.random()*540,1,0);sqDraw();const a=now();for(let i=0;i<100;i++)sqDraw();sqX.getImageData(0,0,1,1);return Math.round((now()-a))/100;})()`);
   ok('그리기 8ms 이하 ' + ms, ms > 0 && ms <= 8);
+  /* 랭킹: 한 판이 끝나면 저절로 올라가고, 보낸 시간이 실제로 논 시간과 같나 */
+  ev("RANK.url='/__rank',S.rankOff=false,sq.ph='idle',sqStart(),1"); for (let i = 0; i < 60 * 60 && ev('sq.ph') === 'play'; i++) { ev('__sqb(),1'); T.frame(); if (i === 60 * 40) ev('sq.hp=1,sq.inv=0,sqHit(),1'); }
+  const e = ev('wrDone.squad&&wrDone.squad.e'); for (let i = 0; i < 300 && (i < 4 || ev('wrDone.squad.busy')); i++) await fetch('/__rank/count').then(r => r.text());
+  ok('랭킹에 저절로 올라감', e && ev('wrDone.squad.rank') === 1 && e.score === ev('sq.score') && Math.abs(e.ms / 1000 - ev('sq.all')) < .01 && e.ms > 5000);
+  T.step(1.2); await T.shot('랭킹버튼'); T.tap('#wrOver-squad button'); for (let i = 0; i < 300 && (i < 4 || ev('wrw.busy')); i++) await fetch('/__rank/count').then(r => r.text()); T.frame(); await T.shot('순위표');
+  ok('순위표에 내 줄', document.querySelectorAll('.wrList .mine').length === 1); ev('wrDlg.close(),1');
   return {ok: !bad.length, 안됨: bad.join(', ') || '없음', 피하는봇: JSON.stringify(good), 사람흉내: human.map(g => `하늘${g.하늘} ${g.초}초 ${g.점수}`).join(' / '), 가만히: JSON.stringify(still), 그리기ms: ms, 남은길: way.join(',')};
 }

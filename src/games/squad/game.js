@@ -50,9 +50,9 @@
   const sqYaw=()=>{if(sq.ph!=='play'||!sq.yaw||sq.ring)return;sq.yaw--;sq.ring={x:sq.x,y:sq.y,t:0};sq.inv=Math.max(sq.inv,1);sqDry(180,270,900);for(const f of [...sq.foes])if(f.y>-20)sqHurt(f,f.k==='boss'?20:12);
     if(cAudio()){const t=cAC.currentTime;tone(560,t,.16,'triangle',.16,980);tone(980,t+.14,.42,'triangle',.16,430);}sqPaint();};
   /* --- 진행 --- */
-  const sqStart=()=>{Object.assign(sq,{ph:'play',x:180,y:430,tx:180,ty:430,hp:3,inv:1.5,lv:1,yaw:2,score:0,sky:1,t:0,gap:.6,ball:6,rest:0,fire:0,ring:null,boss:null,ban:{t:0,a:['심술쟁이들을 웃게 해 줘요!','Cheer up the grumps!']},foes:[],rain:[],star:[],item:[],happy:[],fx:[],pops:[],drag:null,nb:false});
+  const sqStart=()=>{rankStart('squad');Object.assign(sq,{ph:'play',x:180,y:430,tx:180,ty:430,hp:3,inv:1.5,lv:1,yaw:2,score:0,sky:1,t:0,all:0,gap:.6,ball:6,rest:0,fire:0,ring:null,boss:null,ban:{t:0,a:['심술쟁이들을 웃게 해 줘요!','Cheer up the grumps!']},foes:[],rain:[],star:[],item:[],happy:[],fx:[],pops:[],drag:null,nb:false});
     sfx('start');sqPaint();$('#sqGo').blur();if(innerWidth<=720)sqCv.parentNode.scrollIntoView({block:'center',behavior:'smooth'});};
-  const sqEnd=()=>{sq.ph='over';sq.drag=null;sq.keys={};sq.endT=performance.now();sq.nb=sq.score>(S.squad.best||0);if(sq.nb){S.squad.best=sq.score;save();}
+  const sqEnd=()=>{sq.ph='over';sq.drag=null;sq.keys={};sq.endT=performance.now();sq.nb=sq.score>(S.squad.best||0);if(sq.nb){S.squad.best=sq.score;save();}rankEnd('squad',sq.score,sq.all);
     setTimeout(()=>sfx(sq.nb?'perfect':'end'),400);if(sq.nb)toast(LT(`🛩️ 새 최고 기록! ${sq.score}점`,`🛩️ New best! ${sq.score} pts`));sqPaint();};
   const SQSKY=[['낮 하늘','Day sky'],['노을 하늘','Sunset sky'],['밤하늘','Night sky']];
   const sqStars=()=>{const L=[[[0,0]],[[-7,0],[7,0]],[[0,0],[-9,-.1],[9,.1]],[[0,0],[-8,-.09],[8,.09],[-15,-.24],[15,.24]]][sq.lv-1];for(const [d,a] of L)sq.star.push({x:sq.x+d,y:sq.y-24+Math.abs(d)*.4,vx:Math.sin(a)*520,vy:-Math.cos(a)*520});
@@ -62,7 +62,7 @@
     for(const p of sq.pops)p.t+=dt;sq.pops=sq.pops.filter(p=>p.t<1);
     for(const h of sq.happy){h.t+=dt;h.y-=(30+h.t*120)*dt;h.x+=h.s*40*dt;}sq.happy=sq.happy.filter(h=>h.y>-90&&h.t<3);
     if(sq.ring&&(sq.ring.t+=dt)>.6)sq.ring=null;if(sq.ban&&(sq.ban.t+=dt)>2)sq.ban=null;
-    if(!on)return;
+    if(!on)return;sq.all+=dt;/* 랭킹에 보내는 플레이 시간 */
     /* 비행기 */
     const k=sq.keys,kx=(k.r||0)-(k.l||0),ky=(k.d||0)-(k.u||0);if(kx||ky){const v=250*dt/Math.hypot(kx,ky);sq.tx+=kx*v;sq.ty+=ky*v;}
     sq.tx=sqClamp(sq.tx,18,SQW-18);sq.ty=sqClamp(sq.ty,60,SQH-26);const ox=sq.x;sq.x+=(sq.tx-sq.x)*Math.min(1,dt*24);sq.y+=(sq.ty-sq.y)*Math.min(1,dt*24);

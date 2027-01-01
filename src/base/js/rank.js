@@ -7,8 +7,8 @@
      별명은 메인 인사말의 이름과 같다(S.nick, hello.js의 setNick으로만 바꾼다). 랭킹에서는 한 사람만 쓸 수 있어, 남이 쓰는 별명이면 서버가 taken으로 거절하고 wrTaken이 새로 뽑아 다시 묻는다.
      기록 S.rank={uid 번호표, nick, school:{id,lv,name,area}|null, asked 학교를 물어봤나} */
   const RANK={url:'https://solcat-rank.solcat.workers.dev/',school:true};/* url이 비어 있으면 랭킹 버튼이 아예 안 보인다. school = 학교 랭킹 열기(서버의 SCHOOL도 같이) */
-  const WRGAME={rocket:n=>LT(n.toLocaleString('ko-KR')+'m',n.toLocaleString('en-US')+' m'),run:n=>LT(n.toLocaleString('ko-KR')+'점',n.toLocaleString('en-US')),hammer:n=>LT(n.toLocaleString('ko-KR')+'마리',n.toLocaleString('en-US'))};
-  const WRNAME={rocket:['🚀 로켓','🚀 Rocket'],run:['🏃 달리기','🏃 Dash'],hammer:['🔨 뿅망치','🔨 Hammer']};
+  const WRGAME={rocket:n=>LT(n.toLocaleString('ko-KR')+'m',n.toLocaleString('en-US')+' m'),run:n=>LT(n.toLocaleString('ko-KR')+'점',n.toLocaleString('en-US')),hammer:n=>LT(n.toLocaleString('ko-KR')+'마리',n.toLocaleString('en-US')),squad:n=>LT(n.toLocaleString('ko-KR')+'점',n.toLocaleString('en-US'))};
+  const WRNAME={rocket:['🚀 로켓','🚀 Rocket'],run:['🏃 달리기','🏃 Dash'],hammer:['🔨 뿅망치','🔨 Hammer'],squad:['🛩️ 비행대','🛩️ Patrol']};
   const WRADJ='용감한 Brave,씩씩한 Sturdy,반짝이는 Sparkly,신나는 Merry,느긋한 Easygoing,재빠른 Quick,졸린 Sleepy,배고픈 Hungry,웃는 Smiling,노래하는 Singing,춤추는 Dancing,폴짝 뛰는 Hopping,포근한 Cozy,말랑한 Squishy,동글동글 Roly-poly,상냥한 Kind,똑똑한 Clever,궁금한 Curious,든든한 Trusty,튼튼한 Strong,조용한 Quiet,수줍은 Shy,멋진 Cool,귀여운 Cute,산뜻한 Fresh,달콤한 Sweet,새콤한 Zesty,시원한 Breezy,따뜻한 Warm,부지런한 Busy,행복한 Happy,즐거운 Cheerful,커다란 Big,조그만 Tiny,하늘색 Sky-blue,초록색 Green,노란색 Yellow,보라색 Purple,꿈꾸는 Dreamy,여행하는 Traveling'
     .split(',').map(s=>{const i=s.lastIndexOf(' ');return [s.slice(0,i),s.slice(i+1)];});
   const WRANI='고양이 Cat,강아지 Puppy,토끼 Rabbit,펭귄 Penguin,여우 Fox,너구리 Raccoon,다람쥐 Squirrel,햄스터 Hamster,고슴도치 Hedgehog,수달 Otter,해달 Sea Otter,물개 Seal,돌고래 Dolphin,고래 Whale,거북이 Turtle,개구리 Frog,오리 Duck,병아리 Chick,부엉이 Owl,참새 Sparrow,앵무새 Parrot,독수리 Eagle,사자 Lion,호랑이 Tiger,판다 Panda,코알라 Koala,캥거루 Kangaroo,기린 Giraffe,코끼리 Elephant,하마 Hippo,얼룩말 Zebra,사슴 Deer,알파카 Alpaca,양 Sheep,카피바라 Capybara,나무늘보 Sloth,문어 Octopus,꽃게 Crab,나비 Butterfly,무당벌레 Ladybug'

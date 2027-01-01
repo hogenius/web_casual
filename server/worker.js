@@ -14,8 +14,8 @@
 import SCHOOLS from './schools.js';
 
 const NICK = [40, 40, 99], MIN = 10, TOP = 10, CAP = 300;/* 학교 순위에 나오는 데 필요한 판 수 MIN, 한 판에 학교에 더하는 점수는 CAP초 분량까지 */
-/* 게임별 1초에 얻을 수 있는 가장 큰 점수 (넉넉하게). 로켓 195m + 물고기, 달리기 22.5m + 물고기, 뿅망치 */
-const GAMES = {rocket: 280, run: 40, hammer: 8};
+/* 게임별 1초에 얻을 수 있는 가장 큰 점수 (넉넉하게). 로켓 195m + 물고기, 달리기 22.5m + 물고기, 뿅망치, 비행대(대장 점수가 하늘마다 커져서 오래 버틸수록 초당 점수도 오른다) */
+const GAMES = {rocket: 280, run: 40, hammer: 8, squad: 200};
 const ORIGIN = ['https://solcat.my', 'https://www.solcat.my'];
 
 let map = null;

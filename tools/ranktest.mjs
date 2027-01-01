@@ -20,6 +20,7 @@ for (let i = 2; i <= 14; i++) await score(i, 100 + i);
 r = await call({t: 'board', game: 'hammer', uid: uid(1)}); is('상위 10명과 내 순위', [r.top.length, r.top[0].score, r.me], [10, 114, {rank: 14, score: 90}]);
 is('번호표가 새지 않음', !JSON.stringify(r).includes(uid(1).slice(-8)) && !JSON.stringify(r).includes('uid'));
 r = await call({t: 'board', game: 'run', uid: uid(1)}); is('게임마다 따로', [r.top, r.me], [[], null]);
+r = await score(1, 9000, {game: 'squad', ms: 2e5}); is('비행대 점수', [r.ok, r.me?.score], [true, 9000]); is('비행대 불가능한 점수', (await score(1, 90000, {game: 'squad', ms: 2e5})).why, 'score');
 now += 1000; await score(40, 114); r = await call({t: 'board', game: 'hammer', uid: uid(40)}); is('같은 점수는 먼저 올린 사람이 위', r.me.rank, 2);
 
 for (const [w, o] of Object.entries({불가능한점수: {score: 5000}, 음수: {score: -1}, 소수: {score: 1.5}, 글자: {score: '9'}, 없는게임: {game: 'constructor'}, 별명글자: {nick: '바보'}, 별명범위: {nick: [40, 0, 1]}, 번호표: {uid: "' OR 1=1"}, 시간: {ms: 0}}))

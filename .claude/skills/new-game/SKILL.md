@@ -42,6 +42,7 @@ description: 솔캣 놀이터(solcat.my, web_casual)에 새 미니 게임을 추
 5. `src/base/js/share.js`의 `BRAG`: 친구에게 보내기 자랑 문구
 6. `tools/gen_pages.py`: `PAGES` 글, `ORDER`
 7. `CLAUDE.md` 코드 지도 표에 한 줄
+8. **랭킹은 기본으로 항상 넣는다**(2027-01-01 사용자 결정): `tools/specs/ranking.md`의 "새 게임에 랭킹 넣기"대로. 점수가 없는 게임(단계만 깨는 퍼즐 등)은 기획서에서 무엇을 점수로 할지 제안하고, 어울리지 않으면 이유를 적어 확인받는다
 
 코드 규칙:
 - 모든 게임이 한 스코프를 같이 쓴다. 변수·id에 **새 접두사 2~3글자**(예: `rk`)를 붙이고, 이미 쓰는지 grep으로 본다.
@@ -69,6 +70,7 @@ node tools/playtest.mjs <게임>
 
 ## 5. 배포
 ```
+# 랭킹 서버가 바뀌었으면 사이트보다 먼저: npx wrangler deploy --config server/wrangler.toml
 python tools/deploy.py --dry
 python tools/deploy.py "Add <영어 이름> game (#<게임>)" --stage <세션 scratchpad>/ttanjit
 ```
