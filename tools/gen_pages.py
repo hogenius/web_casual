@@ -176,6 +176,15 @@ PAGES = {
   good=['떨어지는 물체의 속도와 거리를 보고 "언제 움직일지" 판단하는 타이밍 감각을 길러요.',
         '연타로 연료를 채우는 짧은 순간에 손가락 순발력도 쓸 수 있어요.'],
   tip='처음엔 연료를 조금만 넣고 천천히 감을 익혀 보세요. 운석이 로켓 바로 옆을 다 지나간 다음에 줄을 옮기세요. 다음 줄을 미리 보고 어느 칸이 비는지 생각해 두면 훨씬 오래 날 수 있어요.'),
+ 'squad': dict(
+  desc='심술 난 먹구름에게 별사탕을 쏴서 웃게 해 주는 비행기 놀이. 빗방울을 피하고, 기분을 풀어 주면 둘레의 비가 사라져요.',
+  how=['화면을 손가락으로 끌면 끈 만큼 솔캣의 비행기가 움직여요. 별사탕은 저절로 나가요. 컴퓨터는 마우스나 방향키로 움직여요.',
+       '먹구름, 까마귀, 풍선이 별사탕을 다 받으면 기분이 풀려 웃으며 날아가요. 이때 둘레의 빗방울도 함께 사라져서 지나갈 길이 생겨요.',
+       '빗방울은 솔캣 가슴의 하트에 닿을 때만 맞은 거예요. 하트 세 개를 다 잃으면 홀딱 젖어서 끝나요. 아슬아슬하게 피하면 보너스 점수를 받아요.',
+       '투덜 풍선을 웃기면 별사탕 봉지가 나와요. 모을수록 별사탕이 한 줄에서 다섯 줄까지 늘어요. 비가 너무 많으면 야옹 버튼(컴퓨터는 스페이스나 오른쪽 클릭)으로 비를 모두 지워요. 45초마다 대장이 나오고, 대장을 웃기면 다음 하늘로 가요.'],
+  good=['여러 물체가 움직이는 길을 한꺼번에 살피며 집중하는 힘을 길러요.',
+        '빈틈을 미리 찾아 움직이며 순발력과 판단력을 길러요.'],
+  tip='비행기 전체가 아니라 가슴의 하트만 보고 피해요. 크게 도망가지 말고 조금씩 움직이면 더 잘 피할 수 있어요. 풍선은 꼭 먼저 웃겨서 별사탕을 늘려 두세요.'),
  'jelly': dict(
   desc='말랑한 젤리를 돌려 유리그릇에 쌓는 퍼즐. 가로줄이 꽉 차면 솔캣이 먹고, 같은 색끼리 붙은 젤리가 떨어지며 연쇄가 생겨요.',
   how=['그릇 위에서 젤리가 하나씩 내려와요. 화면을 좌우로 끌면 옮기고, 톡 누르면 돌리고, 아래로 휙 밀면 바로 내려가요. 판 아래 버튼으로도 할 수 있어요.',
@@ -477,7 +486,7 @@ PAGES = {
   tip='여러 개가 한 줄로 날아올 때 길게 한 번에 그으면 콤보 점수를 노릴 수 있어요.'),
 }
 
-ORDER = ['jelly', 'legs', 'yarn', 'ring', 'room', 'tree', 'piano', 'basket', 'camp', 'firefly', 'fishing', 'horn', 'snow', 'rocket', 'hammer', 'bus', 'elevator', 'riddle', 'proverb', 'idiom', 'juice', 'road', 'paint', 'burger', 'gate', 'plane', 'kick', 'find', 'block', 'stack', 'run', 'poop', 'pack', 'chop', 'word', 'clock', 'gugu', 'ramen', 'acorn', 'kitchen', 'battle', 'grill',
+ORDER = ['squad', 'jelly', 'legs', 'yarn', 'ring', 'room', 'tree', 'piano', 'basket', 'camp', 'firefly', 'fishing', 'horn', 'snow', 'rocket', 'hammer', 'bus', 'elevator', 'riddle', 'proverb', 'idiom', 'juice', 'road', 'paint', 'burger', 'gate', 'plane', 'kick', 'find', 'block', 'stack', 'run', 'poop', 'pack', 'chop', 'word', 'clock', 'gugu', 'ramen', 'acorn', 'kitchen', 'battle', 'grill',
          'bungeo', 'money', 'rope', 'lunch', 'pizza', 'time', 'fart']
 
 
