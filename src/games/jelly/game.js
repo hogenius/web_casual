@@ -1,32 +1,32 @@
   /* ===== 솔캣 젤리 쌓기 =====
-     떨어지는 젤리(네 칸 한 덩어리)를 옮기고 돌려 10×10 유리그릇에 쌓는다. 가로줄이 꽉 차면 솔캣이 먹는다.
+     떨어지는 젤리(네 칸 한 덩어리)를 옮기고 돌려 가로 10칸(JLN), 세로 14칸(JLR) 유리그릇에 쌓는다. 가로줄이 꽉 차면 솔캣이 먹는다.
      같은 색은 닿으면 한 덩어리로 붙고, 줄이 사라지면 받침을 잃은 덩어리가 덩어리째 떨어져 연쇄가 생긴다.
      판 jl.g[y*10+x] = 0(빈칸) 또는 색 번호+1. 차례 jl.ph: play(내려오는 중) → eat(먹는 중) → fall(떨어지는 중) → play … over(끝)
      숫자는 tools/specs/jelly.md */
   S.jelly=S.jelly||{best:0};
-  const jlCv=$('#jlCv'),jlX=jlCv.getContext('2d'),JLW=480,JLH=540,JLN=10,JLC=42,JLL=30,JLT=96;
+  const jlCv=$('#jlCv'),jlX=jlCv.getContext('2d'),JLW=480,JLH=708,JLN=10,JLR=14,JLS=JLN*JLR,JLC=42,JLL=30,JLT=96;
   const JLCOL=['#ff7f9f','#ffd23f','#6cc6f5','#8fd96b','#b99cff'];
   const JLPT=[0,100,250,450,700],JLLOCK=.45,JLEAT=.45,JLFALL=.05;
   const jlTick=()=>Math.max(.22,.75-.06*Math.floor(jl.lines/10));
   /* 모양: 네 칸을 이은 일곱 가지가 고루 나온다(2027-01-01 사용자 요청). 색은 모양과 상관없이 섞인다 */
   const JLSH=[[[0,0],[1,0],[2,0],[3,0]],[[0,0],[1,0],[0,1],[1,1]],[[1,0],[0,1],[1,1],[2,1]],[[0,0],[0,1],[1,1],[2,1]],[[2,0],[0,1],[1,1],[2,1]],[[1,0],[2,0],[0,1],[1,1]],[[0,0],[1,0],[1,1],[2,1]]];
-  const jl={g:Array(100).fill(0),ids:null,ph:'idle',p:null,next:null,score:0,lines:0,chain:0,yum:0,tick:0,lock:0,resets:0,low:0,num:0,last:-1,
+  const jl={g:Array(JLS).fill(0),ids:null,ph:'idle',p:null,next:null,score:0,lines:0,chain:0,yum:0,tick:0,lock:0,resets:0,low:0,num:0,last:-1,
     hold:null,drag:null,eat:null,fallT:0,moved:null,wob:null,pops:[],endT:-9999,nb:false};
   /* --- 규칙 (판을 받아 판을 돌려주는 함수들) --- */
   const jlSize=c=>[Math.max(...c.map(q=>q[0]))+1,Math.max(...c.map(q=>q[1]))+1];
   const jlRot=c=>{const w=jlSize(c)[0];return c.map(([x,y])=>[y,w-1-x]);};/* 시계 반대 방향 */
-  const jlFits=(g,c,x,y)=>c.every(([a,b])=>{const X=x+a,Y=y+b;return X>=0&&X<JLN&&Y<JLN&&(Y<0||!g[Y*JLN+X]);});
-  const jlLumps=g=>{const ids=Array(100).fill(0);let n=0;
-    for(let k=0;k<100;k++){if(!g[k]||ids[k])continue;n++;const st=[k];ids[k]=n;
+  const jlFits=(g,c,x,y)=>c.every(([a,b])=>{const X=x+a,Y=y+b;return X>=0&&X<JLN&&Y<JLR&&(Y<0||!g[Y*JLN+X]);});
+  const jlLumps=g=>{const ids=Array(JLS).fill(0);let n=0;
+    for(let k=0;k<JLS;k++){if(!g[k]||ids[k])continue;n++;const st=[k];ids[k]=n;
       while(st.length){const q=st.pop(),x=q%JLN;
-        for(const r of [x>0?q-1:-1,x<JLN-1?q+1:-1,q-JLN,q+JLN])if(r>=0&&r<100&&!ids[r]&&g[r]===g[k]){ids[r]=n;st.push(r);}}}
+        for(const r of [x>0?q-1:-1,x<JLN-1?q+1:-1,q-JLN,q+JLN])if(r>=0&&r<JLS&&!ids[r]&&g[r]===g[k]){ids[r]=n;st.push(r);}}}
     return ids;};
   /* 받침 없는 덩어리를 모두 한 칸 내린다. 내려간 칸 모음(없으면 null)을 돌려준다 */
   const jlFallStep=(g,ids)=>{const sup=new Set();
-    for(let more=true;more;){more=false;for(let k=99;k>=0;k--)if(g[k]&&!sup.has(ids[k])&&(k>=90||(g[k+JLN]&&sup.has(ids[k+JLN])))){sup.add(ids[k]);more=true;}}
-    const mv=new Set();for(let k=89;k>=0;k--)if(g[k]&&!sup.has(ids[k])){g[k+JLN]=g[k];ids[k+JLN]=ids[k];g[k]=0;ids[k]=0;mv.add(k+JLN);}
+    for(let more=true;more;){more=false;for(let k=JLS-1;k>=0;k--)if(g[k]&&!sup.has(ids[k])&&(k>=JLS-JLN||(g[k+JLN]&&sup.has(ids[k+JLN])))){sup.add(ids[k]);more=true;}}
+    const mv=new Set();for(let k=JLS-JLN-1;k>=0;k--)if(g[k]&&!sup.has(ids[k])){g[k+JLN]=g[k];ids[k+JLN]=ids[k];g[k]=0;ids[k]=0;mv.add(k+JLN);}
     return mv.size?mv:null;};
-  const jlFullRows=g=>{const r=[];for(let y=0;y<JLN;y++)if(g.slice(y*JLN,y*JLN+JLN).every(v=>v))r.push(y);return r;};
+  const jlFullRows=g=>{const r=[];for(let y=0;y<JLR;y++)if(g.slice(y*JLN,y*JLN+JLN).every(v=>v))r.push(y);return r;};
   /* --- 진행 --- */
   const jlDeal=()=>{let i;do i=Math.floor(Math.random()*7);while(i===jl.last);jl.last=i;/* 같은 모양이 잇달아 나오지 않게 */
     return {c:JLSH[i],col:1+Math.floor(Math.random()*(jl.lines>=20?5:4))};};
@@ -51,8 +51,8 @@
     sfx(jl.chain>1||rows.length>2?'perfect':'good');jlEat(rows);};
   const jlEat=rows=>{const bits=[];for(const y of rows)for(let x=0;x<JLN;x++){const k=y*JLN+x;if(jl.g[k])bits.push({x,y,c:jl.g[k]});jl.g[k]=0;}
     Object.assign(jl,{eat:{bits,t:0},ph:'eat',ids:jlLumps(jl.g),moved:null});jlPaint();};
-  const jlYumUse=()=>{if(jl.ph!=='play'||!jl.yum)return;jl.yum--;jl.chain=0;sfx('good');jlEat([8,9]);};
-  const jlStart=()=>{Object.assign(jl,{g:Array(100).fill(0),ids:null,p:null,score:0,lines:0,chain:0,yum:0,hold:null,drag:null,eat:null,moved:null,wob:null,pops:[],nb:false});
+  const jlYumUse=()=>{if(jl.ph!=='play'||!jl.yum)return;jl.yum--;jl.chain=0;sfx('good');jlEat([JLR-2,JLR-1]);};
+  const jlStart=()=>{Object.assign(jl,{g:Array(JLS).fill(0),ids:null,p:null,score:0,lines:0,chain:0,yum:0,hold:null,drag:null,eat:null,moved:null,wob:null,pops:[],nb:false});
     jl.next=jlDeal();jlNext();sfx('start');jlPaint();$('#jlGo').blur();if(innerWidth<=720)jlCv.parentNode.scrollIntoView({block:'center',behavior:'smooth'});};
   const jlEnd=()=>{jl.ph='over';jl.hold=jl.drag=null;jl.endT=performance.now();jl.nb=jl.score>(S.jelly.best||0);if(jl.nb){S.jelly.best=jl.score;save();}
     sfx('bad');setTimeout(()=>sfx(jl.nb?'perfect':'end'),350);if(jl.nb)toast(LT(`🍮 새 최고 기록! ${jl.score}점`,`🍮 New best! ${jl.score} pts`));jlPaint();};
@@ -107,31 +107,31 @@
     if(mouth){x.fillStyle='#b8433f';x.beginPath();x.ellipse(0,15,10,3+11*mouth,0,0,7);x.fill();x.stroke();}
     else{x.beginPath();x.arc(-5,8,5,.1,2.9);x.stroke();x.beginPath();x.arc(5,8,5,.2,3);x.stroke();}
     x.restore();};
-  const jlDraw=t=>{const x=jlX,B=JLN*JLC;x.fillStyle='#ffe0ec';x.fillRect(0,0,JLW,JLH);x.fillStyle='#f2b98a';x.fillRect(0,JLH-44,JLW,44);
+  const jlDraw=t=>{const x=jlX,B=JLN*JLC,BH=JLR*JLC;x.fillStyle='#ffe0ec';x.fillRect(0,0,JLW,JLH);x.fillStyle='#f2b98a';x.fillRect(0,JLH-44,JLW,44);
     jlCat(x,t);
     /* 다음 젤리 접시 */
     x.textAlign='center';x.textBaseline='middle';x.fillStyle='#1b1a17';x.font='17px Jua,sans-serif';x.fillText(LT('다음','Next'),JLW-62,14);
     x.fillStyle='#fff';x.strokeStyle='#1b1a17';x.lineWidth=3;x.beginPath();x.roundRect(JLW-104,25,84,64,14);x.fill();x.stroke();
     if(jl.next&&jlOn()){const [w,h]=jlSize(jl.next.c),s=Math.min(22,54/h,70/w);jlBlob(x,jl.next.c,JLW-62-w*s/2,57-h*s/2,s,jl.next.col,0);}
     /* 그릇 */
-    x.fillStyle='#effaff';x.beginPath();x.roundRect(JLL-5,JLT,B+10,B+5,[0,0,22,22]);x.fill();
-    x.fillStyle='#cfe6f0';for(let b=0;b<JLN;b++)for(let a=0;a<JLN;a++){x.beginPath();x.arc(JLL+(a+.5)*JLC,JLT+(b+.5)*JLC,2,0,7);x.fill();}
+    x.fillStyle='#effaff';x.beginPath();x.roundRect(JLL-5,JLT,B+10,BH+5,[0,0,22,22]);x.fill();
+    x.fillStyle='#cfe6f0';for(let b=0;b<JLR;b++)for(let a=0;a<JLN;a++){x.beginPath();x.arc(JLL+(a+.5)*JLC,JLT+(b+.5)*JLC,2,0,7);x.fill();}
     const p=jl.p;
-    if(p&&jl.ph==='play'){const w=jlSize(p.c)[0];x.fillStyle='rgba(255,210,63,.2)';x.fillRect(JLL+p.x*JLC,JLT,w*JLC,B);}
+    if(p&&jl.ph==='play'){const w=jlSize(p.c)[0];x.fillStyle='rgba(255,210,63,.2)';x.fillRect(JLL+p.x*JLC,JLT,w*JLC,BH);}
     /* 쌓인 덩어리 */
     if(jl.ph!=='fall'&&jl.ph!=='eat')jl.ids=jlLumps(jl.g);
-    const L=new Map();for(let k=0;k<100;k++)if(jl.g[k]){const i=jl.ids[k];if(!L.has(i))L.set(i,[]);L.get(i).push([k%JLN,Math.floor(k/JLN)]);}
+    const L=new Map();for(let k=0;k<JLS;k++)if(jl.g[k]){const i=jl.ids[k];if(!L.has(i))L.set(i,[]);L.get(i).push([k%JLN,Math.floor(k/JLN)]);}
     const fq=jl.ph==='fall'?Math.min(1,jl.fallT/JLFALL):1;
     for(const cs of L.values()){const k0=cs[0][1]*JLN+cs[0][0],dy=jl.moved?.has(k0)?-(1-fq)*JLC:0;
       const wb=jl.wob&&cs.length<9&&cs.some(([a,b])=>jl.wob.at.has(b*JLN+a))?Math.sin(jl.wob.t*26)*.13*Math.max(0,1-jl.wob.t/.35):0;
       jlBlob(x,cs,JLL,JLT+dy,JLC,jl.g[k0],cs.length>2?2:0,wb);}
     if(p){const s=p.spin>0?p.spin*.12:0;jlBlob(x,p.c,JLL+p.vx*JLC,JLT+p.vy*JLC,JLC,p.col,1,s);}
-    x.strokeStyle='#1b1a17';x.lineWidth=6;x.lineCap='round';x.beginPath();x.moveTo(JLL-5,JLT-4);x.lineTo(JLL-5,JLT+B-17);x.quadraticCurveTo(JLL-5,JLT+B+5,JLL+17,JLT+B+5);x.lineTo(JLL+B-17,JLT+B+5);x.quadraticCurveTo(JLL+B+5,JLT+B+5,JLL+B+5,JLT+B-17);x.lineTo(JLL+B+5,JLT-4);x.stroke();
+    x.strokeStyle='#1b1a17';x.lineWidth=6;x.lineCap='round';x.beginPath();x.moveTo(JLL-5,JLT-4);x.lineTo(JLL-5,JLT+BH-17);x.quadraticCurveTo(JLL-5,JLT+BH+5,JLL+17,JLT+BH+5);x.lineTo(JLL+B-17,JLT+BH+5);x.quadraticCurveTo(JLL+B+5,JLT+BH+5,JLL+B+5,JLT+BH-17);x.lineTo(JLL+B+5,JLT-4);x.stroke();
     /* 먹히는 줄: 솔캣 입으로 날아간다 */
     if(jl.eat)for(const b of jl.eat.bits){const q=Math.max(0,Math.min(1,(jl.eat.t-b.x*.015)/(JLEAT-.15))),e=q*q,sx=JLL+(b.x+.5)*JLC,sy=JLT+(b.y+.5)*JLC,s=JLC*(1-.7*e);if(q>=1)continue;
       jlBlob(x,[[0,0]],sx+(64-sx)*e-s/2,sy+(74-sy)*e-s/2,s,b.c,0);}
     for(const q of jl.pops){const py=Math.max(40,q.y-(1.4-q.l)*36);x.globalAlpha=Math.min(1,q.l*2);x.font='bold 34px Jua,sans-serif';x.lineJoin='round';x.lineWidth=7;x.strokeStyle='#1b1a17';x.strokeText(q.txt,JLW/2,py);x.fillStyle=q.gold?'#ffd23f':'#fff';x.fillText(q.txt,JLW/2,py);}x.globalAlpha=1;
-    if(!jlOn()){const o=jl.ph==='over',y=JLT+B*.42;x.fillStyle='rgba(27,26,23,.6)';x.fillRect(0,y-50,JLW,100);x.fillStyle='#fff';x.font='32px Jua,sans-serif';
+    if(!jlOn()){const o=jl.ph==='over',y=JLT+BH*.42;x.fillStyle='rgba(27,26,23,.6)';x.fillRect(0,y-50,JLW,100);x.fillStyle='#fff';x.font='32px Jua,sans-serif';
       x.fillText(o?LT('그릇이 넘쳤어요!','The bowl is full!'):LT('누르면 시작해요','Tap to start'),JLW/2,o?y-16:y);if(o){x.font='23px Jua,sans-serif';x.fillText(LT('누르면 다시 시작해요','Tap to play again'),JLW/2,y+22);}}};
   const jlStep=dt=>{if(jl.wob&&(jl.wob.t+=dt)>.35)jl.wob=null;for(const q of jl.pops)q.l-=dt;jl.pops=jl.pops.filter(q=>q.l>0);
     if(jl.ph==='eat'){jl.eat.t+=dt;if(jl.eat.t>=JLEAT){jl.eat=null;jl.ph='fall';jl.ids=jlLumps(jl.g);jl.moved=jlFallStep(jl.g,jl.ids);jl.fallT=0;if(!jl.moved)jlCheck();}return;}
