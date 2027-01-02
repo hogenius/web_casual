@@ -27,5 +27,12 @@ async T => {
     if (!m) break; for (let r = 0; r < m[1]; r++) tap(m[0]); const s = ev('bk.score'); drag(m[0], m[2], m[3]); if (ev('bk.score') === s) { ok('놓기 실패 ' + m, false); break; }
   }
   ok('놓을 자리가 없으면 끝', ev('bk.over') && !ev('bk.tray.some(q=>q&&bkAnyT(q.c))')); await T.shot('끝');
-  return {ok: !bad.length, 안됨: bad.join(', ') || '없음', 놓은횟수: n, 점수: ev('bk.score')};
+  /* 점수를 가장 많이 얻는 자리에 놓는 봇: 블록 하나에 1초씩 쓴다고 보고 초당 점수를 잰다 */
+  const rich = ev(`(()=>{const o=[];for(let k=0;k<3;k++){bkNewGame();let n=0;while(!bk.over&&n<300){let best=null;bk.tray.forEach((p,i)=>{if(!p)return;let c=p.c;for(let r=0;r<4;r++,c=bkTurn(c))for(let y=0;y<8;y++)for(let x=0;x<8;x++){if(!bkFits(c,x,y))continue;
+      const g=bk.g.map(v=>v?1:0);for(const [a,b] of c)g[(y+b)*8+x+a]=1;const R=[],C=[];for(let q=0;q<8;q++){let u=1,v=1;for(let j=0;j<8;j++){u&=g[q*8+j];v&=g[j*8+q];}if(u)R.push(q);if(v)C.push(q);}
+      for(let j=0;j<8;j++){for(const q of R)g[q*8+j]=0;for(const q of C)g[j*8+q]=0;}const ln=R.length+C.length;let s=ln*40;for(let q=0;q<64;q++){const X=q%8,Y=q>>3;if(g[q]){s-=2;continue;}let w=0;if(!X||g[q-1])w++;if(X===7||g[q+1])w++;if(!Y||g[q-8])w++;if(Y===7||g[q+8])w++;s-=w>3?25:w>2?6:w;}
+      if(!best||s>best.s)best={s,i,c,x,y};}});if(!best)break;bk.tray[best.i].c=best.c;bkPlace(best.i,best.x,best.y);n++;}o.push([n,bk.score,Math.round(bk.score/n)]);}return o;})()`);
+  ok('초당 점수가 서버 한도(80)의 절반 아래', rich.every(g => g[2] > 0 && g[2] < 40));
+  bad.push(...await T.rank('block', () => { ev('bk.over=true,bk.endT=-9999,1'); T.tap('#bkCv', .5, .3); T.step(3); ev('bk.tray=[{c:[[0,0]],col:BKCOL[0]},{c:[[0,0]],col:BKCOL[1]},{c:[[0,0]],col:BKCOL[2]}],bkPlace(0,0,0),bk.g.fill(BKCOL[1]),bk.g[9]=null,bk.g[27]=null,bk.tray[1].c=[[0,0]],bk.tray[2].c=[[0,0],[1,0]],1'); ev('bk.g[1]=bk.g[10]=bk.g[19]=bk.g[36]=bk.g[45]=bk.g[54]=bk.g[56]=null,bk.g[63-4*8]=null,1'); ev('bkPlace(1,1,1),bk.over||bkEnd(),1'); }, 'bk.score', 'bk.all'));
+  return {ok: !bad.length, 점수봇: rich.map(r => r.join('/')).join(' '), 안됨: bad.join(', ') || '없음', 놓은횟수: n, 점수: ev('bk.score')};
 }

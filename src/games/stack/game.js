@@ -37,10 +37,10 @@
   const skBase=()=>({x:(SW-SKW0)/2,w:SKW0,col:'#c97b3c'});
   const skNew=()=>{const top=sk.boxes[sk.boxes.length-1],n=sk.boxes.length,dir=n%2?1:-1;
     sk.mv={x:dir>0?-top.w*.3:SW-top.w*.7,w:top.w,dir,sp:Math.min(420,200+n*5),col:SKCOL[n%SKCOL.length]};};
-  const skStart=()=>{if(sk.on)return;Object.assign(sk,{on:true,over:false,boxes:[skBase()],bits:[],pops:[],combo:0,perf:0,catJ:0,t:0,fall:null});
+  const skStart=()=>{if(sk.on)return;rankStart('stack');Object.assign(sk,{on:true,over:false,boxes:[skBase()],bits:[],pops:[],combo:0,perf:0,catJ:0,t:0,fall:null});
     skNew();skEndInfo=null;$('#skMsg').textContent=skPlayMsg();sfx('start');skPaint();
     if(innerWidth<=720)skCv.parentNode.scrollIntoView({block:'center',behavior:'smooth'});};
-  const skEnd=()=>{sk.on=false;sk.over=true;sk.endT=performance.now();const sc=skN(),nb=sc>(S.stack.best||0);if(nb){S.stack.best=sc;save();}
+  const skEnd=()=>{sk.on=false;sk.over=true;sk.endT=performance.now();const sc=skN(),nb=sc>(S.stack.best||0);if(nb){S.stack.best=sc;save();}rankEnd('stack',sc,sk.t);
     skEndInfo={nb};skEndSay();sfx('bad');setTimeout(()=>sfx(nb?'perfect':'end'),350);
     if(nb&&sc>0)toast(LT(`📦 새 최고 기록! ${sc}층`,`📦 New best! ${sc} floors`));skPaint();};
   const skDrop=()=>{if(!sk.on){if(performance.now()-(sk.endT||0)>700)skStart();return;}const m=sk.mv;if(!m)return;
@@ -87,7 +87,7 @@
   let skPrev=0;
   const skLoop=ts=>{requestAnimationFrame(skLoop);if($('#v-stack').hidden){skPrev=0;return;}
     if(!skCv.width||Math.abs(skCv.getBoundingClientRect().width*Math.min(3,window.devicePixelRatio||1)-skCv.width)>2)skFit();
-    const dt=Math.max(0,Math.min(.04,skPrev?(ts-skPrev)/1000:0));skPrev=ts;const K=skK();
+    const dt=Math.max(0,Math.min(.04,skPrev?(ts-skPrev)/1000:0));skPrev=ts;const K=skK();if(sk.on)sk.t+=dt;/* 랭킹에 보내는 플레이 시간 */
     if(sk.on&&sk.mv){const m=sk.mv,st=Math.floor(m.sp*dt*K)/K;m.x+=m.dir*st;
       const lo=-m.w*.35,hi=SW-m.w*.65;if(m.x<lo){m.x=lo;m.dir=1;}else if(m.x>hi){m.x=hi;m.dir=-1;}}
     /* 카메라: 맨 위가 판 높이의 45% 쯤에 오도록 부드럽게 따라 올라간다 */

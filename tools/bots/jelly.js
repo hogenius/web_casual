@@ -61,7 +61,7 @@ async T => {
       if (smart && !shot && ev('jl.lines') >= 22) { shot = true; await T.shot('22줄'); }
       T.frame(); f++;
     }
-    return {줄: ev('jl.lines'), 점수: ev('jl.score'), 초: Math.round(f / 60), 연쇄: chain, 끝: ev('jl.ph') === 'over', float};
+    return {줄: ev('jl.lines'), 점수: ev('jl.score'), 초당: ev('Math.round(jl.score/jl.all)'), 초: Math.round(f / 60), 연쇄: chain, 끝: ev('jl.ph') === 'over', float};
   };
   const good = []; for (let i = 0; i < 3; i++) good.push(await game(true, 600, 100));
   const mid = []; for (let i = 0; i < 4; i++) mid.push(await game(true, 600, 200, 1));
@@ -69,5 +69,7 @@ async T => {
   T.step(.6); await T.shot('끝');
   ok('잘하는 봇 30줄', good.every(g => g.줄 >= 30)); ok('아무렇게나 2분 안에 끝', rnd.every(g => g.끝)); ok('떠 있는 덩어리', ![...good, ...rnd].some(g => g.float));
   ok('최고 기록 저장', ev('S.jelly.best') >= Math.max(...rnd.map(g => g.점수)) && JSON.parse(localStorage.getItem('ttanjit-lab')).jelly.best === ev('S.jelly.best'));
+  ok('초당 점수가 서버 한도(200)의 절반 아래', good.every(g => g.초당 > 0 && g.초당 < 100));
+  bad.push(...await T.rank('jelly', async () => { T.step(1); T.tap('#jlGo'); T.frame(); put(['1111111100'], [[0, 0], [1, 0]], 2, 8); T.key(' '); for (let i = 0; i < 9000 && ev('jl.ph') !== 'over'; i++) { if (i % 20 === 0) T.key(' '); T.frame(); } }, 'jl.score', 'jl.all'));
   return {ok: !bad.length, 안됨: bad.join(', ') || '없음', 잘하는봇: JSON.stringify(good), 보통봇: JSON.stringify(mid), 아무렇게나: JSON.stringify(rnd)};
 }

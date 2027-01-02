@@ -47,7 +47,9 @@ async T => {
   await T.shot('끝'); const saved = JSON.parse(localStorage.getItem('ttanjit-lab')).fishing.best; res.저장 = saved;
   start(); g('fs.t=46,0'); T.step(2.2); await T.shot('막판');
  
+  res.랭킹안됨 = (await T.rank('fishing', () => { start(); clear(); g('fs.sc=9,fs.t=57,0'); T.step(3.5); }, 'fs.sc', 'fs.t')).join(', ') || '없음';
+  res.초당 = +(Math.max(...[1, 2, 3, 4, 5].map(n => res[`${n}마리씩`].점수)) / 60).toFixed(1);
   const mid = Math.min(res['3마리씩'].점수, res['5마리씩'].점수);
-  res.ok = ['시작됨', '내려갔다올라옴', '곱하기점수', '다섯까지', '바닥안넘음', '장화', '되감김', '물범예고', '물범', '가만히안전', '육십초', '끝점수없음', '다시시작', '한화면'].every(k => res[k]) && near === 0 && mid > res['1마리씩'].점수 && mid > res.무조건바닥.점수 && saved > 0;
+  res.ok = ['시작됨', '내려갔다올라옴', '곱하기점수', '다섯까지', '바닥안넘음', '장화', '되감김', '물범예고', '물범', '가만히안전', '육십초', '끝점수없음', '다시시작', '한화면'].every(k => res[k]) && near === 0 && mid > res['1마리씩'].점수 && mid > res.무조건바닥.점수 && saved > 0 && res.랭킹안됨 === '없음' && res.초당 < 10;
   return res;
 }

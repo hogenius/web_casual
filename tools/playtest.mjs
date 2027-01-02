@@ -12,7 +12,8 @@
      T.frame()         한 프레임만
      T.tap('#id', fx, fy)  누르기 (fx, fy는 0~1 위치, 기본 가운데)
      T.key('ArrowLeft')    키 누르기
-     await T.shot('이름')  그 순간 스크린샷 */
+     await T.shot('이름')  그 순간 스크린샷
+     await T.rank('게임', 한 판을 끝까지 하는 함수, '점수 식', '플레이 초 식')  랭킹에 올라가는지. 안 된 것의 이름 배열 */
 import http from 'node:http';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -105,7 +106,12 @@ const CLOCK = `(()=>{let now=1000,id=1,q=[];const tm=new Map(),base=Date.now();
       o={bubbles:true,cancelable:true,clientX:r.left+r.width*fx,clientY:r.top+r.height*fy,pointerId:1,pointerType:'touch',isPrimary:true,button:0,buttons:1};
       el.dispatchEvent(new PointerEvent('pointerdown',o));el.dispatchEvent(new PointerEvent('pointerup',{...o,buttons:0}));el.dispatchEvent(new MouseEvent('click',o));},
     key:k=>{for(const t of ['keydown','keyup'])(document.activeElement||document.body).dispatchEvent(new KeyboardEvent(t,{key:k,code:k===' '?'Space':k,bubbles:true,cancelable:true}));},
-    shot:n=>new Promise(r=>{done=r;window.__shot(String(n));})};})();`;
+    shot:n=>new Promise(r=>{done=r;window.__shot(String(n));}),
+    /* 랭킹: play()로 한 판을 끝까지 하면 점수가 저절로 올라가고 순위표에 내 줄이 생기나. 안 된 것의 이름을 돌려준다(없으면 빈 배열) */
+    rank:async(g,play,score,sec)=>{const ev=window.__ev,bad=[],ok=(n,v)=>{if(!v)bad.push(n);},net=async f=>{for(let i=0;i<300&&(i<4||f());i++)await fetch('/__rank/count').then(r=>r.text());};
+      ev("RANK.url='/__rank',S.rankOff=false,1");await play();const e=ev('wrDone.'+g+'&&wrDone.'+g+'.e');ok('랭킹에 보냄',!!e);if(!e)return bad;
+      ok('랭킹 점수',e.score===ev(score)&&e.score>0);ok('랭킹 시간 '+e.ms,Math.abs(e.ms/1000-ev(sec))<.01&&e.ms>1000);await net(()=>ev('wrDone.'+g+'.busy'));ok('랭킹 1위',ev('wrDone.'+g+'.rank')===1);
+      T.step(1.2);await T.shot('랭킹버튼');T.tap('#wrOver-'+g+' button');await net(()=>ev('wrw.busy'));T.frame();await T.shot('순위표');ok('순위표에 내 줄',document.querySelectorAll('.wrList .mine').length===1);ev('wrDlg.close(),1');return bad;}};})();`;
 
 async function withPage(b, {game, size, lang, clock}, fn) {
   /* 동시에 도는 점검끼리 localStorage(언어·기록)가 섞이지 않게 저장소를 따로 쓴다 */

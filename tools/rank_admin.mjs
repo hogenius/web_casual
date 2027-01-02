@@ -18,7 +18,7 @@ const sql = q => JSON.parse(execSync(`npx --yes wrangler@4.177.0 d1 execute solc
   {encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'], env: {...process.env, WRANGLER_HIDE_BANNER: 'true', WRANGLER_SEND_METRICS: 'false'}}))[0].results;
 const [cmd, a, b] = process.argv.slice(2), stop = m => { console.log(m); process.exit(1); };
 const when = at => new Date(at + 9 * 36e5).toISOString().slice(0, 16).replace('T', ' ');
-if (['list', 'school', 'schooldel'].includes(cmd) && !['rocket', 'run', 'hammer', 'squad'].includes(a)) stop('게임은 rocket, run, hammer, squad 중 하나');
+if (['list', 'school', 'schooldel'].includes(cmd) && !['rocket', 'run', 'hammer', 'squad', 'jelly', 'block', 'poop', 'stack', 'fishing'].includes(a)) stop('게임은 rocket, run, hammer, squad, jelly, block, poop, stack, fishing 중 하나');
 if (cmd === 'list') {
   const w = b ?? weekOf(Date.now()); if (!/^\d{4}-\d\d-\d\d$/.test(w)) stop('날짜는 2026-12-28 모양');
   const L = sql(`SELECT substr(s.uid,1,8) id,p.nick,s.score,s.at FROM score s JOIN player p ON p.uid=s.uid WHERE s.week='${w}' AND s.game='${a}' ORDER BY s.score DESC,s.at LIMIT 30`);

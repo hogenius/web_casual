@@ -31,7 +31,7 @@
     rots([[0,0],[1,0],[2,0],[0,1],[1,1],[2,1]],2).forEach(c=>add(c));
     return s;})();
   const bkDim=c=>[Math.max(...c.map(p=>p[0]))+1,Math.max(...c.map(p=>p[1]))+1];
-  const bk={g:[],id:[],n:0,wob:null,tray:[],score:0,combo:0,lines:0,over:false,endT:0,drag:null,fx:[],pops:[],sure:0};
+  const bk={g:[],id:[],n:0,wob:null,tray:[],score:0,combo:0,lines:0,over:false,endT:0,all:0,drag:null,fx:[],pops:[],sure:0};/* all = 랭킹에 보내는 플레이 시간(초) */
   const bkFits=(c,gx,gy)=>c.every(([x,y])=>{const a=gx+x,b=gy+y;return a>=0&&b>=0&&a<BN&&b<BN&&!bk.g[b*BN+a];});
   const bkAny=c=>{for(let y=0;y<BN;y++)for(let x=0;x<BN;x++)if(bkFits(c,x,y))return true;return false;};
   const bkTurn=c=>{const w=bkDim(c)[0];return c.map(([x,y])=>[y,w-1-x]);};/* 시계 반대 방향 */
@@ -48,9 +48,9 @@
     $('#bkNew').textContent=bk.sure>performance.now()?LT('한 번 더 누르면 새 판','Tap again for a new game'):LT('새 판','New game');
     bkCv.setAttribute('aria-label',LT('블록을 끌어다 놓는 8×8 판','8×8 board to drag blocks onto'));};
   LANGCB.push(()=>{bkPaint();if(bk.over)bkEndSay();else bkHello();});
-  const bkNewGame=()=>{Object.assign(bk,{g:Array(BN*BN).fill(null),id:[],wob:null,score:0,combo:0,lines:0,over:false,drag:null,fx:[],pops:[],sure:0});
+  const bkNewGame=()=>{Object.assign(bk,{g:Array(BN*BN).fill(null),id:[],wob:null,score:0,combo:0,lines:0,over:false,all:0,drag:null,fx:[],pops:[],sure:0});
     bkEndInfo=null;bkDeal();bkHello();bkPaint();};
-  const bkEnd=()=>{bk.over=true;bk.drag=null;bk.endT=performance.now();const nb=bk.score>(S.block.best||0);if(nb){S.block.best=bk.score;save();}
+  const bkEnd=()=>{bk.over=true;bk.drag=null;bk.endT=performance.now();const nb=bk.score>(S.block.best||0);if(nb){S.block.best=bk.score;save();}rankEnd('block',bk.score,bk.all);
     bkEndInfo={nb};bkEndSay();setTimeout(()=>{sfx('bad');setTimeout(()=>sfx(nb?'perfect':'end'),350);},300);
     if(nb&&bk.score>0)toast(LT(`🧩 새 최고 기록! ${bk.score}점`,`🧩 New best! ${bk.score} pts`));bkPaint();};
   const bkPlace=(i,gx,gy)=>{const p=bk.tray[i],[w,h]=bkDim(p.c);bk.n++;bk.wob={id:bk.n,t:0};for(const [x,y] of p.c){const k=(gy+y)*BN+gx+x;bk.g[k]=p.col;bk.id[k]=bk.n;}bk.tray[i]=null;
@@ -75,7 +75,7 @@
   const bkTL=d=>{const [w,h]=bkDim(bk.tray[d.i].c);return [d.x-w*BC/2,d.y-d.lift-h*BC];};
   const bkSnap=d=>{const [l,t]=bkTL(d),gx=Math.round((l-BX)/BC),gy=Math.round((t-BY)/BC);return bkFits(bk.tray[d.i].c,gx,gy)?[gx,gy]:null;};
   bkCv.addEventListener('pointerdown',e=>{e.preventDefault();
-    if(bk.over){if(performance.now()-bk.endT>900)bkNewGame();return;}
+    if(bk.over){if(performance.now()-bk.endT>900){rankStart('block');bkNewGame();}return;}
     const [x,y]=bkPt(e);if(y<BTY-12)return;const i=Math.max(0,Math.min(2,Math.floor(x/(BW/3)))),p=bk.tray[i];if(!p)return;
     try{bkCv.setPointerCapture(e.pointerId);}catch(_){}
     const h=bkDim(p.c)[1];bk.drag={i,x,y,sx:x,sy:y,on:false,id:e.pointerId,lift:e.pointerType==='mouse'?-h*BC/2:64};sfx('pop');});
@@ -85,7 +85,7 @@
     const s=bkSnap(d);if(s)bkPlace(d.i,s[0],s[1]);});
   bkCv.addEventListener('pointercancel',e=>{if(bk.drag&&e.pointerId===bk.drag.id)bk.drag=null;});
   bkCv.addEventListener('contextmenu',e=>e.preventDefault());
-  $('#bkNew').onclick=()=>{if(bk.over||!bk.score||bk.sure>performance.now()){bkNewGame();sfx('start');return;}
+  $('#bkNew').onclick=()=>{if(bk.over||!bk.score||bk.sure>performance.now()){rankStart('block');bkNewGame();sfx('start');return;}
     bk.sure=performance.now()+2500;bkPaint();setTimeout(bkPaint,2600);};
   /* 그리기 */
   const bkJel=(x,cells,px,py,s,col,face,sq)=>jyBlob(x,cells,px,py,s,col,BKCOL.indexOf(col)+1,face,sq);
@@ -121,7 +121,7 @@
   let bkPrev=0;
   const bkLoop=ts=>{requestAnimationFrame(bkLoop);if($('#v-block').hidden){bkPrev=0;return;}
     if(!bkCv.width||Math.abs(bkCv.getBoundingClientRect().width*Math.min(3,window.devicePixelRatio||1)-bkCv.width)>2)bkFit();
-    const dt=Math.max(0,Math.min(.04,bkPrev?(ts-bkPrev)/1000:0));bkPrev=ts;
+    const dt=Math.max(0,Math.min(.04,bkPrev?(ts-bkPrev)/1000:0));bkPrev=ts;if(!bk.over)bk.all+=dt;
     if(bk.wob&&(bk.wob.t+=dt)>.35)bk.wob=null;
     for(const f of bk.fx)f.t+=dt;bk.fx=bk.fx.filter(f=>f.t<.4);for(const q of bk.pops)q.l-=dt;bk.pops=bk.pops.filter(q=>q.l>0);
     bkDraw();};

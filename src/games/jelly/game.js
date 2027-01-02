@@ -11,7 +11,7 @@
   /* 모양: 네 칸을 이은 일곱 가지가 고루 나온다(2027-01-01 사용자 요청). 색은 모양과 상관없이 섞인다 */
   const JLSH=[[[0,0],[1,0],[2,0],[3,0]],[[0,0],[1,0],[0,1],[1,1]],[[1,0],[0,1],[1,1],[2,1]],[[0,0],[0,1],[1,1],[2,1]],[[2,0],[0,1],[1,1],[2,1]],[[1,0],[2,0],[0,1],[1,1]],[[0,0],[1,0],[1,1],[2,1]]];
   const jl={g:Array(JLS).fill(0),ids:null,ph:'idle',p:null,next:null,score:0,lines:0,chain:0,yum:0,tick:0,lock:0,resets:0,low:0,num:0,last:-1,
-    hold:null,drag:null,eat:null,fallT:0,moved:null,wob:null,pops:[],endT:-9999,nb:false};
+    hold:null,drag:null,eat:null,fallT:0,moved:null,wob:null,pops:[],all:0,endT:-9999,nb:false};
   /* --- 규칙 (판을 받아 판을 돌려주는 함수들) --- */
   const jlSize=c=>[Math.max(...c.map(q=>q[0]))+1,Math.max(...c.map(q=>q[1]))+1];
   const jlRot=c=>{const w=jlSize(c)[0];return c.map(([x,y])=>[y,w-1-x]);};/* 시계 반대 방향 */
@@ -52,9 +52,9 @@
   const jlEat=rows=>{const bits=[];for(const y of rows)for(let x=0;x<JLN;x++){const k=y*JLN+x;if(jl.g[k])bits.push({x,y,c:jl.g[k]});jl.g[k]=0;}
     Object.assign(jl,{eat:{bits,t:0},ph:'eat',ids:jlLumps(jl.g),moved:null});jlPaint();};
   const jlYumUse=()=>{if(jl.ph!=='play'||!jl.yum)return;jl.yum--;jl.chain=0;sfx('good');jlEat([JLR-2,JLR-1]);};
-  const jlStart=()=>{Object.assign(jl,{g:Array(JLS).fill(0),ids:null,p:null,score:0,lines:0,chain:0,yum:0,hold:null,drag:null,eat:null,moved:null,wob:null,pops:[],nb:false});
+  const jlStart=()=>{rankStart('jelly');Object.assign(jl,{all:0,g:Array(JLS).fill(0),ids:null,p:null,score:0,lines:0,chain:0,yum:0,hold:null,drag:null,eat:null,moved:null,wob:null,pops:[],nb:false});
     jl.next=jlDeal();jlNext();sfx('start');jlPaint();$('#jlGo').blur();if(innerWidth<=720)jlCv.parentNode.scrollIntoView({block:'center',behavior:'smooth'});};
-  const jlEnd=()=>{jl.ph='over';jl.hold=jl.drag=null;jl.endT=performance.now();jl.nb=jl.score>(S.jelly.best||0);if(jl.nb){S.jelly.best=jl.score;save();}
+  const jlEnd=()=>{jl.ph='over';jl.hold=jl.drag=null;jl.endT=performance.now();jl.nb=jl.score>(S.jelly.best||0);if(jl.nb){S.jelly.best=jl.score;save();}rankEnd('jelly',jl.score,jl.all);
     sfx('bad');setTimeout(()=>sfx(jl.nb?'perfect':'end'),350);if(jl.nb)toast(LT(`🍮 새 최고 기록! ${jl.score}점`,`🍮 New best! ${jl.score} pts`));jlPaint();};
   const jlOn=()=>jl.ph!=='idle'&&jl.ph!=='over';
   const jlPaint=()=>{$('#jlScore').textContent=jl.score;$('#jlLines').textContent=LT(`😋 먹은 줄 ${jl.lines}개`,`😋 Rows ${jl.lines}`);
@@ -133,7 +133,8 @@
     for(const q of jl.pops){const py=Math.max(40,q.y-(1.4-q.l)*36);x.globalAlpha=Math.min(1,q.l*2);x.font='bold 34px Jua,sans-serif';x.lineJoin='round';x.lineWidth=7;x.strokeStyle='#1b1a17';x.strokeText(q.txt,JLW/2,py);x.fillStyle=q.gold?'#ffd23f':'#fff';x.fillText(q.txt,JLW/2,py);}x.globalAlpha=1;
     if(!jlOn()){const o=jl.ph==='over',y=JLT+BH*.42;x.fillStyle='rgba(27,26,23,.6)';x.fillRect(0,y-50,JLW,100);x.fillStyle='#fff';x.font='32px Jua,sans-serif';
       x.fillText(o?LT('그릇이 넘쳤어요!','The bowl is full!'):LT('누르면 시작해요','Tap to start'),JLW/2,o?y-16:y);if(o){x.font='23px Jua,sans-serif';x.fillText(LT('누르면 다시 시작해요','Tap to play again'),JLW/2,y+22);}}};
-  const jlStep=dt=>{if(jl.wob&&(jl.wob.t+=dt)>.35)jl.wob=null;for(const q of jl.pops)q.l-=dt;jl.pops=jl.pops.filter(q=>q.l>0);
+  const jlStep=dt=>{if(jlOn())jl.all+=dt;/* 랭킹에 보내는 플레이 시간 */
+    if(jl.wob&&(jl.wob.t+=dt)>.35)jl.wob=null;for(const q of jl.pops)q.l-=dt;jl.pops=jl.pops.filter(q=>q.l>0);
     if(jl.ph==='eat'){jl.eat.t+=dt;if(jl.eat.t>=JLEAT){jl.eat=null;jl.ph='fall';jl.ids=jlLumps(jl.g);jl.moved=jlFallStep(jl.g,jl.ids);jl.fallT=0;if(!jl.moved)jlCheck();}return;}
     if(jl.ph==='fall'){jl.fallT+=dt;if(jl.fallT<JLFALL)return;jl.fallT=0;jl.moved=jlFallStep(jl.g,jl.ids);if(!jl.moved){sfx('place');jlCheck();}return;}
     if(jl.ph!=='play')return;

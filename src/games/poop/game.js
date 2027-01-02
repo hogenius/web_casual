@@ -45,7 +45,7 @@
     pd.pops.push({x:pd.cat,y:PDG()-100,txt:LT('💩 으악!','💩 Yuck!'),l:.9});pdPaint();if(pd.hearts<=0)pdEnd();};
   const pdGet=o=>{o.gone=true;if(o.k==='fish'){pd.score+=5;pd.fish++;sfx('bonus');pd.pops.push({x:o.x,y:o.y-30,txt:'+5 🐟',l:.9,gold:true});}
     else{pd.shield=6;sfx('good');pd.pops.push({x:o.x,y:o.y-30,txt:LT('☂️ 우산!','☂️ Umbrella!'),l:.9,gold:true});}pdPaint();};
-  const pdEnd=()=>{pd.on=false;pd.over=true;const nb=pd.score>(S.poop.best||0);if(nb){S.poop.best=pd.score;save();}
+  const pdEnd=()=>{pd.on=false;pd.over=true;const nb=pd.score>(S.poop.best||0);if(nb){S.poop.best=pd.score;save();}rankEnd('poop',pd.score,pd.t);
     pdEndInfo={nb};pdEndSay();sfx(nb?'perfect':'end');
     if(nb&&pd.score>0)toast(LT(`💩 새 최고 기록! ${pd.score.toLocaleString('ko-KR')}점`,`💩 New best! ${pd.score.toLocaleString('en-US')}`));pdPaint();};
   const pdPx=e=>{const r=pdCv.getBoundingClientRect();return (e.clientX-r.left)/r.width*PW;};
@@ -101,7 +101,7 @@
     for(const p of pd.pops){p.y-=40*dt;p.l-=dt;}pd.pops=pd.pops.filter(p=>p.l>0);
     pd.flash=Math.max(0,pd.flash-dt);pdDraw();};
   requestAnimationFrame(pdLoop);
-  $('#pdGo').onclick=()=>{Object.assign(pd,{on:true,over:false,score:0,hearts:3,t:0,lv:0,birds:[],obj:[],splats:[],pops:[],inv:0,shield:0,flash:0,fish:0,next:6+Math.random()*3});pdEndInfo=null;
+  $('#pdGo').onclick=()=>{rankStart('poop');Object.assign(pd,{on:true,over:false,score:0,hearts:3,t:0,lv:0,birds:[],obj:[],splats:[],pops:[],inv:0,shield:0,flash:0,fish:0,next:6+Math.random()*3});pdEndInfo=null;
     $('#pdMsg').textContent=LT('좌우로 달려서 똥을 피해요!','Run left and right to dodge the poop!');sfx('start');pdPaint();
     if(innerWidth<=720)pdCv.scrollIntoView({block:'center',behavior:'smooth'});};
   ENTER.poop=()=>{pdFit();pdPaint();};

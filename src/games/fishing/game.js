@@ -38,12 +38,12 @@
   const fsBoot=mid=>{const L=FSLANE.filter(y=>fs.boots.every(b=>Math.abs(b.y-y)>=125)),y=L[Math.floor(Math.random()*L.length)];if(!y)return;const dir=Math.random()<.5?1:-1;
     fs.boots.push({x:mid?(dir>0?60:FSW-60):dir>0?-60:FSW+60,y,dir,ph:Math.random()*6});};
   const fsFill=()=>{fs.fish=[];fs.boots=[];FSK.forEach((f,k)=>{for(let i=0;i<f.n;i++)fsFishNew(k,true);});fsBoot(true);};
-  const fsStart=()=>{if(fs.on)return;Object.assign(fs,{on:true,over:false,t:0,sc:0,y:FSY0,down:false,snag:0,junk:null,got:[],seal:null,sealT:2,stars:0,fx:[],wait:[],board:null,boardT:0,mood:0,moodT:0,pail:0,tick:99,nb:false});
+  const fsStart=()=>{if(fs.on)return;rankStart('fishing');Object.assign(fs,{on:true,over:false,t:0,sc:0,y:FSY0,down:false,snag:0,junk:null,got:[],seal:null,sealT:2,stars:0,fx:[],wait:[],board:null,boardT:0,mood:0,moodT:0,pail:0,tick:99,nb:false});
     fsFill();$('#fsGo').blur();sfx('start');fsPaint();fsSay();fsCv.parentNode.scrollIntoView({block:'center',behavior:'smooth'});};
   /* 매달린 자리: 바늘에서 i번째 물고기 입 */
   const fsAt=i=>fs.y+10+i*FSGAP;
   const fsFree=()=>{fs.got.forEach((k,i)=>fs.fx.push({flee:1,k,x:FSHX,y:fsAt(i),d:i%2?1:-1,vx:(i%2?1:-1)*(330+i*25),vy:20+i*12,l:1.3}));fs.got=[];};
-  const fsEnd=()=>{fs.on=false;fs.over=true;fs.down=false;fs.snag=0;fs.endAt=fs.clock;fsFree();$('#fsBtn').classList.remove('on');fs.nb=fs.sc>(S.fishing.best||0);if(fs.nb){S.fishing.best=fs.sc;save();toast(LT(`🎣 새 최고 기록! ${fs.sc}점`,`🎣 New best! ${fs.sc}`));}
+  const fsEnd=()=>{fs.on=false;fs.over=true;fs.down=false;fs.snag=0;fs.endAt=fs.clock;fsFree();$('#fsBtn').classList.remove('on');rankEnd('fishing',fs.sc,fs.t);fs.nb=fs.sc>(S.fishing.best||0);if(fs.nb){S.fishing.best=fs.sc;save();toast(LT(`🎣 새 최고 기록! ${fs.sc}점`,`🎣 New best! ${fs.sc}`));}
     setTimeout(()=>sfx(fs.nb?'perfect':'end'),200);fsPaint();fsSay();};
   const fsSnag=seal=>{if(seal){fs.seal.yum=1.6;fs.got=[];fsSnd('seal');}else{fsFree();fsSnd('boot');}
     fs.snag=1;fs.moodT=0;};

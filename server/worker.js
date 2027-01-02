@@ -14,8 +14,9 @@
 import SCHOOLS from './schools.js';
 
 const NICK = [40, 40, 99], MIN = 10, TOP = 10, CAP = 300;/* 학교 순위에 나오는 데 필요한 판 수 MIN, 한 판에 학교에 더하는 점수는 CAP초 분량까지 */
-/* 게임별 1초에 얻을 수 있는 가장 큰 점수 (넉넉하게). 로켓 195m + 물고기, 달리기 22.5m + 물고기, 뿅망치, 비행대(대장 점수가 하늘마다 커져서 오래 버틸수록 초당 점수도 오른다) */
-const GAMES = {rocket: 280, run: 40, hammer: 8, squad: 200};
+/* 게임별 1초에 얻을 수 있는 가장 큰 점수 (넉넉하게). 로켓 195m + 물고기, 달리기 22.5m + 물고기, 뿅망치, 비행대(대장 점수가 하늘마다 커져서 오래 버틸수록 초당 점수도 오른다), 젤리 쌓기, 블록 채우기, 똥 피하기, 상자 탑(층), 얼음낚시.
+   메인의 1위 묶음(firsts)이 게임마다 3번 물어보고 D1 무료 요금제는 요청 하나에 50번까지라, 16개까지만 넣을 수 있다 */
+const GAMES = {rocket: 280, run: 40, hammer: 8, squad: 200, jelly: 200, block: 80, poop: 30, stack: 3, fishing: 20};
 const ORIGIN = ['https://solcat.my', 'https://www.solcat.my'];
 
 let map = null;
